@@ -50,16 +50,17 @@
       }}
     />{:else}{#if initials}<span class="initials"
         >{Array.from(initials).slice(0, 2).join('').toUpperCase()}</span
-      >{:else}<Icon type="person" />{/if}{/if}
+      >{:else}<span class="fallback"><Icon type="person" /></span>{/if}{/if}
 </span>
 
 <style>
   @reference 'tailwindcss';
   .frame {
-    @apply inline-flex shrink-0 items-center justify-center bg-[#f1f1f1] text-[#616161];
+    @apply inline-flex shrink-0 items-center justify-center bg-[#5ecb10] text-white;
     inline-size: var(--size);
     block-size: var(--size);
-    border-radius: 50%;
+    border-radius: clamp(6px, 30%, 12px);
+    border-radius: clamp(6px, round(30%, 2px), 12px);
     overflow: clip;
     box-sizing: border-box;
     vertical-align: middle;
@@ -71,8 +72,14 @@
     object-fit: cover;
   }
   .initials {
-    font-size: calc(var(--size) * 0.32);
-    font-weight: 600;
+    font-size: calc(var(--size) * 0.4);
+    font-weight: 400;
     line-height: 1;
+  }
+  .fallback :global(> span) {
+    color: inherit !important;
+  }
+  .fallback {
+    display: flex;
   }
 </style>

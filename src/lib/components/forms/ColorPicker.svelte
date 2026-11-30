@@ -4,7 +4,7 @@
   const generatedId = $props.id();
   let {
     id = generatedId,
-    label = 'Color',
+    label,
     details,
     error,
     disabled = false,
@@ -12,20 +12,7 @@
     defaultValue = '#008060',
     value = $bindable(defaultValue),
     alpha = false,
-    swatches = [
-      '#008060',
-      '#00a47c',
-      '#2563eb',
-      '#7c3aed',
-      '#c026d3',
-      '#e11d48',
-      '#ea580c',
-      '#eab308',
-      '#18181b',
-      '#71717a',
-      '#d4d4d8',
-      '#ffffff',
-    ],
+    swatches = [],
     oninput,
     onchange,
     formResetCallback,
@@ -42,6 +29,41 @@
   const initial = value;
   let opacity = $state(100);
   const hex = $derived(/^#[\da-f]{6}/i.test(value) ? value.slice(0, 7) : '#008060');
+  const hsv = $derived.by(() => {
+    const [r, g, b] = [1, 3, 5].map((start) => parseInt(hex.slice(start, start + 2), 16) / 255);
+    const max = Math.max(r, g, b),
+      min = Math.min(r, g, b),
+      delta = max - min;
+    const hue =
+      delta === 0
+        ? 0
+        : max === r
+          ? ((g - b) / delta) % 6
+          : max === g
+            ? (b - r) / delta + 2
+            : (r - g) / delta + 4;
+    return { h: (hue * 60 + 360) % 360, s: max === 0 ? 0 : delta / max, v: max };
+  });
+  function setHsv(h: number, s: number, v: number, event: Event) {
+    const channel = (n: number) => {
+      const k = (n + h / 60) % 6;
+      return Math.round((v - v * s * Math.max(0, Math.min(k, 4 - k, 1))) * 255)
+        .toString(16)
+        .padStart(2, '0');
+    };
+    set(`#${channel(5)}${channel(3)}${channel(1)}`, event);
+  }
+  function position(event: PointerEvent) {
+    if (disabled) return;
+    const target = event.currentTarget as HTMLElement;
+    const rect = target.getBoundingClientRect();
+    setHsv(
+      hsv.h,
+      Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width)),
+      1 - Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height)),
+      event,
+    );
+  }
   function set(color: string, e: Event) {
     value =
       alpha && opacity < 100
@@ -55,7 +77,7 @@
   }
 </script>
 
-<FieldShell {id} {label} {details} {error}>
+<FieldShell {id} {label} {details} {error} group>
   <div
     class="picker"
     use:resetControl={() => {
@@ -65,31 +87,88 @@
     }}
   >
     <input type="hidden" {name} {value} {disabled} />
-    <input
-      {id}
-      class="native"
-      type="color"
-      aria-label="Custom color"
-      value={hex}
-      {disabled}
-      oninput={(e) => {
-        value = e.currentTarget.value;
-        oninput?.(e);
-      }}
-      {onchange}
-    />
-    <div class="swatches" role="group" aria-label="Color palette">
-      {#each swatches as color}<button
-          type="button"
+    <div class="controls">
+      <div class="saturation" style:--hue={`hsl(${hsv.h} 100% 50%)`}>
+        <input
+          {id}
+          class="native"
+          type="color"
+          aria-label="Custom color"
+          value={hex}
           {disabled}
-          aria-label={`Select ${color}`}
-          aria-pressed={value.slice(0, 7).toLowerCase() === color.toLowerCase()}
-          onclick={(e) => set(color, e)}
-          ><svg viewBox="0 0 32 32" aria-hidden="true"
-            ><rect x="1" y="1" width="30" height="30" rx="7" fill={color} stroke="#a1a1aa" /></svg
-          ></button
-        >{/each}
+          oninput={(e) => {
+            value = e.currentTarget.value;
+            oninput?.(e);
+          }}
+          {onchange}
+        />
+        <button
+          class="surface"
+          type="button"
+          aria-label="Choose saturation and brightness"
+          {disabled}
+          onpointerdown={(e) => {
+            e.currentTarget.setPointerCapture(e.pointerId);
+            position(e);
+          }}
+          onpointermove={(e) => {
+            if (e.buttons === 1) position(e);
+          }}
+          onkeydown={(e) => {
+            const step = e.shiftKey ? 0.1 : 0.01;
+            if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
+            e.preventDefault();
+            setHsv(
+              hsv.h,
+              Math.max(
+                0,
+                Math.min(
+                  1,
+                  hsv.s + (e.key === 'ArrowRight' ? step : e.key === 'ArrowLeft' ? -step : 0),
+                ),
+              ),
+              Math.max(
+                0,
+                Math.min(
+                  1,
+                  hsv.v + (e.key === 'ArrowUp' ? step : e.key === 'ArrowDown' ? -step : 0),
+                ),
+              ),
+              e,
+            );
+          }}
+        ></button>
+        <span
+          class="cursor"
+          style:left={`${hsv.s * 100}%`}
+          style:top={`${(1 - hsv.v) * 100}%`}
+          aria-hidden="true"
+        ></span>
+      </div>
+      <input
+        class="hue"
+        type="range"
+        aria-label="Hue"
+        min="0"
+        max="360"
+        step="1"
+        value={hsv.h}
+        {disabled}
+        oninput={(e) => setHsv(Number(e.currentTarget.value), hsv.s, hsv.v, e)}
+      />
     </div>
+    {#if swatches.length}<div class="swatches" role="group" aria-label="Color palette">
+        {#each swatches as color}<button
+            type="button"
+            {disabled}
+            aria-label={`Select ${color}`}
+            aria-pressed={value.slice(0, 7).toLowerCase() === color.toLowerCase()}
+            onclick={(e) => set(color, e)}
+            ><svg viewBox="0 0 32 32" aria-hidden="true"
+              ><rect x="1" y="1" width="30" height="30" rx="7" fill={color} stroke="#a1a1aa" /></svg
+            ></button
+          >{/each}
+      </div>{/if}
     {#if alpha}<label class="alpha"
         >Opacity <input
           type="range"
@@ -100,17 +179,93 @@
           oninput={(e) => set(hex, e)}
         /><output>{opacity}%</output></label
       >{/if}
-    <output class="value">{value}</output>
+    <output class="value" aria-live="polite">{value}</output>
   </div>
 </FieldShell>
 
 <style>
   @reference 'tailwindcss';
   .picker {
-    @apply w-64 max-w-full rounded-xl border border-zinc-200 bg-white p-3 grid gap-3;
+    @apply max-w-full grid gap-3;
+    width: fit-content;
+    margin-inline: auto;
   }
   .native {
-    @apply w-full h-28 border-0 rounded-lg cursor-pointer p-0 bg-transparent;
+    @apply sr-only;
+  }
+  .controls {
+    display: flex;
+    gap: 8px;
+    width: 192px;
+    height: 160px;
+  }
+  .saturation {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    border-radius: 10px;
+    background: var(--hue);
+  }
+  .surface {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background:
+      linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent);
+    box-shadow: inset 0 0 2px #0008;
+    touch-action: none;
+  }
+  .cursor {
+    pointer-events: none;
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    box-sizing: border-box;
+    border: 4px solid white;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow:
+      inset 0 1px 2px #212b3652,
+      0 1px 2px #212b3652;
+  }
+  .saturation:has(.native:focus-visible) {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+  }
+  .hue {
+    appearance: none;
+    writing-mode: vertical-lr;
+    direction: rtl;
+    width: 24px;
+    height: 160px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 9999px;
+    background: linear-gradient(to top, red 18px, #f0f, blue, cyan, #0f0, yellow, red 142px);
+    box-shadow: inset 0 0 2px #0008;
+    cursor: pointer;
+  }
+  .hue::-webkit-slider-thumb {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 4px solid white;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow:
+      inset 0 1px 2px #212b3652,
+      0 1px 2px #212b3652;
+  }
+  .hue::-moz-range-thumb {
+    width: 10px;
+    height: 10px;
+    border: 4px solid white;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow:
+      inset 0 1px 2px #212b3652,
+      0 1px 2px #212b3652;
   }
   .swatches {
     @apply grid grid-cols-6 gap-2;
@@ -138,6 +293,6 @@
     @apply min-w-0 w-full accent-zinc-900;
   }
   .value {
-    @apply text-xs font-mono text-zinc-600;
+    @apply sr-only;
   }
 </style>

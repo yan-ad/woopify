@@ -35,17 +35,20 @@
   aria-describedby={interestFor}
   tabindex={interestFor ? 0 : undefined}
   class:small={size === 'small'}
-  style:color={tone !== 'auto' ? toneColor[tone] : color === 'subdued' ? '#616161' : '#4a4a4a'}
+  style:color={tone !== 'auto' ? toneColor[tone] : color === 'subdued' ? '#616161' : '#101010'}
   >{@html svg}</span
 >
 
 <style>
-  @reference 'tailwindcss';
   span {
-    @apply inline-flex shrink-0 items-center justify-center;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
     inline-size: 20px;
     block-size: 20px;
     vertical-align: middle;
+    line-height: 13px;
     fill: currentColor;
   }
   .small {
@@ -54,8 +57,8 @@
   }
   span :global(svg) {
     display: block;
-    inline-size: 100%;
-    block-size: 100%;
+    inline-size: 16px;
+    block-size: 16px;
     fill: currentColor;
   }
 </style>

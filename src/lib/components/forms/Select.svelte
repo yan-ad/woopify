@@ -60,6 +60,9 @@
         >{/each}
       {@render children?.()}
     </select>
+    <span class="indicator" aria-hidden="true">
+      <svg viewBox="0 0 16 16"><path d="m5 5.5 3-2.75 3 2.75M5 10.5l3 2.75 3-2.75" /></svg>
+    </span>
   </div>
 </FieldShell>
 
@@ -75,13 +78,39 @@
     @apply pl-10;
   }
   select {
-    @apply w-full bg-white px-3 text-zinc-950;
+    @apply w-full bg-white;
+    appearance: none;
+    padding: 5px 28px 5px 12px;
+    color: inherit;
     border: 0;
     border-radius: 12px;
-    box-shadow: inset 0 0 0 1px #8c8c8c;
+    box-shadow:
+      0 2px 3px -1px #0000000a,
+      0 3px 4px -1.5px #0000000a,
+      0 0 0 1px #00000021;
     height: 30px;
     box-sizing: border-box;
     font: inherit;
+  }
+  .indicator {
+    position: absolute;
+    inset-inline-end: 8px;
+    top: 5px;
+    width: 20px;
+    height: 20px;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    color: #707070;
+  }
+  .indicator svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
   select:focus-visible {
     @apply outline-2 outline-offset-2 outline-blue-600;

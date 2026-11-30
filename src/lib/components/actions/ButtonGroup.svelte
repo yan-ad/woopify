@@ -30,6 +30,7 @@
   div {
     @apply inline-flex flex-wrap items-center gap-2;
     max-inline-size: 100%;
+    vertical-align: top;
   }
   div[data-gap='none'] {
     gap: 0;

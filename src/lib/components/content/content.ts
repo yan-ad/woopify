@@ -49,8 +49,10 @@ export const mediaSizes: Record<MediaSize, string> = {
   'small-200': '20px',
   'small-100': '24px',
   small: '32px',
-  base: '40px',
+  base: '28px',
   large: '48px',
   'large-100': '60px',
   'large-200': '80px',
 };
+// The media components have different default footprints in the App Home baseline.
+export const thumbnailSizes = { ...mediaSizes, base: '60px' };

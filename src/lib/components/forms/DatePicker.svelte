@@ -247,13 +247,36 @@
     @apply sr-only;
   }
   .calendar {
-    @apply rounded-xl border border-zinc-200 bg-white p-3 w-fit max-w-full shadow-xs;
+    @apply bg-white max-w-full;
+    width: 320px;
+    padding-inline: 12px;
+    box-sizing: border-box;
+    color: #101010;
+    font-size: 13px;
+    line-height: 20px;
+    letter-spacing: -0.13px;
   }
   .navigation {
-    @apply flex items-center justify-between gap-3 mb-3 text-sm font-medium;
+    @apply flex items-center justify-between;
+    height: 28px;
+    padding-bottom: 6px;
+    box-sizing: content-box;
   }
   button {
-    @apply rounded-lg min-w-8 h-8 text-sm text-zinc-800 cursor-pointer hover:bg-zinc-100;
+    @apply h-8 cursor-pointer hover:bg-zinc-100;
+    min-width: 0;
+    border: 0;
+    padding: 0;
+    border-radius: 10px;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+  }
+  .navigation button {
+    width: 28px;
+    height: 28px;
+    border-radius: 9999px;
+    color: #606060;
   }
   button:focus-visible {
     @apply outline-2 outline-offset-2 outline-blue-600;
@@ -265,19 +288,26 @@
     @apply flex flex-wrap gap-4;
   }
   .month {
-    @apply w-64;
+    width: 296px;
+    max-width: 100%;
   }
   .month p {
     @apply text-center text-sm mb-2;
   }
   .days {
-    @apply grid grid-cols-7 gap-1;
+    @apply grid grid-cols-7;
   }
   .weekday {
-    @apply text-xs text-zinc-500 text-center pb-2;
+    @apply text-center;
+    height: 32px;
+    color: #707070;
+    display: grid;
+    place-items: center;
   }
   button.selected {
-    @apply bg-zinc-900 text-white hover:bg-zinc-700;
+    @apply text-white hover:bg-zinc-700;
+    background-color: #101010;
+    font-weight: 600;
   }
   button.today {
     @apply underline underline-offset-4;

@@ -158,7 +158,10 @@
   .control {
     @apply flex items-center gap-2 bg-white px-3;
     border-radius: 12px;
-    box-shadow: inset 0 0 0 1px #8c8c8c;
+    box-shadow:
+      0 2px 3px -1px #0000000a,
+      0 3px 4px -1.5px #0000000a,
+      0 0 0 1px #00000021;
     min-height: 30px;
   }
   .control:focus-within {
@@ -172,9 +175,10 @@
   }
   input,
   textarea {
-    @apply min-w-0 w-full bg-transparent text-zinc-950 outline-none;
+    @apply min-w-0 w-full bg-transparent outline-none;
+    color: inherit;
     border: 0;
-    padding-block: 5px;
+    padding: 5px 0;
     box-sizing: border-box;
     font: inherit;
   }

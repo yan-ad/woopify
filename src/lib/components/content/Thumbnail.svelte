@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { LockedProps } from '../../types';
-  import { type MediaSize, mediaSizes } from './content';
+  import { type MediaSize, thumbnailSizes } from './content';
   import Icon from './Icon.svelte';
   interface Props extends LockedProps {
     id?: string;
@@ -24,7 +24,8 @@
 <span
   {id}
   class="frame"
-  style:--size={mediaSizes[size]}
+  class:fallback={!src || failed}
+  style:--size={thumbnailSizes[size]}
   role={!src || failed ? (alt ? 'img' : undefined) : undefined}
   aria-label={!src || failed ? alt || undefined : undefined}
   aria-hidden={(!src || failed) && !alt ? true : undefined}
@@ -44,19 +45,22 @@
 <style>
   @reference 'tailwindcss';
   .frame {
-    @apply inline-flex shrink-0 items-center justify-center bg-[#f1f1f1] text-[#616161];
+    @apply inline-flex shrink-0 items-center justify-center text-[#101010];
     inline-size: var(--size);
     block-size: var(--size);
-    border-radius: 8px;
+    border-radius: clamp(6px, 25%, 12px);
+    border-radius: clamp(6px, round(25%, 2px), 12px);
     overflow: clip;
     box-sizing: border-box;
-    border: 1px solid #e3e3e3;
     vertical-align: middle;
+  }
+  .fallback {
+    background: #f1f1f1;
   }
   img {
     display: block;
     inline-size: 100%;
     block-size: 100%;
-    object-fit: cover;
+    object-fit: contain;
   }
 </style>

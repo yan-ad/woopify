@@ -161,9 +161,7 @@
   style:top={`${top}px`}
   style:inline-size={inlineSize}
   style:block-size={blockSize}
-  style:max-inline-size={maxInlineSize === 'none'
-    ? 'min(360px, calc(100vw - 16px))'
-    : maxInlineSize}
+  style:max-inline-size={maxInlineSize === 'none' ? 'calc(100vw - 32px)' : maxInlineSize}
   style:max-block-size={maxBlockSize === 'none' ? 'calc(100dvh - 16px)' : maxBlockSize}
   style:min-inline-size={minInlineSize}
   style:min-block-size={minBlockSize}
@@ -174,12 +172,23 @@
 <style>
   @reference 'tailwindcss';
   div {
-    @apply fixed overflow-auto rounded-xl p-3 text-[13px];
+    @apply fixed overflow-auto rounded-2xl p-0 text-[13px] leading-5;
+    box-sizing: border-box;
+    font-family:
+      ShopifyInter, Inter, 'Noto Sans Arabic', 'Noto Sans Hebrew', ui-sans-serif, system-ui,
+      sans-serif;
+    font-weight: 400;
+    letter-spacing: -0.13px;
     margin: 0;
-    border: 1px solid #dedede;
+    border: 0;
     background: #fff;
-    color: #303030;
-    box-shadow: 0 8px 28px #00000026;
+    color: #101010;
+    box-shadow:
+      0 2px 2px -1px rgb(0 0 0 / 6%),
+      0 3px 4px -2px rgb(0 0 0 / 6%),
+      0 6px 8px -3px rgb(0 0 0 / 6%),
+      0 12px 16px -4px rgb(0 0 0 / 6%),
+      0 0 0 1px rgb(0 0 0 / 8%);
     z-index: 1000;
     display: none;
   }

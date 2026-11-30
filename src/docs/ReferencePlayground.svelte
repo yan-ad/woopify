@@ -68,6 +68,7 @@
 </script>
 
 <PlaygroundFrame
+  centered={['ButtonGroup', 'ColorPicker', 'OrderedList', 'UnorderedList'].includes(name)}
   code={markup}
   copyCode={source}
   {compact}
@@ -76,7 +77,7 @@
 >
   <svelte:boundary>
     {#if name === 'Modal' || name === 'Popover'}<Button onclick={() => (open = !open)}
-        >Open {name.toLowerCase()}</Button
+        >{name === 'Modal' ? 'View product details' : 'View inventory'}</Button
       >{/if}
     <PreviewTree
       node={{

@@ -12,6 +12,7 @@
     compact?: boolean;
     previewWidth?: string;
     title?: string;
+    centered?: boolean;
   }
 
   let {
@@ -22,6 +23,7 @@
     compact = false,
     previewWidth = '320px',
     title = 'Component properties',
+    centered = false,
   }: Props = $props();
 
   let copied = $state(false);
@@ -59,6 +61,7 @@
       <div
         class="preview"
         class:compact
+        class:centered
         style:inline-size={previewWidth}
         onclick={preventNavigation}
         onsubmit={(event) => event.preventDefault()}
@@ -94,6 +97,10 @@
 </div>
 
 <style>
+  .preview.centered {
+    display: grid;
+    justify-items: center;
+  }
   .playground {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 240px;

@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount, tick, type Snippet } from 'svelte';
+  import Icon from '../content/Icon.svelte';
   import type { ChildrenProps } from '../../types';
   let {
     children,
@@ -90,7 +91,7 @@
     {#if heading}<h1 id={headingId}>{heading}</h1>{:else}<span></span>{/if}<button
       type="button"
       aria-label="Close dialog"
-      onclick={hideOverlay}>×</button
+      onclick={hideOverlay}><Icon type="x" /></button
     >
   </header>
   <div class="body" data-padding={padding}>{@render children?.()}</div>
@@ -102,13 +103,25 @@
 <style>
   @reference 'tailwindcss';
   dialog {
-    @apply m-auto overflow-hidden rounded-2xl p-0 text-[13px];
+    @apply m-auto overflow-hidden rounded-3xl p-0 text-[13px] leading-5;
     background: #fff;
-    color: #303030;
-    border: 1px solid #d6d6d6;
+    color: #101010;
+    border: 0;
+    box-sizing: border-box;
+    font-family:
+      ShopifyInter, Inter, 'Noto Sans Arabic', 'Noto Sans Hebrew', ui-sans-serif, system-ui,
+      sans-serif;
+    font-weight: 400;
+    letter-spacing: -0.13px;
     width: min(620px, calc(100vw - 32px));
     max-height: calc(100dvh - 48px);
-    box-shadow: 0 24px 64px #0004;
+    box-shadow:
+      0 2px 3px -1px rgb(0 0 0 / 6%),
+      0 4px 6px -2px rgb(0 0 0 / 6%),
+      0 8px 12px -4px rgb(0 0 0 / 6%),
+      0 16px 24px -6px rgb(0 0 0 / 6%),
+      0 32px 48px -8px rgb(0 0 0 / 6%),
+      0 0 0 1px rgb(0 0 0 / 8%);
   }
   dialog:modal {
     overscroll-behavior: contain;
@@ -132,32 +145,36 @@
   }
   header {
     @apply flex items-center justify-between gap-4 px-5 py-4;
-    background: #f7f7f7;
-    border-bottom: 1px solid #e5e5e5;
+    padding-inline-end: 16px;
   }
   h1 {
-    @apply text-[15px] font-semibold;
+    @apply text-[15px] font-medium;
+    margin: 0;
+    line-height: 22px;
+    letter-spacing: -0.3px;
   }
   header button {
-    @apply cursor-pointer rounded px-1;
-    font-size: 24px;
-    line-height: 24px;
-    color: #616161;
+    @apply inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full p-1;
+    inline-size: 28px;
+    block-size: 28px;
+    color: #101010;
     border: 0;
     background: transparent;
+  }
+  header button :global(span) {
+    color: inherit !important;
   }
   header button:focus-visible {
     outline: 2px solid #005bd3;
   }
   .body {
-    @apply overflow-auto p-5;
+    @apply overflow-auto px-5 py-1;
     max-height: calc(100dvh - 210px);
   }
   .body[data-padding='none'] {
     padding: 0;
   }
   footer {
-    @apply flex flex-wrap justify-end gap-2 px-5 py-4;
-    border-top: 1px solid #e5e5e5;
+    @apply flex flex-wrap justify-end gap-2 px-4 pt-3 pb-4;
   }
 </style>

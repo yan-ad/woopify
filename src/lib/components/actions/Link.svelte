@@ -69,12 +69,19 @@
   @reference 'tailwindcss';
   a,
   button {
-    @apply cursor-pointer text-[13px] font-medium underline-offset-2;
-    color: #005bd3;
+    @apply cursor-pointer underline-offset-2;
+    color: #1650d0;
     background: none;
     border: 0;
     padding: 0;
-    font: inherit;
+    font-family:
+      ShopifyInter, Inter, 'Noto Sans Arabic', 'Noto Sans Hebrew', ui-sans-serif, system-ui,
+      sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: -0.13px;
+    border-radius: 4px;
     text-decoration: none;
   }
   a:hover,
@@ -91,6 +98,6 @@
   button:focus-visible {
     outline: 2px solid #005bd3;
     outline-offset: 3px;
-    border-radius: 2px;
+    border-radius: 4px;
   }
 </style>

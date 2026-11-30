@@ -1,19 +1,44 @@
-<script lang="ts">
-  import { getContext, setContext } from 'svelte';
+<script module lang="ts">
   import type { Snippet } from 'svelte';
-  import type { ChildrenProps } from '../../types';
-  import { headingContext } from './heading-context';
-  interface Props extends ChildrenProps {
+
+  /** Context key holding the current heading level (h2…h6). Nested Sections go one level deeper. */
+  export const headingContext = Symbol('section-heading-level');
+
+  /** Shared by any component that renders children and accepts an id. */
+  export interface ChildrenProps {
+    /** Content of the card body. */
+    children?: Snippet;
+    /** id on the <section> element. */
+    id?: string;
+  }
+
+  export type SectionPadding = 'base' | 'none';
+
+  export interface SectionProps extends ChildrenProps {
+    /** Title above the card. Rendered as h2 (or deeper when nested). */
     heading?: string;
+    /** Secondary line under the heading. */
     subheading?: string;
+    /** Use when there is no visible heading; overrides aria-labelledby. */
     accessibilityLabel?: string;
-    padding?: 'base' | 'none';
+    /** 'base' = 16px inside the card, 'none' = edge-to-edge content (lists, tables). Default 'base'. */
+    padding?: SectionPadding;
+    /** Inline element after the heading, e.g. a badge. */
     accessory?: Snippet;
+    /** Icon before the heading (aria-hidden). */
     graphic?: Snippet;
+    /** Main action on the right of the header. */
     primaryAction?: Snippet;
+    /** Extra actions, rendered before the primary action. */
     secondaryActions?: Snippet;
+    /** Supplemental content, rendered first in the actions area (e.g. a status, a link). */
     supplemental?: Snippet;
   }
+</script>
+
+<script lang="ts">
+  import { getContext, setContext } from 'svelte';
+
   let {
     children,
     id,
@@ -26,7 +51,8 @@
     primaryAction,
     secondaryActions,
     supplemental,
-  }: Props = $props();
+  }: SectionProps = $props();
+
   const level = Math.min(getContext<number>(headingContext) ?? 2, 6);
   setContext(headingContext, Math.min(level + 1, 6));
   const uid = $props.id();
@@ -94,7 +120,12 @@
   }
   .body {
     background: #fff;
+    /* Pixel-matched to the reference: 20px corners, a tight 2px edge shadow
+       (acts as the border, no 1px line) + a soft 24px drop shadow, 3px down. */
     border-radius: 20px;
+    box-shadow:
+      0 0 2px rgba(0, 0, 0, 0.23),
+      0 3px 24px rgba(0, 0, 0, 0.06);
     min-inline-size: 0;
   }
   .actions:empty {

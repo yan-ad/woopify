@@ -79,7 +79,7 @@
 
 {#snippet content()}
   <span class="content" class:loading aria-hidden={loading ? true : undefined}>
-    {#if icon}<span class="icon"><Icon type={icon} size="small" /></span>{/if}{@render children?.()}
+    {#if icon}<span class="icon"><Icon type={icon} size="base" /></span>{/if}{@render children?.()}
   </span>
   {#if loading}<span class="spinner" aria-hidden="true"></span><span class="sr-only"
       >{@render children?.()}</span
@@ -95,6 +95,7 @@
     class="button"
     data-variant={resolvedVariant}
     data-tone={tone}
+    data-icon-only={!!icon && !children}
     data-fill={inlineSize === 'fill'}
     aria-label={accessibilityLabel}
     aria-disabled={disabled || loading}
@@ -115,6 +116,7 @@
     class="button"
     data-variant={resolvedVariant}
     data-tone={tone}
+    data-icon-only={!!icon && !children}
     data-fill={inlineSize === 'fill'}
     aria-label={accessibilityLabel}
     aria-busy={loading}
@@ -151,6 +153,7 @@
       sans-serif;
     font-size: 12px;
     font-weight: 500;
+    letter-spacing: -0.12px;
     line-height: 16px;
     text-align: center;
     text-decoration: none;
@@ -172,11 +175,13 @@
   }
   .icon {
     display: inline-flex;
+    flex: none;
   }
   .icon :global(span) {
     color: inherit !important;
   }
-  .button:has(.icon):not(:has(.content > :not(.icon))) {
+  .button[data-icon-only='true'] {
+    padding: 4px;
     min-inline-size: 28px;
   }
   .button:hover:not(:disabled):not([aria-disabled='true']) {

@@ -138,13 +138,25 @@
     @apply inline-flex;
   }
   .tooltip {
-    @apply fixed rounded-lg px-3 py-2 text-[12px] leading-4;
+    @apply fixed px-2 py-1 text-[13px] leading-5;
+    box-sizing: border-box;
+    border-radius: 10px;
+    font-family:
+      ShopifyInter, Inter, 'Noto Sans Arabic', 'Noto Sans Hebrew', ui-sans-serif, system-ui,
+      sans-serif;
+    font-weight: 400;
+    letter-spacing: -0.13px;
     max-width: min(260px, calc(100vw - 16px));
     margin: 0;
     border: 0;
-    background: #303030;
-    color: #fff;
-    box-shadow: 0 3px 12px #0003;
+    background: #fff;
+    color: #101010;
+    box-shadow:
+      0 2px 2px -1px rgb(0 0 0 / 6%),
+      0 3px 4px -2px rgb(0 0 0 / 6%),
+      0 6px 8px -3px rgb(0 0 0 / 6%),
+      0 12px 16px -4px rgb(0 0 0 / 6%),
+      0 0 0 1px rgb(0 0 0 / 8%);
     z-index: 1100;
   }
   .tooltip[data-open='true'] {

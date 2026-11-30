@@ -1,12 +1,25 @@
 import { chromium } from '@playwright/test';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
 // Browser inspection only: never replay source HTML or captured script text.
 const catalog = JSON.parse(await readFile(new URL('../src/docs/catalog.json', import.meta.url)));
 const output = new URL('../.playwright/polaris-audit/', import.meta.url);
 const report = new URL('../docs/polaris-visual-audit.json', import.meta.url);
 await mkdir(output, { recursive: true });
-const concurrency = Math.min(4, Math.max(1, Number(process.env.AUDIT_CONCURRENCY) || 4));
+const localOnly = process.env.AUDIT_LOCAL_ONLY === '1';
+const filter = new Set(
+  (process.env.AUDIT_FILTER || '')
+    .split(',')
+    .map((slug) => slug.trim())
+    .filter(Boolean),
+);
+for (const slug of filter) {
+  if (!catalog.some((item) => item.slug === slug))
+    throw new Error(`Unknown AUDIT_FILTER slug: ${slug}`);
+}
+const concurrency = Math.min(2, Math.max(1, Number(process.env.AUDIT_CONCURRENCY) || 2));
 const browser = await chromium.launch({
   executablePath:
     process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ||
@@ -22,15 +35,17 @@ const context = await browser.newContext({
   timezoneId: 'UTC',
 });
 const results = Array.from({ length: catalog.length });
-if (process.env.AUDIT_RESUME === '1') {
+if (filter.size || (!localOnly && process.env.AUDIT_RESUME === '1')) {
   try {
     const previous = JSON.parse(await readFile(report, 'utf8'));
     for (const entry of previous.components) {
       const i = catalog.findIndex((c) => c.slug === entry.slug);
       if (
         i >= 0 &&
-        (entry.status === 'captured' ||
-          (entry.status === 'unavailable' && entry.name === 'URLField'))
+        (filter.size
+          ? !filter.has(entry.slug)
+          : entry.status === 'captured' ||
+            (entry.status === 'unavailable' && entry.name === 'URLField'))
       )
         results[i] = entry;
     }
@@ -183,6 +198,51 @@ async function firstSubject(page) {
   }
   return null;
 }
+// Move only the capture origin; preserve natural geometry and any existing transform.
+async function normalizeOrigin(target) {
+  await target.scrollIntoViewIfNeeded();
+  const before = await target.evaluate((element) => {
+    const r = element.getBoundingClientRect();
+    return { x: r.x, y: r.y, width: r.width, height: r.height };
+  });
+  // Locator clips use page coordinates, including the iframe's own offset.
+  const pageBefore = await target.boundingBox();
+  if (!pageBefore) throw new Error('Capture root has no bounding box');
+  const delta = {
+    x: Math.round(pageBefore.x) - pageBefore.x,
+    y: Math.round(pageBefore.y) - pageBefore.y,
+  };
+  await target.evaluate((element, delta) => {
+    if (getComputedStyle(element).translate !== 'none')
+      throw new Error('Capture root already has an individual translate; cannot overwrite it');
+    element.style.setProperty('translate', `${delta.x}px ${delta.y}px`, 'important');
+  }, delta);
+  const after = await target.boundingBox();
+  const aligned =
+    after &&
+    Math.abs(after.x - Math.round(after.x)) < 0.001 &&
+    Math.abs(after.y - Math.round(after.y)) < 0.001;
+  return {
+    status: aligned ? 'normalized' : 'unknown',
+    method: 'CSS individual translate to nearest integer page origin; no resize, crop or padding',
+    before,
+    pageBefore,
+    delta,
+    after,
+  };
+}
+function referenceAlignment(record) {
+  if (record.referenceAlignment) return record.referenceAlignment;
+  const rect = record.reference?.nodes?.[0]?.rect;
+  return {
+    status: 'unknown',
+    reason:
+      rect && [rect.x, rect.y].some((value) => Math.abs(value - Math.round(value)) > 0.001)
+        ? 'Saved raw reference has a fractional capture origin; possible capture padding/antialiasing requires live recapture'
+        : 'Saved reference lacks page-coordinate origin normalization evidence; live recapture required',
+    savedRootRect: rect,
+  };
+}
 function histogram(data) {
   const h = {};
   for (const p of properties) {
@@ -216,16 +276,23 @@ async function pixelDiff(a, b) {
             i.src = src;
           });
         const [x, y] = await Promise.all([load(a), load(b)]);
-        const w = Math.max(x.width, y.width),
-          h = Math.max(x.height, y.height);
+        if (x.width !== y.width || x.height !== y.height)
+          return {
+            status: 'unknown',
+            method: 'raw PNG dimensions; no padding, resizing or cropping',
+            reason: 'Natural screenshot dimensions differ; exact pixel comparison unavailable',
+            referenceDimensions: [x.width, x.height],
+            localDimensions: [y.width, y.height],
+            sameDimensions: false,
+          };
+        const w = x.width,
+          h = x.height;
         const render = (i) => {
           const c = document.createElement('canvas');
           c.width = w;
           c.height = h;
           const ctx = c.getContext('2d', { willReadFrequently: true });
-          ctx.fillStyle = '#fff';
-          ctx.fillRect(0, 0, w, h);
-          ctx.drawImage(i, Math.floor((w - i.width) / 2), Math.floor((h - i.height) / 2));
+          ctx.drawImage(i, 0, 0);
           return ctx.getImageData(0, 0, w, h).data;
         };
         const p = render(x),
@@ -244,7 +311,7 @@ async function pixelDiff(a, b) {
         return {
           status: 'measured',
           method:
-            'exact RGBA canvas pixels; white common canvas; centered integer offsets; threshold 0',
+            'exact raw RGBA canvas pixels; equal dimensions; origin (0,0); no padding/cropping/resizing; threshold 0',
           referenceDimensions: [x.width, x.height],
           localDimensions: [y.width, y.height],
           sameDimensions: x.width === y.width && x.height === y.height,
@@ -264,23 +331,48 @@ async function pixelDiff(a, b) {
   }
 }
 async function capture(item, index) {
-  const ref = await context.newPage(),
+  let saved;
+  let referencePng;
+  let savedReferenceError;
+  if (localOnly) {
+    try {
+      saved = JSON.parse(await readFile(new URL(`${item.slug}.json`, output), 'utf8'));
+      referencePng = await readFile(new URL(`${item.slug}-reference.png`, output));
+      if (
+        !saved.reference?.nodes?.length ||
+        !Number.isFinite(saved.referenceBoundingWidth) ||
+        saved.referenceBoundingWidth <= 0
+      )
+        throw new Error('Saved reference inspection or bounding width missing');
+    } catch (error) {
+      savedReferenceError = error.message;
+    }
+  }
+  const ref = localOnly ? null : await context.newPage(),
     local = await context.newPage();
-  for (const p of [ref, local]) {
+  for (const p of [ref, local].filter(Boolean)) {
     p.setDefaultTimeout(6000);
     p.setDefaultNavigationTimeout(23000);
   }
   const record = {
+    ...(localOnly ? saved : {}),
     name: item.name,
     slug: item.slug,
     source: item.source,
     status: 'failed',
-    assets: [],
-    networkFailures: [],
-    warnings: [],
+    assets: localOnly ? saved?.assets || [] : [],
+    networkFailures: localOnly ? saved?.networkFailures || [] : [],
+    warnings: localOnly ? saved?.warnings || [] : [],
+    referenceMode: localOnly ? 'saved' : 'live',
+    localCapturedAt: null,
   };
+  delete record.reason;
+  delete record.local;
+  delete record.styleDifferences;
+  delete record.pixels;
+  delete record.localAlignment;
   const pending = [];
-  ref.on('response', (r) => {
+  ref?.on('response', (r) => {
     const url = r.url();
     if (/cdn\.shopify\.com|\.(woff2?|ttf)(\?|$)/i.test(url))
       pending.push(
@@ -300,64 +392,74 @@ async function capture(item, index) {
         })().catch(() => {}),
       );
   });
-  ref.on('requestfailed', (r) =>
+  ref?.on('requestfailed', (r) =>
     record.networkFailures.push({ url: r.url(), error: r.failure()?.errorText }),
   );
   let timeout;
   try {
     await Promise.race([
       (async () => {
-        const response = await ref.goto(item.source, { waitUntil: 'commit' });
-        record.httpStatus = response?.status();
-        record.finalUrl = ref.url();
-        const frame = await firstSubject(ref);
-        if (!frame) {
-          record.status = 'unavailable';
-          record.reason =
-            item.name === 'URLField'
-              ? 'URLField live source unavailable: no iframe #subject'
-              : 'No live iframe #subject';
+        if (localOnly && savedReferenceError) {
+          record.status = 'unknown';
+          record.reason = `Saved reference unavailable; no live fetch: ${savedReferenceError}`;
+          record.pixels = { status: 'unknown', reason: record.reason };
           return;
         }
-        await ref.waitForTimeout(500);
-        await settle(frame);
-        let target = frame.locator('#preview-container');
-        let box = await target.boundingBox();
-        if (!box || box.width === 0 || box.height === 0) {
-          target = frame.locator('#subject').first();
-          box = await target.boundingBox();
-        }
-        if (!box || box.width === 0 || box.height === 0) {
-          record.warnings.push(
-            'Subject has no visible box (closed overlay or display:contents); capture preview container visible trigger/content.',
-          );
-          target = frame.locator('#preview-container');
+        if (!localOnly) {
+          const response = await ref.goto(item.source, { waitUntil: 'commit' });
+          record.httpStatus = response?.status();
+          record.finalUrl = ref.url();
+          const frame = await firstSubject(ref);
+          if (!frame) {
+            record.status = 'unavailable';
+            record.reason =
+              item.name === 'URLField'
+                ? 'URLField live source unavailable: no iframe #subject'
+                : 'No live iframe #subject';
+            return;
+          }
+          await ref.waitForTimeout(500);
+          await settle(frame);
+          let target = frame.locator('#preview-container');
+          let box = await target.boundingBox();
+          if (!box || box.width === 0 || box.height === 0) {
+            target = frame.locator('#subject').first();
+            box = await target.boundingBox();
+          }
+          if (!box || box.width === 0 || box.height === 0) {
+            record.warnings.push(
+              'Subject has no visible box (closed overlay or display:contents); capture preview container visible trigger/content.',
+            );
+            target = frame.locator('#preview-container');
+            await target.evaluate((e) => {
+              e.style.display = 'flow-root';
+            });
+            box = await target.boundingBox();
+          }
+          if (!box || box.width === 0 || box.height === 0)
+            throw new Error('No visible reference root');
+          record.referenceRoot = await target.evaluate((e) => `#${e.id}`);
+          record.referenceBoundingWidth = box.width;
           await target.evaluate((e) => {
-            e.style.display = 'flow-root';
+            e.style.backgroundColor = '#fff';
+            e.style.padding = '0';
           });
-          box = await target.boundingBox();
+          record.referenceAlignment = await normalizeOrigin(target);
+          record.referenceCapturedAt = new Date().toISOString();
+          record.reference = await target.evaluate(inspect, properties);
+          referencePng = await target.screenshot({
+            animations: 'disabled',
+            caret: 'hide',
+            timeout: 10000,
+          });
+          await writeFile(new URL(`${item.slug}-reference.png`, output), referencePng);
         }
-        if (!box || box.width === 0 || box.height === 0)
-          throw new Error('No visible reference root');
-        record.referenceRoot = await target.evaluate((e) => `#${e.id}`);
-        record.referenceBoundingWidth = box.width;
-        await target.evaluate((e) => {
-          e.style.backgroundColor = '#fff';
-          e.style.padding = '0';
-        });
-        record.reference = await target.evaluate(inspect, properties);
-        const referencePng = await target.screenshot({
-          animations: 'disabled',
-          caret: 'hide',
-          timeout: 10000,
-        });
-        await writeFile(new URL(`${item.slug}-reference.png`, output), referencePng);
         await local.goto(
           `${process.env.PLAYGROUND_BASE_URL || 'http://localhost:5173'}/#${item.slug}`,
           { waitUntil: 'domcontentloaded' },
         );
         const preview = local.locator('.playground-view .preview');
-        await preview.waitFor();
+        await preview.waitFor({ timeout: 23000 });
         await preview.evaluate((e, width) => {
           e.style.setProperty('width', `${width}px`, 'important');
           e.style.setProperty('inline-size', `${width}px`, 'important');
@@ -365,10 +467,13 @@ async function capture(item, index) {
           e.style.setProperty('min-width', '0', 'important');
           e.style.setProperty('padding', '0', 'important');
           e.style.setProperty('background', '#fff', 'important');
-        }, box.width);
+        }, record.referenceBoundingWidth);
         await settle(local);
         await local.waitForTimeout(120);
+        record.localAlignment = await normalizeOrigin(preview);
+        record.referenceAlignment = referenceAlignment(record);
         record.local = await preview.evaluate(inspect, properties);
+        record.localCapturedAt = new Date().toISOString();
         const localPng = await preview.screenshot({
           animations: 'disabled',
           caret: 'hide',
@@ -377,6 +482,21 @@ async function capture(item, index) {
         await writeFile(new URL(`${item.slug}-local.png`, output), localPng);
         record.styleDifferences = differences(record.reference, record.local);
         record.pixels = await pixelDiff(referencePng, localPng);
+        record.pixels.provenance = {
+          referenceMode: record.referenceMode,
+          referenceCapturedAt: record.referenceCapturedAt || null,
+          localCapturedAt: record.localCapturedAt,
+          referenceAlignment: record.referenceAlignment.status,
+          localAlignment: record.localAlignment.status,
+        };
+        if (
+          record.referenceAlignment.status !== 'normalized' ||
+          record.localAlignment.status !== 'normalized'
+        ) {
+          record.pixels.status = 'unknown';
+          record.pixels.reason =
+            record.referenceAlignment.reason || 'Capture origin alignment unverified';
+        }
         const imageFailed = [...record.reference.images, ...record.local.images].some(
           (i) => !i.complete || !i.naturalWidth,
         );
@@ -400,7 +520,7 @@ async function capture(item, index) {
     record.reason = error.message;
   } finally {
     clearTimeout(timeout);
-    await Promise.all([ref.close(), local.close()]);
+    await Promise.all([ref?.close(), local.close()]);
     await Promise.all(pending);
   }
   record.assets.sort((a, b) => a.url.localeCompare(b.url));
@@ -409,6 +529,11 @@ async function capture(item, index) {
     name: item.name,
     slug: item.slug,
     source: item.source,
+    referenceMode: record.referenceMode,
+    referenceCapturedAt: record.referenceCapturedAt,
+    referenceAlignment: record.referenceAlignment,
+    localAlignment: record.localAlignment,
+    localCapturedAt: record.localCapturedAt,
     status: record.status,
     reason: record.reason,
     referenceRoot: record.referenceRoot,
@@ -441,12 +566,19 @@ async function save() {
         catalogCount: catalog.length,
         completed: results.filter(Boolean).length,
         concurrency,
+        referenceMode: filter.size
+          ? 'mixed; see per-component provenance'
+          : localOnly
+            ? 'saved'
+            : 'live',
+        auditFilter: [...filter],
         browser: 'System Google Chrome / Playwright',
         methodology: {
-          reference:
-            'Live source first iframe containing #subject; visible #preview-container or #subject; closed overlays use visible container trigger',
+          reference: localOnly
+            ? 'Saved per-slug reference inspection, asset evidence and unchanged reference PNG; no live reference navigation; missing saved references remain unknown'
+            : 'Live source first iframe containing #subject; visible #preview-container or #subject; closed overlays use visible container trigger',
           normalization:
-            '1440x1100 CSS viewport, DPR 1, light, reduced motion; natural component height; local content width set to reference bounding width; root white background and zero padding; screenshot animations disabled; PNGs center aligned on white common dimensions',
+            '1440x1100 CSS viewport, DPR 1, light, reduced motion; natural component height; local content width set to reference bounding width; root white background and zero padding; screenshot animations disabled; new captures translated to integer page origins without replacing transforms; exact raw pixels only for equal natural dimensions, never padded/cropped/resized',
           styles:
             'All light/open-shadow DOM elements and before/after/marker/placeholder styles; distributions are inventories, not semantic node equivalence',
           limits: [
@@ -472,11 +604,27 @@ try {
     Array.from({ length: concurrency }, async () => {
       while (next < catalog.length) {
         const index = next++;
-        if (!results[index]) await capture(catalog[index], index);
+        if ((!filter.size || filter.has(catalog[index].slug)) && !results[index])
+          await capture(catalog[index], index);
       }
     }),
   );
 } finally {
   await save();
   await browser.close();
+  formatReport();
+}
+function formatReport() {
+  const formatted = spawnSync(
+    process.execPath,
+    [
+      fileURLToPath(new URL('../node_modules/oxfmt/bin/oxfmt', import.meta.url)),
+      '--write',
+      fileURLToPath(report),
+    ],
+    { stdio: 'inherit' },
+  );
+  if (formatted.error) throw formatted.error;
+  if (formatted.status !== 0)
+    throw new Error(`Audit summary formatting failed: ${formatted.status}`);
 }

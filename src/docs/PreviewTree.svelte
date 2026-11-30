@@ -32,6 +32,7 @@
   <Current
     {...node.props}
     {...node.name === 'EmptyState' ? { subheading: renderSubheading } : {}}
+    {...node.name === 'Tooltip' ? { trigger: tooltipTrigger } : {}}
     oninput={changed}
     onchange={changed}
   >
@@ -60,4 +61,4 @@
     node.children.filter((child) => typeof child !== 'string' && child.slot === 'subheading'),
   )}{/snippet}
 
-{#snippet tooltipTrigger()}<Button>About automatic saving</Button>{/snippet}
+{#snippet tooltipTrigger()}<Button>Save status</Button>{/snippet}

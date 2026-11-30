@@ -87,13 +87,58 @@
 <style>
   @reference 'tailwindcss';
   .wrapper {
-    @apply grid gap-1.5 text-sm text-zinc-900;
+    @apply grid gap-1.5;
+    font-size: 13px;
+    line-height: 20px;
+    letter-spacing: -0.13px;
+    color: #101010;
   }
   label {
     @apply inline-flex items-center gap-2 cursor-pointer;
+    padding-block: 4px;
   }
   input {
     @apply size-4 accent-zinc-900 cursor-pointer;
+  }
+  input:not([role='switch']) {
+    appearance: none;
+    flex: 0 0 14px;
+    width: 14px;
+    height: 14px;
+    margin: 0 1px;
+    border: 0;
+    border-radius: 4px;
+    background: #fff;
+    box-shadow:
+      0 2px 3px -1px #0000000a,
+      0 3px 4px -1.5px #0000000a,
+      0 0 0 1px #0003;
+    position: relative;
+  }
+  input:not([role='switch']):checked,
+  input:not([role='switch']):indeterminate {
+    background: #101010;
+  }
+  input:not([role='switch']):checked::after {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 2px;
+    width: 4px;
+    height: 7px;
+    border: solid white;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+  }
+  input:not([role='switch']):indeterminate::after {
+    content: '';
+    position: absolute;
+    inset: 6px 3px;
+    background: white;
+    transform: none;
+    width: auto;
+    height: auto;
+    border: 0;
   }
   input:focus-visible {
     @apply outline-2 outline-offset-2 outline-blue-600;
