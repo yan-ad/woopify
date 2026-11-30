@@ -1,21 +1,110 @@
 <script lang="ts">
+  import { tick, untrack } from 'svelte';
   import catalog from './catalog.json';
+  import reference from './reference-pages.json';
+  import Icon from '../lib/components/content/Icon.svelte';
+  import { sectionId } from './doc-sections';
+
   let { route, onsection }: { route: string; onsection: (section: string) => void } = $props();
   let filter = $state('');
+  let activeSection = $state('docs-properties');
+  let opened = $state<Record<string, boolean>>({});
   const groups = [...new Set(catalog.map((component) => component.category))];
+  const current = $derived(catalog.find((component) => component.slug === route));
+  const page = $derived(
+    current
+      ? (reference.pages as Record<string, { guidance: { title: string }[] }>)[current.name]
+      : undefined,
+  );
+  const sections = $derived([
+    { id: 'docs-properties', title: 'Properties' },
+    { id: 'docs-examples', title: 'Examples' },
+    ...(page?.guidance ?? []).map((item) => ({ id: sectionId(item.title), title: item.title })),
+  ]);
   const title = (name: string) =>
     name
       .replace(/([a-z])([A-Z])/g, '$1 $2')
       .replace(/\b[A-Z]/g, (letter, offset) => (offset ? letter.toLowerCase() : letter));
+  const matches = (component: (typeof catalog)[number]) =>
+    (component.name + ' ' + component.description)
+      .toLowerCase()
+      .includes(filter.trim().toLowerCase());
+
+  $effect(() => {
+    const category = current?.category;
+    if (category)
+      untrack(() => {
+        opened = { ...opened, [category]: true };
+      });
+    activeSection = 'docs-properties';
+  });
+
+  $effect(() => {
+    const targets = sections;
+    const selectedRoute = route;
+    if (
+      !current ||
+      typeof document === 'undefined' ||
+      typeof CSS === 'undefined' ||
+      typeof CSS.supports !== 'function'
+    )
+      return;
+    let stopped = false;
+    let observer: IntersectionObserver | undefined;
+    let resize: ResizeObserver | undefined;
+    let frame = 0;
+    const update = () => {
+      if (stopped) return;
+      const available = targets
+        .map((target) => ({ ...target, element: document.getElementById(target.id) }))
+        .filter((target) => target.element);
+      const reached = available.filter(
+        (target) => target.element!.getBoundingClientRect().top <= 140,
+      );
+      activeSection = (reached.at(-1) ?? available[0])?.id ?? 'docs-properties';
+    };
+    const queue = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    };
+    void tick().then(() => {
+      if (stopped || selectedRoute !== route) return;
+      if (typeof IntersectionObserver !== 'undefined') {
+        observer = new IntersectionObserver(queue, { rootMargin: '-10% 0px -80% 0px' });
+        for (const target of targets) {
+          const element = document.getElementById(target.id);
+          if (element) observer.observe(element);
+        }
+        window.addEventListener('scroll', queue, { passive: true });
+      }
+      document.addEventListener('scrollend', update);
+      window.addEventListener('resize', queue);
+      if (typeof ResizeObserver !== 'undefined') {
+        resize = new ResizeObserver(queue);
+        const main = document.querySelector('main');
+        if (main) resize.observe(main);
+      }
+      update();
+    });
+    return () => {
+      stopped = true;
+      observer?.disconnect();
+      resize?.disconnect();
+      cancelAnimationFrame(frame);
+      document.removeEventListener('scrollend', update);
+      window.removeEventListener('scroll', queue);
+      window.removeEventListener('resize', queue);
+    };
+  });
 </script>
 
 <div class="sidebar-card">
   <div class="product-header">
-    <a class="back" href="#overview">↶ Polaris <span aria-hidden="true">⇤</span></a>
-    <strong>App Home (Svelte)</strong>
-    <div class="version">v2.0 <span>latest</span> ↕</div>
+    <a class="back" href="#overview"><Icon type="arrow-left" size="small" /><span>Woopify</span></a>
+    <strong>Component reference</strong>
+    <div class="version"><span>@yan-ad/woopify</span><span class="version-badge">0.1</span></div>
     <label class="filter"
-      ><span aria-hidden="true">☷</span><input
+      ><Icon type="filter" size="small" /><input
         type="search"
         aria-label="Filter components"
         placeholder="Filter"
@@ -25,48 +114,57 @@
   </div>
   <nav aria-label="Documentation">
     <div class="intro">
-      <a href="#overview" aria-current={route === 'overview' ? 'page' : undefined}>Overview</a><a
-        href="#getting-started">Getting started</a
-      ><a href="#compatibility">Compatibility</a>
+      {#each [['overview', 'Overview'], ['getting-started', 'Getting started'], ['compatibility', 'Compatibility']] as [slug, label]}<a
+          href={`#${slug}`}
+          aria-current={route === slug ? 'page' : undefined}>{label}</a
+        >{/each}
     </div>
-    <details open>
-      <summary>Web components</summary><a class="overview" href="#overview">Overview</a>
-      {#each groups as group}
-        {@const components = catalog.filter(
-          (component) =>
-            component.category === group &&
-            (component.name + ' ' + component.description)
-              .toLowerCase()
-              .includes(filter.toLowerCase()),
-        )}
-        {#if components.length}<details
-            class="category"
-            open={!!filter || components.some((component) => component.slug === route)}
+    {#each groups as group}
+      {@const components = catalog.filter(
+        (component) => component.category === group && matches(component),
+      )}
+      {#if components.length}
+        <details
+          class="category"
+          open={!!filter || !!opened[group]}
+          ontoggle={(event) => {
+            if (!filter && opened[group] !== event.currentTarget.open)
+              opened = { ...opened, [group]: event.currentTarget.open };
+          }}
+        >
+          <summary
+            ><span class="chevron"><Icon type="chevron-right" /></span><span
+              >{group === 'Feedback and status' ? 'Feedback and status indicators' : group}</span
+            ></summary
           >
-            <summary>{group}</summary>
-            {#each components as component}<a
-                class="component"
-                class:active={route === component.slug}
-                href={`#${component.slug}`}
-                aria-current={route === component.slug ? 'page' : undefined}
-                >{title(component.name)}</a
-              >
-              {#if route === component.slug}<div class="sections">
-                  {#each [['preview-section', 'Interactive example'], ['api-section', 'Properties'], ['examples-section', 'Examples']] as [section, label]}<a
-                      href={`#${route}`}
-                      onclick={(event) => {
-                        event.preventDefault();
-                        onsection(section);
-                      }}>{label}</a
-                    >{/each}
-                </div>{/if}
-            {/each}
-          </details>{/if}
-      {/each}
-      {#if !catalog.some((component) => component.name
-          .toLowerCase()
-          .includes(filter.toLowerCase()))}<p class="empty">No matching components</p>{/if}
-    </details>
+          {#each components as component}
+            <a
+              class="component"
+              class:current={route === component.slug}
+              href={`#${component.slug}`}
+              aria-current={route === component.slug ? 'page' : undefined}
+              >{title(component.name)}</a
+            >
+            {#if route === component.slug}
+              <div class="sections" aria-label={`${title(component.name)} sections`}>
+                {#each sections as section}<a
+                    href={`#${section.id}`}
+                    data-section={section.id}
+                    class:active={activeSection === section.id}
+                    aria-current={activeSection === section.id ? 'location' : undefined}
+                    onclick={(event) => {
+                      event.preventDefault();
+                      activeSection = section.id;
+                      onsection(section.id);
+                    }}>{section.title}</a
+                  >{/each}
+              </div>
+            {/if}
+          {/each}
+        </details>
+      {/if}
+    {/each}
+    {#if !catalog.some(matches)}<p class="empty" role="status">No matching components</p>{/if}
   </nav>
 </div>
 
@@ -74,147 +172,185 @@
   .sidebar-card {
     min-height: 100%;
     background: #f6f6f7;
-    border-radius: 8px;
-    overflow: clip;
-    color: #616569;
+    color: #6d7175;
     font:
       13px/20px Inter,
       system-ui,
       sans-serif;
   }
   .product-header {
-    padding: 16px;
-    background: linear-gradient(#baf1dd, #e8f5ef 80%, #f6f6f7);
-    border-bottom: 1px solid #d8dadd;
+    padding: 20px 16px 16px;
+    border-bottom: 1px solid #dedfe2;
   }
   a {
-    text-decoration: none;
     color: inherit;
+    text-decoration: none;
   }
   .back {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+    color: #4a4f53;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 500;
   }
   strong {
     display: block;
-    font-size: 16px;
     color: #272b2e;
+    font-size: 16px;
+    font-weight: 600;
   }
   .version {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
     margin: 6px 0 16px;
     font:
-      12px ui-monospace,
+      11px/18px ui-monospace,
       monospace;
   }
-  .version span {
-    color: #244f43;
+  .version-badge {
+    padding: 0 5px;
+    border: 1px solid #dedfe2;
+    border-radius: 4px;
   }
   .filter {
     display: flex;
     align-items: center;
     gap: 6px;
-    padding: 4px 8px;
-    height: 32px;
+    min-height: 32px;
     box-sizing: border-box;
-    border: 1px solid #8b9094;
+    padding: 4px 8px;
+    border: 1px solid #c9cccf;
     border-radius: 8px;
-    background: #fafbfb;
+    background: #fff;
+    color: #7c8287;
   }
   input {
-    min-width: 0;
     width: 100%;
+    min-width: 0;
     border: 0;
+    padding: 0;
     background: transparent;
-    font: inherit;
     color: #303438;
+    font: inherit;
+  }
+  .filter:focus-within {
+    outline: 2px solid #5083f0;
+    outline-offset: 1px;
+  }
+  .filter input:focus-visible {
+    outline: none;
   }
   nav {
-    padding: 12px 16px 24px;
+    padding: 12px 12px 24px;
   }
   .intro {
-    padding: 4px 0 16px;
-    border-bottom: 1px solid #d8dadd;
-    margin-bottom: 16px;
+    margin: 0 4px 14px;
+    padding: 0 0 14px;
+    border-bottom: 1px solid #dedfe2;
   }
   .intro a {
     display: block;
-    padding: 5px 10px;
+    padding: 5px 8px;
+    border-radius: 6px;
   }
-  .intro a:not(:first-child) {
-    padding-left: 22px;
-    font-size: 12px;
+  .intro a[aria-current='page'] {
+    color: #25292c;
+    font-weight: 600;
   }
   summary {
-    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 6px 4px;
+    color: #363a3e;
+    font-weight: 600;
     list-style: none;
     cursor: pointer;
-    padding: 6px 0 6px 20px;
-    font-weight: 600;
-    color: #303438;
+    border-radius: 6px;
   }
   summary::-webkit-details-marker {
     display: none;
   }
-  summary::before {
-    content: '›';
-    position: absolute;
-    left: 3px;
-    font-size: 18px;
-    line-height: 20px;
+  .chevron {
+    display: inline-flex;
+    flex: none;
+    color: #969ca2;
+    transition: transform 120ms ease;
   }
-  details[open] > summary::before {
+  details[open] > summary > .chevron {
     transform: rotate(90deg);
-  }
-  .overview {
-    display: block;
-    padding: 6px 0 6px 30px;
+    color: #4a4f53;
   }
   .category {
-    margin-left: 12px;
+    margin-left: 0;
   }
-  .component {
-    position: relative;
-    display: block;
-    margin-left: 12px;
-    padding: 4px 10px 4px 24px;
-    border-radius: 8px;
+  .category > summary {
+    color: #6d7175;
+    font-weight: 400;
   }
-  .component.active {
-    color: #303438;
-    background: white;
+  .category[open] > summary {
+    color: #25292c;
     font-weight: 600;
   }
-  .component.active::before {
+  .component {
+    display: block;
+    margin-left: 26px;
+    padding: 6px 8px;
+    border-radius: 7px;
+  }
+  .component.current {
+    color: #25292c;
+    font-weight: 600;
+  }
+  .sections {
+    margin: 0 0 6px 12px;
+    scroll-target-group: auto;
+  }
+  .sections a {
+    display: block;
+    position: relative;
+    padding: 5px 8px 5px 26px;
+    margin: 1px 0;
+    border-radius: 9px;
+    font-size: 12px;
+  }
+  .sections a.active {
+    background: #fff;
+    color: #25292c;
+  }
+  .sections a.active::before {
     content: '';
     position: absolute;
-    left: 12px;
-    top: 7px;
-    bottom: 7px;
+    inset-inline-start: 14px;
+    inset-block: 8px;
     width: 3px;
     border-radius: 3px;
     background: #009b7d;
   }
-  a:hover {
-    color: #222;
-    background-color: #eceeef;
+  a:hover,
+  summary:hover {
+    color: #25292c;
+    background-color: #eceef0;
   }
-  .sections {
-    padding: 4px 0 6px 36px;
-  }
-  .sections a {
-    display: block;
-    padding: 4px 0;
-    font-size: 12px;
+  .sections a.active:hover {
+    background: #fff;
   }
   .empty {
     padding: 12px;
+    margin: 0;
     font-size: 12px;
   }
-  :is(a, summary, input):focus-visible {
+  :is(a, summary):focus-visible {
     outline: 2px solid #005bd3;
     outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .chevron {
+      transition: none;
+    }
   }
 </style>

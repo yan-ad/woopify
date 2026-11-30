@@ -5,7 +5,12 @@
   const entry = $derived(reference.entries.find((entry) => entry.name === name));
 </script>
 
-<section class="examples-section" aria-labelledby="component-examples-heading">
+<section
+  class="examples-section"
+  id="docs-examples"
+  tabindex="-1"
+  aria-labelledby="component-examples-heading"
+>
   <h2 id="component-examples-heading">Examples</h2>
   {#each entry?.examples ?? [] as example, index}
     <ExampleCard {example} {index} />

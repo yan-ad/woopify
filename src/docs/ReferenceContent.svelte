@@ -1,5 +1,6 @@
 <script lang="ts">
   import pages from './reference-pages.json';
+  import { sectionId } from './doc-sections';
 
   type Block = { kind: 'paragraph' | 'heading' | 'list'; text?: string; items?: string[] };
   type Property = {
@@ -119,7 +120,7 @@
       {/each}
     {:else if section === 'guidance'}
       {#each page.guidance as item}
-        <section class="content-section guidance">
+        <section class="content-section guidance" id={sectionId(item.title)} tabindex="-1">
           <div class="section-heading">
             <h2>{item.title}</h2>
           </div>

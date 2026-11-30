@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Button from './lib/components/actions/Button.svelte';
   import { onMount } from 'svelte';
   import catalog from './docs/catalog.json';
   import ActionDemo from './docs/ActionDemo.svelte';
@@ -36,9 +37,6 @@
     menu = false;
     mobile = false;
     apiFilter = '';
-  }
-  function go(slug: string) {
-    location.hash = slug;
   }
   async function copy(text: string) {
     try {
@@ -120,8 +118,14 @@
   <aside id="sidebar" class:menu-open={menu}>
     <DocsSidebar
       {route}
-      onsection={(section) =>
-        document.querySelector(`.${section}`)?.scrollIntoView({ behavior: 'smooth' })}
+      onsection={(section) => {
+        menu = false;
+        const target = document.getElementById(section);
+        target?.focus({ preventScroll: true });
+        target?.scrollIntoView({
+          behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+        });
+      }}
     />
   </aside>
   <main>
@@ -141,14 +145,14 @@
         >
       </div>
       <ReferenceContent name={current.name} section="intro" />
-      <div class="playground-view relative">
+      <div class="playground-view relative" id="docs-playground" tabindex="-1">
         {#key current.name}<Playground
             name={current.name}
             compact={mobile}
             oncode={(value) => (code = value)}
           />{/key}
       </div>
-      <section class="api-section">
+      <section class="api-section" id="docs-properties" tabindex="-1">
         <ReferenceContent name={current.name} section="properties" />
       </section>
       {#key current.name}<ComponentExamples name={current.name} />{/key}
@@ -237,9 +241,12 @@
           Familiar components. Native reactivity. A considered foundation for your next Shopify app.
         </p>
         <div class="overview-actions">
-          <button class="primary" type="button" onclick={() => go('getting-started')}
-            >Start building <Icon type="arrow-right" size="small" /></button
-          ><a href="#compatibility">View compatibility notes ↗</a>
+          <Button variant="primary" href="#getting-started"
+            >Start building <Icon type="arrow-right" size="small" /></Button
+          >
+          <Button variant="tertiary" href="#compatibility"
+            >View compatibility notes <Icon type="external" size="small" /></Button
+          >
         </div>
       </div>
       <div class="overview-preview">
@@ -590,25 +597,9 @@
   .overview-actions {
     display: flex;
     align-items: center;
-    gap: 22px;
+    flex-wrap: wrap;
+    gap: 12px;
     margin-bottom: 34px;
-  }
-  .primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 16px;
-    padding: 9px 15px;
-    font-size: 11px;
-    font-weight: 600;
-    background: #303030;
-    color: #fff;
-    border: 1px solid #202020;
-    border-radius: 7px;
-    box-shadow: inset 0 1px #ffffff29;
-  }
-  .overview-actions > a {
-    font-size: 11px;
-    color: #616161;
   }
   .overview-preview {
     border: 1px solid #dedede;
