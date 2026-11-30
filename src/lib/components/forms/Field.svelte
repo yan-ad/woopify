@@ -216,13 +216,7 @@
         aria-controls={id}
         onclick={() => (passwordVisible = !passwordVisible)}
       >
-        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"
-          ><path d="M2 10s2.8-5 8-5 8 5 8 5-2.8 5-8 5-8-5-8-5Z" /><circle
-            cx="10"
-            cy="10"
-            r="2.5"
-          />{#if passwordVisible}<path d="m3 3 14 14" />{/if}</svg
-        >
+        <Icon type={passwordVisible ? 'hide' : 'view'} />
       </button>
     {/if}
     {#if suffix}<span class="affix">{suffix}</span>{/if}
@@ -397,13 +391,12 @@
     color: #606060;
     cursor: pointer;
   }
-  .password-toggle svg {
+  .password-toggle :global(span) {
+    color: inherit !important;
+  }
+  .password-toggle :global(svg) {
     inline-size: 20px;
     block-size: 20px;
-    stroke: currentColor;
-    stroke-width: 1.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
   }
   .password-toggle:hover:not(:disabled) {
     color: #101010;
