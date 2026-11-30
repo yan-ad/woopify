@@ -1,0 +1,283 @@
+<script module lang="ts">
+  import type { ChildrenProps } from '../../types';
+  import type { Command } from './commands';
+  export interface ButtonProps extends ChildrenProps {
+    accessibilityLabel?: string;
+    command?: Command;
+    commandFor?: string;
+    disabled?: boolean;
+    download?: string;
+    href?: string;
+    icon?: string;
+    inlineSize?: 'auto' | 'fill' | 'fit-content';
+    interestFor?: string;
+    loading?: boolean;
+    target?: string;
+    tone?: 'auto' | 'neutral' | 'critical';
+    type?: 'button' | 'reset' | 'submit';
+    variant?: 'auto' | 'primary' | 'secondary' | 'tertiary';
+    onclick?: (event: MouseEvent) => void;
+    onblur?: (event: FocusEvent) => void;
+    onfocus?: (event: FocusEvent) => void;
+  }
+</script>
+
+<script lang="ts">
+  import { getContext } from 'svelte';
+  import { buttonContext, type ButtonContext } from './button-context';
+  import { safeHref } from '../../types';
+  import { sendCommand, interest } from './commands';
+  import Icon from '../content/Icon.svelte';
+  let {
+    children,
+    id,
+    accessibilityLabel,
+    command = '--auto',
+    commandFor,
+    disabled = false,
+    download,
+    href,
+    icon,
+    inlineSize = 'auto',
+    interestFor,
+    loading = false,
+    target = 'auto',
+    tone = 'auto',
+    type = 'button',
+    variant = 'auto',
+    onclick,
+    onblur,
+    onfocus,
+  }: ButtonProps = $props();
+  const context = getContext<ButtonContext | undefined>(buttonContext);
+  const resolvedVariant = $derived(
+    variant === 'auto' ? (context?.variant ?? 'secondary') : variant,
+  );
+  function click(event: MouseEvent) {
+    if (disabled || loading) {
+      event.preventDefault();
+      return;
+    }
+    onclick?.(event);
+    if (commandFor && !event.defaultPrevented) {
+      event.preventDefault();
+      sendCommand(commandFor, command, event.currentTarget as HTMLElement);
+    }
+  }
+  function hover(event: MouseEvent, open: boolean) {
+    interest(interestFor, open, event.currentTarget as HTMLElement);
+  }
+  function focus(event: FocusEvent) {
+    interest(interestFor, true, event.currentTarget as HTMLElement);
+    onfocus?.(event);
+  }
+  function blur(event: FocusEvent) {
+    interest(interestFor, false, event.currentTarget as HTMLElement);
+    onblur?.(event);
+  }
+</script>
+
+{#snippet content()}
+  <span class="content" class:loading aria-hidden={loading ? true : undefined}>
+    {#if icon}<span class="icon"><Icon type={icon} size="small" /></span>{/if}{@render children?.()}
+  </span>
+  {#if loading}<span class="spinner" aria-hidden="true"></span><span class="sr-only"
+      >{@render children?.()}</span
+    >{/if}
+{/snippet}
+{#if safeHref(href) && !commandFor}
+  <a
+    {id}
+    href={disabled || loading ? undefined : safeHref(href)}
+    {download}
+    target={target === 'auto' ? undefined : target}
+    rel={target === '_blank' ? 'noopener noreferrer' : undefined}
+    class="button"
+    data-variant={resolvedVariant}
+    data-tone={tone}
+    data-fill={inlineSize === 'fill'}
+    aria-label={accessibilityLabel}
+    aria-disabled={disabled || loading}
+    aria-busy={loading}
+    tabindex={disabled || loading ? -1 : undefined}
+    aria-describedby={interestFor}
+    onclick={click}
+    onfocus={focus}
+    onblur={blur}
+    onmouseenter={(e) => hover(e, true)}
+    onmouseleave={(e) => hover(e, false)}>{@render content()}</a
+  >
+{:else}
+  <button
+    {id}
+    type={commandFor ? 'button' : type}
+    disabled={disabled || loading}
+    class="button"
+    data-variant={resolvedVariant}
+    data-tone={tone}
+    data-fill={inlineSize === 'fill'}
+    aria-label={accessibilityLabel}
+    aria-busy={loading}
+    aria-describedby={interestFor}
+    onclick={click}
+    onfocus={focus}
+    onblur={blur}
+    onmouseenter={(e) => hover(e, true)}
+    onmouseleave={(e) => hover(e, false)}>{@render content()}</button
+  >
+{/if}
+
+<style>
+  @reference 'tailwindcss';
+  .button {
+    --button-fill: #ebebeb;
+    --button-hover: #dedede;
+    --button-pressed: #ddd;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 6px 12px;
+    min-block-size: 28px;
+    max-inline-size: 100%;
+    box-sizing: border-box;
+    border: 0;
+    border-radius: 9999px;
+    background: var(--button-fill);
+    color: #101010;
+    font-family:
+      ShopifyInter, Inter, 'Noto Sans Arabic', 'Noto Sans Hebrew', ui-sans-serif, system-ui,
+      sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color 150ms ease,
+      transform 150ms ease;
+  }
+  .content {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-inline-size: 0;
+  }
+  .content.loading {
+    visibility: hidden;
+  }
+  .icon {
+    display: inline-flex;
+  }
+  .icon :global(span) {
+    color: inherit !important;
+  }
+  .button:has(.icon):not(:has(.content > :not(.icon))) {
+    min-inline-size: 28px;
+  }
+  .button:hover:not(:disabled):not([aria-disabled='true']) {
+    background-color: var(--button-hover);
+  }
+  .button:active:not(:disabled):not([aria-disabled='true']) {
+    background-color: var(--button-pressed);
+    transform: scale(0.97);
+  }
+  .button:focus-visible {
+    outline: 2px solid #005bd3;
+    outline-offset: 2px;
+    z-index: 1;
+  }
+  .button[data-tone='critical'] {
+    --button-fill: #ffd0cc;
+    --button-hover: #ffc2bc;
+    --button-pressed: #ffb4ac;
+    color: #7e100c;
+  }
+  .button[data-variant='primary'] {
+    --button-fill: #101010;
+    --button-hover: #0a0a0a;
+    --button-pressed: #0a0a0a;
+    color: #fff;
+    background-image:
+      radial-gradient(50% 50% at 50% 0%, #ffffff33 0%, #fff0 100%),
+      radial-gradient(49.59% 37.11% at 50.41% 101.56%, #ffffff26 0%, #fff0 66.46%);
+    box-shadow:
+      0 1px 0.5px -0.5px #00000021,
+      0 1px 2px -0.5px #00000021,
+      0 4px 6px -2px #00000021,
+      0 2px 3px -1.5px #00000021,
+      inset 0 0 4px 1px #101010,
+      inset 0 0 4px 2px #ffffff1a,
+      inset 0 0 12px -6px #ffffffbf;
+  }
+  .button[data-variant='primary'][data-tone='critical'] {
+    --button-fill: #e22c25;
+    --button-hover: #ce1f18;
+    --button-pressed: #b31a14;
+    box-shadow:
+      0 1px 0.5px -0.5px #e500001f,
+      0 1px 2px -0.5px #e500001f,
+      0 4px 6px -2px #e500001f,
+      0 2px 3px -1.5px #ff00001f,
+      inset 0 0 4px 1px #f50000,
+      inset 0 0 4px 2px #ffffff1a,
+      inset 0 0 12px -6px #ffffffbf;
+  }
+  .button[data-variant='tertiary'] {
+    --button-fill: transparent;
+    --button-hover: #00000014;
+    --button-pressed: #00000021;
+  }
+  .button:disabled,
+  .button[aria-disabled='true'] {
+    background: #0000000d;
+    color: #a6a6a6;
+    box-shadow: none;
+    cursor: default;
+  }
+  .button[data-variant='primary']:disabled,
+  .button[data-variant='primary'][aria-disabled='true'] {
+    background: #00000021;
+    color: #fff;
+  }
+  .button[data-variant='tertiary']:disabled,
+  .button[data-variant='tertiary'][aria-disabled='true'] {
+    background: transparent;
+  }
+  .button[data-fill='true'] {
+    inline-size: 100%;
+  }
+  .sr-only {
+    @apply sr-only;
+  }
+  .spinner {
+    position: absolute;
+    inline-size: 16px;
+    block-size: 16px;
+    box-sizing: border-box;
+    border: 2px solid #a6a6a6;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .button {
+      transition: none;
+    }
+    .button:active:not(:disabled):not([aria-disabled='true']) {
+      transform: none;
+    }
+    .spinner {
+      animation-duration: 2s;
+    }
+  }
+</style>

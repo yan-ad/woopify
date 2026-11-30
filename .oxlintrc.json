@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc"],
+  "categories": { "correctness": "error" },
+  "env": { "browser": true, "es2022": true },
+  "ignorePatterns": [
+    "node_modules/",
+    "dist/",
+    "build/",
+    ".svelte-kit/",
+    ".package-src/",
+    ".playwright/",
+    "playwright-report/",
+    "test-results/",
+    "coverage/",
+    "src/lib/components/content/icon-data.ts"
+  ],
+  "overrides": [{ "files": ["scripts/**/*.mjs", "*.config.{ts,js}"], "env": { "node": true } }]
+}

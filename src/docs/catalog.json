@@ -1,0 +1,5399 @@
+[
+  {
+    "name": "Button",
+    "slug": "button",
+    "category": "Actions",
+    "family": "actions",
+    "description": "Trigger an action, submit a form, or navigate to another page.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/actions/button",
+    "props": [
+      {
+        "name": "accessibilityLabel",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "command",
+        "type": "'--auto' | '--show' | '--hide' | '--toggle'",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "commandFor",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "download",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "href",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "icon",
+        "type": "\"\" | \"info\" | \"adjust\" | \"affiliate\" | \"airplane\" | \"alert-bubble\" | \"alert-circle\" | \"alert-diamond\" | \"alert-location\" | \"alert-octagon\" | \"alert-octagon-filled\" | \"alert-triangle\" | ... 593 more ... | \"x-circle-filled\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "inlineSize",
+        "type": "\"auto\" | \"fill\" | \"fit-content\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "interestFor",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "target",
+        "type": "\"auto\" | AnyString | \"_blank\" | \"_self\" | \"_parent\" | \"_top\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "tone",
+        "type": "\"auto\" | \"neutral\" | \"critical\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "type",
+        "type": "\"button\" | \"reset\" | \"submit\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "variant",
+        "type": "\"auto\" | \"primary\" | \"secondary\" | \"tertiary\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "blur",
+        "type": "CallbackEventListener<TTagName> | null",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "click",
+        "type": "CallbackEventListener<TTagName> | null",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "focus",
+        "type": "CallbackEventListener<TTagName> | null",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "children",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      }
+    ],
+    "actual": [
+      "children",
+      "id",
+      "accessibilityLabel",
+      "command",
+      "commandFor",
+      "disabled",
+      "download",
+      "href",
+      "icon",
+      "inlineSize",
+      "interestFor",
+      "loading",
+      "target",
+      "tone",
+      "type",
+      "variant",
+      "onclick",
+      "onblur",
+      "onfocus"
+    ]
+  },
+  {
+    "name": "ButtonGroup",
+    "slug": "button-group",
+    "category": "Actions",
+    "family": "actions",
+    "description": "Arrange related actions with consistent spacing and hierarchy.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/actions/button-group",
+    "props": [
+      {
+        "name": "accessibilityLabel",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "gap",
+        "type": "\"base\" | \"none\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "children",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      }
+    ],
+    "actual": []
+  },
+  {
+    "name": "Clickable",
+    "slug": "clickable",
+    "category": "Actions",
+    "family": "actions",
+    "description": "Make a custom surface interactive without losing native button semantics.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/actions/clickable",
+    "props": [
+      {
+        "name": "accessibilityLabel",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "accessibilityRole",
+        "type": "AccessibilityRole",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "accessibilityVisibility",
+        "type": "\"visible\" | \"hidden\" | \"exclusive\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "background",
+        "type": "BackgroundColorKeyword",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "blockSize",
+        "type": "SizeUnitsOrAuto",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "border",
+        "type": "BorderShorthand",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "borderColor",
+        "type": "\"\" | ColorKeyword",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "borderRadius",
+        "type": "MaybeAllValuesShorthandProperty<BoxBorderRadii>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "borderStyle",
+        "type": "\"\" | MaybeAllValuesShorthandProperty<BoxBorderStyles>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "borderWidth",
+        "type": "\"\" | MaybeAllValuesShorthandProperty<\"small-100\" | \"small\" | \"base\" | \"large\" | \"large-100\" | \"none\">",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "command",
+        "type": "'--auto' | '--show' | '--hide' | '--toggle'",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "commandFor",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "display",
+        "type": "MaybeResponsive<\"auto\" | \"none\">",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "download",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "href",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "inlineSize",
+        "type": "SizeUnitsOrAuto",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "interestFor",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "maxBlockSize",
+        "type": "SizeUnitsOrNone",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "maxInlineSize",
+        "type": "SizeUnitsOrNone",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "minBlockSize",
+        "type": "SizeUnits",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "minInlineSize",
+        "type": "SizeUnits",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "overflow",
+        "type": "\"visible\" | \"hidden\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "padding",
+        "type": "MaybeResponsive<MaybeAllValuesShorthandProperty<PaddingKeyword>>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "paddingBlock",
+        "type": "MaybeResponsive<\"\" | MaybeTwoValuesShorthandProperty<PaddingKeyword>>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "paddingBlockEnd",
+        "type": "MaybeResponsive<\"\" | PaddingKeyword>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "paddingBlockStart",
+        "type": "MaybeResponsive<\"\" | PaddingKeyword>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "paddingInline",
+        "type": "MaybeResponsive<\"\" | MaybeTwoValuesShorthandProperty<PaddingKeyword>>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "paddingInlineEnd",
+        "type": "MaybeResponsive<\"\" | PaddingKeyword>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "paddingInlineStart",
+        "type": "MaybeResponsive<\"\" | PaddingKeyword>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "target",
+        "type": "\"auto\" | AnyString | \"_blank\" | \"_self\" | \"_parent\" | \"_top\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "type",
+        "type": "\"button\" | \"reset\" | \"submit\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "blur",
+        "type": "CallbackEventListener<typeof tagName> | null",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "click",
+        "type": "CallbackEventListener<typeof tagName> | null",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "focus",
+        "type": "CallbackEventListener<typeof tagName> | null",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "children",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      }
+    ],
+    "actual": []
+  },
+  {
+    "name": "ClickableChip",
+    "slug": "clickable-chip",
+    "category": "Actions",
+    "family": "actions",
+    "description": "Apply filters and perform compact, contextual actions.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/actions/clickable-chip",
+    "props": [
+      {
+        "name": "accessibilityLabel",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "color",
+        "type": "ColorKeyword",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "command",
+        "type": "'--auto' | '--show' | '--hide' | '--toggle'",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "commandFor",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "hidden",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "href",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "interestFor",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "removable",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "afterhide",
+        "type": "CallbackEventListener<TTagName> | null",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "click",
+        "type": "CallbackEventListener<TTagName> | null",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "remove",
+        "type": "CallbackEventListener<TTagName> | null",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "children",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "graphic",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      }
+    ],
+    "actual": []
+  },
+  {
+    "name": "Link",
+    "slug": "link",
+    "category": "Actions",
+    "family": "actions",
+    "description": "Navigate between pages or trigger an inline action.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/actions/link",
+    "props": [
+      {
+        "name": "accessibilityLabel",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "command",
+        "type": "'--auto' | '--show' | '--hide' | '--toggle'",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "commandFor",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "download",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "href",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "interestFor",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "lang",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "target",
+        "type": "\"auto\" | AnyString | \"_blank\" | \"_self\" | \"_parent\" | \"_top\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "tone",
+        "type": "\"auto\" | \"neutral\" | \"critical\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "click",
+        "type": "CallbackEventListener<TTagName> | null",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "children",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      }
+    ],
+    "actual": []
+  },
+  {
+    "name": "Menu",
+    "slug": "menu",
+    "category": "Actions",
+    "family": "actions",
+    "description": "Keep resource actions together in a contextual overlay.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/actions/menu",
+    "props": [
+      {
+        "name": "accessibilityLabel",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "children",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      }
+    ],
+    "actual": []
+  },
+  {
+    "name": "Badge",
+    "slug": "badge",
+    "category": "Feedback and status",
+    "family": "feedback",
+    "description": "Communicate the status of a resource at a glance.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/feedback-and-status-indicators/badge",
+    "props": [
+      {
+        "name": "color",
+        "type": "\"base\" | \"strong\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "icon",
+        "type": "\"\" | \"info\" | \"adjust\" | \"affiliate\" | \"airplane\" | \"alert-bubble\" | \"alert-circle\" | \"alert-diamond\" | \"alert-location\" | \"alert-octagon\" | \"alert-octagon-filled\" | \"alert-triangle\" | ... 593 more ... | \"x-circle-filled\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "size",
+        "type": "\"base\" | \"large\" | \"large-100\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "tone",
+        "type": "\"auto\" | \"neutral\" | \"info\" | \"success\" | \"caution\" | \"warning\" | \"critical\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "children",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      }
+    ],
+    "actual": []
+  },
+  {
+    "name": "Banner",
+    "slug": "banner",
+    "category": "Feedback and status",
+    "family": "feedback",
+    "description": "Bring important information and next steps into focus.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/feedback-and-status-indicators/banner",
+    "props": [
+      {
+        "name": "dismissible",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "hidden",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "tone",
+        "type": "\"auto\" | \"info\" | \"success\" | \"warning\" | \"critical\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "afterhide",
+        "type": "CallbackEventListener<typeof tagName> | null",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "dismiss",
+        "type": "CallbackEventListener<typeof tagName> | null",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "children",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      }
+    ],
+    "actual": []
+  },
+  {
+    "name": "EmptyState",
+    "slug": "empty-state",
+    "category": "Feedback and status",
+    "family": "feedback",
+    "description": "Explain what comes next when there is nothing to show.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/feedback-and-status-indicators/empty-state",
+    "props": [
+      {
+        "name": "heading",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "graphic",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "subheading",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      }
+    ],
+    "actual": []
+  },
+  {
+    "name": "Progress",
+    "slug": "progress",
+    "category": "Feedback and status",
+    "family": "feedback",
+    "description": "Show how far a measurable task has advanced.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/feedback-and-status-indicators/progress",
+    "props": [
+      {
+        "name": "accessibilityLabel",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "tone",
+        "type": "\"auto\" | \"neutral\" | \"info\" | \"success\" | \"caution\" | \"warning\" | \"critical\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "value",
+        "type": "number",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      }
+    ],
+    "actual": []
+  },
+  {
+    "name": "Spinner",
+    "slug": "spinner",
+    "category": "Feedback and status",
+    "family": "feedback",
+    "description": "Indicate that an action or content is loading.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/feedback-and-status-indicators/spinner",
+    "props": [
+      {
+        "name": "accessibilityLabel",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "size",
+        "type": "\"base\" | \"large\" | \"large-100\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      }
+    ],
+    "actual": []
+  },
+  {
+    "name": "Checkbox",
+    "slug": "checkbox",
+    "category": "Forms",
+    "family": "forms",
+    "description": "Let people select one or more independent options.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/forms/checkbox",
+    "props": [
+      {
+        "name": "accessibilityLabel",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "checked",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "defaultChecked",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "defaultIndeterminate",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "details",
+        "type": "ComponentChildren",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "error",
+        "type": "ComponentChildren",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "indeterminate",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "label",
+        "type": "ComponentChildren",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "labelAccessibilityVisibility",
+        "type": "\"visible\" | \"exclusive\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "blur",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "change",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "input",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      }
+    ],
+    "actual": []
+  },
+  {
+    "name": "ChoiceList",
+    "slug": "choice-list",
+    "category": "Forms",
+    "family": "forms",
+    "description": "Present a set of choices for single or multiple selection.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/forms/choice-list",
+    "props": [
+      {
+        "name": "details",
+        "type": "ComponentChildren",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "error",
+        "type": "ComponentChildren",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "label",
+        "type": "ComponentChildren",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "labelAccessibilityVisibility",
+        "type": "\"visible\" | \"exclusive\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "multiple",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "values",
+        "type": "string[]",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "change",
+        "type": "CallbackEventListener<typeof tagName> | null",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "input",
+        "type": "CallbackEventListener<typeof tagName> | null",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "accessibilityLabel",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "defaultSelected",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "selected",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "children",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "details",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      }
+    ],
+    "actual": []
+  },
+  {
+    "name": "ColorField",
+    "slug": "color-field",
+    "category": "Forms",
+    "family": "forms",
+    "description": "Choose a color visually or enter its hexadecimal value.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/forms/color-field",
+    "props": [
+      {
+        "name": "alpha",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "autocomplete",
+        "type": "\"on\" | \"off\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "details",
+        "type": "ComponentChildren",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "error",
+        "type": "ComponentChildren",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "label",
+        "type": "ComponentChildren",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "labelAccessibilityVisibility",
+        "type": "\"visible\" | \"exclusive\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "readOnly",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "blur",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "change",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "focus",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "input",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      }
+    ],
+    "actual": [
+      "defaultValue",
+      "value"
+    ]
+  },
+  {
+    "name": "ColorPicker",
+    "slug": "color-picker",
+    "category": "Forms",
+    "family": "forms",
+    "description": "Explore a color palette and adjust opacity.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/forms/color-picker",
+    "props": [
+      {
+        "name": "alpha",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "formResetCallback",
+        "type": "() => void",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "change",
+        "type": "CallbackEventListener<typeof tagName> | null",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "input",
+        "type": "CallbackEventListener<typeof tagName> | null",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      }
+    ],
+    "actual": []
+  },
+  {
+    "name": "DateField",
+    "slug": "date-field",
+    "category": "Forms",
+    "family": "forms",
+    "description": "Collect a date with a native, accessible input.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/forms/date-field",
+    "props": [
+      {
+        "name": "allow",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "allowDays",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "autocomplete",
+        "type": "DateAutocompleteField",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "defaultView",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "details",
+        "type": "ComponentChildren",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "disallow",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "disallowDays",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "error",
+        "type": "ComponentChildren",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "label",
+        "type": "ComponentChildren",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "labelAccessibilityVisibility",
+        "type": "\"visible\" | \"exclusive\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "readOnly",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "view",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "blur",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "change",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "focus",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "input",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "invalid",
+        "type": "CallbackEventListener<'s-date-field'> | null",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "viewchange",
+        "type": "CallbackEventListener<'s-date-field'> | null",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      }
+    ],
+    "actual": [
+      "defaultValue",
+      "value"
+    ]
+  },
+  {
+    "name": "DatePicker",
+    "slug": "date-picker",
+    "category": "Forms",
+    "family": "forms",
+    "description": "Select a day, multiple days, or a date range from a calendar.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/forms/date-picker",
+    "props": [
+      {
+        "name": "allow",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "allowDays",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "defaultView",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "disallow",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "disallowDays",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "type",
+        "type": "\"single\" | \"range\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "view",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "visibleMonths",
+        "type": "\"auto\" | \"1\" | \"2\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "blur",
+        "type": "CallbackEventListener<TagName> | null",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "change",
+        "type": "CallbackEventListener<TagName> | null",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "focus",
+        "type": "CallbackEventListener<TagName> | null",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "input",
+        "type": "CallbackEventListener<TagName> | null",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "viewchange",
+        "type": "CallbackEventListener<TagName> | null",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      }
+    ],
+    "actual": []
+  },
+  {
+    "name": "DropZone",
+    "slug": "drop-zone",
+    "category": "Forms",
+    "family": "forms",
+    "description": "Upload files by browsing or dragging them into a target.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/forms/drop-zone",
+    "props": [
+      {
+        "name": "accept",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "accessibilityLabel",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "error",
+        "type": "ComponentChildren",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "files",
+        "type": "File[]",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "label",
+        "type": "ComponentChildren",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "labelAccessibilityVisibility",
+        "type": "\"visible\" | \"exclusive\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "multiple",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "change",
+        "type": "CallbackEventListener<typeof tagName$O>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "droprejected",
+        "type": "CallbackEventListener<typeof tagName$O>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "input",
+        "type": "CallbackEventListener<typeof tagName$O>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      }
+    ],
+    "actual": []
+  },
+  {
+    "name": "EmailField",
+    "slug": "email-field",
+    "category": "Forms",
+    "family": "forms",
+    "description": "Collect an email address with the right keyboard and autofill.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/forms/email-field",
+    "props": [
+      {
+        "name": "autocomplete",
+        "type": "\"on\" | \"off\" | EmailAutocompleteField | `section-${string} email` | `section-${string} home email` | `section-${string} mobile email` | `section-${string} fax email` | `section-${string} pager email` | \"shipping email\" | \"shipping home email\" | \"shipping mobile email\" | ... 16 more ... | `section-${string} billing p...",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "details",
+        "type": "ComponentChildren",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "error",
+        "type": "ComponentChildren",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "label",
+        "type": "ComponentChildren",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "labelAccessibilityVisibility",
+        "type": "\"visible\" | \"exclusive\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "maxLength",
+        "type": "number",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "minLength",
+        "type": "number",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "readOnly",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "blur",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "change",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "focus",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "input",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      }
+    ],
+    "actual": [
+      "defaultValue",
+      "value"
+    ]
+  },
+  {
+    "name": "MoneyField",
+    "slug": "money-field",
+    "category": "Forms",
+    "family": "forms",
+    "description": "Collect a decimal monetary value with currency context.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/forms/money-field",
+    "props": [
+      {
+        "name": "autocomplete",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "currencyCode",
+        "type": "\"auto\" | \"USD\" | \"EUR\" | \"GBP\" | \"CAD\" | \"AFN\" | \"ALL\" | \"DZD\" | \"AOA\" | \"ARS\" | \"AMD\" | \"AWG\" | \"AUD\" | \"BBD\" | \"AZN\" | \"BDT\" | \"BSD\" | \"BHD\" | \"BIF\" | \"BZD\" | \"BMD\" | \"BTN\" | \"BAM\" | ... 138 more ... | \"XXX\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "details",
+        "type": "ComponentChildren",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "error",
+        "type": "ComponentChildren",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "label",
+        "type": "ComponentChildren",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "labelAccessibilityVisibility",
+        "type": "\"visible\" | \"exclusive\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "min",
+        "type": "number",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "readOnly",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "blur",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "change",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "focus",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "input",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      }
+    ],
+    "actual": [
+      "defaultValue",
+      "value"
+    ]
+  },
+  {
+    "name": "NumberField",
+    "slug": "number-field",
+    "category": "Forms",
+    "family": "forms",
+    "description": "Collect a number with minimum, maximum, and step constraints.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/forms/number-field",
+    "props": [
+      {
+        "name": "autocomplete",
+        "type": "\"on\" | \"off\" | NumberAutocompleteField | `section-${string} one-time-code` | `section-${string} cc-number` | `section-${string} cc-csc` | \"shipping one-time-code\" | \"shipping cc-number\" | \"shipping cc-csc\" | \"billing one-time-code\" | ... 7 more ... | `section-${string} billing cc-csc`",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "details",
+        "type": "ComponentChildren",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "error",
+        "type": "ComponentChildren",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "inputMode",
+        "type": "\"decimal\" | \"numeric\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "label",
+        "type": "ComponentChildren",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "labelAccessibilityVisibility",
+        "type": "\"visible\" | \"exclusive\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "min",
+        "type": "number",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "prefix",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "readOnly",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "step",
+        "type": "number",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "suffix",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "blur",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "change",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "focus",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "input",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      }
+    ],
+    "actual": [
+      "defaultValue",
+      "value"
+    ]
+  },
+  {
+    "name": "PasswordField",
+    "slug": "password-field",
+    "category": "Forms",
+    "family": "forms",
+    "description": "Collect sensitive information with an optional visibility toggle.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/forms/password-field",
+    "props": [
+      {
+        "name": "autocomplete",
+        "type": "\"on\" | \"off\" | PasswordAutocompleteField | `section-${string} current-password` | `section-${string} new-password` | \"shipping current-password\" | \"shipping new-password\" | \"billing current-password\" | \"billing new-password\" | `section-${string} shipping current-password` | `section-${string} shipping new-password` | `section-${string} billing current-password` | `section-${string} billing new-password`",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "details",
+        "type": "ComponentChildren",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "error",
+        "type": "ComponentChildren",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "label",
+        "type": "ComponentChildren",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "labelAccessibilityVisibility",
+        "type": "\"visible\" | \"exclusive\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "maxLength",
+        "type": "number",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "minLength",
+        "type": "number",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "readOnly",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "blur",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "change",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "focus",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "input",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      }
+    ],
+    "actual": [
+      "defaultValue",
+      "value"
+    ]
+  },
+  {
+    "name": "SearchField",
+    "slug": "search-field",
+    "category": "Forms",
+    "family": "forms",
+    "description": "Enter a query to find and filter resources.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/forms/search-field",
+    "props": [
+      {
+        "name": "autocomplete",
+        "type": "\"on\" | \"off\" | TextAutocompleteField | `section-${string} one-time-code` | \"shipping one-time-code\" | \"billing one-time-code\" | `section-${string} shipping one-time-code` | `section-${string} billing one-time-code` | `section-${string} language` | `section-${string} organization` | `section-${string} additional-name...",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "details",
+        "type": "ComponentChildren",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "error",
+        "type": "ComponentChildren",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "label",
+        "type": "ComponentChildren",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "labelAccessibilityVisibility",
+        "type": "\"visible\" | \"exclusive\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "maxLength",
+        "type": "number",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "minLength",
+        "type": "number",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "readOnly",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "blur",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "change",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "focus",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "input",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      }
+    ],
+    "actual": [
+      "defaultValue",
+      "value"
+    ]
+  },
+  {
+    "name": "Select",
+    "slug": "select",
+    "category": "Forms",
+    "family": "forms",
+    "description": "Choose one option from a compact native dropdown.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/forms/select",
+    "props": [
+      {
+        "name": "details",
+        "type": "ComponentChildren",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "error",
+        "type": "ComponentChildren",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "icon",
+        "type": "\"\" | \"info\" | \"adjust\" | \"affiliate\" | \"airplane\" | \"alert-bubble\" | \"alert-circle\" | \"alert-diamond\" | \"alert-location\" | \"alert-octagon\" | \"alert-octagon-filled\" | \"alert-triangle\" | ... 593 more ... | \"x-circle-filled\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "label",
+        "type": "ComponentChildren",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "labelAccessibilityVisibility",
+        "type": "\"visible\" | \"exclusive\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "change",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "input",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "children",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "defaultSelected",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "selected",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "children",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "children",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      }
+    ],
+    "actual": []
+  },
+  {
+    "name": "Switch",
+    "slug": "switch",
+    "category": "Forms",
+    "family": "forms",
+    "description": "Turn a setting on or off.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/forms/switch",
+    "props": [
+      {
+        "name": "accessibilityLabel",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "checked",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "defaultChecked",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "details",
+        "type": "ComponentChildren",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "error",
+        "type": "ComponentChildren",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "label",
+        "type": "ComponentChildren",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "labelAccessibilityVisibility",
+        "type": "\"visible\" | \"exclusive\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "blur",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "change",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "input",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      }
+    ],
+    "actual": []
+  },
+  {
+    "name": "TextArea",
+    "slug": "text-area",
+    "category": "Forms",
+    "family": "forms",
+    "description": "Collect longer, multi-line text.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/forms/text-area",
+    "props": [
+      {
+        "name": "autocomplete",
+        "type": "\"on\" | \"off\" | TextAutocompleteField | `section-${string} one-time-code` | \"shipping one-time-code\" | \"billing one-time-code\" | `section-${string} shipping one-time-code` | `section-${string} billing one-time-code` | `section-${string} language` | `section-${string} organization` | `section-${string} additional-name...",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "details",
+        "type": "ComponentChildren",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "error",
+        "type": "ComponentChildren",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "label",
+        "type": "ComponentChildren",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "labelAccessibilityVisibility",
+        "type": "\"visible\" | \"exclusive\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "maxLength",
+        "type": "number",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "minLength",
+        "type": "number",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "readOnly",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "rows",
+        "type": "number",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "blur",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "change",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "focus",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "input",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      }
+    ],
+    "actual": [
+      "defaultValue",
+      "value"
+    ]
+  },
+  {
+    "name": "TextField",
+    "slug": "text-field",
+    "category": "Forms",
+    "family": "forms",
+    "description": "Collect short text, titles, and identifiers.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/forms/text-field",
+    "props": [
+      {
+        "name": "autocomplete",
+        "type": "\"on\" | \"off\" | TextAutocompleteField | `section-${string} one-time-code` | \"shipping one-time-code\" | \"billing one-time-code\" | `section-${string} shipping one-time-code` | `section-${string} billing one-time-code` | `section-${string} language` | `section-${string} organization` | `section-${string} additional-name...",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "details",
+        "type": "ComponentChildren",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "error",
+        "type": "ComponentChildren",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "icon",
+        "type": "\"info\" | \"adjust\" | \"affiliate\" | \"airplane\" | \"alert-bubble\" | \"alert-circle\" | \"alert-diamond\" | \"alert-location\" | \"alert-octagon\" | \"alert-octagon-filled\" | \"alert-triangle\" | ... 594 more ... | AnyString",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "label",
+        "type": "ComponentChildren",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "labelAccessibilityVisibility",
+        "type": "\"visible\" | \"exclusive\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "maxLength",
+        "type": "number",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "minLength",
+        "type": "number",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "prefix",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "readOnly",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "suffix",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "accessory",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "blur",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "change",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "focus",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "input",
+        "type": "CallbackEventListener<'input'>",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      }
+    ],
+    "actual": [
+      "defaultValue",
+      "value"
+    ]
+  },
+  {
+    "name": "URLField",
+    "slug": "urlfield",
+    "category": "Forms",
+    "family": "forms",
+    "description": "Collect a website address with native URL validation.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/forms/urlfield",
+    "props": [],
+    "actual": [
+      "defaultValue",
+      "value"
+    ]
+  },
+  {
+    "name": "Box",
+    "slug": "box",
+    "category": "Layout and structure",
+    "family": "layout",
+    "description": "Build a surface with explicit, constrained layout props.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/layout-and-structure/box",
+    "props": [
+      {
+        "name": "accessibilityLabel",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "accessibilityRole",
+        "type": "AccessibilityRole",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "accessibilityVisibility",
+        "type": "\"visible\" | \"hidden\" | \"exclusive\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "background",
+        "type": "BackgroundColorKeyword",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "blockSize",
+        "type": "SizeUnitsOrAuto",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "border",
+        "type": "BorderShorthand",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "borderColor",
+        "type": "\"\" | ColorKeyword",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "borderRadius",
+        "type": "MaybeAllValuesShorthandProperty<BoxBorderRadii>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "borderStyle",
+        "type": "\"\" | MaybeAllValuesShorthandProperty<BoxBorderStyles>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "borderWidth",
+        "type": "\"\" | MaybeAllValuesShorthandProperty<\"small-100\" | \"small\" | \"base\" | \"large\" | \"large-100\" | \"none\">",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "display",
+        "type": "MaybeResponsive<\"auto\" | \"none\">",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "inlineSize",
+        "type": "SizeUnitsOrAuto",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "maxBlockSize",
+        "type": "SizeUnitsOrNone",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "maxInlineSize",
+        "type": "SizeUnitsOrNone",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "minBlockSize",
+        "type": "SizeUnits",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "minInlineSize",
+        "type": "SizeUnits",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "overflow",
+        "type": "\"visible\" | \"hidden\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "padding",
+        "type": "MaybeResponsive<MaybeAllValuesShorthandProperty<PaddingKeyword>>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "paddingBlock",
+        "type": "MaybeResponsive<\"\" | MaybeTwoValuesShorthandProperty<PaddingKeyword>>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "paddingBlockEnd",
+        "type": "MaybeResponsive<\"\" | PaddingKeyword>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "paddingBlockStart",
+        "type": "MaybeResponsive<\"\" | PaddingKeyword>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "paddingInline",
+        "type": "MaybeResponsive<\"\" | MaybeTwoValuesShorthandProperty<PaddingKeyword>>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "paddingInlineEnd",
+        "type": "MaybeResponsive<\"\" | PaddingKeyword>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "paddingInlineStart",
+        "type": "MaybeResponsive<\"\" | PaddingKeyword>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "children",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      }
+    ],
+    "actual": [
+      "children",
+      "id",
+      "accessibilityLabel",
+      "accessibilityRole",
+      "accessibilityVisibility",
+      "background",
+      "blockSize",
+      "inlineSize",
+      "maxBlockSize",
+      "maxInlineSize",
+      "minBlockSize",
+      "minInlineSize",
+      "border",
+      "borderColor",
+      "borderRadius",
+      "borderStyle",
+      "borderWidth",
+      "display",
+      "overflow",
+      "padding",
+      "paddingBlock",
+      "paddingInline",
+      "paddingBlockStart",
+      "paddingBlockEnd",
+      "paddingInlineStart",
+      "paddingInlineEnd"
+    ]
+  },
+  {
+    "name": "Divider",
+    "slug": "divider",
+    "category": "Layout and structure",
+    "family": "layout",
+    "description": "Separate related content without adding visual noise.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/layout-and-structure/divider",
+    "props": [
+      {
+        "name": "color",
+        "type": "\"base\" | \"strong\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "direction",
+        "type": "\"inline\" | \"block\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      }
+    ],
+    "actual": [
+      "id",
+      "color",
+      "direction"
+    ]
+  },
+  {
+    "name": "Grid",
+    "slug": "grid",
+    "category": "Layout and structure",
+    "family": "layout",
+    "description": "Arrange content in responsive rows and columns.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/layout-and-structure/grid",
+    "props": [
+      {
+        "name": "accessibilityLabel",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "accessibilityRole",
+        "type": "AccessibilityRole",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "accessibilityVisibility",
+        "type": "\"visible\" | \"hidden\" | \"exclusive\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "alignContent",
+        "type": "\"\" | AlignContentKeyword",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "alignItems",
+        "type": "\"\" | AlignItemsKeyword",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "background",
+        "type": "BackgroundColorKeyword",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "blockSize",
+        "type": "SizeUnitsOrAuto",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "border",
+        "type": "BorderShorthand",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "borderColor",
+        "type": "\"\" | ColorKeyword",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "borderRadius",
+        "type": "MaybeAllValuesShorthandProperty<BoxBorderRadii>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "borderStyle",
+        "type": "\"\" | MaybeAllValuesShorthandProperty<BoxBorderStyles>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "borderWidth",
+        "type": "\"\" | MaybeAllValuesShorthandProperty<\"small-100\" | \"small\" | \"base\" | \"large\" | \"large-100\" | \"none\">",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "columnGap",
+        "type": "MaybeResponsive<\"\" | SpacingKeyword>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "display",
+        "type": "MaybeResponsive<\"auto\" | \"none\">",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "gap",
+        "type": "MaybeResponsive<MaybeTwoValuesShorthandProperty<SpacingKeyword>>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "gridTemplateColumns",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "gridTemplateRows",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "inlineSize",
+        "type": "SizeUnitsOrAuto",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "justifyContent",
+        "type": "\"\" | JustifyContentKeyword",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "justifyItems",
+        "type": "\"\" | JustifyItemsKeyword",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "maxBlockSize",
+        "type": "SizeUnitsOrNone",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "maxInlineSize",
+        "type": "SizeUnitsOrNone",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "minBlockSize",
+        "type": "SizeUnits",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "minInlineSize",
+        "type": "SizeUnits",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "overflow",
+        "type": "\"visible\" | \"hidden\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "padding",
+        "type": "MaybeResponsive<MaybeAllValuesShorthandProperty<PaddingKeyword>>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "paddingBlock",
+        "type": "MaybeResponsive<\"\" | MaybeTwoValuesShorthandProperty<PaddingKeyword>>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "paddingBlockEnd",
+        "type": "MaybeResponsive<\"\" | PaddingKeyword>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "paddingBlockStart",
+        "type": "MaybeResponsive<\"\" | PaddingKeyword>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "paddingInline",
+        "type": "MaybeResponsive<\"\" | MaybeTwoValuesShorthandProperty<PaddingKeyword>>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "paddingInlineEnd",
+        "type": "MaybeResponsive<\"\" | PaddingKeyword>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "paddingInlineStart",
+        "type": "MaybeResponsive<\"\" | PaddingKeyword>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "placeContent",
+        "type": "\"normal normal\" | \"normal stretch\" | \"normal start\" | \"normal end\" | \"normal center\" | \"normal unsafe start\" | \"normal unsafe end\" | \"normal unsafe center\" | \"normal safe start\" | ... 229 more ... | \"space-evenly space-evenly\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "placeItems",
+        "type": "AlignItemsKeyword | \"normal normal\" | \"normal stretch\" | \"normal baseline\" | \"normal first baseline\" | \"normal last baseline\" | \"normal start\" | \"normal end\" | ... 188 more ... | \"safe center safe center\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "rowGap",
+        "type": "MaybeResponsive<\"\" | SpacingKeyword>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "children",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "accessibilityLabel",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "accessibilityRole",
+        "type": "AccessibilityRole",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "accessibilityVisibility",
+        "type": "\"visible\" | \"hidden\" | \"exclusive\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "background",
+        "type": "BackgroundColorKeyword",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "blockSize",
+        "type": "SizeUnitsOrAuto",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "border",
+        "type": "BorderShorthand",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "borderColor",
+        "type": "\"\" | ColorKeyword",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "borderRadius",
+        "type": "MaybeAllValuesShorthandProperty<BoxBorderRadii>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "borderStyle",
+        "type": "\"\" | MaybeAllValuesShorthandProperty<BoxBorderStyles>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "borderWidth",
+        "type": "\"\" | MaybeAllValuesShorthandProperty<\"small-100\" | \"small\" | \"base\" | \"large\" | \"large-100\" | \"none\">",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "display",
+        "type": "MaybeResponsive<\"auto\" | \"none\">",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "gridColumn",
+        "type": "GridSpan",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "gridRow",
+        "type": "GridSpan",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "inlineSize",
+        "type": "SizeUnitsOrAuto",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "maxBlockSize",
+        "type": "SizeUnitsOrNone",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "maxInlineSize",
+        "type": "SizeUnitsOrNone",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "minBlockSize",
+        "type": "SizeUnits",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "minInlineSize",
+        "type": "SizeUnits",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "overflow",
+        "type": "\"visible\" | \"hidden\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "padding",
+        "type": "MaybeResponsive<MaybeAllValuesShorthandProperty<PaddingKeyword>>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "paddingBlock",
+        "type": "MaybeResponsive<\"\" | MaybeTwoValuesShorthandProperty<PaddingKeyword>>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "paddingBlockEnd",
+        "type": "MaybeResponsive<\"\" | PaddingKeyword>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "paddingBlockStart",
+        "type": "MaybeResponsive<\"\" | PaddingKeyword>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "paddingInline",
+        "type": "MaybeResponsive<\"\" | MaybeTwoValuesShorthandProperty<PaddingKeyword>>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "paddingInlineEnd",
+        "type": "MaybeResponsive<\"\" | PaddingKeyword>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "paddingInlineStart",
+        "type": "MaybeResponsive<\"\" | PaddingKeyword>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "children",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      }
+    ],
+    "actual": [
+      "children",
+      "id",
+      "accessibilityLabel",
+      "accessibilityRole",
+      "accessibilityVisibility",
+      "background",
+      "blockSize",
+      "inlineSize",
+      "maxBlockSize",
+      "maxInlineSize",
+      "minBlockSize",
+      "minInlineSize",
+      "border",
+      "borderColor",
+      "borderRadius",
+      "borderStyle",
+      "borderWidth",
+      "display",
+      "overflow",
+      "padding",
+      "paddingBlock",
+      "paddingInline",
+      "paddingBlockStart",
+      "paddingBlockEnd",
+      "paddingInlineStart",
+      "paddingInlineEnd",
+      "gridTemplateColumns",
+      "gridTemplateRows",
+      "gap",
+      "rowGap",
+      "columnGap",
+      "alignItems",
+      "alignContent",
+      "justifyItems",
+      "justifyContent",
+      "placeItems",
+      "placeContent"
+    ]
+  },
+  {
+    "name": "OrderedList",
+    "slug": "ordered-list",
+    "category": "Layout and structure",
+    "family": "layout",
+    "description": "Present related steps in a meaningful sequence.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/layout-and-structure/ordered-list",
+    "props": [
+      {
+        "name": "children",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "children",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      }
+    ],
+    "actual": [
+      "children",
+      "id"
+    ]
+  },
+  {
+    "name": "Page",
+    "slug": "page",
+    "category": "Layout and structure",
+    "family": "layout",
+    "description": "Give a page a heading, actions, and a consistent content layout.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/layout-and-structure/page",
+    "props": [
+      {
+        "name": "heading",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "inlineSize",
+        "type": "\"small\" | \"base\" | \"large\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "aside",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "children",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      }
+    ],
+    "actual": [
+      "children",
+      "id",
+      "heading",
+      "inlineSize",
+      "primaryAction",
+      "secondaryActions",
+      "accessory",
+      "aside",
+      "breadcrumbActions",
+      "supplementalStart"
+    ]
+  },
+  {
+    "name": "QueryContainer",
+    "slug": "query-container",
+    "category": "Layout and structure",
+    "family": "layout",
+    "description": "Respond to available container space rather than viewport size.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/layout-and-structure/query-container",
+    "props": [
+      {
+        "name": "containerName",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "children",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      }
+    ],
+    "actual": [
+      "children",
+      "id",
+      "containerName"
+    ]
+  },
+  {
+    "name": "Section",
+    "slug": "section",
+    "category": "Layout and structure",
+    "family": "layout",
+    "description": "Group related information with a heading and optional actions.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/layout-and-structure/section",
+    "props": [
+      {
+        "name": "accessibilityLabel",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "padding",
+        "type": "\"base\" | \"none\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "subheading",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "accessory",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "children",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "graphic",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "supplemental",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      }
+    ],
+    "actual": [
+      "children",
+      "id",
+      "heading",
+      "subheading",
+      "accessibilityLabel",
+      "padding",
+      "accessory",
+      "graphic",
+      "primaryAction",
+      "secondaryActions",
+      "supplemental"
+    ]
+  },
+  {
+    "name": "Stack",
+    "slug": "stack",
+    "category": "Layout and structure",
+    "family": "layout",
+    "description": "Arrange content horizontally or vertically with consistent gaps.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/layout-and-structure/stack",
+    "props": [
+      {
+        "name": "accessibilityLabel",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "accessibilityRole",
+        "type": "AccessibilityRole",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "accessibilityVisibility",
+        "type": "\"visible\" | \"hidden\" | \"exclusive\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "alignContent",
+        "type": "AlignContentKeyword",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "alignItems",
+        "type": "AlignItemsKeyword",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "background",
+        "type": "BackgroundColorKeyword",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "blockSize",
+        "type": "SizeUnitsOrAuto",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "border",
+        "type": "BorderShorthand",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "borderColor",
+        "type": "\"\" | ColorKeyword",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "borderRadius",
+        "type": "MaybeAllValuesShorthandProperty<BoxBorderRadii>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "borderStyle",
+        "type": "\"\" | MaybeAllValuesShorthandProperty<BoxBorderStyles>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "borderWidth",
+        "type": "\"\" | MaybeAllValuesShorthandProperty<\"small-100\" | \"small\" | \"base\" | \"large\" | \"large-100\" | \"none\">",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "columnGap",
+        "type": "MaybeResponsive<\"\" | SpacingKeyword>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "direction",
+        "type": "MaybeResponsive<\"inline\" | \"block\">",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "display",
+        "type": "MaybeResponsive<\"auto\" | \"none\">",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "gap",
+        "type": "MaybeResponsive<MaybeTwoValuesShorthandProperty<SpacingKeyword>>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "inlineSize",
+        "type": "SizeUnitsOrAuto",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "justifyContent",
+        "type": "JustifyContentKeyword",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "maxBlockSize",
+        "type": "SizeUnitsOrNone",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "maxInlineSize",
+        "type": "SizeUnitsOrNone",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "minBlockSize",
+        "type": "SizeUnits",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "minInlineSize",
+        "type": "SizeUnits",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "overflow",
+        "type": "\"visible\" | \"hidden\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "padding",
+        "type": "MaybeResponsive<MaybeAllValuesShorthandProperty<PaddingKeyword>>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "paddingBlock",
+        "type": "MaybeResponsive<\"\" | MaybeTwoValuesShorthandProperty<PaddingKeyword>>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "paddingBlockEnd",
+        "type": "MaybeResponsive<\"\" | PaddingKeyword>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "paddingBlockStart",
+        "type": "MaybeResponsive<\"\" | PaddingKeyword>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "paddingInline",
+        "type": "MaybeResponsive<\"\" | MaybeTwoValuesShorthandProperty<PaddingKeyword>>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "paddingInlineEnd",
+        "type": "MaybeResponsive<\"\" | PaddingKeyword>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "paddingInlineStart",
+        "type": "MaybeResponsive<\"\" | PaddingKeyword>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "rowGap",
+        "type": "MaybeResponsive<\"\" | SpacingKeyword>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "children",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      }
+    ],
+    "actual": [
+      "children",
+      "id",
+      "accessibilityLabel",
+      "accessibilityRole",
+      "accessibilityVisibility",
+      "background",
+      "blockSize",
+      "inlineSize",
+      "maxBlockSize",
+      "maxInlineSize",
+      "minBlockSize",
+      "minInlineSize",
+      "border",
+      "borderColor",
+      "borderRadius",
+      "borderStyle",
+      "borderWidth",
+      "display",
+      "overflow",
+      "padding",
+      "paddingBlock",
+      "paddingInline",
+      "paddingBlockStart",
+      "paddingBlockEnd",
+      "paddingInlineStart",
+      "paddingInlineEnd",
+      "direction",
+      "gap",
+      "rowGap",
+      "columnGap",
+      "alignItems",
+      "alignContent",
+      "justifyContent"
+    ]
+  },
+  {
+    "name": "Table",
+    "slug": "table",
+    "category": "Layout and structure",
+    "family": "layout",
+    "description": "Compare structured information with a semantic data table.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/layout-and-structure/table",
+    "props": [
+      {
+        "name": "hasNextPage",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "hasPreviousPage",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "paginate",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "variant",
+        "type": "\"auto\" | \"list\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "children",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "filters",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "nextpage",
+        "type": "CallbackEventListener<typeof tagName> | null",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "previouspage",
+        "type": "CallbackEventListener<typeof tagName> | null",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "children",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "children",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "format",
+        "type": "HeaderFormat",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "listSlot",
+        "type": "ListSlotType",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "children",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "children",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "clickDelegate",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "children",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      }
+    ],
+    "actual": [
+      "children",
+      "id",
+      "caption",
+      "accessibilityLabel",
+      "hasNextPage",
+      "hasPreviousPage",
+      "loading",
+      "paginate",
+      "variant",
+      "filters",
+      "onnextpage",
+      "onpreviouspage"
+    ]
+  },
+  {
+    "name": "UnorderedList",
+    "slug": "unordered-list",
+    "category": "Layout and structure",
+    "family": "layout",
+    "description": "Present a group of related, unordered items.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/layout-and-structure/unordered-list",
+    "props": [
+      {
+        "name": "children",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "children",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      }
+    ],
+    "actual": [
+      "children",
+      "id"
+    ]
+  },
+  {
+    "name": "Avatar",
+    "slug": "avatar",
+    "category": "Media and content",
+    "family": "content",
+    "description": "Represent a person with a profile image or initials.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/media-and-visuals/avatar",
+    "props": [
+      {
+        "name": "alt",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "initials",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "size",
+        "type": "\"small-200\" | \"small-100\" | \"small\" | \"base\" | \"large\" | \"large-100\" | \"large-200\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "src",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "error",
+        "type": "OnErrorEventHandler",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "load",
+        "type": "CallbackEventListener<typeof tagName> | null",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      }
+    ],
+    "actual": [
+      "id",
+      "alt",
+      "src",
+      "size",
+      "initials",
+      "loading",
+      "onload",
+      "onerror"
+    ]
+  },
+  {
+    "name": "Icon",
+    "slug": "icon",
+    "category": "Media and content",
+    "family": "content",
+    "description": "Communicate actions and concepts using Polaris icon assets.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/media-and-visuals/icon",
+    "props": [
+      {
+        "name": "color",
+        "type": "\"base\" | \"subdued\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "interestFor",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "size",
+        "type": "\"small\" | \"base\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "tone",
+        "type": "\"auto\" | \"neutral\" | \"info\" | \"success\" | \"caution\" | \"warning\" | \"critical\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "type",
+        "type": "\"\" | \"info\" | \"adjust\" | \"affiliate\" | \"airplane\" | \"alert-bubble\" | \"alert-circle\" | \"alert-diamond\" | \"alert-location\" | \"alert-octagon\" | \"alert-octagon-filled\" | \"alert-triangle\" | ... 593 more ... | \"x-circle-filled\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      }
+    ],
+    "actual": [
+      "id",
+      "type",
+      "color",
+      "interestFor",
+      "size",
+      "tone",
+      "accessibilityLabel"
+    ]
+  },
+  {
+    "name": "Image",
+    "slug": "image",
+    "category": "Media and content",
+    "family": "content",
+    "description": "Display an image with explicit sizing and presentation.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/media-and-visuals/image",
+    "props": [
+      {
+        "name": "accessibilityRole",
+        "type": "\"none\" | \"presentation\" | \"img\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "alt",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "aspectRatio",
+        "type": "`${number}` | `${number}/${number}` | `${number}/ ${number}` | `${number} /${number}` | `${number} / ${number}`",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "border",
+        "type": "BorderShorthand",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "borderColor",
+        "type": "\"\" | ColorKeyword",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "borderRadius",
+        "type": "MaybeAllValuesShorthandProperty<BoxBorderRadii>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "borderStyle",
+        "type": "\"\" | MaybeAllValuesShorthandProperty<BoxBorderStyles>",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "borderWidth",
+        "type": "\"\" | MaybeAllValuesShorthandProperty<\"small-100\" | \"small\" | \"base\" | \"large\" | \"large-100\" | \"none\">",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "inlineSize",
+        "type": "\"auto\" | \"fill\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "loading",
+        "type": "\"eager\" | \"lazy\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "objectFit",
+        "type": "\"contain\" | \"cover\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "sizes",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "src",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "srcSet",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "error",
+        "type": "OnErrorEventHandler",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "load",
+        "type": "CallbackEventListener<typeof tagName> | null",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      }
+    ],
+    "actual": [
+      "id",
+      "accessibilityRole",
+      "alt",
+      "aspectRatio",
+      "inlineSize",
+      "loading",
+      "objectFit",
+      "sizes",
+      "src",
+      "srcSet",
+      "border",
+      "borderColor",
+      "borderRadius",
+      "borderStyle",
+      "borderWidth",
+      "onload",
+      "onerror"
+    ]
+  },
+  {
+    "name": "Thumbnail",
+    "slug": "thumbnail",
+    "category": "Media and content",
+    "family": "content",
+    "description": "Show a compact product or media preview.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/media-and-visuals/thumbnail",
+    "props": [
+      {
+        "name": "alt",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "loading",
+        "type": "\"eager\" | \"lazy\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "size",
+        "type": "\"small-200\" | \"small-100\" | \"small\" | \"base\" | \"large\" | \"large-100\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "src",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "error",
+        "type": "OnErrorEventHandler",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "load",
+        "type": "CallbackEventListener<typeof tagName> | null",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      }
+    ],
+    "actual": [
+      "id",
+      "alt",
+      "src",
+      "size",
+      "loading",
+      "onload",
+      "onerror"
+    ]
+  },
+  {
+    "name": "Chip",
+    "slug": "chip",
+    "category": "Media and content",
+    "family": "content",
+    "description": "Label, categorize, and remove user-supplied keywords.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/typography-and-content/chip",
+    "props": [
+      {
+        "name": "accessibilityLabel",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "color",
+        "type": "ColorKeyword",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "removable",
+        "type": "boolean",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "children",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "graphic",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      }
+    ],
+    "actual": [
+      "children",
+      "id",
+      "accessibilityLabel",
+      "color",
+      "removable",
+      "graphic",
+      "onremove"
+    ]
+  },
+  {
+    "name": "Heading",
+    "slug": "heading",
+    "category": "Media and content",
+    "family": "content",
+    "description": "Create a clear and accessible content hierarchy.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/typography-and-content/heading",
+    "props": [
+      {
+        "name": "accessibilityRole",
+        "type": "\"none\" | \"presentation\" | \"heading\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "accessibilityVisibility",
+        "type": "\"visible\" | \"hidden\" | \"exclusive\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "fontSize",
+        "type": "\"small\" | \"base\" | \"large\" | \"large-100\" | \"large-200\" | \"large-300\" | \"large-400\" | \"auto\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "lineClamp",
+        "type": "number",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "children",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      }
+    ],
+    "actual": [
+      "children",
+      "id",
+      "accessibilityRole",
+      "accessibilityVisibility",
+      "fontSize",
+      "lineClamp",
+      "level"
+    ]
+  },
+  {
+    "name": "Number",
+    "slug": "number",
+    "category": "Media and content",
+    "family": "content",
+    "description": "Align numeric values using tabular numerals.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/typography-and-content/number",
+    "props": [
+      {
+        "name": "accessibilityVisibility",
+        "type": "\"visible\" | \"hidden\" | \"exclusive\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "color",
+        "type": "\"base\" | \"subdued\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "dir",
+        "type": "\"\" | \"auto\" | \"ltr\" | \"rtl\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "fontSize",
+        "type": "\"small-200\" | \"small-100\" | \"small\" | \"base\" | \"large\" | \"large-100\" | \"auto\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "fontWeight",
+        "type": "\"base\" | \"auto\" | \"medium\" | \"semibold\" | \"bold\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "tone",
+        "type": "\"auto\" | \"neutral\" | \"info\" | \"success\" | \"caution\" | \"warning\" | \"critical\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      }
+    ],
+    "actual": [
+      "children",
+      "id",
+      "accessibilityVisibility",
+      "color",
+      "dir",
+      "fontSize",
+      "fontWeight",
+      "tone",
+      "fontVariantNumeric"
+    ]
+  },
+  {
+    "name": "Paragraph",
+    "slug": "paragraph",
+    "category": "Media and content",
+    "family": "content",
+    "description": "Display a block of readable, consistent body text.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/typography-and-content/paragraph",
+    "props": [
+      {
+        "name": "accessibilityVisibility",
+        "type": "\"visible\" | \"hidden\" | \"exclusive\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "color",
+        "type": "\"base\" | \"subdued\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "dir",
+        "type": "\"\" | \"auto\" | \"ltr\" | \"rtl\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "fontSize",
+        "type": "\"small-200\" | \"small-100\" | \"small\" | \"base\" | \"large\" | \"large-100\" | \"auto\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "fontWeight",
+        "type": "\"base\" | \"auto\" | \"medium\" | \"semibold\" | \"bold\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "lineClamp",
+        "type": "number",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "tone",
+        "type": "\"auto\" | \"neutral\" | \"info\" | \"success\" | \"caution\" | \"warning\" | \"critical\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "fontVariantNumeric",
+        "type": "\"auto\" | \"normal\" | \"tabular-nums\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "children",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      }
+    ],
+    "actual": [
+      "children",
+      "id",
+      "accessibilityVisibility",
+      "color",
+      "dir",
+      "fontSize",
+      "fontWeight",
+      "tone",
+      "fontVariantNumeric",
+      "lineClamp"
+    ]
+  },
+  {
+    "name": "Text",
+    "slug": "text",
+    "category": "Media and content",
+    "family": "content",
+    "description": "Apply emphasis and semantic tones to inline text.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/typography-and-content/text",
+    "props": [
+      {
+        "name": "accessibilityVisibility",
+        "type": "\"visible\" | \"hidden\" | \"exclusive\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "color",
+        "type": "\"base\" | \"subdued\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "dir",
+        "type": "\"\" | \"auto\" | \"ltr\" | \"rtl\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "fontSize",
+        "type": "\"small-200\" | \"small-100\" | \"small\" | \"base\" | \"large\" | \"large-100\" | \"auto\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "fontWeight",
+        "type": "\"base\" | \"auto\" | \"medium\" | \"semibold\" | \"bold\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "interestFor",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "tone",
+        "type": "\"auto\" | \"neutral\" | \"info\" | \"success\" | \"caution\" | \"warning\" | \"critical\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "type",
+        "type": "\"strong\" | \"generic\" | \"address\" | \"redundant\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "fontVariantNumeric",
+        "type": "\"auto\" | \"normal\" | \"tabular-nums\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "children",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": true
+      }
+    ],
+    "actual": [
+      "children",
+      "id",
+      "accessibilityVisibility",
+      "color",
+      "dir",
+      "fontSize",
+      "fontWeight",
+      "tone",
+      "fontVariantNumeric",
+      "type",
+      "interestFor"
+    ]
+  },
+  {
+    "name": "Modal",
+    "slug": "modal",
+    "category": "Overlays",
+    "family": "overlays",
+    "description": "Focus attention on a workflow in a native modal dialog.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/overlays/modal",
+    "props": [
+      {
+        "name": "accessibilityLabel",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "hideOverlay",
+        "type": "() => void",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "padding",
+        "type": "\"base\" | \"none\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "showOverlay",
+        "type": "() => void",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "size",
+        "type": "\"small-100\" | \"small\" | \"base\" | \"large\" | \"large-100\"",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "toggleOverlay",
+        "type": "() => void",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "afterhide",
+        "type": "CallbackEventListener<TTagName> | null",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "aftershow",
+        "type": "CallbackEventListener<TTagName> | null",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "hide",
+        "type": "CallbackEventListener<TTagName> | null",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "show",
+        "type": "CallbackEventListener<TTagName> | null",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "children",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      }
+    ],
+    "actual": []
+  },
+  {
+    "name": "Popover",
+    "slug": "popover",
+    "category": "Overlays",
+    "family": "overlays",
+    "description": "Show contextual content beside a trigger without blocking the page.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/overlays/popover",
+    "props": [
+      {
+        "name": "blockSize",
+        "type": "SizeUnitsOrAuto",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "inlineSize",
+        "type": "SizeUnitsOrAuto",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "maxBlockSize",
+        "type": "SizeUnitsOrNone",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "maxInlineSize",
+        "type": "SizeUnitsOrNone",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "minBlockSize",
+        "type": "SizeUnits",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "minInlineSize",
+        "type": "SizeUnits",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "afterhide",
+        "type": "CallbackEventListener<TTagName> | null",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "aftershow",
+        "type": "CallbackEventListener<TTagName> | null",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "aftertoggle",
+        "type": "CallbackEventListener<TTagName> | null",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "hide",
+        "type": "CallbackEventListener<TTagName> | null",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "show",
+        "type": "CallbackEventListener<TTagName> | null",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "toggle",
+        "type": "CallbackEventListener<TTagName> | null",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      },
+      {
+        "name": "children",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      }
+    ],
+    "actual": []
+  },
+  {
+    "name": "Tooltip",
+    "slug": "tooltip",
+    "category": "Overlays",
+    "family": "overlays",
+    "description": "Provide a brief explanation on hover or keyboard focus.",
+    "source": "https://shopify.dev/docs/api/app-home/latest/web-components/typography-and-content/tooltip",
+    "props": [
+      {
+        "name": "children",
+        "type": "HTMLElement",
+        "description": "",
+        "defaultValue": "",
+        "supported": false
+      }
+    ],
+    "actual": []
+  }
+]

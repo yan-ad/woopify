@@ -1,0 +1,28 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 100,
+  "tabWidth": 2,
+  "useTabs": false,
+  "singleQuote": true,
+  "semi": true,
+  "trailingComma": "all",
+  "endOfLine": "lf",
+  "svelte": true,
+  "ignorePatterns": [
+    "node_modules/",
+    "dist/",
+    "build/",
+    ".svelte-kit/",
+    ".package-src/",
+    ".playwright/",
+    "playwright-report/",
+    "test-results/",
+    "coverage/",
+    "docs/reference/",
+    "src/docs/catalog.json",
+    "src/lib/components/content/icon-data.ts",
+    "package-lock.json",
+    "THIRD_PARTY_NOTICES.md",
+    "**/POLARIS-ICONS-LICENSE.md"
+  ]
+}

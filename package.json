@@ -1,0 +1,62 @@
+{
+  "name": "@volaris/svelte",
+  "version": "0.1.0",
+  "description": "Svelte 5 components inspired by Shopify Polaris App Home",
+  "license": "MIT",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "types": "./dist/index.d.ts",
+  "svelte": "./dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "svelte": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "check": "svelte-check --tsconfig ./tsconfig.json --diagnostic-sources js,svelte",
+    "build": "vite build --outDir build",
+    "package": "node scripts/package.mjs",
+    "test": "vitest run && vitest run --config vitest.ssr.config.ts",
+    "test:e2e": "playwright test",
+    "catalog": "node scripts/catalog.mjs",
+    "lint": "oxlint --deny-warnings .",
+    "lint:fix": "oxlint --fix --deny-warnings .",
+    "format": "oxfmt --write .",
+    "format:check": "oxfmt --check .",
+    "validate": "npm run format:check && npm run lint && npm run check && npm test"
+  },
+  "dependencies": {
+    "@shopify/polaris-icons": "^9.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "latest",
+    "@sveltejs/package": "latest",
+    "@sveltejs/vite-plugin-svelte": "latest",
+    "@tailwindcss/node": "^4.3.5",
+    "@tailwindcss/vite": "latest",
+    "@testing-library/jest-dom": "latest",
+    "@testing-library/svelte": "latest",
+    "@types/node": "^26.6.11",
+    "jsdom": "latest",
+    "oxfmt": "0.80.0",
+    "oxlint": "1.95.0",
+    "svelte": "latest",
+    "svelte-check": "latest",
+    "tailwindcss": "latest",
+    "typescript": "latest",
+    "vite": "latest",
+    "vitest": "latest"
+  },
+  "peerDependencies": {
+    "svelte": "^5.20.0"
+  }
+}

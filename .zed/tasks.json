@@ -1,0 +1,6 @@
+[
+  { "label": "Validate project", "command": "npm run validate", "cwd": "$ZED_WORKTREE_ROOT" },
+  { "label": "Format project", "command": "npm run format", "cwd": "$ZED_WORKTREE_ROOT" },
+  { "label": "Fix lint issues", "command": "npm run lint:fix", "cwd": "$ZED_WORKTREE_ROOT" },
+  { "label": "Start docs", "command": "npm run dev", "cwd": "$ZED_WORKTREE_ROOT" }
+]

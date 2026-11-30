@@ -1,0 +1,10 @@
+node_modules/
+dist/
+build/
+.playwright/
+playwright-report/
+test-results/
+.DS_Store
+.svelte-kit/
+.package-src/
+coverage/

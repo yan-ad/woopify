@@ -1,0 +1,192 @@
+<script lang="ts">
+  import { onMount, tick } from 'svelte';
+  import type { ChildrenProps } from '../../types';
+  let {
+    children,
+    id,
+    open = $bindable(false),
+    anchor,
+    accessibilityLabel,
+    inlineSize = 'auto',
+    blockSize = 'auto',
+    maxInlineSize = 'none',
+    maxBlockSize = 'none',
+    minInlineSize = '0',
+    minBlockSize = '0',
+    onshow,
+    onhide,
+    onaftershow,
+    onafterhide,
+    onaftertoggle,
+  }: ChildrenProps & {
+    open?: boolean;
+    anchor?: string;
+    accessibilityLabel?: string;
+    inlineSize?: string;
+    blockSize?: string;
+    maxInlineSize?: string;
+    maxBlockSize?: string;
+    minInlineSize?: string;
+    minBlockSize?: string;
+    onshow?: () => void;
+    onhide?: () => void;
+    onaftershow?: () => void;
+    onafterhide?: () => void;
+    onaftertoggle?: () => void;
+  } = $props();
+  let panel: HTMLDivElement;
+  let source: HTMLElement | null = null;
+  let mounted = $state(false);
+  let native = false;
+  let fallbackWasOpen = false;
+  let left = $state(8);
+  let top = $state(8);
+  let fallbackVisible = $state(false);
+  export function showOverlay() {
+    open = true;
+  }
+  export function hideOverlay() {
+    open = false;
+  }
+  export function toggleOverlay() {
+    open = !open;
+  }
+  function position() {
+    if (!panel) return;
+    const trigger = anchor ? document.getElementById(anchor) : source;
+    if (!trigger) return;
+    const rect = trigger.getBoundingClientRect();
+    const box = panel.getBoundingClientRect();
+    left = Math.max(8, Math.min(rect.left, window.innerWidth - box.width - 8));
+    const below = rect.bottom + 6;
+    top = Math.max(
+      8,
+      Math.min(
+        below + box.height > window.innerHeight - 8 ? rect.top - box.height - 6 : below,
+        window.innerHeight - box.height - 8,
+      ),
+    );
+  }
+  function toggled(event: Event) {
+    const visible = (event as ToggleEvent).newState === 'open';
+    open = visible;
+    if (visible) {
+      position();
+      onshow?.();
+      onaftershow?.();
+    } else {
+      onhide?.();
+      onafterhide?.();
+    }
+    onaftertoggle?.();
+  }
+  onMount(() => {
+    native = typeof panel.showPopover === 'function';
+    mounted = true;
+    const command = (e: Event) => {
+      const d = (e as CustomEvent).detail;
+      source = d.source ?? source;
+      if (d.command === '--hide') hideOverlay();
+      else if (d.command === '--toggle') toggleOverlay();
+      else showOverlay();
+    };
+    const outside = (e: PointerEvent) => {
+      if (
+        !native &&
+        open &&
+        !panel.contains(e.target as Node) &&
+        !source?.contains(e.target as Node)
+      )
+        hideOverlay();
+    };
+    const escape = (e: KeyboardEvent) => {
+      if (open && e.key === 'Escape') {
+        hideOverlay();
+        source?.focus();
+      }
+    };
+    panel.addEventListener('volaris-command', command);
+    window.addEventListener('resize', position);
+    window.addEventListener('scroll', position, true);
+    document.addEventListener('pointerdown', outside);
+    document.addEventListener('keydown', escape);
+    const observer = new ResizeObserver(position);
+    observer.observe(panel);
+    return () => {
+      panel.removeEventListener('volaris-command', command);
+      window.removeEventListener('resize', position);
+      window.removeEventListener('scroll', position, true);
+      document.removeEventListener('pointerdown', outside);
+      document.removeEventListener('keydown', escape);
+      observer.disconnect();
+    };
+  });
+  $effect(() => {
+    if (!mounted) return;
+    if (native) {
+      if (open && !panel.matches(':popover-open')) {
+        source ??= document.activeElement as HTMLElement;
+        panel.showPopover();
+        position();
+        void tick().then(position);
+      } else if (!open && panel.matches(':popover-open')) panel.hidePopover();
+    } else {
+      fallbackVisible = open;
+      if (open !== fallbackWasOpen) {
+        fallbackWasOpen = open;
+        if (open) {
+          source ??= document.activeElement as HTMLElement;
+          void tick().then(position);
+          onshow?.();
+          onaftershow?.();
+        } else {
+          onhide?.();
+          onafterhide?.();
+        }
+        onaftertoggle?.();
+      }
+    }
+  });
+</script>
+
+<div
+  {id}
+  bind:this={panel}
+  popover="auto"
+  role="group"
+  aria-label={accessibilityLabel}
+  ontoggle={toggled}
+  data-fallback={fallbackVisible}
+  style:left={`${left}px`}
+  style:top={`${top}px`}
+  style:inline-size={inlineSize}
+  style:block-size={blockSize}
+  style:max-inline-size={maxInlineSize === 'none'
+    ? 'min(360px, calc(100vw - 16px))'
+    : maxInlineSize}
+  style:max-block-size={maxBlockSize === 'none' ? 'calc(100dvh - 16px)' : maxBlockSize}
+  style:min-inline-size={minInlineSize}
+  style:min-block-size={minBlockSize}
+>
+  {@render children?.()}
+</div>
+
+<style>
+  @reference 'tailwindcss';
+  div {
+    @apply fixed overflow-auto rounded-xl p-3 text-[13px];
+    margin: 0;
+    border: 1px solid #dedede;
+    background: #fff;
+    color: #303030;
+    box-shadow: 0 8px 28px #00000026;
+    z-index: 1000;
+    display: none;
+  }
+  div:popover-open {
+    display: block;
+  }
+  div[data-fallback='true'] {
+    display: block;
+  }
+</style>
