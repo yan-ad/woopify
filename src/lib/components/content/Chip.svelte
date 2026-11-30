@@ -30,11 +30,17 @@
 <style>
   @reference 'tailwindcss';
   span:not(.label) {
-    @apply inline-flex items-center gap-1 rounded-lg bg-[#e3e3e3] text-[#303030];
-    padding: 3px 8px;
+    @apply inline-flex items-center rounded-lg;
+    gap: 2px;
+    padding: 1px 8px;
+    background: #0000000d;
+    color: #4a4a4a;
     max-inline-size: 100%;
     font-size: 0.75rem;
-    line-height: 1.4;
+    line-height: 18px;
+    font-weight: 500;
+    letter-spacing: -0.06px;
+    font-family: ShopifyInter, Inter, ui-sans-serif, system-ui, sans-serif;
     box-sizing: border-box;
   }
   span[data-color='subdued'] {

@@ -1,0 +1,1612 @@
+{
+  "trees": {
+    "Button": {
+      "name": "Button",
+      "props": {},
+      "children": ["Button"]
+    },
+    "ButtonGroup": {
+      "name": "ButtonGroup",
+      "props": {},
+      "children": [
+        {
+          "name": "Button",
+          "props": {},
+          "children": ["Day"],
+          "slot": "secondaryActions"
+        },
+        {
+          "name": "Button",
+          "props": {},
+          "children": ["Week"],
+          "slot": "secondaryActions"
+        },
+        {
+          "name": "Button",
+          "props": {},
+          "children": ["Month"],
+          "slot": "secondaryActions"
+        }
+      ]
+    },
+    "Clickable": {
+      "name": "Clickable",
+      "props": {
+        "borderRadius": "base",
+        "padding": "base",
+        "border": "base"
+      },
+      "children": [
+        {
+          "name": "Text",
+          "props": {},
+          "children": ["View order details"]
+        }
+      ]
+    },
+    "ClickableChip": {
+      "name": "ClickableChip",
+      "props": {},
+      "children": ["Summer collection"]
+    },
+    "Link": {
+      "name": "Link",
+      "props": {
+        "href": "#"
+      },
+      "children": ["View orders"]
+    },
+    "Menu": {
+      "name": "Menu",
+      "props": {
+        "accessibilityLabel": "Product actions"
+      },
+      "children": [
+        {
+          "name": "Button",
+          "props": {
+            "icon": "edit"
+          },
+          "children": ["Edit product"]
+        },
+        {
+          "name": "Button",
+          "props": {
+            "icon": "duplicate"
+          },
+          "children": ["Duplicate product"]
+        },
+        {
+          "name": "Button",
+          "props": {
+            "icon": "archive"
+          },
+          "children": ["Archive product"]
+        }
+      ]
+    },
+    "Badge": {
+      "name": "Badge",
+      "props": {},
+      "children": ["Fulfilled"]
+    },
+    "Banner": {
+      "name": "Banner",
+      "props": {
+        "tone": "success",
+        "heading": "Products imported",
+        "dismissible": true
+      },
+      "children": [
+        {
+          "name": "Paragraph",
+          "props": {},
+          "children": ["Your products are ready to review."]
+        },
+        {
+          "name": "Button",
+          "props": {
+            "href": "https://example.com/products"
+          },
+          "children": ["Review products"],
+          "slot": "secondaryActions"
+        }
+      ]
+    },
+    "EmptyState": {
+      "name": "EmptyState",
+      "props": {
+        "heading": "Add your first product"
+      },
+      "children": [
+        {
+          "name": "Icon",
+          "props": {
+            "type": "product"
+          },
+          "children": [],
+          "slot": "graphic"
+        },
+        {
+          "name": "Text",
+          "props": {},
+          "children": ["Products you add here are ready to sell across your sales channels."],
+          "slot": "subheading"
+        },
+        {
+          "name": "Button",
+          "props": {
+            "variant": "primary"
+          },
+          "children": ["Add product"],
+          "slot": "primaryAction"
+        }
+      ]
+    },
+    "Progress": {
+      "name": "Progress",
+      "props": {
+        "value": 3,
+        "max": 5,
+        "accessibilityLabel": "Order fulfillment"
+      },
+      "children": []
+    },
+    "Spinner": {
+      "name": "Spinner",
+      "props": {
+        "accessibilityLabel": "Loading orders"
+      },
+      "children": []
+    },
+    "Checkbox": {
+      "name": "Checkbox",
+      "props": {
+        "label": "Send order updates"
+      },
+      "children": []
+    },
+    "ChoiceList": {
+      "name": "ChoiceList",
+      "props": {
+        "label": "Delivery options",
+        "name": "delivery"
+      },
+      "children": [
+        {
+          "name": "Choice",
+          "props": {
+            "value": "standard",
+            "selected": true
+          },
+          "children": ["Standard delivery"]
+        },
+        {
+          "name": "Choice",
+          "props": {
+            "value": "express"
+          },
+          "children": ["Express delivery"]
+        },
+        {
+          "name": "Choice",
+          "props": {
+            "value": "pickup"
+          },
+          "children": ["Store pickup"]
+        }
+      ]
+    },
+    "ColorField": {
+      "name": "ColorField",
+      "props": {
+        "label": "Brand color",
+        "value": "#008060"
+      },
+      "children": []
+    },
+    "ColorPicker": {
+      "name": "ColorPicker",
+      "props": {
+        "value": "#008060"
+      },
+      "children": []
+    },
+    "DateField": {
+      "name": "DateField",
+      "props": {
+        "label": "Delivery date",
+        "value": "2026-09-15",
+        "view": "2026-09"
+      },
+      "children": []
+    },
+    "DatePicker": {
+      "name": "DatePicker",
+      "props": {
+        "value": "2026-09-15",
+        "view": "2026-09"
+      },
+      "children": []
+    },
+    "DropZone": {
+      "name": "DropZone",
+      "props": {
+        "label": "Add product images",
+        "accept": "image/*",
+        "multiple": true
+      },
+      "children": []
+    },
+    "EmailField": {
+      "name": "EmailField",
+      "props": {
+        "label": "Contact email",
+        "value": "jane@example.com"
+      },
+      "children": []
+    },
+    "MoneyField": {
+      "name": "MoneyField",
+      "props": {
+        "label": "Price",
+        "value": "24.99"
+      },
+      "children": []
+    },
+    "NumberField": {
+      "name": "NumberField",
+      "props": {
+        "label": "Quantity",
+        "value": "3",
+        "min": 0
+      },
+      "children": []
+    },
+    "PasswordField": {
+      "name": "PasswordField",
+      "props": {
+        "label": "Example password",
+        "value": "demo-password",
+        "details": "Use sample values only. Edits appear in the code below."
+      },
+      "children": []
+    },
+    "SearchField": {
+      "name": "SearchField",
+      "props": {
+        "label": "Search products",
+        "placeholder": "Search by name"
+      },
+      "children": []
+    },
+    "Select": {
+      "name": "Select",
+      "props": {
+        "label": "Product status",
+        "value": "active"
+      },
+      "children": [
+        {
+          "name": "Option",
+          "props": {
+            "value": "active"
+          },
+          "children": ["Active"]
+        },
+        {
+          "name": "Option",
+          "props": {
+            "value": "draft"
+          },
+          "children": ["Draft"]
+        },
+        {
+          "name": "Option",
+          "props": {
+            "value": "archived"
+          },
+          "children": ["Archived"]
+        }
+      ]
+    },
+    "Switch": {
+      "name": "Switch",
+      "props": {
+        "label": "Enable notifications",
+        "checked": true
+      },
+      "children": []
+    },
+    "TextArea": {
+      "name": "TextArea",
+      "props": {
+        "label": "Product description",
+        "value": "A durable everyday tote made for your next adventure.",
+        "rows": 3
+      },
+      "children": []
+    },
+    "TextField": {
+      "name": "TextField",
+      "props": {
+        "label": "Product name",
+        "value": "Everyday tote"
+      },
+      "children": []
+    },
+    "Box": {
+      "name": "Box",
+      "props": {
+        "padding": "base",
+        "borderRadius": "base",
+        "background": "subdued"
+      },
+      "children": [
+        {
+          "name": "Paragraph",
+          "props": {},
+          "children": ["Free shipping on orders over $50."]
+        }
+      ]
+    },
+    "Divider": {
+      "name": "Divider",
+      "props": {},
+      "children": []
+    },
+    "Grid": {
+      "name": "Grid",
+      "props": {
+        "gap": "base",
+        "gridTemplateColumns": "1fr 1fr"
+      },
+      "children": [
+        {
+          "name": "GridItem",
+          "props": {},
+          "children": [
+            {
+              "name": "Box",
+              "props": {
+                "padding": "base",
+                "background": "subdued",
+                "borderRadius": "base"
+              },
+              "children": ["First item"]
+            }
+          ]
+        },
+        {
+          "name": "GridItem",
+          "props": {},
+          "children": [
+            {
+              "name": "Box",
+              "props": {
+                "padding": "base",
+                "background": "subdued",
+                "borderRadius": "base"
+              },
+              "children": ["Second item"]
+            }
+          ]
+        },
+        {
+          "name": "GridItem",
+          "props": {},
+          "children": [
+            {
+              "name": "Box",
+              "props": {
+                "padding": "base",
+                "background": "subdued",
+                "borderRadius": "base"
+              },
+              "children": ["Third item"]
+            }
+          ]
+        },
+        {
+          "name": "GridItem",
+          "props": {},
+          "children": [
+            {
+              "name": "Box",
+              "props": {
+                "padding": "base",
+                "background": "subdued",
+                "borderRadius": "base"
+              },
+              "children": ["Fourth item"]
+            }
+          ]
+        }
+      ]
+    },
+    "OrderedList": {
+      "name": "OrderedList",
+      "props": {},
+      "children": [
+        {
+          "name": "ListItem",
+          "props": {},
+          "children": ["Add your products."]
+        },
+        {
+          "name": "ListItem",
+          "props": {},
+          "children": ["Set up shipping."]
+        },
+        {
+          "name": "ListItem",
+          "props": {},
+          "children": ["Launch your store."]
+        }
+      ]
+    },
+    "Page": {
+      "name": "Page",
+      "props": {
+        "heading": "Products"
+      },
+      "children": [
+        {
+          "name": "Button",
+          "props": {
+            "variant": "primary"
+          },
+          "children": ["Add product"],
+          "slot": "primaryAction"
+        },
+        {
+          "name": "Section",
+          "props": {
+            "heading": "Product details"
+          },
+          "children": [
+            {
+              "name": "Paragraph",
+              "props": {},
+              "children": ["Manage descriptions, pricing, and availability."]
+            }
+          ]
+        }
+      ]
+    },
+    "QueryContainer": {
+      "name": "QueryContainer",
+      "props": {},
+      "children": [
+        {
+          "name": "Stack",
+          "props": {
+            "direction": "@container (inline-size > 400px) inline, block",
+            "gap": "base",
+            "justifyContent": "center"
+          },
+          "children": [
+            {
+              "name": "Box",
+              "props": {
+                "padding": "base",
+                "background": "subdued",
+                "borderRadius": "base"
+              },
+              "children": ["First item"]
+            },
+            {
+              "name": "Box",
+              "props": {
+                "padding": "base",
+                "background": "subdued",
+                "borderRadius": "base"
+              },
+              "children": ["Second item"]
+            }
+          ]
+        }
+      ]
+    },
+    "Section": {
+      "name": "Section",
+      "props": {
+        "heading": "Order details"
+      },
+      "children": [
+        {
+          "name": "Paragraph",
+          "props": {},
+          "children": ["Review the items and delivery details for this order."]
+        }
+      ]
+    },
+    "Stack": {
+      "name": "Stack",
+      "props": {
+        "gap": "base",
+        "direction": "inline",
+        "justifyContent": "center"
+      },
+      "children": [
+        {
+          "name": "Box",
+          "props": {
+            "padding": "base",
+            "background": "subdued",
+            "borderRadius": "base"
+          },
+          "children": ["First item"]
+        },
+        {
+          "name": "Box",
+          "props": {
+            "padding": "base",
+            "background": "subdued",
+            "borderRadius": "base"
+          },
+          "children": ["Second item"]
+        },
+        {
+          "name": "Box",
+          "props": {
+            "padding": "base",
+            "background": "subdued",
+            "borderRadius": "base"
+          },
+          "children": ["Third item"]
+        }
+      ]
+    },
+    "Table": {
+      "name": "Table",
+      "props": {},
+      "children": [
+        {
+          "name": "TableHeaderRow",
+          "props": {},
+          "children": [
+            {
+              "name": "TableHeader",
+              "props": {
+                "listSlot": "primary"
+              },
+              "children": ["Product"]
+            },
+            {
+              "name": "TableHeader",
+              "props": {
+                "listSlot": "secondary"
+              },
+              "children": ["Status"]
+            }
+          ]
+        },
+        {
+          "name": "TableBody",
+          "props": {},
+          "children": [
+            {
+              "name": "TableRow",
+              "props": {},
+              "children": [
+                {
+                  "name": "TableCell",
+                  "props": {},
+                  "children": ["Everyday tote"]
+                },
+                {
+                  "name": "TableCell",
+                  "props": {},
+                  "children": [
+                    {
+                      "name": "Badge",
+                      "props": {
+                        "tone": "success"
+                      },
+                      "children": ["Active"]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "TableRow",
+              "props": {},
+              "children": [
+                {
+                  "name": "TableCell",
+                  "props": {},
+                  "children": ["Canvas backpack"]
+                },
+                {
+                  "name": "TableCell",
+                  "props": {},
+                  "children": [
+                    {
+                      "name": "Badge",
+                      "props": {},
+                      "children": ["Draft"]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "UnorderedList": {
+      "name": "UnorderedList",
+      "props": {},
+      "children": [
+        {
+          "name": "ListItem",
+          "props": {},
+          "children": ["Free shipping on orders over $50."]
+        },
+        {
+          "name": "ListItem",
+          "props": {},
+          "children": ["Easy returns within 30 days."]
+        },
+        {
+          "name": "ListItem",
+          "props": {},
+          "children": ["Secure checkout."]
+        }
+      ]
+    },
+    "Avatar": {
+      "name": "Avatar",
+      "props": {
+        "initials": "JD",
+        "alt": "Jane Doe"
+      },
+      "children": []
+    },
+    "Icon": {
+      "name": "Icon",
+      "props": {
+        "type": "home"
+      },
+      "children": []
+    },
+    "Image": {
+      "name": "Image",
+      "props": {
+        "src": "https://cdn.shopify.com/static/sample-product/House-Plant1.png",
+        "objectFit": "cover",
+        "borderRadius": "base",
+        "alt": "Indoor plant"
+      },
+      "children": []
+    },
+    "Thumbnail": {
+      "name": "Thumbnail",
+      "props": {
+        "src": "https://cdn.shopify.com/static/images/polaris/thumbnail-wc_src.jpg",
+        "alt": "White sneakers"
+      },
+      "children": []
+    },
+    "Chip": {
+      "name": "Chip",
+      "props": {},
+      "children": ["Active"]
+    },
+    "Heading": {
+      "name": "Heading",
+      "props": {},
+      "children": ["Discover new ways to grow your business and connect with customers"]
+    },
+    "Number": {
+      "name": "Number",
+      "props": {},
+      "children": ["17,660"]
+    },
+    "Paragraph": {
+      "name": "Paragraph",
+      "props": {},
+      "children": [
+        "Keep your customers informed with clear, helpful updates about their orders, deliveries, and the products they love."
+      ]
+    },
+    "Text": {
+      "name": "Text",
+      "props": {},
+      "children": ["Your order is ready"]
+    },
+    "Modal": {
+      "name": "Modal",
+      "props": {
+        "heading": "Product details"
+      },
+      "children": [
+        {
+          "name": "Paragraph",
+          "props": {},
+          "children": ["Review product information without leaving this page."]
+        },
+        {
+          "name": "Button",
+          "props": {
+            "variant": "primary",
+            "commandFor": "subject",
+            "command": "--hide"
+          },
+          "children": ["Done"],
+          "slot": "primaryAction"
+        }
+      ]
+    },
+    "Popover": {
+      "name": "Popover",
+      "props": {
+        "inlineSize": "280px"
+      },
+      "children": [
+        {
+          "name": "Box",
+          "props": {
+            "padding": "base"
+          },
+          "children": [
+            {
+              "name": "Stack",
+              "props": {
+                "gap": "small"
+              },
+              "children": [
+                {
+                  "name": "Text",
+                  "props": {
+                    "type": "strong"
+                  },
+                  "children": ["Inventory"]
+                },
+                {
+                  "name": "Paragraph",
+                  "props": {},
+                  "children": ["24 items available at your main location."]
+                },
+                {
+                  "name": "Button",
+                  "props": {
+                    "commandFor": "subject",
+                    "command": "--hide"
+                  },
+                  "children": ["Close"]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Tooltip": {
+      "name": "Tooltip",
+      "props": {},
+      "children": ["Changes are saved automatically."]
+    }
+  },
+  "supported": {
+    "Button": [
+      "accessibilityLabel",
+      "children",
+      "command",
+      "commandFor",
+      "disabled",
+      "download",
+      "href",
+      "icon",
+      "inlineSize",
+      "interestFor",
+      "loading",
+      "target",
+      "tone",
+      "type",
+      "variant"
+    ],
+    "ButtonGroup": ["accessibilityLabel", "children", "gap", "primaryAction", "secondaryActions"],
+    "Clickable": [
+      "accessibilityLabel",
+      "background",
+      "border",
+      "borderRadius",
+      "children",
+      "command",
+      "commandFor",
+      "disabled",
+      "download",
+      "href",
+      "inlineSize",
+      "interestFor",
+      "loading",
+      "padding",
+      "target",
+      "type"
+    ],
+    "ClickableChip": [
+      "accessibilityLabel",
+      "children",
+      "color",
+      "command",
+      "commandFor",
+      "disabled",
+      "graphic",
+      "hidden",
+      "href",
+      "interestFor",
+      "removable"
+    ],
+    "Link": [
+      "accessibilityLabel",
+      "children",
+      "command",
+      "commandFor",
+      "download",
+      "href",
+      "interestFor",
+      "lang",
+      "target",
+      "tone"
+    ],
+    "Menu": ["accessibilityLabel", "children", "label", "open", "trigger"],
+    "Badge": ["children", "color", "icon", "size", "tone"],
+    "Banner": ["children", "dismissible", "heading", "hidden", "secondaryActions", "tone"],
+    "EmptyState": [
+      "children",
+      "graphic",
+      "heading",
+      "primaryAction",
+      "secondaryActions",
+      "subheading"
+    ],
+    "Progress": ["accessibilityLabel", "max", "tone", "value"],
+    "Spinner": ["accessibilityLabel", "size"],
+    "Checkbox": [
+      "accessibilityLabel",
+      "checked",
+      "defaultChecked",
+      "defaultIndeterminate",
+      "details",
+      "disabled",
+      "error",
+      "indeterminate",
+      "label",
+      "labelAccessibilityVisibility",
+      "name",
+      "readOnly",
+      "required",
+      "role",
+      "value"
+    ],
+    "Choice": [
+      "accessibilityLabel",
+      "children",
+      "defaultSelected",
+      "details",
+      "disabled",
+      "error",
+      "label",
+      "labelAccessibilityVisibility",
+      "name",
+      "readOnly",
+      "required",
+      "secondaryContent",
+      "selected",
+      "value"
+    ],
+    "ChoiceList": [
+      "accessibilityLabel",
+      "children",
+      "details",
+      "disabled",
+      "error",
+      "label",
+      "labelAccessibilityVisibility",
+      "multiple",
+      "name",
+      "options",
+      "readOnly",
+      "required",
+      "value",
+      "values"
+    ],
+    "ColorField": [
+      "accessibilityLabel",
+      "accessory",
+      "allow",
+      "allowDays",
+      "alpha",
+      "autocomplete",
+      "currencyCode",
+      "defaultValue",
+      "defaultView",
+      "details",
+      "disabled",
+      "disallow",
+      "disallowDays",
+      "error",
+      "icon",
+      "inputMode",
+      "label",
+      "labelAccessibilityVisibility",
+      "locale",
+      "max",
+      "maxLength",
+      "min",
+      "minLength",
+      "name",
+      "placeholder",
+      "prefix",
+      "readOnly",
+      "required",
+      "rows",
+      "step",
+      "suffix",
+      "value",
+      "view"
+    ],
+    "ColorPicker": [
+      "accessibilityLabel",
+      "alpha",
+      "defaultValue",
+      "details",
+      "disabled",
+      "error",
+      "formResetCallback",
+      "label",
+      "labelAccessibilityVisibility",
+      "name",
+      "readOnly",
+      "required",
+      "swatches",
+      "value"
+    ],
+    "DateField": [
+      "accessibilityLabel",
+      "accessory",
+      "allow",
+      "allowDays",
+      "alpha",
+      "autocomplete",
+      "currencyCode",
+      "defaultValue",
+      "defaultView",
+      "details",
+      "disabled",
+      "disallow",
+      "disallowDays",
+      "error",
+      "icon",
+      "inputMode",
+      "label",
+      "labelAccessibilityVisibility",
+      "locale",
+      "max",
+      "maxLength",
+      "min",
+      "minLength",
+      "name",
+      "placeholder",
+      "prefix",
+      "readOnly",
+      "required",
+      "rows",
+      "step",
+      "suffix",
+      "value",
+      "view"
+    ],
+    "DatePicker": [
+      "accessibilityLabel",
+      "allow",
+      "allowDays",
+      "defaultValue",
+      "defaultView",
+      "details",
+      "disabled",
+      "disallow",
+      "disallowDays",
+      "error",
+      "label",
+      "labelAccessibilityVisibility",
+      "name",
+      "readOnly",
+      "required",
+      "type",
+      "value",
+      "view",
+      "visibleMonths"
+    ],
+    "DropZone": [
+      "accept",
+      "accessibilityLabel",
+      "details",
+      "disabled",
+      "error",
+      "files",
+      "label",
+      "labelAccessibilityVisibility",
+      "multiple",
+      "name",
+      "readOnly",
+      "required",
+      "value"
+    ],
+    "EmailField": [
+      "accessibilityLabel",
+      "accessory",
+      "allow",
+      "allowDays",
+      "alpha",
+      "autocomplete",
+      "currencyCode",
+      "defaultValue",
+      "defaultView",
+      "details",
+      "disabled",
+      "disallow",
+      "disallowDays",
+      "error",
+      "icon",
+      "inputMode",
+      "label",
+      "labelAccessibilityVisibility",
+      "locale",
+      "max",
+      "maxLength",
+      "min",
+      "minLength",
+      "name",
+      "placeholder",
+      "prefix",
+      "readOnly",
+      "required",
+      "rows",
+      "step",
+      "suffix",
+      "value",
+      "view"
+    ],
+    "MoneyField": [
+      "accessibilityLabel",
+      "accessory",
+      "allow",
+      "allowDays",
+      "alpha",
+      "autocomplete",
+      "currencyCode",
+      "defaultValue",
+      "defaultView",
+      "details",
+      "disabled",
+      "disallow",
+      "disallowDays",
+      "error",
+      "icon",
+      "inputMode",
+      "label",
+      "labelAccessibilityVisibility",
+      "locale",
+      "max",
+      "maxLength",
+      "min",
+      "minLength",
+      "name",
+      "placeholder",
+      "prefix",
+      "readOnly",
+      "required",
+      "rows",
+      "step",
+      "suffix",
+      "value",
+      "view"
+    ],
+    "NumberField": [
+      "accessibilityLabel",
+      "accessory",
+      "allow",
+      "allowDays",
+      "alpha",
+      "autocomplete",
+      "currencyCode",
+      "defaultValue",
+      "defaultView",
+      "details",
+      "disabled",
+      "disallow",
+      "disallowDays",
+      "error",
+      "icon",
+      "inputMode",
+      "label",
+      "labelAccessibilityVisibility",
+      "locale",
+      "max",
+      "maxLength",
+      "min",
+      "minLength",
+      "name",
+      "placeholder",
+      "prefix",
+      "readOnly",
+      "required",
+      "rows",
+      "step",
+      "suffix",
+      "value",
+      "view"
+    ],
+    "Option": ["children", "defaultSelected", "disabled", "label", "selected", "value"],
+    "OptionGroup": ["children", "disabled", "label"],
+    "PasswordField": [
+      "accessibilityLabel",
+      "accessory",
+      "allow",
+      "allowDays",
+      "alpha",
+      "autocomplete",
+      "currencyCode",
+      "defaultValue",
+      "defaultView",
+      "details",
+      "disabled",
+      "disallow",
+      "disallowDays",
+      "error",
+      "icon",
+      "inputMode",
+      "label",
+      "labelAccessibilityVisibility",
+      "locale",
+      "max",
+      "maxLength",
+      "min",
+      "minLength",
+      "name",
+      "placeholder",
+      "prefix",
+      "readOnly",
+      "required",
+      "rows",
+      "step",
+      "suffix",
+      "value",
+      "view"
+    ],
+    "SearchField": [
+      "accessibilityLabel",
+      "accessory",
+      "allow",
+      "allowDays",
+      "alpha",
+      "autocomplete",
+      "currencyCode",
+      "defaultValue",
+      "defaultView",
+      "details",
+      "disabled",
+      "disallow",
+      "disallowDays",
+      "error",
+      "icon",
+      "inputMode",
+      "label",
+      "labelAccessibilityVisibility",
+      "locale",
+      "max",
+      "maxLength",
+      "min",
+      "minLength",
+      "name",
+      "placeholder",
+      "prefix",
+      "readOnly",
+      "required",
+      "rows",
+      "step",
+      "suffix",
+      "value",
+      "view"
+    ],
+    "Select": [
+      "accessibilityLabel",
+      "children",
+      "defaultValue",
+      "details",
+      "disabled",
+      "error",
+      "icon",
+      "label",
+      "labelAccessibilityVisibility",
+      "name",
+      "options",
+      "placeholder",
+      "readOnly",
+      "required",
+      "value"
+    ],
+    "Switch": [
+      "accessibilityLabel",
+      "checked",
+      "defaultChecked",
+      "details",
+      "disabled",
+      "error",
+      "label",
+      "labelAccessibilityVisibility",
+      "name",
+      "readOnly",
+      "required",
+      "value"
+    ],
+    "TextArea": [
+      "accessibilityLabel",
+      "accessory",
+      "allow",
+      "allowDays",
+      "alpha",
+      "autocomplete",
+      "currencyCode",
+      "defaultValue",
+      "defaultView",
+      "details",
+      "disabled",
+      "disallow",
+      "disallowDays",
+      "error",
+      "icon",
+      "inputMode",
+      "label",
+      "labelAccessibilityVisibility",
+      "locale",
+      "max",
+      "maxLength",
+      "min",
+      "minLength",
+      "name",
+      "placeholder",
+      "prefix",
+      "readOnly",
+      "required",
+      "rows",
+      "step",
+      "suffix",
+      "value",
+      "view"
+    ],
+    "TextField": [
+      "accessibilityLabel",
+      "accessory",
+      "allow",
+      "allowDays",
+      "alpha",
+      "autocomplete",
+      "currencyCode",
+      "defaultValue",
+      "defaultView",
+      "details",
+      "disabled",
+      "disallow",
+      "disallowDays",
+      "error",
+      "icon",
+      "inputMode",
+      "label",
+      "labelAccessibilityVisibility",
+      "locale",
+      "max",
+      "maxLength",
+      "min",
+      "minLength",
+      "name",
+      "placeholder",
+      "prefix",
+      "readOnly",
+      "required",
+      "rows",
+      "step",
+      "suffix",
+      "value",
+      "view"
+    ],
+    "URLField": [
+      "accessibilityLabel",
+      "accessory",
+      "allow",
+      "allowDays",
+      "alpha",
+      "autocomplete",
+      "currencyCode",
+      "defaultValue",
+      "defaultView",
+      "details",
+      "disabled",
+      "disallow",
+      "disallowDays",
+      "error",
+      "icon",
+      "inputMode",
+      "label",
+      "labelAccessibilityVisibility",
+      "locale",
+      "max",
+      "maxLength",
+      "min",
+      "minLength",
+      "name",
+      "placeholder",
+      "prefix",
+      "readOnly",
+      "required",
+      "rows",
+      "step",
+      "suffix",
+      "value",
+      "view"
+    ],
+    "Box": [
+      "accessibilityLabel",
+      "accessibilityRole",
+      "accessibilityVisibility",
+      "background",
+      "blockSize",
+      "border",
+      "borderColor",
+      "borderRadius",
+      "borderStyle",
+      "borderWidth",
+      "children",
+      "display",
+      "inlineSize",
+      "maxBlockSize",
+      "maxInlineSize",
+      "minBlockSize",
+      "minInlineSize",
+      "overflow",
+      "padding",
+      "paddingBlock",
+      "paddingBlockEnd",
+      "paddingBlockStart",
+      "paddingInline",
+      "paddingInlineEnd",
+      "paddingInlineStart"
+    ],
+    "Divider": ["color", "direction"],
+    "Grid": [
+      "accessibilityLabel",
+      "accessibilityRole",
+      "accessibilityVisibility",
+      "alignContent",
+      "alignItems",
+      "background",
+      "blockSize",
+      "border",
+      "borderColor",
+      "borderRadius",
+      "borderStyle",
+      "borderWidth",
+      "children",
+      "columnGap",
+      "display",
+      "gap",
+      "gridTemplateColumns",
+      "gridTemplateRows",
+      "inlineSize",
+      "justifyContent",
+      "justifyItems",
+      "maxBlockSize",
+      "maxInlineSize",
+      "minBlockSize",
+      "minInlineSize",
+      "overflow",
+      "padding",
+      "paddingBlock",
+      "paddingBlockEnd",
+      "paddingBlockStart",
+      "paddingInline",
+      "paddingInlineEnd",
+      "paddingInlineStart",
+      "placeContent",
+      "placeItems",
+      "rowGap"
+    ],
+    "GridItem": [
+      "accessibilityLabel",
+      "accessibilityRole",
+      "accessibilityVisibility",
+      "background",
+      "blockSize",
+      "border",
+      "borderColor",
+      "borderRadius",
+      "borderStyle",
+      "borderWidth",
+      "children",
+      "display",
+      "gridColumn",
+      "gridRow",
+      "inlineSize",
+      "maxBlockSize",
+      "maxInlineSize",
+      "minBlockSize",
+      "minInlineSize",
+      "overflow",
+      "padding",
+      "paddingBlock",
+      "paddingBlockEnd",
+      "paddingBlockStart",
+      "paddingInline",
+      "paddingInlineEnd",
+      "paddingInlineStart"
+    ],
+    "ListItem": ["children"],
+    "OrderedList": ["children"],
+    "Page": [
+      "accessory",
+      "aside",
+      "breadcrumbActions",
+      "children",
+      "heading",
+      "inlineSize",
+      "primaryAction",
+      "secondaryActions",
+      "supplementalStart"
+    ],
+    "QueryContainer": ["children", "containerName"],
+    "Section": [
+      "accessibilityLabel",
+      "accessory",
+      "children",
+      "graphic",
+      "heading",
+      "padding",
+      "primaryAction",
+      "secondaryActions",
+      "subheading",
+      "supplemental"
+    ],
+    "Stack": [
+      "accessibilityLabel",
+      "accessibilityRole",
+      "accessibilityVisibility",
+      "alignContent",
+      "alignItems",
+      "background",
+      "blockSize",
+      "border",
+      "borderColor",
+      "borderRadius",
+      "borderStyle",
+      "borderWidth",
+      "children",
+      "columnGap",
+      "direction",
+      "display",
+      "gap",
+      "inlineSize",
+      "justifyContent",
+      "maxBlockSize",
+      "maxInlineSize",
+      "minBlockSize",
+      "minInlineSize",
+      "overflow",
+      "padding",
+      "paddingBlock",
+      "paddingBlockEnd",
+      "paddingBlockStart",
+      "paddingInline",
+      "paddingInlineEnd",
+      "paddingInlineStart",
+      "rowGap"
+    ],
+    "Table": [
+      "accessibilityLabel",
+      "caption",
+      "children",
+      "filters",
+      "hasNextPage",
+      "hasPreviousPage",
+      "loading",
+      "paginate",
+      "variant"
+    ],
+    "TableBody": ["children"],
+    "TableCell": ["children"],
+    "TableFooter": ["children"],
+    "TableHead": ["children"],
+    "TableHeader": ["children", "colSpan", "format", "listSlot", "rowSpan", "scope"],
+    "TableHeaderCell": ["children", "colSpan", "format", "listSlot", "rowSpan", "scope"],
+    "TableHeaderRow": ["children"],
+    "TableRow": ["children"],
+    "UnorderedList": ["children"],
+    "Avatar": ["alt", "initials", "loading", "size", "src"],
+    "Chip": ["accessibilityLabel", "children", "color", "graphic", "removable"],
+    "Heading": [
+      "accessibilityRole",
+      "accessibilityVisibility",
+      "children",
+      "fontSize",
+      "level",
+      "lineClamp"
+    ],
+    "Icon": ["accessibilityLabel", "color", "interestFor", "size", "tone", "type"],
+    "Image": [
+      "accessibilityRole",
+      "alt",
+      "aspectRatio",
+      "border",
+      "borderColor",
+      "borderRadius",
+      "borderStyle",
+      "borderWidth",
+      "inlineSize",
+      "loading",
+      "objectFit",
+      "sizes",
+      "src",
+      "srcSet"
+    ],
+    "Number": [
+      "accessibilityVisibility",
+      "children",
+      "color",
+      "dir",
+      "fontSize",
+      "fontVariantNumeric",
+      "fontWeight",
+      "tone"
+    ],
+    "Paragraph": [
+      "accessibilityVisibility",
+      "children",
+      "color",
+      "dir",
+      "fontSize",
+      "fontVariantNumeric",
+      "fontWeight",
+      "lineClamp",
+      "tone"
+    ],
+    "Text": [
+      "accessibilityVisibility",
+      "children",
+      "color",
+      "dir",
+      "fontSize",
+      "fontVariantNumeric",
+      "fontWeight",
+      "interestFor",
+      "tone",
+      "type"
+    ],
+    "Thumbnail": ["alt", "loading", "size", "src"],
+    "Modal": [
+      "accessibilityLabel",
+      "children",
+      "heading",
+      "open",
+      "padding",
+      "primaryAction",
+      "secondaryActions",
+      "size"
+    ],
+    "Popover": [
+      "accessibilityLabel",
+      "anchor",
+      "blockSize",
+      "children",
+      "inlineSize",
+      "maxBlockSize",
+      "maxInlineSize",
+      "minBlockSize",
+      "minInlineSize",
+      "open"
+    ],
+    "Tooltip": ["children", "content", "open", "trigger"]
+  }
+}

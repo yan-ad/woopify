@@ -16,7 +16,7 @@
   let {
     children,
     id,
-    caption = 'Results',
+    caption,
     accessibilityLabel,
     hasNextPage = false,
     hasPreviousPage = false,
@@ -56,9 +56,18 @@
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 <div {id} class="table-component" data-variant={variant}>
   {@render filters?.()}
-  <div class="scroll" role="region" aria-label={accessibilityLabel ?? caption} tabindex="0">
-    <table aria-busy={loading} use:enhance>
-      <caption id={uid}>{caption}</caption>{@render children?.()}
+  <div
+    class="scroll"
+    role="region"
+    aria-label={accessibilityLabel ?? caption ?? 'Results'}
+    tabindex="0"
+  >
+    <table
+      aria-label={!caption ? (accessibilityLabel ?? 'Results') : undefined}
+      aria-busy={loading}
+      use:enhance
+    >
+      {#if caption}<caption id={uid}>{caption}</caption>{/if}{@render children?.()}
     </table>
   </div>
   {#if loading}<p role="status" class="loading">Loading results…</p>{/if}{#if paginate}<nav
@@ -73,10 +82,12 @@
 <style>
   @reference 'tailwindcss';
   .table-component {
-    @apply rounded-xl border border-solid border-[#e3e3e3] bg-white text-[#303030];
+    @apply bg-white text-[#101010];
+    font-size: 0.8125rem;
+    line-height: 20px;
+    letter-spacing: -0.01em;
     container-type: inline-size;
     min-inline-size: 0;
-    overflow: clip;
   }
   .scroll {
     overflow: auto;
@@ -91,8 +102,9 @@
     inline-size: 100%;
     border-collapse: separate;
     border-spacing: 0;
-    font-size: 0.8125rem;
-    line-height: 1.5;
+    font-size: 0.75rem;
+    line-height: 18px;
+    letter-spacing: -0.01em;
   }
   caption {
     text-align: start;
@@ -102,8 +114,8 @@
   }
   table :global(th),
   table :global(td) {
-    padding: 12px 16px;
-    border-block-start: 1px solid #e3e3e3;
+    padding: 6px;
+    border-block-start: 0;
     text-align: start;
     vertical-align: middle;
   }
@@ -111,8 +123,25 @@
     position: sticky;
     inset-block-start: 0;
     background: #f7f7f7;
-    font-weight: 600;
+    color: #4a4a4a;
+    font-weight: 500;
+    border-block-end: 1px solid transparent;
     z-index: 1;
+  }
+  table :global(tr > :first-child) {
+    padding-inline-start: 12px;
+  }
+  table :global(tr > :last-child) {
+    padding-inline-end: 12px;
+  }
+  table :global(thead tr:first-child > :first-child) {
+    border-radius: 10px 0 0 10px;
+  }
+  table :global(thead tr:first-child > :last-child) {
+    border-radius: 0 10px 10px 0;
+  }
+  table :global(tbody tr + tr > *) {
+    border-block-start: 1px solid #f2f2f2;
   }
   table :global(tbody th) {
     position: sticky;

@@ -32,10 +32,13 @@
   {#if breadcrumbActions}<nav aria-label="Breadcrumb">{@render breadcrumbActions()}</nav>{/if}
   <header>
     <div class="title">
-      {#if heading}<h1>{heading}</h1>{/if}{@render accessory?.()}
+      {#if heading}<span class="compact-title" aria-hidden="true">{heading}</span>{/if}
     </div>
     <div class="actions">{@render secondaryActions?.()}{@render primaryAction?.()}</div>
   </header>
+  {#if heading || accessory}<div class="page-heading">
+      {#if heading}<h1>{heading}</h1>{/if}{@render accessory?.()}
+    </div>{/if}
   {@render supplementalStart?.()}
   <div class="columns" class:with-aside={!!aside && inlineSize === 'base'}>
     <div class="main">{@render children?.()}</div>
@@ -46,11 +49,14 @@
 <style>
   @reference 'tailwindcss';
   .page {
-    @apply text-[#303030];
+    @apply text-[#101010];
+    font-size: 0.8125rem;
+    line-height: 20px;
+    letter-spacing: -0.01em;
     box-sizing: border-box;
     max-inline-size: 1200px;
     margin-inline: auto;
-    padding: 24px;
+    padding-block-end: 16px;
     inline-size: 100%;
   }
   .page[data-size='small'] {
@@ -66,23 +72,38 @@
   }
   header {
     @apply justify-between;
-    margin-block-end: 24px;
+    padding: 12px 4px 12px 16px;
+    margin-block-end: 8px;
   }
   h1 {
     margin: 0;
-    font-size: 1.5rem;
-    line-height: 1.3;
-    font-weight: 650;
-    letter-spacing: -0.025em;
+    font-size: 1.625rem;
+    line-height: 32px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  .compact-title {
+    font-weight: 500;
+    line-height: 28px;
+    letter-spacing: -0.02em;
+  }
+  .page-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 0 32px 12px;
   }
   .columns {
     display: grid;
-    gap: 24px;
+    gap: 16px 48px;
+    padding-inline: 32px;
     min-inline-size: 0;
   }
   .main,
   aside {
     min-inline-size: 0;
+    padding-block-start: 1px;
   }
   .with-aside {
     grid-template-columns: minmax(0, 1fr) minmax(220px, 300px);
@@ -94,8 +115,11 @@
     .with-aside {
       grid-template-columns: minmax(0, 1fr);
     }
-    .page {
-      padding: 16px;
+    .columns {
+      padding-inline: 16px;
+    }
+    .page-heading {
+      padding-inline: 16px;
     }
   }
 </style>

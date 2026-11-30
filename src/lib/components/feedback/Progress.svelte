@@ -28,22 +28,22 @@
   progress {
     @apply block w-full overflow-hidden rounded-full;
     appearance: none;
-    height: 8px;
+    height: 6px;
     border: 0;
-    background: #e6e6e6;
-    color: #303030;
+    background: #0000000d;
+    color: #101010;
   }
   progress::-webkit-progress-bar {
-    background: #e6e6e6;
+    background: #0000000d;
     border-radius: 99px;
   }
   progress::-webkit-progress-value {
-    background: #303030;
+    background: #101010;
     border-radius: 99px;
     transition: width 0.2s;
   }
   progress::-moz-progress-bar {
-    background: #303030;
+    background: #101010;
     border-radius: 99px;
   }
   progress[data-tone='success']::-webkit-progress-value {

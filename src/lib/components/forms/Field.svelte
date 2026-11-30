@@ -50,7 +50,10 @@
   const currency = $derived.by(() => {
     if (kind !== 'money') return undefined;
     try {
-      return new Intl.NumberFormat(locale, { style: 'currency', currency: currencyCode });
+      return new Intl.NumberFormat(locale, {
+        style: 'currency',
+        currency: currencyCode === 'auto' ? 'USD' : currencyCode,
+      });
     } catch {
       return undefined;
     }
@@ -153,20 +156,26 @@
 <style>
   @reference 'tailwindcss';
   .control {
-    @apply flex items-center gap-2 rounded-lg border border-zinc-400 bg-white px-3 shadow-xs;
+    @apply flex items-center gap-2 bg-white px-3;
+    border-radius: 12px;
+    box-shadow: inset 0 0 0 1px #8c8c8c;
+    min-height: 30px;
   }
   .control:focus-within {
     @apply outline-2 outline-offset-2 outline-blue-600;
   }
   .invalid {
-    @apply border-red-600;
+    box-shadow: inset 0 0 0 1px #e2221a;
   }
   .disabled {
     @apply opacity-50 bg-zinc-100;
   }
   input,
   textarea {
-    @apply min-w-0 w-full bg-transparent py-2 text-sm text-zinc-950 outline-none;
+    @apply min-w-0 w-full bg-transparent text-zinc-950 outline-none;
+    border: 0;
+    padding-block: 5px;
+    box-sizing: border-box;
     font: inherit;
   }
   textarea {

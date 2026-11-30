@@ -91,7 +91,10 @@
 <style>
   @reference 'tailwindcss';
   div {
-    @apply text-[#303030];
+    @apply text-[#101010];
+    font-size: 0.8125rem;
+    line-height: 20px;
+    letter-spacing: -0.01em;
     box-sizing: border-box;
     min-inline-size: 0;
     display: flex;

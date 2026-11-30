@@ -19,7 +19,7 @@
 <style>
   @reference 'tailwindcss';
   div {
-    @apply bg-[#e3e3e3];
+    @apply bg-[#f2f2f2];
     block-size: 1px;
     inline-size: 100%;
     flex-shrink: 0;

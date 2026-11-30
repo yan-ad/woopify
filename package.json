@@ -31,7 +31,11 @@
     "lint:fix": "oxlint --fix --deny-warnings .",
     "format": "oxfmt --write .",
     "format:check": "oxfmt --check .",
-    "validate": "npm run format:check && npm run lint && npm run check && npm test"
+    "validate": "npm run format:check && npm run lint && npm run check && npm test",
+    "playgrounds:sync": "node scripts/sync-playgrounds.mjs",
+    "playgrounds:build": "node scripts/build-playground-trees.mjs",
+    "test:playgrounds": "node scripts/test-playgrounds.mjs",
+    "audit:polaris": "node scripts/audit-polaris.mjs"
   },
   "dependencies": {
     "@shopify/polaris-icons": "^9.3.1"

@@ -63,9 +63,25 @@
 <style>
   @reference 'tailwindcss';
   span {
-    @apply inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[12px] font-medium;
-    background: #eee;
-    color: #303030;
+    @apply inline-flex items-center rounded-lg text-[12px] font-medium;
+    gap: 2px;
+    padding: 1px 8px;
+    line-height: 18px;
+    letter-spacing: -0.06px;
+    font-family: ShopifyInter, Inter, ui-sans-serif, system-ui, sans-serif;
+    background: #0000000d;
+    color: #4a4a4a;
+    white-space: nowrap;
+    max-inline-size: 100%;
+    box-sizing: border-box;
+  }
+  span > :global(a),
+  span > :global(button) {
+    font: inherit;
+    line-height: 18px;
+    padding: 0;
+    color: inherit;
+    white-space: nowrap;
   }
   span[data-color='strong'] {
     background: #ddd;

@@ -22,8 +22,9 @@
     const close = (e: MouseEvent) => {
       if ((e.target as HTMLElement).closest('button,a')) open = false;
     };
-    items.addEventListener('click', close);
-    return () => items.removeEventListener('click', close);
+    const element = items;
+    element.addEventListener('click', close);
+    return () => element.removeEventListener('click', close);
   });
   const uid = $props.id();
   const popoverId = $derived(id ?? `menu-${uid}`);

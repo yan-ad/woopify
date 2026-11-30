@@ -75,7 +75,12 @@
     @apply pl-10;
   }
   select {
-    @apply w-full rounded-lg border border-zinc-400 bg-white px-3 py-2 text-sm text-zinc-950 shadow-xs;
+    @apply w-full bg-white px-3 text-zinc-950;
+    border: 0;
+    border-radius: 12px;
+    box-shadow: inset 0 0 0 1px #8c8c8c;
+    height: 30px;
+    box-sizing: border-box;
     font: inherit;
   }
   select:focus-visible {
@@ -85,6 +90,6 @@
     @apply opacity-50 bg-zinc-100;
   }
   select[aria-invalid='true'] {
-    @apply border-red-600;
+    box-shadow: inset 0 0 0 1px #e2221a;
   }
 </style>

@@ -37,7 +37,7 @@ export const defaults: Record<string, Record<string, unknown>> = {
     ],
     value: 'active',
   },
-  Switch: { label: 'Automatic fulfillment', checked: true },
+  Switch: { label: 'Enable notifications', checked: true },
   TextArea: {
     label: 'Product description',
     value: 'A soft everyday essential made with organic cotton.',

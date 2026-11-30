@@ -56,13 +56,23 @@
 <style>
   @reference 'tailwindcss';
   section {
-    @apply rounded-xl border border-solid border-[#e3e3e3] bg-white text-[#303030];
+    @apply text-[#101010];
+    font-size: 0.8125rem;
+    line-height: 20px;
+    letter-spacing: -0.01em;
     min-inline-size: 0;
   }
   header {
-    @apply flex flex-wrap items-center justify-between gap-3 p-4;
+    @apply flex flex-wrap items-center justify-between;
+    gap: 8px 16px;
+    padding-block-start: 16px;
+    margin-block-end: 12px;
   }
   .titles {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-block-size: 28px;
     min-inline-size: 0;
     flex: 1;
   }
@@ -72,19 +82,25 @@
   }
   .title :is(h2, h3, h4, h5, h6) {
     margin: 0;
-    font-size: 0.875rem;
-    font-weight: 650;
-    line-height: 1.4;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 22px;
+    letter-spacing: -0.01em;
   }
   p {
     margin: 4px 0 0;
-    color: #616161;
+    color: #4a4a4a;
     font-size: 0.8125rem;
+  }
+  .body {
+    background: #fff;
+    border-radius: 20px;
+    min-inline-size: 0;
+  }
+  .actions:empty {
+    display: none;
   }
   .padded {
     padding: 16px;
-  }
-  header + .padded {
-    padding-block-start: 0;
   }
 </style>

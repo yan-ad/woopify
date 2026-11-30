@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { LockedProps } from '../../types';
-  import { layout } from '../layout/layout';
+  import { layout, layoutStyles } from '../layout/layout';
   interface Props extends LockedProps {
     id?: string;
     accessibilityRole?: 'img' | 'presentation' | 'none';
@@ -24,8 +24,8 @@
     id,
     accessibilityRole = 'img',
     alt = '',
-    aspectRatio = 'auto',
-    inlineSize = 'auto',
+    aspectRatio = '1/1',
+    inlineSize = 'fill',
     loading = 'eager',
     objectFit = 'contain',
     sizes,
@@ -52,9 +52,19 @@
   decoding="async"
   {onload}
   {onerror}
+  style={layoutStyles({
+    aspectRatio,
+    inlineSize: inlineSize === 'fill' ? '100%' : inlineSize,
+    objectFit,
+    border,
+    borderColor,
+    borderRadius,
+    borderStyle,
+    borderWidth,
+  })}
   use:layout={{
     aspectRatio,
-    inlineSize,
+    inlineSize: inlineSize === 'fill' ? '100%' : inlineSize,
     objectFit,
     border,
     borderColor,

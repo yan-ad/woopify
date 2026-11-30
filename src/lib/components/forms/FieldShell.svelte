@@ -33,8 +33,11 @@
 <style>
   @reference 'tailwindcss';
   .field {
-    @apply grid gap-1.5 text-sm text-zinc-900;
-    font-family: inherit;
+    @apply grid gap-1.5;
+    color: #101010;
+    font-family: ShopifyInter, Inter, ui-sans-serif, system-ui, sans-serif;
+    font-size: 13px;
+    line-height: 20px;
   }
   .label {
     @apply font-medium;

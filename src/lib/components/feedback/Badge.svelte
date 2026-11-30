@@ -23,9 +23,13 @@
 <style>
   @reference 'tailwindcss';
   span {
-    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[12px] font-medium;
-    background: #e7e7e7;
-    color: #454545;
+    @apply inline-flex items-center gap-1 rounded-lg text-[12px] font-medium;
+    padding: 1px 6px;
+    line-height: 18px;
+    letter-spacing: -0.12px;
+    font-family: ShopifyInter, Inter, ui-sans-serif, system-ui, sans-serif;
+    background: #0000000d;
+    color: #4a4a4a;
   }
   [data-tone='info'] {
     background: #d5ebff;

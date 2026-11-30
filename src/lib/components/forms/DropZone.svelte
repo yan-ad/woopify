@@ -77,63 +77,86 @@
   });
 </script>
 
-<FieldShell {id} {label} {labelAccessibilityVisibility} {details} error={error || rejection}>
-  <div
-    class="zone"
-    class:dragging
-    class:disabled
-    role="group"
-    aria-label={accessibilityLabel || 'File upload'}
-    use:resetControl={() => {
-      files = [];
-      value = '';
-      rejection = '';
-      input.value = '';
-    }}
-    ondragover={(e) => {
-      e.preventDefault();
-      if (!disabled) dragging = true;
-    }}
-    ondragleave={() => (dragging = false)}
-    ondrop={(e) => {
-      e.preventDefault();
-      dragging = false;
-      receive(Array.from(e.dataTransfer?.files || []), e);
-    }}
-  >
-    <input
-      bind:this={input}
-      {id}
-      type="file"
-      {name}
-      {accept}
-      {multiple}
-      {disabled}
-      {required}
-      aria-label={accessibilityLabel}
-      aria-describedby={[details ? `${id}-details` : '', error || rejection ? `${id}-error` : '']
-        .filter(Boolean)
-        .join(' ') || undefined}
-      aria-invalid={error || rejection ? 'true' : undefined}
-      onchange={(e) => receive(Array.from(e.currentTarget.files || []), e)}
-    />
-    <span class="upload" aria-hidden="true">↑</span><span class="action"
-      >Add {multiple ? 'files' : 'file'}</span
-    ><span class="hint"
-      >or drop {multiple ? 'files' : 'a file'} here{accept ? ` (${accept})` : ''}</span
+<div class="drop-zone-field">
+  <FieldShell {id} {label} {labelAccessibilityVisibility} {details} error={error || rejection}>
+    <div
+      class="zone"
+      class:dragging
+      class:disabled
+      role="group"
+      aria-label={accessibilityLabel || 'File upload'}
+      use:resetControl={() => {
+        files = [];
+        value = '';
+        rejection = '';
+        input.value = '';
+      }}
+      ondragover={(e) => {
+        e.preventDefault();
+        if (!disabled) dragging = true;
+      }}
+      ondragleave={() => (dragging = false)}
+      ondrop={(e) => {
+        e.preventDefault();
+        dragging = false;
+        receive(Array.from(e.dataTransfer?.files || []), e);
+      }}
     >
-  </div>
-  {#if files.length}<ul>
-      {#each files as file}<li>
-          {file.name} <span>({Math.ceil(file.size / 1024)} KB)</span>
-        </li>{/each}
-    </ul>{/if}
-</FieldShell>
+      <input
+        bind:this={input}
+        {id}
+        type="file"
+        {name}
+        {accept}
+        {multiple}
+        {disabled}
+        {required}
+        aria-label={accessibilityLabel}
+        aria-describedby={[details ? `${id}-details` : '', error || rejection ? `${id}-error` : '']
+          .filter(Boolean)
+          .join(' ') || undefined}
+        aria-invalid={error || rejection ? 'true' : undefined}
+        onchange={(e) => receive(Array.from(e.currentTarget.files || []), e)}
+      />
+      <span class="action">Add {multiple ? 'files' : 'file'}</span>
+      <span class="hint"
+        >{accept.startsWith('image/')
+          ? 'Accepts image files'
+          : accept
+            ? `Accepts ${accept}`
+            : 'Accepts all files'}</span
+      >
+    </div>
+    {#if files.length}<ul>
+        {#each files as file}<li>
+            {file.name} <span>({Math.ceil(file.size / 1024)} KB)</span>
+          </li>{/each}
+      </ul>{/if}
+  </FieldShell>
+</div>
 
 <style>
   @reference 'tailwindcss';
+  .drop-zone-field :global(.field) {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-family:
+      ShopifyInter, Inter, 'Noto Sans Arabic', 'Noto Sans Hebrew', ui-sans-serif, system-ui,
+      sans-serif;
+    font-size: 13px;
+    line-height: 20px;
+    letter-spacing: -0.13px;
+    color: #101010;
+  }
   .zone {
-    @apply relative flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-zinc-300 bg-zinc-50 p-6 min-h-40 text-center;
+    @apply relative flex flex-col items-center justify-center gap-2 text-center;
+    box-sizing: border-box;
+    padding: 32px;
+    border: 1px dashed #8c8c8c;
+    border-radius: 12px;
+    background: #fff;
+    color: #101010;
   }
   .zone:focus-within {
     @apply outline-2 outline-offset-2 outline-blue-600;
@@ -148,14 +171,19 @@
   .disabled {
     @apply opacity-50;
   }
-  .upload {
-    @apply text-2xl text-zinc-500;
-  }
   .action {
-    @apply rounded-lg bg-white border border-zinc-300 px-3 py-1.5 text-sm font-medium shadow-xs;
+    padding: 6px 12px;
+    border-radius: 9999px;
+    background: #ebebeb;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: -0.12px;
   }
   .hint {
-    @apply text-xs text-zinc-500;
+    font-size: 13px;
+    line-height: 20px;
+    color: #4a4a4a;
   }
   ul {
     @apply list-none p-0 m-0 grid gap-1 text-sm;
