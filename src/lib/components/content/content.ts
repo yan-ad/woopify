@@ -18,6 +18,16 @@ export const toneColor: Record<Tone, string> = {
   warning: '#381600',
   critical: '#360200',
 };
+/** Icon emphasis differs from contextual text colors. */
+export const iconToneColor: Record<Tone, string> = {
+  auto: 'inherit',
+  neutral: '#606060',
+  info: '#00b0de',
+  success: '#5ecb10',
+  caution: '#ffd607',
+  warning: '#ff771c',
+  critical: '#d82019',
+};
 export const fontSizes: Record<string, string> = {
   'small-200': '0.625rem',
   'small-100': '0.6875rem',

@@ -2,7 +2,7 @@
   import { interestTarget } from './interest';
   import type { LockedProps, Tone } from '../../types';
   import { icons } from './icon-data';
-  import { toneColor } from './content';
+  import { iconToneColor } from './content';
   interface Props extends LockedProps {
     id?: string;
     type?: string;
@@ -21,7 +21,14 @@
     tone = 'auto',
     accessibilityLabel,
   }: Props = $props();
-  const svg = $derived(icons[type] ?? '');
+  // These legacy filled glyphs include more internal padding than the current CDN icons.
+  // Normalize their optical canvas, not the shared element dimensions or source assets.
+  const semanticIcons = new Set(['alert-circle', 'check-circle', 'info', 'alert-triangle']);
+  const svg = $derived(
+    semanticIcons.has(type)
+      ? (icons[type] ?? '').replace('viewBox="0 0 20 20"', 'viewBox="2 2 16 16"')
+      : (icons[type] ?? ''),
+  );
 </script>
 
 <!-- svelte-ignore a11y_no_noninteractive_tabindex (An informational icon with interestFor must be keyboard focusable to expose its tooltip.) -->
@@ -35,7 +42,7 @@
   aria-describedby={interestFor}
   tabindex={interestFor ? 0 : undefined}
   class:small={size === 'small'}
-  style:color={tone !== 'auto' ? toneColor[tone] : color === 'subdued' ? '#616161' : '#101010'}
+  style:color={tone !== 'auto' ? iconToneColor[tone] : color === 'subdued' ? '#606060' : 'inherit'}
   >{@html svg}</span
 >
 
