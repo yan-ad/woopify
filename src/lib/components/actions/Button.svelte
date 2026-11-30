@@ -196,6 +196,12 @@
   .button:has(.icon) .label {
     white-space: nowrap;
   }
+  .button:has(.icon) {
+    padding-inline-start: 6px;
+  }
+  .button:has(.label > :global(span:last-child svg)) {
+    padding-inline-end: 6px;
+  }
   .label:empty {
     display: none;
   }

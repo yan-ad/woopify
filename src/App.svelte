@@ -128,24 +128,20 @@
     {#if current}
       <div class="reference-title">
         <h1 id="main-content" tabindex="-1">{current.name.replace(/([a-z])([A-Z])/g, '$1 $2')}</h1>
-        <a href={current.source} target="_blank" rel="noreferrer">Shopify reference ↗</a>
+        <a href={current.source} target="_blank" rel="noreferrer">Shopify reference ↗</a><button
+          class="copy-markdown"
+          type="button"
+          onclick={() =>
+            copy(
+              `# ${current.name}\n\n${current.description}\n\n` + '```svelte\n' + code + '\n```',
+            )}
+          ><Icon type={copied ? 'check' : 'clipboard'} size="small" />{copied
+            ? 'Copied'
+            : 'Copy MD'}</button
+        >
       </div>
       <ReferenceContent name={current.name} section="intro" />
       <div class="playground-view relative">
-        <div class="preview-actions absolute top-3 right-3">
-          <button
-            type="button"
-            title="Toggle compact preview"
-            aria-label="Toggle compact preview"
-            aria-pressed={mobile}
-            class:pressed={mobile}
-            onclick={() => (mobile = !mobile)}><Icon type="mobile" size="small" /></button
-          ><span></span><button type="button" onclick={() => copy(code)}
-            ><Icon type={copied ? 'check' : 'clipboard'} size="small" />{copied
-              ? 'Copied'
-              : 'Copy code'}</button
-          >
-        </div>
         {#key current.name}<Playground
             name={current.name}
             compact={mobile}
@@ -324,6 +320,16 @@
 </div>
 
 <style>
+  .copy-markdown {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: #4b689f;
+    font-size: 12px;
+  }
   .mobile-browse {
     display: none;
   }

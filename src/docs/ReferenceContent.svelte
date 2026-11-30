@@ -33,7 +33,10 @@
     {#if block.kind === 'paragraph'}<p>{block.text}</p>
     {:else if block.kind === 'heading'}<h3>{block.text}</h3>
     {:else if block.kind === 'list'}<ul>
-        {#each block.items ?? [] as item}<li>{item}</li>{/each}
+        {#each block.items ?? [] as item}<li>
+            {#if item.includes(':')}<strong>{item.slice(0, item.indexOf(':') + 1)}</strong
+              >{item.slice(item.indexOf(':') + 1)}{:else}{item}{/if}
+          </li>{/each}
       </ul>{/if}
   {/each}
 {/snippet}
@@ -47,7 +50,10 @@
           <aside class="use-cases" aria-label="Use cases">
             <h2 class="eyebrow">Use cases</h2>
             <ul>
-              {#each page.useCases as item}<li>{item}</li>{/each}
+              {#each page.useCases as item}<li>
+                  {#if item.includes(':')}<strong>{item.slice(0, item.indexOf(':') + 1)}</strong
+                    >{item.slice(item.indexOf(':') + 1)}{:else}{item}{/if}
+                </li>{/each}
             </ul>
           </aside>
         {/if}
@@ -58,7 +64,6 @@
       {#if page.properties.length || page.content.length}
         <section class="content-section">
           <div class="section-heading">
-            <p class="eyebrow">API surface</p>
             <h2>{page.propertiesTitle ?? 'Properties'}</h2>
           </div>
           <div class="property-list">
@@ -68,15 +73,19 @@
                 <div class="property-title">
                   <h3>{property.name}</h3>
                   {#if property.type}<code>{property.type}</code>{/if}
+                  {#if property.defaultValue !== null}<span class="default"
+                      >Default: {property.defaultValue}</span
+                    >{/if}
                 </div>
-                {#if property.defaultValue !== null}<p class="default">
-                    Default: {property.defaultValue}
-                  </p>{/if}
                 <div class="prose">
                   {#each property.description as block}{#if block.kind === 'paragraph'}<p>
                         {block.text}
                       </p>{:else if block.kind === 'list'}<ul>
-                        {#each block.items ?? [] as item}<li>{item}</li>{/each}
+                        {#each block.items ?? [] as item}<li>
+                            {#if item.includes(':')}<strong
+                                >{item.slice(0, item.indexOf(':') + 1)}</strong
+                              >{item.slice(item.indexOf(':') + 1)}{:else}{item}{/if}
+                          </li>{/each}
                       </ul>{/if}{/each}
                 </div>
               </article>
@@ -96,10 +105,10 @@
                     <div class="property-title">
                       <h3>{property.name}</h3>
                       {#if property.type}<code>{property.type}</code>{/if}
+                      {#if property.defaultValue !== null}<span class="default"
+                          >Default: {property.defaultValue}</span
+                        >{/if}
                     </div>
-                    {#if property.defaultValue !== null}<p class="default">
-                        Default: {property.defaultValue}
-                      </p>{/if}
                     <div class="prose">{@render prose(property.description)}</div>
                   </article>
                 {/each}
@@ -112,14 +121,17 @@
       {#each page.guidance as item}
         <section class="content-section guidance">
           <div class="section-heading">
-            <p class="eyebrow">Guidance</p>
             <h2>{item.title}</h2>
           </div>
           <div class="prose">
             {#each item.content as block}{#if block.kind === 'paragraph'}<p>
                   {block.text}
                 </p>{:else if block.kind === 'list'}<ul>
-                  {#each block.items ?? [] as entry}<li>{entry}</li>{/each}
+                  {#each block.items ?? [] as entry}<li>
+                      {#if entry.includes(':')}<strong
+                          >{entry.slice(0, entry.indexOf(':') + 1)}</strong
+                        >{entry.slice(entry.indexOf(':') + 1)}{:else}{entry}{/if}
+                    </li>{/each}
                 </ul>{:else if block.kind === 'heading'}<h3>{block.text}</h3>{/if}{/each}
           </div>
         </section>
@@ -136,8 +148,8 @@
     box-sizing: border-box;
   }
   .reference-page {
-    max-width: 1080px;
-    margin: 0 auto;
+    width: 100%;
+    margin: 0;
     padding: 0;
     color: #202223;
     font-family: Inter, ui-sans-serif, system-ui, sans-serif;
@@ -163,15 +175,15 @@
   }
   .intro-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(240px, 0.55fr);
-    gap: 64px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
     align-items: start;
-    margin-top: 0;
+    margin: 0 0 32px;
   }
   .prose {
-    color: #5c6065;
+    color: #4a4a4a;
     font-size: 15px;
-    line-height: 1.65;
+    line-height: 1.45;
   }
   .prose p {
     margin: 0 0 16px;
@@ -179,69 +191,96 @@
   .prose ul,
   .use-cases ul {
     margin: 12px 0 20px;
-    padding-left: 21px;
+    padding-left: 32px;
+    list-style-type: square;
   }
   .prose li,
   .use-cases li {
     margin: 8px 0;
   }
   .use-cases {
-    padding: 22px 24px;
-    border: 1px solid #e1e3e5;
-    border-radius: 12px;
-    background: #f6f6f7;
-    color: #42474c;
-    font-size: 14px;
+    padding: 16px;
+    border: 0;
+    border-radius: 8px;
+    background: #f9fafb;
+    color: #4a4a4a;
+    font-size: 15px;
     line-height: 1.5;
   }
   .use-cases ul {
     margin-bottom: 0;
+    list-style-type: square;
+  }
+  .use-cases h2 {
+    margin: 0;
+    font-size: 17px;
+    line-height: 24px;
+    font-weight: 600;
+    color: #303030;
+    text-transform: none;
+    letter-spacing: normal;
   }
   .content-section {
-    display: grid;
-    grid-template-columns: 210px minmax(0, 1fr);
-    gap: 56px;
-    padding: 56px 0;
-    border-bottom: 1px solid #e1e3e5;
+    display: block;
+    padding: 40px 0;
+    max-inline-size: 100%;
   }
   .section-heading {
-    padding-top: 3px;
+    margin-bottom: 16px;
   }
   .property-list {
     display: grid;
     gap: 0;
   }
   .property {
-    padding: 0 0 30px;
-    margin-bottom: 30px;
-    border-bottom: 1px solid #eceeef;
+    padding: 12px 4px;
+    border-top: 1px solid #d8dadd;
   }
   .property:last-child {
     margin-bottom: 0;
-    border-bottom: 0;
+    border-bottom: 1px solid #d8dadd;
+  }
+  .property-title h3 {
+    color: #21738a;
+    font:
+      600 13px/20px ui-monospace,
+      monospace;
+  }
+  .property-title h3::after {
+    content: ' •';
+    color: #d2d5d8;
   }
   .property-title {
     display: flex;
-    justify-content: space-between;
-    gap: 20px;
+    flex-wrap: wrap;
+    gap: 6px;
     align-items: baseline;
-    margin-bottom: 10px;
+    margin-bottom: 2px;
   }
   code {
-    max-width: 55%;
+    max-width: 100%;
     overflow-wrap: anywhere;
-    color: #006e52;
+    color: #4a4a4a;
     font:
       12px/1.45 ui-monospace,
       SFMono-Regular,
       Menlo,
       monospace;
-    text-align: right;
+    text-align: left;
   }
   .default {
-    margin: 0 0 10px;
-    color: #8a6116;
-    font-size: 12px;
+    margin: 0;
+    color: #4a4a4a;
+    font:
+      12px/1.45 ui-monospace,
+      monospace;
+  }
+  .guidance .prose li {
+    margin-block: 0 20px;
+  }
+  .property .prose p:last-child,
+  .property .prose ul:last-child {
+    margin-bottom: 0;
   }
   .nested-section {
     padding-top: 48px;

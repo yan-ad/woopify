@@ -13,6 +13,7 @@
     previewWidth?: string;
     title?: string;
     centered?: boolean;
+    onreset?: () => void;
   }
 
   let {
@@ -24,6 +25,7 @@
     previewWidth = '320px',
     title = 'Component properties',
     centered = false,
+    onreset,
   }: Props = $props();
 
   let copied = $state(false);
@@ -91,12 +93,29 @@
     </div>
   </div>
   <aside aria-label={title}>
-    <h3>{title}</h3>
+    <div class="properties-heading">
+      <h3>{title}</h3>
+      {#if onreset}<button type="button" class="reset" onclick={onreset}>Reset</button>{/if}
+    </div>
     {@render properties()}
   </aside>
 </div>
 
 <style>
+  .properties-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .properties-heading .reset {
+    width: auto;
+    padding: 0;
+    border: 0;
+    color: #4b689f;
+    font: inherit;
+    font-size: 11px;
+  }
   .preview.centered {
     display: grid;
     justify-items: center;

@@ -98,7 +98,18 @@
   copyCode={source}
   {compact}
   previewWidth={`${Math.max(100, Math.min(1000, Number(values['preview-width'] ?? definition.width)))}px`}
-  title={`${name} properties`}
+  title="Properties"
+  onreset={() => {
+    values = Object.fromEntries(
+      definition.controls.map((control) => [
+        control.property!,
+        control.kind === 'checkbox' ? control.checked : control.value,
+      ]),
+    );
+    custom = {};
+    selection = (definition.props.values as string[] | undefined) ?? [];
+    open = false;
+  }}
 >
   <svelte:boundary>
     {#if name === 'Modal' || name === 'Popover'}<Button commandFor={overlayId} command="--show"
