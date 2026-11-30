@@ -30,7 +30,13 @@ for (const match of index.matchAll(/export \{ default as (\w+) \} from '(.+?\.sv
   if (/\bFieldProps\b/.test(declaration)) keys.push(...field);
   else if (/\bBaseProps\b/.test(declaration)) keys.push(...base);
   keys.push(...(catalog.find((entry) => entry.name === name)?.actual ?? []));
-  supported[name] = [...new Set(keys)].filter((key) => !blocked.test(key)).sort();
+  supported[name] = [...new Set(keys)]
+    .filter(
+      (key) =>
+        !blocked.test(key) &&
+        !(name === 'DatePicker' && ['label', 'labelAccessibilityVisibility'].includes(key)),
+    )
+    .sort();
   for (const key of supported[name]) globalNames.set(key.toLowerCase(), key);
 }
 for (const entry of catalog)

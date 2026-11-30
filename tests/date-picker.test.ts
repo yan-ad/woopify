@@ -7,13 +7,15 @@ afterEach(cleanup);
 describe('DatePicker keyboard navigation', () => {
   it('names the group, connects descriptions, and has one date tab stop', () => {
     const { getByRole, getByText, container } = render(DatePicker, {
-      label: 'Launch date',
+      accessibilityLabel: 'Launch date',
       view: '2026-11',
       value: '2026-11-16',
       details: 'Choose a weekday',
       error: 'Date required',
     });
     const group = getByRole('group', { name: 'Launch date' });
+    expect(container.querySelector('label, .label')).toBeNull();
+    expect(group).not.toHaveAttribute('aria-labelledby');
     expect(group.getAttribute('aria-describedby')?.split(' ')).toContain(
       getByText('Choose a weekday').id,
     );

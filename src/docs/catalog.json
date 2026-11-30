@@ -1652,7 +1652,9 @@
         "supported": false
       }
     ],
-    "actual": []
+    "actual": [
+      "accessibilityLabel"
+    ]
   },
   {
     "name": "DropZone",

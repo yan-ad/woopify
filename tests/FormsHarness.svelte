@@ -33,7 +33,7 @@
   />
   <span data-testid="choice-value">{choice}</span>
   <DatePicker
-    label="Launch date"
+    accessibilityLabel="Launch date"
     name="launch"
     defaultView="2026-11"
     disallow="2026-11-15"

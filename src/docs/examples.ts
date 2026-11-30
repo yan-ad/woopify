@@ -22,7 +22,7 @@ export const defaults: Record<string, Record<string, unknown>> = {
   ColorField: { label: 'Brand color', value: '#008060' },
   ColorPicker: { label: 'Brand color', value: '#008060' },
   DateField: { label: 'Launch date', value: '2026-11-30' },
-  DatePicker: { label: 'Promotion dates', value: '2026-11-30' },
+  DatePicker: { value: '2026-11-30' },
   DropZone: { label: 'Product images', accept: 'image/*', multiple: true },
   EmailField: { label: 'Contact email', placeholder: 'you@example.com' },
   MoneyField: { label: 'Product price', currencyCode: 'USD', value: '24.00' },

@@ -858,6 +858,7 @@
     "EmptyState": [
       "children",
       "graphic",
+      "graphicType",
       "heading",
       "primaryAction",
       "secondaryActions",
@@ -1011,8 +1012,6 @@
       "disallow",
       "disallowDays",
       "error",
-      "label",
-      "labelAccessibilityVisibility",
       "name",
       "readOnly",
       "required",

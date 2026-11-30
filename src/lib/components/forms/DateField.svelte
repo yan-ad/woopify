@@ -209,20 +209,25 @@
   onhide={() => (open = false)}
   accessibilityLabel="Choose date"
 >
-  <DatePicker
-    label=""
-    bind:value
-    bind:view
-    {allow}
-    {disallow}
-    {allowDays}
-    {disallowDays}
-    onchange={choose}
-    {onviewchange}
-  />
+  <div class="calendar-panel">
+    <DatePicker
+      bind:value
+      bind:view
+      {allow}
+      {disallow}
+      {allowDays}
+      {disallowDays}
+      onchange={choose}
+      {onviewchange}
+    />
+  </div>
 </Popover>
 
 <style>
+  .calendar-panel {
+    width: 320px;
+    max-width: calc(100vw - 32px);
+  }
   .date-control {
     display: flex;
     align-items: center;

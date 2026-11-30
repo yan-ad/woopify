@@ -5,7 +5,7 @@
   const generatedId = $props.id();
   let {
     id = generatedId,
-    label = 'Choose date',
+    accessibilityLabel = 'Choose date',
     details,
     error,
     disabled = false,
@@ -24,7 +24,7 @@
     onchange,
     oninput,
     onviewchange,
-  }: BaseProps & {
+  }: Omit<BaseProps, 'label' | 'labelAccessibilityVisibility'> & {
     value?: string;
     defaultValue?: string;
     type?: 'single' | 'range' | 'multiple';
@@ -34,7 +34,7 @@
     disallow?: string;
     allowDays?: string;
     disallowDays?: string;
-    visibleMonths?: number;
+    visibleMonths?: number | 'auto';
     onchange?: (e: Event) => void;
     oninput?: (e: Event) => void;
     onviewchange?: (e: CustomEvent<string>) => void;
@@ -45,7 +45,11 @@
   let rangeStart = $state('');
   let calendar: HTMLDivElement;
   let focusedDay = $state('');
-  const monthCount = $derived(Math.max(1, Math.min(visibleMonths, 3)));
+  const monthCount = $derived(
+    visibleMonths === 'auto' || !Number.isFinite(Number(visibleMonths))
+      ? 1
+      : Math.max(1, Math.min(Math.floor(Number(visibleMonths)), 3)),
+  );
   const enabledDays = $derived(
     Array.from({ length: monthCount }, (_, offset) => cells(offset))
       .flat()
@@ -157,7 +161,7 @@
     return value.split(',').includes(day);
   }
   function choose(day: string, event: Event) {
-    if (readOnly) return;
+    if (!selectable(day)) return;
     if (type === 'range') {
       if (!rangeStart) {
         rangeStart = day;
@@ -177,14 +181,13 @@
   }
 </script>
 
-<FieldShell {id} {label} {details} {error} group>
+<FieldShell {id} {details} {error} group>
   <div
     class="calendar"
     bind:this={calendar}
     role="group"
     {id}
-    aria-label={label ? undefined : 'Choose date'}
-    aria-labelledby={label ? `${id}-label` : undefined}
+    aria-label={accessibilityLabel}
     aria-describedby={description}
     use:resetControl={() => {
       value = initial;
@@ -200,38 +203,59 @@
     <input type="hidden" {name} {value} {disabled} />
     <div class="navigation">
       <button type="button" aria-label="Previous month" {disabled} onclick={() => move(-1)}
-        >‹</button
-      ><span aria-live="polite"
-        >{monthDate().toLocaleDateString(undefined, { month: 'long', year: 'numeric' })}</span
-      ><button type="button" aria-label="Next month" {disabled} onclick={() => move(1)}>›</button>
+        ><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5" /></svg></button
+      >
+      <button type="button" aria-label="Next month" {disabled} onclick={() => move(1)}
+        ><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5" /></svg></button
+      >
     </div>
-    <div class="months">
+    <div class="months" style:--months={monthCount}>
       {#each Array.from({ length: monthCount }) as _, offset}
         <div class="month">
-          {#if offset > 0}<p>
-              {monthDate(offset).toLocaleDateString(undefined, { month: 'long', year: 'numeric' })}
-            </p>{/if}
+          <div class="month-heading" aria-live="polite">
+            <span>{monthDate(offset).toLocaleDateString('en-US', { month: 'long' })}</span><span
+              >{monthDate(offset).getFullYear()}</span
+            >
+          </div>
           <div class="days">
             {#each weekdays as day}<span class="weekday">{day}</span>{/each}
             {#each cells(offset) as date}
-              {#if date}{@const day = iso(date)}<button
-                  type="button"
-                  data-date={day}
-                  tabindex={day === tabDay ? 0 : -1}
-                  onfocus={() => (focusedDay = day)}
-                  onkeydown={(e) => navigate(e, day)}
-                  class:selected={chosen(day)}
-                  class:today={day === iso(new Date())}
-                  aria-label={date.toLocaleDateString(undefined, {
-                    weekday: 'long',
-                    year: 'numeric',
-                    month: 'long',
-                    day: 'numeric',
-                  })}
-                  aria-pressed={chosen(day)}
-                  aria-current={day === iso(new Date()) ? 'date' : undefined}
-                  disabled={!selectable(day)}
-                  onclick={(e) => choose(day, e)}>{date.getDate()}</button
+              {#if date}{@const day = iso(date)}
+                {@const start = type === 'range' && day === value.split('--')[0]}
+                {@const end =
+                  type === 'range' && !!value.split('--')[1] && day === value.split('--')[1]}
+                {@const band =
+                  type === 'range' &&
+                  chosen(day) &&
+                  !!value.split('--')[1] &&
+                  value.split('--')[0] !== value.split('--')[1]}
+                <span
+                  class="day-cell"
+                  class:in-range={band}
+                  class:range-start={start && band}
+                  class:range-end={end && band}
+                  ><button
+                    type="button"
+                    data-date={day}
+                    tabindex={day === tabDay ? 0 : -1}
+                    onfocus={() => (focusedDay = day)}
+                    onkeydown={(e) => navigate(e, day)}
+                    class:selected={chosen(day) && (type !== 'range' || start || end)}
+                    class:range-between={band && !start && !end}
+                    class:range-start={start && band}
+                    class:range-end={end && band}
+                    class:today={day === iso(new Date())}
+                    aria-label={date.toLocaleDateString(undefined, {
+                      weekday: 'long',
+                      year: 'numeric',
+                      month: 'long',
+                      day: 'numeric',
+                    })}
+                    aria-pressed={chosen(day)}
+                    aria-current={day === iso(new Date()) ? 'date' : undefined}
+                    disabled={!selectable(day)}
+                    onclick={(e) => choose(day, e)}>{date.getDate()}</button
+                  ></span
                 >{:else}<span></span>{/if}
             {/each}
           </div>
@@ -247,69 +271,165 @@
     @apply sr-only;
   }
   .calendar {
-    @apply bg-white max-w-full;
-    width: 320px;
-    padding-inline: 12px;
+    position: relative;
+    background: white;
+    width: 100%;
+    min-inline-size: 0;
     box-sizing: border-box;
     color: #101010;
+    font-family: ShopifyInter, Inter, system-ui, sans-serif;
     font-size: 13px;
     line-height: 20px;
     letter-spacing: -0.13px;
   }
-  .navigation {
-    @apply flex items-center justify-between;
-    height: 28px;
+  .months {
+    display: grid;
+    grid-template-columns: repeat(var(--months), minmax(0, 1fr));
+  }
+  .month {
+    min-width: 0;
+    padding-inline: 12px;
+  }
+  .month-heading {
+    height: 34px;
+    box-sizing: border-box;
     padding-bottom: 6px;
-    box-sizing: content-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+  }
+  .navigation {
+    position: absolute;
+    inset: 0 12px auto;
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    pointer-events: none;
+    height: 28px;
+    z-index: 2;
   }
   button {
-    @apply h-8 cursor-pointer hover:bg-zinc-100;
+    box-sizing: border-box;
     min-width: 0;
     border: 0;
     padding: 0;
     border-radius: 10px;
-    background-color: transparent;
+    background: transparent;
     color: inherit;
     font: inherit;
+    cursor: pointer;
   }
   .navigation button {
+    display: grid;
+    place-items: center;
     width: 28px;
     height: 28px;
     border-radius: 9999px;
     color: #606060;
+    pointer-events: auto;
+  }
+  .navigation svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  button:hover:not(:disabled) {
+    background-color: #f7f7f7;
   }
   button:focus-visible {
-    @apply outline-2 outline-offset-2 outline-blue-600;
+    outline: 2px solid #5083f0;
+    outline-offset: -2px;
+    position: relative;
+    z-index: 3;
   }
   button:disabled {
-    @apply opacity-30 cursor-not-allowed;
-  }
-  .months {
-    @apply flex flex-wrap gap-4;
-  }
-  .month {
-    width: 296px;
-    max-width: 100%;
-  }
-  .month p {
-    @apply text-center text-sm mb-2;
+    color: #a6a6a6;
+    cursor: default;
   }
   .days {
-    @apply grid grid-cols-7;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-auto-rows: 32px;
   }
   .weekday {
-    @apply text-center;
-    height: 32px;
-    color: #707070;
     display: grid;
     place-items: center;
+    color: #606060;
+    font-size: 11px;
+    line-height: 14px;
+  }
+  .day-cell {
+    display: block;
+    position: relative;
+    min-width: 0;
+    height: 32px;
+  }
+  .day-cell button {
+    width: 100%;
+    height: 32px;
+  }
+  .day-cell.in-range {
+    background: #f2f2f2;
+  }
+  .day-cell.range-start {
+    border-start-start-radius: 10px;
+    border-end-start-radius: 10px;
+  }
+  .day-cell.range-end {
+    border-start-end-radius: 10px;
+    border-end-end-radius: 10px;
+  }
+  button.range-between {
+    border-radius: 0;
+    background: #f2f2f2;
   }
   button.selected {
-    @apply text-white hover:bg-zinc-700;
-    background-color: #101010;
+    background: #101010;
+    color: white;
     font-weight: 600;
   }
-  button.today {
-    @apply underline underline-offset-4;
+  button.selected:hover:not(:disabled) {
+    background: #303030;
+  }
+  button.range-start::after,
+  button.range-end::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background: inherit;
+  }
+  button.range-start,
+  button.range-end {
+    position: relative;
+  }
+  button.range-start::after {
+    right: -3px;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+  button.range-end::before {
+    left: -3px;
+    clip-path: polygon(100% 0, 0 50%, 100% 100%);
+  }
+  button.today:not(.selected) {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  @media (forced-colors: active) {
+    button.selected {
+      background: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
+    .day-cell.in-range {
+      outline: 1px solid GrayText;
+    }
   }
 </style>

@@ -62,7 +62,7 @@
     />
   {:else if key === 'datefield'}<DateField label="Launch date" bind:value={date} />
   {:else if key === 'datepicker'}<DatePicker
-      label="Promotion dates"
+      accessibilityLabel="Promotion dates"
       type="range"
       bind:value={date}
       details="Choose a start date, then an end date. Use arrow keys to navigate, Home/End for week boundaries, and Page Up/Down to change month."
