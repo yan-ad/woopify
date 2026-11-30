@@ -35,7 +35,7 @@
     step,
     inputMode,
     rows = 4,
-    currencyCode = 'USD',
+    currencyCode = 'auto',
     locale,
     alpha = false,
     allow,
@@ -62,7 +62,7 @@
   const currency = $derived.by(() => {
     if (kind !== 'money') return undefined;
     try {
-      return new Intl.NumberFormat(locale, {
+      return new Intl.NumberFormat(locale ?? 'en-US', {
         style: 'currency',
         currency: currencyCode === 'auto' ? 'USD' : currencyCode,
       });
@@ -71,7 +71,12 @@
     }
   });
   const currencyMarker = $derived(
-    currency?.formatToParts(0).find((part) => part.type === 'currency')?.value ?? currencyCode,
+    currencyCode === 'auto' || !currencyCode
+      ? ''
+      : currencyCode.toUpperCase() === 'SGD'
+        ? 'S$'
+        : (currency?.formatToParts(0).find((part) => part.type === 'currency')?.value ??
+          currencyCode),
   );
   const currencyStep = $derived(10 ** -(currency?.resolvedOptions().maximumFractionDigits ?? 2));
   let control = $state<HTMLInputElement | HTMLTextAreaElement>(undefined!);
@@ -108,18 +113,22 @@
   }
 </script>
 
-<FieldShell {id} {label} {labelAccessibilityVisibility} {details} {error} {required}>
+<FieldShell {id} {label} {labelAccessibilityVisibility} {details} {error} {required} {disabled}>
   <div
     use:focusControl={() => control}
     class="control"
+    class:multiline={kind === 'textarea'}
     class:color-control={kind === 'color'}
     class:search-control={kind === 'search'}
-    class:number-control={kind === 'number'}
+    class:number-control={kind === 'number' || kind === 'money'}
+    class:readonly={readOnly}
     class:invalid={!!error}
     class:disabled
   >
     {#if icon && kind !== 'search'}<Icon type={icon} />{/if}
-    {#if prefix || kind === 'money'}<span class="affix">{prefix || currencyMarker}</span>{/if}
+    {#if prefix || (kind === 'money' && currencyMarker)}<span class="affix"
+        >{prefix || currencyMarker}</span
+      >{/if}
     {#if kind === 'search'}<span aria-hidden="true" class="search-icon"
         ><svg viewBox="0 0 16 16" fill="none"
           ><circle cx="6.75" cy="6.75" r="4.75" /><path d="m10.25 10.25 3.5 3.5" /></svg
@@ -217,7 +226,7 @@
       </button>
     {/if}
     {#if suffix}<span class="affix">{suffix}</span>{/if}
-    {#if kind === 'number'}
+    {#if kind === 'number' || kind === 'money'}
       <span class="number-stepper">
         <button
           type="button"
@@ -299,6 +308,9 @@
       0 0 0 1px #00000021;
     min-height: 30px;
   }
+  .control:not(.multiline) {
+    min-height: 32px;
+  }
   .control:focus-within {
     outline: none;
     box-shadow:
@@ -314,7 +326,14 @@
     box-shadow: inset 0 0 0 1px #e2221a;
   }
   .disabled {
-    @apply opacity-50 bg-zinc-100;
+    background: #fff;
+    color: #a6a6a6;
+    box-shadow: 0 0 0 1px #00000014;
+  }
+  .control.readonly:not(.disabled) {
+    background: #f7f7f7;
+    color: #606060;
+    box-shadow: none;
   }
   input,
   textarea {

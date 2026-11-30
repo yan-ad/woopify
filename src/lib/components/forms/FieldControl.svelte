@@ -30,6 +30,9 @@
     background: white;
     box-shadow: inset 0 0 0 1px #8c8c8c;
   }
+  .control:not(.multiline) {
+    min-block-size: 32px;
+  }
   .control:focus-within {
     outline: none;
     box-shadow:

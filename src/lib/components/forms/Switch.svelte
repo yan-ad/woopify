@@ -83,6 +83,12 @@
     font-weight: 400;
     line-height: 20px;
   }
+  :dir(rtl) input:not(:checked)::before {
+    transform: translateX(1px);
+  }
+  input:not(:checked)::before {
+    transform: translateX(-1px);
+  }
   label {
     display: flex;
     align-items: center;

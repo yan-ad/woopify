@@ -92,7 +92,7 @@
       0 2px 3px -1px #0000000a,
       0 3px 4px -1.5px #0000000a,
       0 0 0 1px #00000021;
-    height: 30px;
+    min-height: 32px;
     box-sizing: border-box;
     font: inherit;
   }

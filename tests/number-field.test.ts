@@ -29,8 +29,11 @@ it('supports decimal steps without floating point drift', async () => {
   await fireEvent.click(getByRole('button', { name: 'Increase value' }));
   expect(getByRole('spinbutton')).toHaveValue(0.3);
 });
-it.each([{ disabled: true }, { readOnly: true }])('disables both controls for %j', (props) => {
-  const { getByRole } = render(NumberField, props);
-  expect(getByRole('button', { name: 'Increase value' })).toBeDisabled();
-  expect(getByRole('button', { name: 'Decrease value' })).toBeDisabled();
-});
+it.each([{ disabled: true }, { readOnly: true }])(
+  'keeps both controls visible and disabled for %j',
+  (props) => {
+    const { getByRole } = render(NumberField, props);
+    expect(getByRole('button', { name: 'Increase value' })).toBeDisabled();
+    expect(getByRole('button', { name: 'Decrease value' })).toBeDisabled();
+  },
+);

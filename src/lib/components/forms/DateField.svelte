@@ -232,7 +232,7 @@
     display: flex;
     align-items: center;
     gap: 4px;
-    min-block-size: 30px;
+    min-block-size: 32px;
     min-inline-size: 0;
     padding-inline: 8px 12px;
     border-radius: 12px;

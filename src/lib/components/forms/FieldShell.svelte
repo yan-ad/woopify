@@ -19,12 +19,13 @@
     details,
     error,
     required = false,
+    disabled = false,
     children,
     group = false,
   }: BaseProps & { children: Snippet; group?: boolean } = $props();
 </script>
 
-<div class="field">
+<div class="field" class:disabled>
   {#if label}<svelte:element
       this={group ? 'span' : 'label'}
       id={`${id}-label`}
@@ -133,5 +134,9 @@
     stroke: currentColor;
     stroke-width: 1.5;
     stroke-linecap: round;
+  }
+  .field.disabled .label,
+  .field.disabled .details {
+    color: #a6a6a6;
   }
 </style>
