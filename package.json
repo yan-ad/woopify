@@ -17,7 +17,8 @@
       "types": "./dist/index.d.ts",
       "svelte": "./dist/index.js",
       "default": "./dist/index.js"
-    }
+    },
+    "./woopify.css": "./dist/woopify.css"
   },
   "scripts": {
     "dev": "vite --host 0.0.0.0",

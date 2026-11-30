@@ -1,0 +1,57 @@
+/* Import after Tailwind: @import "@yan-ad/woopify/woopify.css"; */
+@layer theme {
+  :root {
+    --woopify-primary: #101010;
+    --woopify-primary-foreground: #ffffff;
+    --woopify-primary-hover: #0a0a0a;
+    --woopify-primary-pressed: #0a0a0a;
+    --woopify-background: #ffffff;
+    --woopify-surface: #ffffff;
+    --woopify-text: #101010;
+    --woopify-font-family: ShopifyInter, Inter, ui-sans-serif, system-ui, sans-serif;
+    --woopify-control-radius: 12px;
+  }
+
+  @supports (color: color-mix(in srgb, black, white)) {
+    :root {
+      --woopify-primary-hover: color-mix(in srgb, var(--woopify-primary) 62.5%, black);
+      --woopify-primary-pressed: color-mix(in srgb, var(--woopify-primary) 62.5%, black);
+    }
+  }
+
+  /* CSS-only contrast fallback for modern browsers without contrast-color(). */
+  @supports (color: color(from white xyz-d65 0 0 0)) {
+    :root {
+      --woopify-primary-foreground: color(
+        from var(--woopify-primary) xyz-d65 calc(max(0, sign(0.17913 - y)) * 0.9505)
+          max(0, sign(0.17913 - y)) calc(max(0, sign(0.17913 - y)) * 1.089)
+      );
+    }
+  }
+
+  @supports (color: contrast-color(white)) {
+    :root {
+      --woopify-primary-foreground: contrast-color(var(--woopify-primary));
+    }
+  }
+}
+
+/* Optional Tailwind v4 utilities; no Tailwind dependency for the component CSS. */
+@theme inline {
+  --color-woopify-primary: var(--woopify-primary);
+  --color-woopify-primary-foreground: var(--woopify-primary-foreground);
+  --color-woopify-surface: var(--woopify-surface);
+  --color-woopify-background: var(--woopify-background);
+  --color-woopify-text: var(--woopify-text);
+  --radius-woopify-control: var(--woopify-control-radius);
+}
+
+@layer components {
+  .woopify-app {
+    color: var(--woopify-text);
+    background: var(--woopify-background);
+    font-family: var(--woopify-font-family);
+    font-size: 13px;
+    line-height: 20px;
+  }
+}

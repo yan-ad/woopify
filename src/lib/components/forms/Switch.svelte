@@ -130,11 +130,11 @@
       background-color 150ms ease;
   }
   input:checked {
-    background: #101010;
+    background: var(--woopify-primary, #101010);
     border-color: transparent;
   }
   input:checked::before {
-    background: white;
+    background: var(--woopify-primary-foreground, white);
     transform: translateX(11px);
   }
   input:focus-visible {
@@ -183,6 +183,10 @@
   }
   .error input:checked {
     background: #d82019;
+  }
+  .error input:checked::before,
+  input:checked:disabled::before {
+    background: white;
   }
   .error .description {
     color: #ce1f18;

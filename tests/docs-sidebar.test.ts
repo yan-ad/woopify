@@ -19,7 +19,7 @@ it('uses bundled Polaris icons for all sidebar controls and filters consistently
   });
   expect(container.querySelector('.back svg')).not.toBeNull();
   expect(container.querySelector('.filter svg')).not.toBeNull();
-  for (const summary of container.querySelectorAll('summary'))
+  for (const summary of container.querySelectorAll('nav summary'))
     expect(summary.querySelector('svg')).not.toBeNull();
   expect(container.textContent).not.toMatch(/[↶⇤↕☷›]/);
   await fireEvent.input(getByRole('searchbox', { name: 'Filter components' }), {

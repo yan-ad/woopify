@@ -1,10 +1,10 @@
 import { compile } from '@tailwindcss/node';
-/** Resolve Tailwind theme variables so a host Tailwind theme cannot restyle the kit. */
+/** Freeze Tailwind internals but preserve the public Woopify theme API. */
 export function freezeTheme(css) {
   let previous;
   do {
     previous = css;
-    css = css.replace(/var\(--(?!tw-)[\w-]+,\s*((?:[^()]|\([^()]*\))*)\)/g, '$1');
+    css = css.replace(/var\(--(?!tw-|woopify-)[\w-]+,\s*((?:[^()]|\([^()]*\))*)\)/g, '$1');
   } while (css !== previous);
   return css;
 }

@@ -229,10 +229,10 @@
     color: #7e100c;
   }
   .button[data-variant='primary'] {
-    --button-fill: #101010;
-    --button-hover: #0a0a0a;
-    --button-pressed: #0a0a0a;
-    color: #fff;
+    --button-fill: var(--woopify-primary, #101010);
+    --button-hover: var(--woopify-primary-hover, #0a0a0a);
+    --button-pressed: var(--woopify-primary-pressed, #0a0a0a);
+    color: var(--woopify-primary-foreground, #fff);
     background-image:
       radial-gradient(50% 50% at 50% 0%, #ffffff33 0%, #fff0 100%),
       radial-gradient(49.59% 37.11% at 50.41% 101.56%, #ffffff26 0%, #fff0 66.46%);
@@ -241,11 +241,12 @@
       0 1px 2px -0.5px #00000021,
       0 4px 6px -2px #00000021,
       0 2px 3px -1.5px #00000021,
-      inset 0 0 4px 1px #101010,
+      inset 0 0 4px 1px var(--woopify-primary, #101010),
       inset 0 0 4px 2px #ffffff1a,
       inset 0 0 12px -6px #ffffffbf;
   }
   .button[data-variant='primary'][data-tone='critical'] {
+    color: #fff;
     --button-fill: #d82019;
     --button-hover: #ce1f18;
     --button-pressed: #b31a14;

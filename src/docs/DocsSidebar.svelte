@@ -3,6 +3,7 @@
   import catalog from './catalog.json';
   import reference from './reference-pages.json';
   import Icon from '../lib/components/content/Icon.svelte';
+  import ThemeCustomizer from './ThemeCustomizer.svelte';
   import { sectionId } from './doc-sections';
 
   let { route, onsection }: { route: string; onsection: (section: string) => void } = $props();
@@ -166,6 +167,7 @@
     {/each}
     {#if !catalog.some(matches)}<p class="empty" role="status">No matching components</p>{/if}
   </nav>
+  <ThemeCustomizer />
 </div>
 
 <style>

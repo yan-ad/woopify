@@ -190,7 +190,7 @@
   }
   /* selected: black disc, white dot pops in */
   .radio:checked {
-    background-color: #101010;
+    background-color: var(--woopify-primary, #101010);
     box-shadow:
       0 1px 1px -0.5px rgba(0, 0, 0, 0.13),
       inset 0 0 0 0.5px rgba(0, 0, 0, 0.4),
@@ -202,6 +202,7 @@
     margin: 0;
   }
   .radio:checked::after {
+    background: var(--woopify-primary-foreground, #fff);
     transform: scale(0.5);
     opacity: 1;
     animation: fade-on-checked 100ms;
@@ -271,7 +272,7 @@
     block-size: 16px;
     margin: 0;
     border-radius: 5px;
-    background-color: #101010;
+    background-color: var(--woopify-primary, #101010);
     box-shadow:
       0 1px 1px -0.5px rgba(0, 0, 0, 0.13),
       inset 0 0 0 0.5px rgba(0, 0, 0, 0.4),
@@ -308,7 +309,7 @@
   }
   .icon-checked path {
     opacity: 0;
-    stroke: #fff;
+    stroke: var(--woopify-primary-foreground, #fff);
     stroke-width: 1.5;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -399,5 +400,12 @@
     .icon-checked {
       filter: none;
     }
+  }
+  .box.error .icon-checked path,
+  .cb.disabled + .box .icon-checked path {
+    stroke: #fff;
+  }
+  .radio[data-error='true']:checked::after {
+    background: #fff;
   }
 </style>

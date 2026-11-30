@@ -73,6 +73,24 @@ Components ship with compiled, scoped styling. Consumers do not need to configur
 
 Use Svelte snippets for named content, `onclick` / `onchange` callbacks for events, and `bind:value` / `bind:checked` for supported state. Give icon-only actions an `accessibilityLabel`.
 
+## Theme stylesheet
+
+Import the app theme after Tailwind v4:
+
+```css
+@import 'tailwindcss';
+@import '@yan-ad/woopify/woopify.css';
+
+:root {
+  --woopify-primary: #008060;
+  --woopify-primary-foreground: #ffffff;
+}
+```
+
+Without Tailwind, import `@yan-ad/woopify/woopify.css` from your app entry. Component geometry remains scoped; the stylesheet supplies app styles, theme tokens, and optional namespaced Tailwind utilities. The current dark primary remains the default. Use **Theme color** in the docs sidebar to preview primary buttons, switches, checkboxes, and radios live. The picker prefers white on saturated colors and deepens the rendered shade when needed to meet 4.5:1 label contrast; light colors use black. Critical/error and disabled colors are preserved.
+
+See [theming](docs/theming.md) for scoped themes, contrast fallbacks, and token details. Restart the dev server after changing the style compiler so old compiled colors are not cached.
+
 ## Using Woopify in a WordPress plugin
 
 1. Build a Svelte frontend that imports Woopify.
