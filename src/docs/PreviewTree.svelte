@@ -43,24 +43,21 @@
     {...node.children.some((child) => typeof child !== 'string' && child.slot === 'graphic')
       ? { graphic: renderGraphic }
       : {}}
+    {...node.children.some((child) => typeof child !== 'string' && child.slot === 'primaryAction')
+      ? { primaryAction: renderPrimary }
+      : {}}
+    {...node.children.some(
+      (child) => typeof child !== 'string' && child.slot === 'secondaryActions',
+    )
+      ? { secondaryActions: renderSecondary }
+      : {}}
+    {...node.children.some((child) => typeof child !== 'string' && child.slot === 'accessory')
+      ? { accessory: renderAccessory }
+      : {}}
     oninput={changed}
     onchange={changed}
   >
     {@render nodes(node.children.filter((child) => typeof child === 'string' || !child.slot))}
-    {#snippet primaryAction()}{@render nodes(
-        node.children.filter(
-          (child) => typeof child !== 'string' && child.slot === 'primaryAction',
-        ),
-      )}{/snippet}
-
-    {#snippet secondaryActions()}{@render nodes(
-        node.children.filter(
-          (child) => typeof child !== 'string' && child.slot === 'secondaryActions',
-        ),
-      )}{/snippet}
-    {#snippet accessory()}{@render nodes(
-        node.children.filter((child) => typeof child !== 'string' && child.slot === 'accessory'),
-      )}{/snippet}
   </Current>
 {/if}
 
@@ -72,4 +69,16 @@
 
 {#snippet renderGraphic()}{@render nodes(
     node.children.filter((child) => typeof child !== 'string' && child.slot === 'graphic'),
+  )}{/snippet}
+
+{#snippet renderPrimary()}{@render nodes(
+    node.children.filter((child) => typeof child !== 'string' && child.slot === 'primaryAction'),
+  )}{/snippet}
+
+{#snippet renderSecondary()}{@render nodes(
+    node.children.filter((child) => typeof child !== 'string' && child.slot === 'secondaryActions'),
+  )}{/snippet}
+
+{#snippet renderAccessory()}{@render nodes(
+    node.children.filter((child) => typeof child !== 'string' && child.slot === 'accessory'),
   )}{/snippet}

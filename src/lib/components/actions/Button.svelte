@@ -217,9 +217,9 @@
     z-index: 1;
   }
   .button[data-tone='critical'] {
-    --button-fill: #ffd0cc;
-    --button-hover: #ffc2bc;
-    --button-pressed: #ffb4ac;
+    --button-fill: #ffe7e6;
+    --button-hover: #ffd0cc;
+    --button-pressed: #fcb5b1;
     color: #7e100c;
   }
   .button[data-variant='primary'] {
@@ -240,14 +240,14 @@
       inset 0 0 12px -6px #ffffffbf;
   }
   .button[data-variant='primary'][data-tone='critical'] {
-    --button-fill: #e22c25;
+    --button-fill: #d82019;
     --button-hover: #ce1f18;
     --button-pressed: #b31a14;
     box-shadow:
-      0 1px 0.5px -0.5px #e500001f,
-      0 1px 2px -0.5px #e500001f,
-      0 4px 6px -2px #e500001f,
-      0 2px 3px -1.5px #ff00001f,
+      0 1px 0.5px -0.5px rgb(229 0 0 / 16%),
+      0 1px 2px -0.5px rgb(229 0 0 / 16%),
+      0 4px 6px -2px rgb(229 0 0 / 16%),
+      0 2px 3px -1.5px rgb(255 0 0 / 10%),
       inset 0 0 4px 1px #f50000,
       inset 0 0 4px 2px #ffffff1a,
       inset 0 0 12px -6px #ffffffbf;

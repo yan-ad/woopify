@@ -51,6 +51,10 @@
     line-height: 13px;
     fill: currentColor;
   }
+  .small :global(svg) {
+    inline-size: 12px;
+    block-size: 12px;
+  }
   .small {
     inline-size: 16px;
     block-size: 16px;

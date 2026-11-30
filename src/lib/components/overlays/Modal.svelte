@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { onMount, tick, type Snippet } from 'svelte';
+  import { onMount, tick, setContext, type Snippet } from 'svelte';
+  import { surfaceContext } from '../layout/surface-context';
   import Icon from '../content/Icon.svelte';
   import type { ChildrenProps } from '../../types';
   let {
@@ -35,6 +36,7 @@
   let previous: HTMLElement | null = null;
   let mounted = $state(false);
   const headingId = $props.id();
+  setContext(surfaceContext, true);
   export function showOverlay() {
     open = true;
   }
@@ -159,7 +161,12 @@
     block-size: 28px;
     color: #101010;
     border: 0;
-    background: transparent;
+    background: #fff;
+    box-shadow:
+      0 0 0 1px #00000014,
+      0 2px 3px -1px #0000000a,
+      0 4px 6px -2px #0000000a,
+      0 8px 24px -6px #00000014;
   }
   header button :global(span) {
     color: inherit !important;
@@ -176,5 +183,22 @@
   }
   footer {
     @apply flex flex-wrap justify-end gap-2 px-4 pt-3 pb-4;
+  }
+  footer :global(.button[data-variant='secondary']:not([aria-disabled='true']):not(:disabled)) {
+    --button-fill: #fff;
+    --button-hover: #f7f7f7;
+    --button-pressed: #ebebeb;
+    box-shadow:
+      0 0 0 1px #00000014,
+      0 2px 3px -1px #0000000a,
+      0 4px 6px -2px #0000000a,
+      0 8px 24px -6px #00000014;
+  }
+  header button:hover {
+    background: #f7f7f7;
+  }
+  header button :global(svg) {
+    inline-size: 20px;
+    block-size: 20px;
   }
 </style>

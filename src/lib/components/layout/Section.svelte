@@ -38,6 +38,7 @@
 
 <script lang="ts">
   import { getContext, setContext } from 'svelte';
+  import { surfaceContext } from './surface-context';
 
   let {
     children,
@@ -56,9 +57,12 @@
   const level = Math.min(getContext<number>(headingContext) ?? 2, 6);
   setContext(headingContext, Math.min(level + 1, 6));
   const uid = $props.id();
+  const nested = !!getContext<boolean>(surfaceContext);
+  setContext(surfaceContext, true);
 </script>
 
 <section
+  class:nested
   {id}
   aria-label={accessibilityLabel}
   aria-labelledby={!accessibilityLabel && heading ? uid : undefined}
@@ -90,6 +94,7 @@
     line-height: 20px;
     letter-spacing: -0.01em;
     min-inline-size: 0;
+    align-self: stretch;
   }
   header {
     @apply flex flex-wrap items-center justify-between;
@@ -136,5 +141,9 @@
   }
   .padded {
     padding: 16px;
+  }
+  .nested > .body {
+    box-shadow: none;
+    border: 1px solid #f2f2f2;
   }
 </style>

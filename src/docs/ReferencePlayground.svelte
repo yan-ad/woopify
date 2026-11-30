@@ -2,7 +2,14 @@
   import { untrack } from 'svelte';
   import PlaygroundFrame from './PlaygroundFrame.svelte';
   import PreviewTree from './PreviewTree.svelte';
-  import { getDefinition, propsFor, childrenFor, previewMarkup } from './playground-model';
+  import {
+    getDefinition,
+    propsFor,
+    childrenFor,
+    previewMarkup,
+    type PreviewNode,
+  } from './playground-model';
+  import { exampleSource } from './example-source';
   import { Button } from '../lib/index';
   let {
     name,
@@ -10,6 +17,15 @@
     oncode,
   }: { name: string; compact?: boolean; oncode?: (code: string) => void } = $props();
   const id = $props.id();
+  const overlayId = `${id}-subject`;
+  function scopeTarget(node: PreviewNode | string): PreviewNode | string {
+    if (typeof node === 'string') return node;
+    const props = { ...node.props };
+    for (const key of ['id', 'commandFor', 'interestFor']) {
+      if (props[key] === 'subject') props[key] = overlayId;
+    }
+    return { ...node, props, children: node.children.map(scopeTarget) };
+  }
   const definition = $derived(getDefinition(name));
   let values = $state<Record<string, unknown>>({});
   let custom = $state<Record<string, string>>({});
@@ -49,11 +65,20 @@
     ),
   );
   const source = $derived(
-    previewMarkup(
-      name,
-      name === 'ChoiceList' ? { ...previewProps, values: selection } : previewProps,
-      previewChildren,
-    ),
+    ['Modal', 'Popover'].includes(name)
+      ? exampleSource([
+          {
+            name: 'Button',
+            props: { commandFor: 'subject', command: '--show' },
+            children: [name === 'Modal' ? 'View product details' : 'View inventory'],
+          },
+          { name, props: { ...previewProps, id: 'subject' }, children: previewChildren },
+        ])
+      : previewMarkup(
+          name,
+          name === 'ChoiceList' ? { ...previewProps, values: selection } : previewProps,
+          previewChildren,
+        ),
   );
   const scriptEnd = '</' + 'script>';
   const markup = $derived(
@@ -76,7 +101,7 @@
   title={`${name} properties`}
 >
   <svelte:boundary>
-    {#if name === 'Modal' || name === 'Popover'}<Button onclick={() => (open = !open)}
+    {#if name === 'Modal' || name === 'Popover'}<Button commandFor={overlayId} command="--show"
         >{name === 'Modal' ? 'View product details' : 'View inventory'}</Button
       >{/if}
     <PreviewTree
@@ -97,9 +122,13 @@
                 },
               }
             : {}),
-          ...(['Modal', 'Popover'].includes(name) ? { open, onhide: () => (open = false) } : {}),
+          ...(['Modal', 'Popover'].includes(name)
+            ? { id: overlayId, open, onhide: () => (open = false) }
+            : {}),
         },
-        children: previewChildren,
+        children: ['Modal', 'Popover'].includes(name)
+          ? previewChildren.map(scopeTarget)
+          : previewChildren,
       }}
       onchange={change}
     />
