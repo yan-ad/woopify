@@ -11,12 +11,12 @@ export interface TextProps extends ChildrenProps {
 }
 export const toneColor: Record<Tone, string> = {
   auto: 'inherit',
-  neutral: '#303030',
-  info: '#005bd3',
-  success: '#047b5d',
-  caution: '#8a6100',
-  warning: '#8a6100',
-  critical: '#c5280c',
+  neutral: '#101010',
+  info: '#002c38',
+  success: '#0f2400',
+  caution: '#312500',
+  warning: '#381600',
+  critical: '#360200',
 };
 export const fontSizes: Record<string, string> = {
   'small-200': '0.625rem',

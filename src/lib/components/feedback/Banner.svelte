@@ -238,9 +238,11 @@
   }
   .message :global(p) {
     margin: 0;
-  }
-  .message :global(a) {
     color: inherit;
+  }
+  .message :global(:is(a, button)[data-tone='auto']) {
+    color: inherit;
+    text-decoration: underline;
   }
 
   /* Mobile: actions take the full row, buttons share it 50/50 */

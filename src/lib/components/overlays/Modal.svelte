@@ -61,9 +61,9 @@
       else if (detail.command === '--toggle') toggleOverlay();
       else showOverlay();
     };
-    dialog.addEventListener('volaris-command', command);
+    dialog.addEventListener('woopify-command', command);
     return () => {
-      dialog.removeEventListener('volaris-command', command);
+      dialog.removeEventListener('woopify-command', command);
       if (dialog.open) dialog.close();
     };
   });

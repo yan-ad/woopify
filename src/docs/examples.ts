@@ -172,7 +172,7 @@ export function usage(
             ? ['TableHeaderRow', 'TableHeader', 'TableBody', 'TableRow', 'TableCell']
             : []),
   ];
-  let code = `<script lang="ts">\n  import { ${imports.join(', ')} } from '@volaris/svelte';\n</script>\n\n`;
+  let code = `<script lang="ts">\n  import { ${imports.join(', ')} } from '@yan-ad/woopify';\n</script>\n\n`;
   if (['Modal', 'Popover'].includes(name))
     code += `<Button commandFor="example-${name.toLowerCase()}">Open ${name.toLowerCase()}</Button>\n`;
   const overlay = ['Modal', 'Popover'].includes(name) ? ` id="example-${name.toLowerCase()}"` : '';

@@ -70,7 +70,7 @@
   a,
   button {
     @apply cursor-pointer underline-offset-2;
-    color: #1650d0;
+    color: var(--woopify-inline-link-color, #1650d0);
     background: none;
     border: 0;
     padding: 0;
@@ -82,7 +82,7 @@
     line-height: 20px;
     letter-spacing: -0.13px;
     border-radius: 4px;
-    text-decoration: none;
+    text-decoration: var(--woopify-inline-link-decoration, none);
   }
   a:hover,
   button:hover {

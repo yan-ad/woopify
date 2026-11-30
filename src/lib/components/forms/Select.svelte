@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
+  import { focusControl } from './focus-control';
   import FieldShell from './FieldShell.svelte';
   import Icon from '../content/Icon.svelte';
   import { resetControl, type BaseProps } from './props';
@@ -34,12 +35,14 @@
   } = $props();
   // svelte-ignore state_referenced_locally
   const initial = value;
+  let control: HTMLSelectElement;
 </script>
 
 <FieldShell {id} {label} {labelAccessibilityVisibility} {details} {error}>
-  <div class="control" class:with-icon={!!icon}>
+  <div class="control" class:with-icon={!!icon} use:focusControl={() => control}>
     {#if icon}<span class="icon"><Icon type={icon} /></span>{/if}
     <select
+      bind:this={control}
       aria-label={accessibilityLabel}
       use:resetControl={() => (value = initial)}
       {id}
@@ -70,6 +73,7 @@
   @reference 'tailwindcss';
   .control {
     @apply relative;
+    border-radius: 12px;
   }
   .icon {
     @apply absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none;
@@ -112,13 +116,27 @@
     stroke-linecap: round;
     stroke-linejoin: round;
   }
-  select:focus-visible {
-    @apply outline-2 outline-offset-2 outline-blue-600;
+  select:focus {
+    outline: none;
+    box-shadow:
+      0 2px 3px -1px #0000000a,
+      0 3px 4px -1.5px #0000000a,
+      0 4px 5px -2px #0000000a,
+      0 0 0 1px #5083f0,
+      0 0 0 3px rgb(53 115 246 / 6%),
+      0 4px 20px 2px rgb(53 115 246 / 6%),
+      inset 0 0 8px 1px rgb(53 115 246 / 5%);
   }
   select:disabled {
     @apply opacity-50 bg-zinc-100;
   }
   select[aria-invalid='true'] {
     box-shadow: inset 0 0 0 1px #e2221a;
+  }
+  @media (forced-colors: active) {
+    select:focus {
+      outline: 2px solid Highlight;
+      outline-offset: 2px;
+    }
   }
 </style>

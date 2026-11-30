@@ -105,20 +105,21 @@
         source?.focus();
       }
     };
-    panel.addEventListener('volaris-command', command);
+    panel.addEventListener('woopify-command', command);
     window.addEventListener('resize', position);
     window.addEventListener('scroll', position, true);
     document.addEventListener('pointerdown', outside);
     document.addEventListener('keydown', escape);
-    const observer = new ResizeObserver(position);
-    observer.observe(panel);
+    const observer =
+      typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(position);
+    observer?.observe(panel);
     return () => {
-      panel.removeEventListener('volaris-command', command);
+      panel.removeEventListener('woopify-command', command);
       window.removeEventListener('resize', position);
       window.removeEventListener('scroll', position, true);
       document.removeEventListener('pointerdown', outside);
       document.removeEventListener('keydown', escape);
-      observer.disconnect();
+      observer?.disconnect();
     };
   });
   $effect(() => {

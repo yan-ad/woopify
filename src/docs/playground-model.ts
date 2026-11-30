@@ -283,5 +283,5 @@ export function previewMarkup(
     return `${pad}<${node.name}${attrs}>\n${body.filter(Boolean).join('\n')}\n${pad}</${node.name}>`;
   }
   const markup = render({ name, props, children }, 0);
-  return `<script lang="ts">\n  import { ${[...imports].sort().join(', ')} } from '@volaris/svelte';\n</script>\n\n${markup}`;
+  return `<script lang="ts">\n  import { ${[...imports].sort().join(', ')} } from '@yan-ad/woopify';\n</script>\n\n${markup}`;
 }

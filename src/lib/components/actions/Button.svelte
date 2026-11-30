@@ -182,6 +182,20 @@
   .icon :global(span) {
     color: inherit !important;
   }
+  .icon :global(svg) {
+    inline-size: 20px;
+    block-size: 20px;
+  }
+  .button:has(.icon) {
+    padding-block: 4px;
+    white-space: nowrap;
+  }
+  .button:has(.icon):not([data-fill='true']) {
+    min-inline-size: max-content;
+  }
+  .button:has(.icon) .label {
+    white-space: nowrap;
+  }
   .label:empty {
     display: none;
   }

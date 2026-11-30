@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Component } from 'svelte';
+  import { tick, type Component } from 'svelte';
   import * as library from '../lib/index';
   import type { PreviewNode } from './playground-model';
   import PreviewTree from './PreviewTree.svelte';
@@ -13,6 +13,13 @@
       node.props.onchange(event);
     if (!onchange) return;
     const target = event.target;
+    if (node.name === 'ColorPicker' && target instanceof HTMLElement) {
+      const input = target
+        .closest('.picker')
+        ?.querySelector<HTMLInputElement>('input[type="hidden"]');
+      if (input) void tick().then(() => onchange?.('value', input.value));
+      return;
+    }
     if (target instanceof HTMLInputElement)
       onchange(
         target.type === 'checkbox' ? 'checked' : 'value',
@@ -33,6 +40,9 @@
     {...node.props}
     {...node.name === 'EmptyState' ? { subheading: renderSubheading } : {}}
     {...node.name === 'Tooltip' ? { trigger: tooltipTrigger } : {}}
+    {...node.children.some((child) => typeof child !== 'string' && child.slot === 'graphic')
+      ? { graphic: renderGraphic }
+      : {}}
     oninput={changed}
     onchange={changed}
   >
@@ -48,9 +58,6 @@
           (child) => typeof child !== 'string' && child.slot === 'secondaryActions',
         ),
       )}{/snippet}
-    {#snippet graphic()}{@render nodes(
-        node.children.filter((child) => typeof child !== 'string' && child.slot === 'graphic'),
-      )}{/snippet}
     {#snippet accessory()}{@render nodes(
         node.children.filter((child) => typeof child !== 'string' && child.slot === 'accessory'),
       )}{/snippet}
@@ -62,3 +69,7 @@
   )}{/snippet}
 
 {#snippet tooltipTrigger()}<Button>Save status</Button>{/snippet}
+
+{#snippet renderGraphic()}{@render nodes(
+    node.children.filter((child) => typeof child !== 'string' && child.slot === 'graphic'),
+  )}{/snippet}

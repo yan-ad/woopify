@@ -64,4 +64,8 @@
     line-clamp: var(--lines);
     overflow: clip;
   }
+  p :global(:is(a, button)[data-tone='auto']) {
+    color: inherit;
+    text-decoration: underline;
+  }
 </style>

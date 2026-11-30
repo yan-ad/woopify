@@ -263,7 +263,7 @@
     block-size: 28px;
     padding: 3px 7px;
     border: 1px solid #8a8e92;
-    border-radius: 7px;
+    border-radius: 12px;
     background: white;
     color: #303030;
     font:

@@ -1,1 +1,1 @@
-export const headingContext = Symbol('volaris-heading-level');
+export const headingContext = Symbol('woopify-heading-level');

@@ -1,7 +1,7 @@
 {
-  "name": "@volaris/svelte",
+  "name": "@yan-ad/woopify",
   "version": "0.1.0",
-  "description": "Svelte 5 components inspired by Shopify Polaris App Home",
+  "description": "Shopify-like Svelte UI for WordPress, primarily targeting KiriminAja WordPress plugins",
   "license": "MIT",
   "files": [
     "dist"

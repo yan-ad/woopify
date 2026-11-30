@@ -341,6 +341,8 @@
     display: inline-flex;
     flex-shrink: 0;
     align-items: center;
+    justify-content: center;
+    inline-size: 16px;
     block-size: 16px;
   }
   .field-details-icon svg {

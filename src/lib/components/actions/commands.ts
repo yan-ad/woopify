@@ -7,13 +7,13 @@ export function sendCommand(
   if (!id) return;
   document
     .getElementById(id)
-    ?.dispatchEvent(new CustomEvent('volaris-command', { detail: { command, source } }));
+    ?.dispatchEvent(new CustomEvent('woopify-command', { detail: { command, source } }));
 }
 export function interest(id: string | undefined, open: boolean, source: HTMLElement) {
   if (id)
     document
       .getElementById(id)
-      ?.dispatchEvent(new CustomEvent('volaris-interest', { detail: { open, source } }));
+      ?.dispatchEvent(new CustomEvent('woopify-interest', { detail: { open, source } }));
 }
 export function glyph(icon: string) {
   return (

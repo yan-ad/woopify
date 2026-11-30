@@ -32,21 +32,24 @@
     color: #4a4a4a;
   }
   [data-tone='info'] {
-    background: #d5ebff;
-    color: #003a73;
+    background: #8ce1f8;
+    color: #01596f;
   }
   [data-tone='success'] {
-    background: #c6f6d5;
-    color: #045d37;
+    background: #b3f782;
+    color: #214b03;
   }
-  [data-tone='caution'],
+  [data-tone='caution'] {
+    background: #ffe45c;
+    color: #574100;
+  }
   [data-tone='warning'] {
-    background: #ffeb99;
-    color: #694000;
+    background: #ffbf80;
+    color: #6f2e01;
   }
   [data-tone='critical'] {
-    background: #ffd6d1;
-    color: #8e1f0b;
+    background: #ffd0cc;
+    color: #7e100c;
   }
   [data-color='strong'] {
     font-weight: 700;

@@ -7,6 +7,7 @@
   import Playground from './docs/Playground.svelte';
   import ComponentExamples from './docs/ComponentExamples.svelte';
   import DocsSidebar from './docs/DocsSidebar.svelte';
+  import ReferenceContent from './docs/ReferenceContent.svelte';
   import { usage } from './docs/examples';
   import Icon from './lib/components/content/Icon.svelte';
   let route = $state('overview'),
@@ -58,11 +59,11 @@
       code = usage(current.name);
     }
     if (typeof document !== 'undefined')
-      document.title = `${current?.name ?? (route === 'overview' ? 'Overview' : route === 'getting-started' ? 'Getting started' : 'Compatibility')} · Volaris`;
+      document.title = `${current?.name ?? (route === 'overview' ? 'Overview' : route === 'getting-started' ? 'Getting started' : 'Compatibility')} · Woopify`;
   });
 
   // oxlint-disable-next-line no-useless-escape -- Escape the closing script tag inside Svelte source.
-  const quickstart = `<script lang="ts">\n  import { Page, Section, TextField, Button } from '@volaris/svelte';\n  let title = $state('Everyday tote');\n<\/script>\n\n<Page heading="Add product">\n  {#snippet primaryAction()}\n    <Button variant="primary" onclick={() => console.log(title)}>Save product</Button>\n  {/snippet}\n  <Section heading="Product details">\n    <TextField label="Product title" bind:value={title} />\n  </Section>\n</Page>`;
+  const quickstart = `<script lang="ts">\n  import { Page, Section, TextField, Button } from '@yan-ad/woopify';\n  let title = $state('Everyday tote');\n<\/script>\n\n<Page heading="Add product">\n  {#snippet primaryAction()}\n    <Button variant="primary" onclick={() => console.log(title)}>Save product</Button>\n  {/snippet}\n  <Section heading="Product details">\n    <TextField label="Product title" bind:value={title} />\n  </Section>\n</Page>`;
   const limitations = [
     [
       'API compatibility',
@@ -108,33 +109,13 @@
     document.getElementById('main-content')?.focus();
   }}>Skip to content</a
 >
-<header class="topbar">
-  <a class="brand" href="#overview" aria-label="Volaris home"
-    ><span class="brand-symbol" aria-hidden="true">v<span>✦</span></span>volaris<span
-      class="version">0.1</span
-    ></a
-  >
-  <nav aria-label="Primary">
-    <a href="#overview" class:active={route !== 'compatibility'}>Components</a><a
-      href="#compatibility"
-      class:active={route === 'compatibility'}>Compatibility</a
-    >
-  </nav>
-  <div class="header-end">
-    <span class="svelte-badge">Svelte 5</span><a
-      class="upstream"
-      href="https://shopify.dev/docs/api/app-home/latest"
-      target="_blank"
-      rel="noreferrer">Shopify reference <span aria-hidden="true">↗</span></a
-    ><button
-      class="menu-toggle"
-      type="button"
-      onclick={() => (menu = !menu)}
-      aria-expanded={menu}
-      aria-controls="sidebar">{menu ? 'Close' : 'Browse'}</button
-    >
-  </div>
-</header>
+<button
+  class="mobile-browse"
+  type="button"
+  onclick={() => (menu = !menu)}
+  aria-expanded={menu}
+  aria-controls="sidebar">{menu ? 'Close navigation' : 'Browse components'}</button
+>
 <div class="shell">
   <aside id="sidebar" class:menu-open={menu}>
     <DocsSidebar
@@ -145,101 +126,39 @@
   </aside>
   <main>
     {#if current}
-      <div class="breadcrumb">Components <span>/</span> {current.category}</div>
-      <div class="title-row">
-        <h1 id="main-content" tabindex="-1">{current.name}</h1>
-        <span class="component-tag">Svelte component</span>
+      <div class="reference-title">
+        <h1 id="main-content" tabindex="-1">{current.name.replace(/([a-z])([A-Z])/g, '$1 $2')}</h1>
+        <a href={current.source} target="_blank" rel="noreferrer">Shopify reference ↗</a>
       </div>
-      <p class="lead">{current.description}</p>
-      <div class="component-meta">
-        <code>import {'{ ' + current.name + ' }'} from '@volaris/svelte'</code><a
-          href={current.source}
-          target="_blank"
-          rel="noreferrer">Polaris reference ↗</a
-        >
-      </div>
-      <section class="preview-section" aria-label="Interactive example">
-        <div class="preview-toolbar">
-          <strong class="playground-title">Playground</strong>
-          <div class="preview-actions">
-            <button
-              type="button"
-              title="Toggle compact preview"
-              aria-label="Toggle compact preview"
-              aria-pressed={mobile}
-              class:pressed={mobile}
-              onclick={() => (mobile = !mobile)}><Icon type="mobile" size="small" /></button
-            ><span></span><button type="button" onclick={() => copy(code)}
-              ><Icon type={copied ? 'check' : 'clipboard'} size="small" />{copied
-                ? 'Copied'
-                : 'Copy code'}</button
-            >
-          </div>
-        </div>
-        <div class="playground-view">
-          {#key current.name}<Playground
-              name={current.name}
-              compact={mobile}
-              oncode={(value) => (code = value)}
-            />{/key}
-        </div>
-        <div class="preview-footer">
-          <span><span class="green-dot"></span>Live Svelte component</span><span
-            >Scoped styles · Typed props</span
+      <ReferenceContent name={current.name} section="intro" />
+      <div class="playground-view relative">
+        <div class="preview-actions absolute top-3 right-3">
+          <button
+            type="button"
+            title="Toggle compact preview"
+            aria-label="Toggle compact preview"
+            aria-pressed={mobile}
+            class:pressed={mobile}
+            onclick={() => (mobile = !mobile)}><Icon type="mobile" size="small" /></button
+          ><span></span><button type="button" onclick={() => copy(code)}
+            ><Icon type={copied ? 'check' : 'clipboard'} size="small" />{copied
+              ? 'Copied'
+              : 'Copy code'}</button
           >
         </div>
+        {#key current.name}<Playground
+            name={current.name}
+            compact={mobile}
+            oncode={(value) => (code = value)}
+          />{/key}
+      </div>
+      <section class="api-section">
+        <ReferenceContent name={current.name} section="properties" />
       </section>
       {#key current.name}<ComponentExamples name={current.name} />{/key}
-      <section class="api-section">
-        <div class="section-heading">
-          <h2>API reference <span class="count">{current.props.length}</span></h2>
-          <input
-            type="search"
-            aria-label="Filter properties"
-            placeholder="Filter properties…"
-            bind:value={apiFilter}
-          />
-        </div>
-        <p class="api-note">
-          Pinned upstream prop reference. “Implemented” indicates the prop name is exposed, not a
-          guarantee of complete behavioral parity. See <a href="#compatibility"
-            >compatibility notes</a
-          >.
-        </p>
-        <div class="api-table-wrap">
-          <table>
-            <caption class="visually-hidden">{current.name} properties</caption><thead
-              ><tr
-                ><th scope="col">Property</th><th scope="col">Type and description</th><th
-                  scope="col">Coverage</th
-                ></tr
-              ></thead
-            ><tbody
-              >{#each filteredProps as prop}<tr
-                  ><th scope="row"
-                    ><code>{prop.name}</code>{#if prop.defaultValue}<small
-                        >Default: {prop.defaultValue}</small
-                      >{/if}</th
-                  ><td
-                    ><code class="type">{prop.type}</code>
-                    <p>{prop.description}</p></td
-                  ><td
-                    ><span class:implemented={prop.supported} class="coverage"
-                      >{prop.supported ? 'Implemented' : 'Reference only'}</span
-                    ></td
-                  ></tr
-                >{/each}</tbody
-            >
-          </table>
-          {#if !filteredProps.length}<p class="empty-properties">
-              {current.props.length
-                ? 'No matching properties.'
-                : 'See the typed component source for its supported properties.'}
-            </p>{/if}
-        </div>
-      </section>
+      <ReferenceContent name={current.name} section="guidance" />
       <footer class="page-footer">
-        <span>Volaris · Independent Svelte implementation</span><a href="#compatibility"
+        <span>Woopify · Independent Svelte implementation</span><a href="#compatibility"
           >Compatibility and limitations ↗</a
         >
       </footer>
@@ -308,7 +227,7 @@
         </p>
         <h2>License and attribution</h2>
         <p>
-          Original Volaris code is MIT licensed. Polaris icon assets retain the Shopify Design
+          Original Woopify code is MIT licensed. Polaris icon assets retain the Shopify Design
           System License; see <code>THIRD_PARTY_NOTICES.md</code>. Shopify and Polaris are
           trademarks of Shopify Inc. This project is not affiliated with or endorsed by Shopify.
         </p>
@@ -405,6 +324,38 @@
 </div>
 
 <style>
+  .mobile-browse {
+    display: none;
+  }
+  .reference-title {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin-bottom: 18px;
+  }
+  .reference-title h1 {
+    margin: 0;
+  }
+  .reference-title a {
+    font-size: 12px;
+    color: #4767a7;
+  }
+  @media (max-width: 600px) {
+    .mobile-browse {
+      display: block;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      width: 100%;
+      height: 44px;
+      background: white;
+      border: 0;
+      border-bottom: 1px solid #dedede;
+      text-align: left;
+      padding-inline: 20px;
+    }
+  }
+
   @reference 'tailwindcss';
   :global(body) {
     margin: 0;
@@ -427,125 +378,25 @@
     color: inherit;
     text-decoration: none;
   }
-  button,
-  input {
+  button {
     font-family: inherit;
   }
   button {
     cursor: pointer;
   }
   button:focus-visible,
-  a:focus-visible,
-  input:focus-visible {
+  a:focus-visible {
     outline: 2px solid #005bd3;
     outline-offset: 3px;
   }
   button {
     font-size: 13px;
   }
-  .topbar {
-    height: 68px;
-    display: flex;
-    align-items: center;
-    gap: 76px;
-    padding: 0 32px;
-    border-bottom: 1px solid #e8e8e8;
-    position: sticky;
-    top: 0;
-    background: #fff;
-    z-index: 30;
-  }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    font-size: 24px;
-    font-weight: 700;
-    letter-spacing: -1px;
-  }
-  .brand-symbol {
-    font-family: Georgia, serif;
-    font-style: italic;
-    font-size: 38px;
-    line-height: 1;
-    position: relative;
-    color: #006b50;
-    display: block;
-    width: 32px;
-  }
-  .brand-symbol span {
-    font-style: normal;
-    font-size: 17px;
-    position: absolute;
-    right: 0;
-    top: 0;
-  }
-  .version {
-    letter-spacing: 0;
-    font-size: 10px;
-    font-weight: 500;
-    color: #616161;
-    background: #f2f2f2;
-    border: 1px solid #e3e3e3;
-    border-radius: 5px;
-    padding: 1px 5px;
-    margin-left: 4px;
-  }
-  .topbar nav {
-    display: flex;
-    align-items: stretch;
-    height: 100%;
-    gap: 28px;
-  }
-  .topbar nav a {
-    display: flex;
-    align-items: center;
-    color: #616161;
-    font-size: 13px;
-    position: relative;
-  }
-  .topbar nav a.active {
-    color: #303030;
-    font-weight: 600;
-  }
-  .topbar nav a.active:after {
-    content: '';
-    height: 2px;
-    background: #007f5f;
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-  }
-  .header-end {
-    margin-left: auto;
-    display: flex;
-    align-items: center;
-    gap: 25px;
-  }
-  .upstream {
-    font-size: 12px;
-    color: #616161;
-  }
-  .upstream span {
-    padding-left: 5px;
-  }
-  .svelte-badge {
-    font-size: 11px;
-    background: #fff4ee;
-    color: #a53a15;
-    border: 1px solid #f5dece;
-    border-radius: 5px;
-    padding: 3px 8px;
-  }
-  .menu-toggle {
-    display: none;
-  }
   .shell {
     display: grid;
     grid-template-columns: 270px minmax(0, 1fr);
-    max-width: 1600px;
-    margin: auto;
+    width: 100%;
+    margin: 0;
   }
   .shell > aside:first-child {
     background: #f6f6f7;
@@ -555,8 +406,8 @@
   .shell > aside:first-child {
     border-right: 1px solid #ebebeb;
     position: sticky;
-    top: 68px;
-    height: calc(100dvh - 68px);
+    top: 0;
+    height: 100dvh;
     overflow: auto;
     scrollbar-width: thin;
   }
@@ -572,9 +423,8 @@
   }
 
   main {
-    padding: 38px 46px 24px;
+    padding: 32px 28px 24px;
     min-width: 0;
-    max-width: 1050px;
   }
   .breadcrumb {
     color: #7b7b7b;
@@ -592,46 +442,12 @@
     margin: 0;
     font-weight: 650;
   }
-  .title-row {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-  }
-  .component-tag {
-    border: 1px solid #dfe5e0;
-    color: #537260;
-    background: #f7faf8;
-    padding: 3px 7px;
-    border-radius: 5px;
-    font-size: 10px;
-    white-space: nowrap;
-  }
   .lead {
     font-size: 14px;
     line-height: 1.8;
     color: #616161;
     max-width: 580px;
     margin: 14px 0 24px;
-  }
-  .component-meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    margin: 0 0 28px;
-  }
-  .component-meta code {
-    font:
-      10px/1.7 ui-monospace,
-      SFMono-Regular,
-      monospace;
-    color: #666;
-    overflow-wrap: anywhere;
-  }
-  .component-meta a {
-    font-size: 10px;
-    color: #616161;
-    white-space: nowrap;
   }
   .preview-section {
     border: 1px solid #dedede;
@@ -708,15 +524,6 @@
     margin: 0;
     font-weight: 600;
   }
-
-  .section-heading input {
-    border: 1px solid #dedede;
-    padding: 6px 9px;
-    border-radius: 6px;
-    font-size: 10px;
-    width: 145px;
-    min-width: 0;
-  }
   pre {
     box-sizing: border-box;
     margin: 0;
@@ -739,103 +546,6 @@
     border-radius: 3px;
     padding: 2px 4px;
     font-size: 0.95em;
-  }
-  .count {
-    font-size: 10px;
-    vertical-align: middle;
-    font-weight: 500;
-    background: #f1f1f1;
-    border-radius: 4px;
-    padding: 2px 5px;
-    margin-left: 4px;
-    color: #616161;
-  }
-  .api-note {
-    font-size: 11px;
-    color: #616161;
-    line-height: 1.8;
-    max-width: 650px;
-  }
-  .api-note a {
-    color: #006b50;
-  }
-  .api-table-wrap {
-    overflow: auto;
-    border: 1px solid #e3e3e3;
-    border-radius: 8px;
-  }
-  table {
-    border-collapse: collapse;
-    text-align: left;
-    width: 100%;
-    font-size: 11px;
-  }
-  thead {
-    background: #f8f8f8;
-    color: #616161;
-  }
-  th,
-  td {
-    padding: 13px 14px;
-    vertical-align: top;
-    border-bottom: 1px solid #ebebeb;
-  }
-  thead th {
-    font-weight: 500;
-    font-size: 10px;
-    white-space: nowrap;
-  }
-  tbody tr:last-child > * {
-    border: 0;
-  }
-  tbody th {
-    font-weight: 500;
-    min-width: 125px;
-    max-width: 180px;
-    overflow-wrap: anywhere;
-  }
-  tbody th code {
-    font-size: 10px;
-    color: #384d42;
-  }
-  tbody th small {
-    display: block;
-    font-size: 9px;
-    font-weight: 400;
-    color: #8a8a8a;
-    margin-top: 5px;
-  }
-  .type {
-    font-size: 9px;
-    line-height: 1.8;
-    color: #825b99;
-    overflow-wrap: anywhere;
-    display: block;
-    max-height: 95px;
-    overflow: auto;
-  }
-  td p {
-    font-size: 10px;
-    line-height: 1.8;
-    color: #616161;
-    margin: 6px 0 0;
-  }
-  .coverage {
-    font-size: 9px;
-    color: #777;
-    background: #f1f1f1;
-    padding: 2px 5px;
-    border-radius: 4px;
-    white-space: nowrap;
-  }
-  .coverage.implemented {
-    color: #176449;
-    background: #e9f4ec;
-  }
-  .empty-properties {
-    padding: 16px;
-    font-size: 12px;
-    color: #616161;
   }
   .page-footer {
     border-top: 1px solid #ebebeb;
@@ -1087,12 +797,9 @@
   .skip:focus {
     top: 10px;
   }
-  .visually-hidden {
-    @apply sr-only;
-  }
   @media (min-width: 1450px) {
     main {
-      padding-inline: 62px;
+      padding-inline: 32px;
     }
     .shell {
       grid-template-columns: 270px minmax(0, 1fr);
@@ -1106,44 +813,21 @@
     main {
       padding: 32px;
     }
-    .topbar {
-      gap: 45px;
-    }
     .component-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
   @media (max-width: 800px) {
-    .topbar {
-      padding: 0 20px;
-      height: 60px;
-      gap: 30px;
-    }
-    .topbar nav {
-      gap: 18px;
-    }
-    .header-end {
-      gap: 12px;
-    }
-    .upstream,
-    .svelte-badge {
-      display: none;
-    }
     .shell {
       grid-template-columns: 190px minmax(0, 1fr);
     }
     .shell > aside:first-child {
-      top: 60px;
-      height: calc(100dvh - 60px);
+      top: 0;
+      height: 100dvh;
     }
 
     .component-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .component-meta {
-      align-items: flex-start;
-      flex-direction: column;
-      gap: 8px;
     }
     .overview-heading h1 {
       font-size: 38px;
@@ -1157,9 +841,6 @@
     }
     .feature-strip small {
       margin-top: 0;
-    }
-    .title-row {
-      flex-wrap: wrap;
     }
     main {
       padding: 28px 24px;
@@ -1184,29 +865,11 @@
     .shell > aside.menu-open {
       display: block;
       position: fixed;
-      inset: 60px 0 0 0;
-      height: calc(100dvh - 60px);
+      inset: 44px 0 0 0;
+      height: 100dvh;
       background: white;
       z-index: 25;
       border: 0;
-    }
-    .topbar nav {
-      display: none;
-    }
-    .menu-toggle {
-      display: block;
-      border: 1px solid #dedede;
-      background: #fff;
-      border-radius: 6px;
-      padding: 6px 10px;
-      font-size: 11px;
-      color: #616161;
-    }
-    .brand {
-      font-size: 22px;
-    }
-    .brand-symbol {
-      font-size: 32px;
     }
 
     main {
@@ -1239,26 +902,9 @@
     .page-footer {
       flex-direction: column;
     }
-    .title-row {
-      gap: 10px;
-    }
     .preview-actions > button:first-child,
     .preview-actions > span {
       display: none;
-    }
-    .api-section .section-heading {
-      align-items: flex-start;
-      flex-wrap: wrap;
-    }
-    .coverage {
-      white-space: normal;
-    }
-    th,
-    td {
-      padding: 10px;
-    }
-    .component-meta code {
-      font-size: 9px;
     }
   }
   @media (prefers-reduced-motion: reduce) {

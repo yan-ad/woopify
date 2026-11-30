@@ -72,4 +72,8 @@
   .exclusive {
     @apply sr-only;
   }
+  :is(span, strong, address, s) :global(:is(a, button)[data-tone='auto']) {
+    color: inherit;
+    text-decoration: underline;
+  }
 </style>

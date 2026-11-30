@@ -11,5 +11,5 @@ export function exampleSource(nodes: (PreviewNode | string)[]) {
         for (const name of match[1].split(',')) imports.add(name.trim());
       return source.slice(source.indexOf(end) + end.length).trim();
     });
-  return `<script lang="ts">\n  import { ${[...imports].join(', ')} } from '@volaris/svelte';\n${end}\n\n${bodies.join('\n\n')}`;
+  return `<script lang="ts">\n  import { ${[...imports].join(', ')} } from '@yan-ad/woopify';\n${end}\n\n${bodies.join('\n\n')}`;
 }

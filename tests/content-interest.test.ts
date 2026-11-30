@@ -8,7 +8,7 @@ it('dispatches shared interest commands and keeps overlapping focus/hover open',
   const source = document.createElement('span');
   document.body.append(target, source);
   const events: { open: boolean; source: HTMLElement }[] = [];
-  target.addEventListener('volaris-interest', (e) => events.push((e as CustomEvent).detail));
+  target.addEventListener('woopify-interest', (e) => events.push((e as CustomEvent).detail));
   const action = interestTarget(source, target.id)!;
   source.dispatchEvent(new Event('pointerenter'));
   source.dispatchEvent(new Event('focus'));

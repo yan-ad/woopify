@@ -74,13 +74,13 @@
         open = false;
       }
     };
-    panel.addEventListener('volaris-interest', interest);
+    panel.addEventListener('woopify-interest', interest);
     document.addEventListener('keydown', escape);
     window.addEventListener('resize', position);
     window.addEventListener('scroll', position, true);
     return () => {
       clearTimeout(timer);
-      panel.removeEventListener('volaris-interest', interest);
+      panel.removeEventListener('woopify-interest', interest);
       document.removeEventListener('keydown', escape);
       window.removeEventListener('resize', position);
       window.removeEventListener('scroll', position, true);

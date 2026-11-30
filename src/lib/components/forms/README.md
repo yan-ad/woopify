@@ -4,7 +4,7 @@
 
 ```svelte
 <script lang="ts">
-  import { DatePicker } from '@volaris/svelte';
+  import { DatePicker } from '@yan-ad/woopify';
   let dates = $state('');
 </script>
 

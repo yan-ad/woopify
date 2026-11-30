@@ -80,6 +80,9 @@
 </section>
 
 <style>
+  .body > :global(:is(h1, h2, h3, h4, h5, h6):not(:last-child)) {
+    margin-block-end: 12px;
+  }
   @reference 'tailwindcss';
   section {
     @apply text-[#101010];

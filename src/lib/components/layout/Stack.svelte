@@ -70,7 +70,7 @@
     gap,
     rowGap,
     columnGap,
-    alignItems,
+    alignItems: alignItems ?? (direction === 'block' ? 'start' : undefined),
     alignContent,
     justifyContent,
   });

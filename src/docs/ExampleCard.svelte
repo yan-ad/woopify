@@ -42,36 +42,40 @@
 <article aria-labelledby={`${uid}-heading`}>
   <h3 id={`${uid}-heading`}>{example.title}</h3>
   <p>{example.description}</p>
-  <div class="example-preview" data-example-index={index}>
-    <!-- svelte-ignore a11y_no_static_element_interactions, a11y_click_events_have_key_events (Prevent example navigation without changing native control activation.) -->
-    <div
-      class="preview-content"
-      onclick={(event) => {
-        if (event.target instanceof Element && event.target.closest('a[href]'))
-          event.preventDefault();
-      }}
-      onsubmit={(event) => event.preventDefault()}
-    >
-      <svelte:boundary>
-        {#each nodes as node}{#if typeof node === 'string'}{node}{:else}<PreviewTree
-              {node}
-            />{/if}{/each}
-        {#snippet failed(_error, reset)}<p role="alert">
-            This reference example uses a combination not yet supported locally.
-          </p>
-          <button type="button" onclick={reset}>Retry preview</button>{/snippet}
-      </svelte:boundary>
-    </div>
-  </div>
-  <div class="code-panel">
-    <div class="bar">
-      <span>Svelte</span><button
-        type="button"
-        aria-label={copied ? 'Copied' : 'Copy example code'}
-        onclick={copy}><Icon type={copied ? 'check' : 'clipboard'} size="small" /></button
+  <div class="example-columns">
+    <div class="example-preview" data-example-index={index}>
+      <!-- svelte-ignore a11y_no_static_element_interactions, a11y_click_events_have_key_events (Prevent example navigation without changing native control activation.) -->
+      <div
+        class="preview-content"
+        class:badge-list={nodes.length > 0 &&
+          nodes.every((node) => typeof node !== 'string' && node.name === 'Badge')}
+        onclick={(event) => {
+          if (event.target instanceof Element && event.target.closest('a[href]'))
+            event.preventDefault();
+        }}
+        onsubmit={(event) => event.preventDefault()}
       >
+        <svelte:boundary>
+          {#each nodes as node}{#if typeof node === 'string'}{node}{:else}<PreviewTree
+                {node}
+              />{/if}{/each}
+          {#snippet failed(_error, reset)}<p role="alert">
+              This reference example uses a combination not yet supported locally.
+            </p>
+            <button type="button" onclick={reset}>Retry preview</button>{/snippet}
+        </svelte:boundary>
+      </div>
     </div>
-    <pre><code>{markup}</code></pre>
+    <div class="code-panel">
+      <div class="bar">
+        <span>Svelte</span><button
+          type="button"
+          aria-label={copied ? 'Copied' : 'Copy example code'}
+          onclick={copy}><Icon type={copied ? 'check' : 'clipboard'} size="small" /></button
+        >
+      </div>
+      <pre><code>{markup}</code></pre>
+    </div>
   </div>
   {#if example.warnings.length}<details>
       <summary>Reference compatibility notes</summary>
@@ -83,6 +87,28 @@
 </article>
 
 <style>
+  .preview-content.badge-list {
+    width: max-content;
+    max-width: 100%;
+    justify-items: start;
+    gap: 0;
+  }
+  .example-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+  .example-columns .code-panel {
+    margin-top: 0;
+  }
+  .example-columns pre {
+    max-height: 400px;
+  }
+  @media (max-width: 760px) {
+    .example-columns {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
   article {
     margin-block-end: 36px;
     min-width: 0;

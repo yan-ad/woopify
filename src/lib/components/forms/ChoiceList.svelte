@@ -30,10 +30,16 @@
   } = $props();
   // svelte-ignore state_referenced_locally
   const initial = [...values];
+  // svelte-ignore state_referenced_locally
   const initialValue = value;
+  const defaultValues: string[] = [];
+  const hasInitialSelection = initial.length > 0 || !!initialValue;
   setContext<ChoiceContext>(CHOICES, {
     get multiple() {
       return multiple;
+    },
+    get describedBy() {
+      return error || details ? `${id}-details` : undefined;
     },
     get name() {
       return name;
@@ -41,73 +47,176 @@
     get disabled() {
       return disabled;
     },
+    get error() {
+      return !!error;
+    },
     get values() {
       return values.length ? values : value ? [value] : [];
     },
     choose(v, checked, e) {
+      if (disabled) return;
+      const current = values.length ? values : value ? [value] : [];
       values = multiple
         ? checked
-          ? [...values.filter((x) => x !== v), v]
-          : values.filter((x) => x !== v)
+          ? [...current.filter((x) => x !== v), v]
+          : current.filter((x) => x !== v)
         : [v];
       value = multiple ? '' : v;
       oninput?.(e);
       onchange?.(e);
     },
     register(v) {
-      if (!values.includes(v)) values = multiple ? [...values, v] : [v];
+      if (!defaultValues.includes(v)) defaultValues.push(v);
+      if (hasInitialSelection || values.includes(v) || (!multiple && values.length)) return;
+      values = multiple ? [...values, v] : [v];
     },
   });
+
+  /* Polaris shows one line under the list: the error replaces details. */
+  const message = $derived(error || details);
 </script>
 
 <fieldset
+  role={multiple ? undefined : 'radiogroup'}
+  aria-invalid={!multiple && error ? true : undefined}
   {id}
   {disabled}
+  class="choice-list"
+  class:disabled
   use:resetControl={() => {
-    values = [...initial];
+    values = hasInitialSelection
+      ? [...initial]
+      : multiple
+        ? [...defaultValues]
+        : defaultValues.slice(0, 1);
     value = initialValue;
   }}
-  aria-describedby={[details ? `${id}-details` : '', error ? `${id}-error` : '']
-    .filter(Boolean)
-    .join(' ') || undefined}
+  aria-labelledby={label ? `${id}-label` : undefined}
+  aria-describedby={message ? `${id}-details` : undefined}
 >
-  {#if label}<legend class:exclusive={labelAccessibilityVisibility === 'exclusive'}
-      >{#if typeof label === 'string'}{label}{:else}{@render label()}{/if}</legend
-    >{/if}
-  <div class="choices">
-    {#each options as option}<Choice
-        value={option.value}
-        label={option.label}
-        disabled={option.disabled}
-        details={option.details}
-      />{/each}{@render children?.()}
-  </div>
-  {#if details}<div id={`${id}-details`} class="details">
-      {#if typeof details === 'string'}{details}{:else}{@render details()}{/if}
-    </div>{/if}
-  {#if error}<div id={`${id}-error`} class="error">
-      {#if typeof error === 'string'}{error}{:else}{@render error()}{/if}
-    </div>{/if}
+  {#if label}
+    <div
+      id={`${id}-label`}
+      class="choice-list-label"
+      class:exclusive={labelAccessibilityVisibility === 'exclusive'}
+    >
+      {#if typeof label === 'string'}{label}{:else}{@render label()}{/if}
+    </div>
+  {/if}
+
+  {#each options as option (option.value)}
+    <Choice
+      value={option.value}
+      label={option.label}
+      disabled={option.disabled}
+      details={option.details}
+    />
+  {/each}
+  {@render children?.()}
+
+  {#if message}
+    <div
+      id={`${id}-details`}
+      class="field-details"
+      class:is-error={!!error}
+      class:is-disabled={disabled}
+      aria-live={error ? 'polite' : undefined}
+    >
+      {#if error}
+        <span class="field-details-icon" aria-hidden="true">
+          <svg viewBox="0 0 16 16"
+            ><circle cx="8" cy="7.999" r="6.25" /><path d="M8 8.246v-3.496" /><circle
+              cx="8"
+              cy="11"
+              r="1"
+              fill="currentColor"
+              stroke="none"
+            /></svg
+          >
+        </span>
+        {#if typeof error === 'string'}{error}{:else}{@render error()}{/if}
+      {:else if typeof details === 'string'}{details}{:else if details}{@render details()}{/if}
+    </div>
+  {/if}
 </fieldset>
 
 <style>
   @reference 'tailwindcss';
-  fieldset {
-    @apply border-0 p-0 m-0 text-sm text-zinc-900 min-w-0;
+
+  /* Values measured from Polaris `s-choice-list` (polaris-2.0.js, App Home admin). */
+  .choice-list {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-family:
+      ShopifyInter, Inter, 'Noto Sans Arabic', 'Noto Sans Hebrew', ui-sans-serif, system-ui,
+      sans-serif;
+    font-size: 13px;
+    line-height: 20px;
+    letter-spacing: -0.13px;
+    font-weight: 400;
+    color: #101010;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
-  legend {
-    @apply font-medium mb-2;
+  .choice-list.disabled {
+    color: #a6a6a6;
   }
-  .choices {
-    @apply grid gap-3;
-  }
-  .details {
-    @apply text-xs text-zinc-600 mt-2;
-  }
-  .error {
-    @apply text-xs text-red-700 mt-2;
+
+  .choice-list-label {
+    margin-block-end: 4px;
+    padding: 0;
+    font-size: 13px;
+    line-height: 20px;
+    font-weight: 500;
   }
   .exclusive {
     @apply sr-only;
+  }
+
+  .field-details {
+    display: flex;
+    align-items: flex-start;
+    gap: 2px;
+    padding-block: 4px;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: -0.06px;
+    color: #4a4a4a;
+  }
+  .field-details.is-error {
+    color: #d80000;
+  }
+  .field-details.is-disabled {
+    color: #a6a6a6;
+  }
+  .field-details :global(a) {
+    color: currentColor;
+    text-decoration: underline;
+  }
+  .field-details-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    inline-size: 16px;
+    block-size: 16px;
+  }
+  .field-details-icon svg {
+    inline-size: 12px;
+    block-size: 12px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+  }
+
+  @media not ((min-width: 48rem) or (pointer: fine)) {
+    .field-details {
+      margin-inline-start: 2px;
+    }
   }
 </style>

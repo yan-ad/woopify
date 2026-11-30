@@ -27,7 +27,9 @@
   } = $props();
   // svelte-ignore state_referenced_locally
   const initial = value;
-  let opacity = $state(100);
+  const opacity = $derived(
+    /^#[\da-f]{8}$/i.test(value) ? (parseInt(value.slice(7, 9), 16) / 255) * 100 : 100,
+  );
   const hex = $derived(/^#[\da-f]{6}/i.test(value) ? value.slice(0, 7) : '#008060');
   const hsv = $derived.by(() => {
     const [r, g, b] = [1, 3, 5].map((start) => parseInt(hex.slice(start, start + 2), 16) / 255);
@@ -64,14 +66,13 @@
       event,
     );
   }
-  function set(color: string, e: Event) {
-    value =
-      alpha && opacity < 100
-        ? color +
-          Math.round(opacity * 2.55)
-            .toString(16)
-            .padStart(2, '0')
-        : color;
+  function set(color: string, e: Event, nextOpacity = opacity) {
+    value = alpha
+      ? color +
+        Math.round((nextOpacity / 100) * 255)
+          .toString(16)
+          .padStart(2, '0')
+      : color;
     oninput?.(e);
     onchange?.(e);
   }
@@ -82,27 +83,18 @@
     class="picker"
     use:resetControl={() => {
       value = initial;
-      opacity = 100;
       formResetCallback?.();
     }}
   >
     <input type="hidden" {name} {value} {disabled} />
-    <div class="controls">
-      <div class="saturation" style:--hue={`hsl(${hsv.h} 100% 50%)`}>
-        <input
-          {id}
-          class="native"
-          type="color"
-          aria-label="Custom color"
-          value={hex}
-          {disabled}
-          oninput={(e) => {
-            value = e.currentTarget.value;
-            oninput?.(e);
-          }}
-          {onchange}
-        />
+    <div class="controls" class:with-alpha={alpha}>
+      <div
+        class="saturation"
+        style:--hue={`hsl(${hsv.h} 100% 50%)`}
+        style:--opacity={alpha ? opacity / 100 : 1}
+      >
         <button
+          {id}
           class="surface"
           type="button"
           aria-label="Choose saturation and brightness"
@@ -156,6 +148,19 @@
         {disabled}
         oninput={(e) => setHsv(Number(e.currentTarget.value), hsv.s, hsv.v, e)}
       />
+      {#if alpha}<input
+          class="alpha"
+          type="range"
+          aria-label="Opacity"
+          aria-valuetext={`${Math.round(opacity)}%`}
+          min="0"
+          max="100"
+          step="0.1"
+          value={opacity}
+          {disabled}
+          style:--color={hex}
+          oninput={(e) => set(hex, e, Number(e.currentTarget.value))}
+        />{/if}
     </div>
     {#if swatches.length}<div class="swatches" role="group" aria-label="Color palette">
         {#each swatches as color}<button
@@ -169,29 +174,19 @@
             ></button
           >{/each}
       </div>{/if}
-    {#if alpha}<label class="alpha"
-        >Opacity <input
-          type="range"
-          min="0"
-          max="100"
-          bind:value={opacity}
-          {disabled}
-          oninput={(e) => set(hex, e)}
-        /><output>{opacity}%</output></label
-      >{/if}
     <output class="value" aria-live="polite">{value}</output>
   </div>
 </FieldShell>
 
 <style>
+  .controls.with-alpha {
+    width: 224px;
+  }
   @reference 'tailwindcss';
   .picker {
     @apply max-w-full grid gap-3;
     width: fit-content;
     margin-inline: auto;
-  }
-  .native {
-    @apply sr-only;
   }
   .controls {
     display: flex;
@@ -200,20 +195,35 @@
     height: 160px;
   }
   .saturation {
+    flex-shrink: 0;
     position: relative;
     width: 160px;
     height: 160px;
     border-radius: 10px;
-    background: var(--hue);
+    background: repeating-conic-gradient(#fff 0% 25%, #f7f7f7 0% 50%) 50% / 16px 16px;
   }
-  .surface {
+  button.surface {
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background:
-      linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent);
+    background: transparent;
     box-shadow: inset 0 0 2px #0008;
     touch-action: none;
+  }
+  .surface::before,
+  .surface::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  .surface::before {
+    background: linear-gradient(to right, #fff, transparent), var(--hue);
+    opacity: var(--opacity);
+  }
+  .surface::after {
+    background: linear-gradient(to top, #000, transparent);
   }
   .cursor {
     pointer-events: none;
@@ -228,15 +238,17 @@
       inset 0 1px 2px #212b3652,
       0 1px 2px #212b3652;
   }
-  .saturation:has(.native:focus-visible) {
+  .saturation:has(.surface:focus-visible) {
     outline: 2px solid #2563eb;
     outline-offset: 2px;
   }
-  .hue {
+  .hue,
+  input.alpha {
     appearance: none;
     writing-mode: vertical-lr;
     direction: rtl;
     width: 24px;
+    flex-shrink: 0;
     height: 160px;
     margin: 0;
     padding: 0;
@@ -246,7 +258,13 @@
     box-shadow: inset 0 0 2px #0008;
     cursor: pointer;
   }
-  .hue::-webkit-slider-thumb {
+  input.alpha {
+    background:
+      linear-gradient(to top, transparent, var(--color)),
+      repeating-conic-gradient(#fff 0% 25%, #f7f7f7 0% 50%) 50% / 8px 8px;
+  }
+  .hue::-webkit-slider-thumb,
+  .alpha::-webkit-slider-thumb {
     appearance: none;
     width: 18px;
     height: 18px;
@@ -257,7 +275,8 @@
       inset 0 1px 2px #212b3652,
       0 1px 2px #212b3652;
   }
-  .hue::-moz-range-thumb {
+  .hue::-moz-range-thumb,
+  .alpha::-moz-range-thumb {
     width: 10px;
     height: 10px;
     border: 4px solid white;
@@ -285,12 +304,6 @@
   }
   svg {
     @apply block w-full;
-  }
-  .alpha {
-    @apply flex items-center gap-2 text-xs;
-  }
-  .alpha input {
-    @apply min-w-0 w-full accent-zinc-900;
   }
   .value {
     @apply sr-only;
