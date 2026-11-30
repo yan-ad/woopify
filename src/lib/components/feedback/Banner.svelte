@@ -98,7 +98,7 @@
 
       {#if dismissible}
         <div class="dismiss">
-          <button type="button" aria-label="Dismiss" onclick={dismiss}>
+          <button type="button" aria-label="Dismiss notification" onclick={dismiss}>
             <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
               <path d="m4.75 4.75 6.5 6.5" /><path d="m4.75 11.254 6.5-6.504" />
             </svg>

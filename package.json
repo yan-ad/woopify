@@ -35,7 +35,8 @@
     "playgrounds:sync": "node scripts/sync-playgrounds.mjs",
     "playgrounds:build": "node scripts/build-playground-trees.mjs",
     "test:playgrounds": "node scripts/test-playgrounds.mjs",
-    "audit:polaris": "node scripts/audit-polaris.mjs"
+    "audit:polaris": "node scripts/audit-polaris.mjs",
+    "examples:sync": "node scripts/sync-examples.mjs"
   },
   "dependencies": {
     "@shopify/polaris-icons": "^9.3.1"

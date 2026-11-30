@@ -1,0 +1,25 @@
+<script lang="ts">
+  import reference from './reference-examples.json';
+  import ExampleCard from './ExampleCard.svelte';
+  let { name }: { name: string } = $props();
+  const entry = $derived(reference.entries.find((entry) => entry.name === name));
+</script>
+
+<section class="examples-section" aria-labelledby="component-examples-heading">
+  <h2 id="component-examples-heading">Examples</h2>
+  {#each entry?.examples ?? [] as example, index}
+    <ExampleCard {example} {index} />
+  {/each}
+</section>
+
+<style>
+  .examples-section {
+    margin-block-start: 36px;
+    min-width: 0;
+  }
+  h2 {
+    margin: 0 0 24px;
+    font-size: 20px;
+    font-weight: 600;
+  }
+</style>

@@ -79,7 +79,9 @@
 
 {#snippet content()}
   <span class="content" class:loading aria-hidden={loading ? true : undefined}>
-    {#if icon}<span class="icon"><Icon type={icon} size="base" /></span>{/if}{@render children?.()}
+    {#if icon}<span class="icon"><Icon type={icon} size="base" /></span>{/if}<span class="label"
+      >{@render children?.()}</span
+    >
   </span>
   {#if loading}<span class="spinner" aria-hidden="true"></span><span class="sr-only"
       >{@render children?.()}</span
@@ -180,7 +182,11 @@
   .icon :global(span) {
     color: inherit !important;
   }
-  .button[data-icon-only='true'] {
+  .label:empty {
+    display: none;
+  }
+  .button[data-icon-only='true'],
+  .button:has(.icon):has(.label:empty) {
     padding: 4px;
     min-inline-size: 28px;
   }

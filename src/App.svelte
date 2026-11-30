@@ -5,11 +5,11 @@
   import FormDemo from './docs/FormDemo.svelte';
   import LayoutDemo from './docs/LayoutDemo.svelte';
   import Playground from './docs/Playground.svelte';
+  import ComponentExamples from './docs/ComponentExamples.svelte';
   import { usage } from './docs/examples';
   import Icon from './lib/components/content/Icon.svelte';
   let route = $state('overview'),
     search = $state(''),
-    tab = $state('playground'),
     mobile = $state(false),
     menu = $state(false),
     copied = $state(false),
@@ -32,7 +32,6 @@
   function readRoute() {
     route = location.hash.slice(1) || 'overview';
     menu = false;
-    tab = 'playground';
     mobile = false;
     apiFilter = '';
   }
@@ -191,14 +190,7 @@
       </div>
       <section class="preview-section" aria-label="Interactive example">
         <div class="preview-toolbar">
-          <div class="tabs" role="group" aria-label="Example mode">
-            {#each ['playground', 'code'] as t}<button
-                type="button"
-                class:selected={tab === t}
-                aria-pressed={tab === t}
-                onclick={() => (tab = t)}>{t === 'playground' ? 'Playground' : 'Code'}</button
-              >{/each}
-          </div>
+          <strong class="playground-title">Playground</strong>
           <div class="preview-actions">
             <button
               type="button"
@@ -214,20 +206,12 @@
             >
           </div>
         </div>
-        <div class="example-views">
-          <div
-            class="playground-view"
-            class:inactive={tab !== 'playground'}
-            inert={tab !== 'playground'}
-            aria-hidden={tab !== 'playground'}
-          >
-            {#key current.name}<Playground
-                name={current.name}
-                compact={mobile}
-                oncode={(value) => (code = value)}
-              />{/key}
-          </div>
-          {#if tab === 'code'}<pre class="code-panel"><code>{code}</code></pre>{/if}
+        <div class="playground-view">
+          {#key current.name}<Playground
+              name={current.name}
+              compact={mobile}
+              oncode={(value) => (code = value)}
+            />{/key}
         </div>
         <div class="preview-footer">
           <span><span class="green-dot"></span>Live Svelte component</span><span
@@ -235,19 +219,7 @@
           >
         </div>
       </section>
-      <section class="usage-section">
-        <div class="section-heading">
-          <h2>Usage</h2>
-          <button type="button" onclick={() => copy(code)}
-            >{copied ? 'Copied' : 'Copy example'}</button
-          >
-        </div>
-        <pre><code>{code}</code></pre>
-        <p class="hint">
-          Use <code>bind:value</code> for input state and <code>{'{#snippet …}'}</code> for named content.
-          No extra stylesheet or Tailwind setup required.
-        </p>
-      </section>
+      {#key current.name}<ComponentExamples name={current.name} />{/key}
       <section class="api-section">
         <div class="section-heading">
           <h2>API reference <span class="count">{current.props.length}</span></h2>
@@ -471,8 +443,8 @@
         href={'#' + route}
         onclick={(e) => {
           e.preventDefault();
-          document.querySelector('.usage-section')?.scrollIntoView();
-        }}>Usage</a
+          document.querySelector('.examples-section')?.scrollIntoView();
+        }}>Examples</a
       ><a
         href={'#' + route}
         onclick={(e) => {
@@ -810,6 +782,10 @@
     border-radius: 10px;
     overflow: hidden;
   }
+  .playground-title {
+    font-size: 12px;
+    font-weight: 500;
+  }
   .preview-toolbar {
     padding: 10px 14px;
     display: flex;
@@ -819,26 +795,7 @@
     background: #fff;
     gap: 8px;
   }
-  .tabs {
-    display: flex;
-    background: #f1f1f1;
-    border-radius: 6px;
-    padding: 3px;
-    gap: 2px;
-  }
-  .tabs button {
-    border: 0;
-    background: none;
-    color: #616161;
-    font-size: 11px;
-    padding: 4px 11px;
-    border-radius: 4px;
-  }
-  .tabs button.selected {
-    background: #fff;
-    color: #303030;
-    box-shadow: 0 1px 3px #00000015;
-  }
+
   .preview-actions {
     display: flex;
     align-items: center;
@@ -863,19 +820,8 @@
     width: 1px;
     background: #e3e3e3;
   }
-  .example-views {
-    position: relative;
-  }
-  .playground-view.inactive {
-    content-visibility: hidden;
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
+
   @supports not (content-visibility: hidden) {
-    .playground-view.inactive {
-      display: none;
-    }
   }
   .preview-footer {
     display: flex;
@@ -890,7 +836,6 @@
     width: 4px;
     height: 4px;
   }
-  .usage-section,
   .api-section {
     margin-top: 36px;
   }
@@ -907,12 +852,7 @@
     margin: 0;
     font-weight: 600;
   }
-  .section-heading button {
-    border: 0;
-    background: none;
-    color: #616161;
-    font-size: 10px;
-  }
+
   .section-heading input {
     border: 1px solid #dedede;
     padding: 6px 9px;
@@ -937,18 +877,7 @@
       monospace;
     tab-size: 2;
   }
-  pre.code-panel {
-    border: 0;
-    border-radius: 0;
-    min-height: 220px;
-  }
-  .hint {
-    font-size: 10px;
-    color: #7b7b7b;
-    line-height: 1.8;
-    margin-top: 10px;
-  }
-  .hint code,
+
   .prose p code {
     background: #f3f3f3;
     border-radius: 3px;
@@ -1437,9 +1366,6 @@
     }
     .preview-actions button {
       font-size: 9px;
-    }
-    .tabs button {
-      padding: 4px 7px;
     }
   }
   @media (max-width: 600px) {

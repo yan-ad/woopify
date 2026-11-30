@@ -243,6 +243,7 @@ export function previewMarkup(
   name: string,
   props: Record<string, unknown> = getDefinition(name).props,
   children: (PreviewNode | string)[] = getDefinition(name).children,
+  preserveIdentifiers = false,
 ): string {
   if (!validName(name)) throw new Error(`Unknown component: ${name}`);
   const imports = new Set<string>();
@@ -253,7 +254,7 @@ export function previewMarkup(
     imports.add(node.name);
     const attrs = Object.entries(node.props)
       .flatMap(([key, value]) => {
-        if (!validProp(node.name, key)) return [];
+        if (!validProp(node.name, key) && !(preserveIdentifiers && key === 'id')) return [];
         const encoded = expression(typed(node.name, key, value));
         return encoded === undefined ? [] : [` ${key}={${encoded}}`];
       })
