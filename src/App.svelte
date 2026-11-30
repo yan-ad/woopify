@@ -6,6 +6,7 @@
   import LayoutDemo from './docs/LayoutDemo.svelte';
   import Playground from './docs/Playground.svelte';
   import ComponentExamples from './docs/ComponentExamples.svelte';
+  import DocsSidebar from './docs/DocsSidebar.svelte';
   import { usage } from './docs/examples';
   import Icon from './lib/components/content/Icon.svelte';
   let route = $state('overview'),
@@ -136,42 +137,11 @@
 </header>
 <div class="shell">
   <aside id="sidebar" class:menu-open={menu}>
-    <div class="sidebar-inner">
-      <search class="search"
-        ><Icon type="search" /><input
-          type="search"
-          aria-label="Search components"
-          placeholder="Find a component…"
-          bind:value={search}
-        /><kbd>/</kbd></search
-      >
-      <nav aria-label="Component reference">
-        <div class="intro-nav">
-          <a href="#overview" class:chosen={route === 'overview'}><Icon type="apps" />Overview</a><a
-            href="#getting-started"
-            class:chosen={route === 'getting-started'}><Icon type="code" />Getting started</a
-          >
-        </div>
-        {#each groups as group}{@const items = visible.filter(
-            (c) => c.category === group,
-          )}{#if items.length}<div class="nav-group">
-              <h2>{group}</h2>
-              {#each items as c}<a
-                  href={'#' + c.slug}
-                  class:chosen={route === c.slug}
-                  aria-current={route === c.slug ? 'page' : undefined}
-                  >{c.name}{#if route === c.slug}<span class="nav-dot"></span>{/if}</a
-                >{/each}
-            </div>{/if}{/each}{#if !visible.length}<p class="no-results">
-            No components found.<br />Try “button” or “forms”.
-          </p>{/if}
-      </nav>
-      <div class="sidebar-note">
-        <span class="green-dot"></span> Native Svelte. No React.<small
-          >Independent implementation.<br />Inspired by Shopify Polaris.</small
-        >
-      </div>
-    </div>
+    <DocsSidebar
+      {route}
+      onsection={(section) =>
+        document.querySelector(`.${section}`)?.scrollIntoView({ behavior: 'smooth' })}
+    />
   </aside>
   <main>
     {#if current}
@@ -432,34 +402,6 @@
       </footer>
     {/if}
   </main>
-  <aside class="toc">
-    <span>On this page</span>{#if current}<a
-        href={'#' + route}
-        onclick={(e) => {
-          e.preventDefault();
-          document.querySelector('.preview-section')?.scrollIntoView();
-        }}>Interactive example</a
-      ><a
-        href={'#' + route}
-        onclick={(e) => {
-          e.preventDefault();
-          document.querySelector('.examples-section')?.scrollIntoView();
-        }}>Examples</a
-      ><a
-        href={'#' + route}
-        onclick={(e) => {
-          e.preventDefault();
-          document.querySelector('.api-section')?.scrollIntoView();
-        }}>API reference</a
-      >{:else}<a href="#getting-started">Getting started</a><a href="#button">Components</a><a
-        href="#compatibility">Compatibility</a
-      >{/if}
-    <div class="toc-note">
-      <Icon type="code" /><strong>Less translation.<br />More building.</strong>
-      <p>The design system you know, with the framework you love.</p>
-      <a href="#getting-started">Get started ↗</a>
-    </div>
-  </aside>
 </div>
 
 <style>
@@ -601,10 +543,15 @@
   }
   .shell {
     display: grid;
-    grid-template-columns: 240px minmax(0, 1fr) 194px;
+    grid-template-columns: 270px minmax(0, 1fr);
     max-width: 1600px;
     margin: auto;
   }
+  .shell > aside:first-child {
+    background: #f6f6f7;
+    border-right: 1px solid #d8dadd;
+  }
+
   .shell > aside:first-child {
     border-right: 1px solid #ebebeb;
     position: sticky;
@@ -613,93 +560,7 @@
     overflow: auto;
     scrollbar-width: thin;
   }
-  .sidebar-inner {
-    padding: 25px 18px 24px 22px;
-  }
-  .search {
-    border: 1px solid #dedede;
-    background: #fafafa;
-    border-radius: 7px;
-    display: flex;
-    align-items: center;
-    padding: 7px 8px;
-    gap: 6px;
-  }
-  .search input {
-    width: 100%;
-    min-width: 0;
-    border: none;
-    background: none;
-    font-size: 12px;
-    outline-offset: 6px;
-  }
-  .search kbd {
-    font:
-      11px ui-monospace,
-      monospace;
-    color: #8a8a8a;
-    border: 1px solid #dedede;
-    border-radius: 3px;
-    padding: 0 4px;
-  }
-  .intro-nav {
-    padding: 20px 0 12px;
-  }
-  .intro-nav a {
-    display: flex !important;
-    align-items: center;
-    gap: 9px;
-  }
-  .nav-group {
-    margin: 20px 0 0;
-  }
-  .nav-group h2 {
-    font-size: 11px;
-    font-weight: 600;
-    color: #7b7b7b;
-    margin: 0 0 6px 10px;
-  }
-  .sidebar-inner nav a {
-    display: block;
-    font-size: 12px;
-    padding: 5px 10px;
-    margin: 1px 0;
-    border-radius: 6px;
-    color: #616161;
-    position: relative;
-  }
-  .sidebar-inner nav a:hover {
-    background: #f6f6f6;
-    color: #303030;
-  }
-  .sidebar-inner nav a.chosen {
-    background: #edf5ef;
-    color: #006b50;
-    font-weight: 600;
-  }
-  .nav-dot {
-    position: absolute;
-    right: 11px;
-    top: 14px;
-    width: 5px;
-    height: 5px;
-    background: #008060;
-    border-radius: 50%;
-  }
-  .sidebar-note {
-    font-size: 11px;
-    margin: 30px 10px 0;
-    padding-top: 18px;
-    border-top: 1px solid #ebebeb;
-    color: #616161;
-  }
-  .sidebar-note small {
-    display: block;
-    font-size: 10px;
-    line-height: 1.8;
-    color: #8a8a8a;
-    margin-top: 6px;
-  }
+
   .green-dot {
     display: inline-block;
     vertical-align: middle;
@@ -709,12 +570,7 @@
     background: #248560;
     margin-right: 6px;
   }
-  .no-results {
-    font-size: 12px;
-    line-height: 1.8;
-    padding: 12px;
-    color: #616161;
-  }
+
   main {
     padding: 38px 46px 24px;
     min-width: 0;
@@ -991,53 +847,7 @@
     gap: 12px;
     justify-content: space-between;
   }
-  .toc {
-    padding: 42px 20px 20px 10px;
-    position: sticky;
-    top: 68px;
-    height: fit-content;
-  }
-  .toc > span {
-    font-size: 10px;
-    font-weight: 600;
-    display: block;
-    margin-bottom: 12px;
-  }
-  .toc > a {
-    display: block;
-    font-size: 10px;
-    color: #7b7b7b;
-    padding: 6px 0 6px 12px;
-    border-left: 1px solid #dedede;
-  }
-  .toc > a:first-of-type {
-    color: #006b50;
-    border-left-color: #008060;
-  }
-  .toc-note {
-    margin-top: 34px;
-    background: #f7faf7;
-    border: 1px solid #e4ebe4;
-    border-radius: 8px;
-    padding: 16px;
-  }
-  .toc-note strong {
-    display: block;
-    margin: 10px 0 0;
-    font-size: 12px;
-    line-height: 1.6;
-    font-weight: 600;
-  }
-  .toc-note p {
-    font-size: 10px;
-    line-height: 1.8;
-    color: #7b7b7b;
-    margin-bottom: 14px;
-  }
-  .toc-note a {
-    font-size: 10px;
-    color: #006b50;
-  }
+
   .overview-heading {
     padding-top: 3px;
   }
@@ -1285,16 +1095,14 @@
       padding-inline: 62px;
     }
     .shell {
-      grid-template-columns: 260px minmax(0, 1fr) 210px;
+      grid-template-columns: 270px minmax(0, 1fr);
     }
   }
   @media (max-width: 1150px) {
     .shell {
       grid-template-columns: 220px minmax(0, 1fr);
     }
-    .toc {
-      display: none;
-    }
+
     main {
       padding: 32px;
     }
@@ -1328,9 +1136,7 @@
       top: 60px;
       height: calc(100dvh - 60px);
     }
-    .sidebar-inner {
-      padding: 20px 12px;
-    }
+
     .component-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -1402,15 +1208,7 @@
     .brand-symbol {
       font-size: 32px;
     }
-    .sidebar-inner {
-      max-width: 420px;
-      margin: auto;
-      padding: 22px;
-    }
-    .sidebar-inner nav a {
-      padding: 9px 10px;
-      font-size: 13px;
-    }
+
     main {
       padding: 28px 20px;
     }

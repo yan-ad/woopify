@@ -180,6 +180,7 @@
     font-weight: 400;
     letter-spacing: -0.13px;
     margin: 0;
+    inset: auto;
     border: 0;
     background: #fff;
     color: #101010;
