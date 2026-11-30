@@ -114,8 +114,7 @@
     background-color: var(--chip-bg);
     color: #4a4a4a;
     font-family:
-      ShopifyInter, Inter, 'Noto Sans Arabic', 'Noto Sans Hebrew', ui-sans-serif, system-ui,
-      sans-serif;
+      Inter, 'Noto Sans Arabic', 'Noto Sans Hebrew', ui-sans-serif, system-ui, sans-serif;
     font-size: 12px;
     line-height: 18px;
     letter-spacing: -0.06px;

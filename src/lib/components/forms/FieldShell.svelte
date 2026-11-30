@@ -83,8 +83,7 @@
     gap: 6px;
     min-inline-size: 0;
     font-family:
-      ShopifyInter, Inter, 'Noto Sans Arabic', 'Noto Sans Hebrew', ui-sans-serif, system-ui,
-      sans-serif;
+      Inter, 'Noto Sans Arabic', 'Noto Sans Hebrew', ui-sans-serif, system-ui, sans-serif;
     font-size: 13px;
     line-height: 20px;
     letter-spacing: -0.13px;

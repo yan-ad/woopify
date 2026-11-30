@@ -141,7 +141,7 @@
     justify-items: center;
     width: 100%;
     min-width: 0;
-    font-family: ShopifyInter, Inter, system-ui, sans-serif;
+    font-family: Inter, system-ui, sans-serif;
     font-size: 13px;
     line-height: 20px;
   }

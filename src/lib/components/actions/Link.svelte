@@ -75,8 +75,7 @@
     border: 0;
     padding: 0;
     font-family:
-      ShopifyInter, Inter, 'Noto Sans Arabic', 'Noto Sans Hebrew', ui-sans-serif, system-ui,
-      sans-serif;
+      Inter, 'Noto Sans Arabic', 'Noto Sans Hebrew', ui-sans-serif, system-ui, sans-serif;
     font-size: 13px;
     font-weight: 400;
     line-height: 20px;

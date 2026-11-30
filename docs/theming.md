@@ -65,3 +65,7 @@ The selected color updates primary controls, both playground/example snippet pan
 The primary-control foreground prefers white on saturated mid/dark colors; its rendered fill is deepened if needed for 4.5:1. Light colors use black. Critical/error and disabled colors stay semantic. Changing the input to `#101010` restores the default primary; documentation accents then use a neutral derived palette.
 
 Derived documentation tokens are `--woopify-code-background`, `--woopify-code-header`, `--woopify-code-foreground`, `--woopify-code-border`, `--woopify-sidebar-indicator`, and `--woopify-property-name`. These affect documentation styling, not validation semantics.
+
+## Font family
+
+Component styles use `Inter` followed by system sans-serif fallbacks. The documentation app self-hosts Inter under the SIL Open Font License; it makes no ShopifyInter font requests. Consuming apps can load their own licensed Inter files or use system fallbacks. Font choice can change text metrics relative to Shopify reference captures.

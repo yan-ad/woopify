@@ -78,7 +78,7 @@
   .wrapper {
     display: grid;
     color: #101010;
-    font-family: ShopifyInter, Inter, ui-sans-serif, system-ui, sans-serif;
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
     font-size: 13px;
     font-weight: 400;
     line-height: 20px;

@@ -2,14 +2,12 @@
   import Button from './lib/components/actions/Button.svelte';
   import { onMount } from 'svelte';
   import catalog from './docs/catalog.json';
-  import ActionDemo from './docs/ActionDemo.svelte';
-  import FormDemo from './docs/FormDemo.svelte';
-  import LayoutDemo from './docs/LayoutDemo.svelte';
   import Playground from './docs/Playground.svelte';
   import ComponentExamples from './docs/ComponentExamples.svelte';
   import DocsSidebar from './docs/DocsSidebar.svelte';
   import ReferenceContent from './docs/ReferenceContent.svelte';
   import ThemeCustomizer from './docs/ThemeCustomizer.svelte';
+  import OverviewDemo from './docs/OverviewDemo.svelte';
   import { usage } from './docs/examples';
   import Icon from './lib/components/content/Icon.svelte';
   let route = $state('overview'),
@@ -251,26 +249,7 @@
           >
         </div>
       </div>
-      <div class="overview-preview">
-        <div class="mini-bar">
-          <span class="mini-dots"><i></i><i></i><i></i></span><span>your-app.svelte</span><span
-            class="mini-status">Native Svelte</span
-          >
-        </div>
-        <div class="mini-app">
-          <div class="mini-header">
-            <div>
-              <h2>Summer collection</h2>
-              <p>A few good things for brighter days.</p>
-            </div>
-            <ActionDemo name="ButtonGroup" />
-          </div>
-          <div class="mini-grid">
-            <div class="mini-card"><LayoutDemo name="Section" /></div>
-            <div class="mini-card"><FormDemo name="TextField" /></div>
-          </div>
-        </div>
-      </div>
+      <OverviewDemo />
       <div class="feature-strip">
         <div>
           <Icon type="apps" /><span
@@ -603,78 +582,7 @@
     gap: 12px;
     margin-bottom: 34px;
   }
-  .overview-preview {
-    border: 1px solid #dedede;
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 6px 24px #00000004;
-  }
-  .mini-bar {
-    background: #fafafa;
-    border-bottom: 1px solid #e3e3e3;
-    padding: 9px 12px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font:
-      9px ui-monospace,
-      monospace;
-    color: #8a8a8a;
-  }
-  .mini-dots {
-    display: flex;
-    gap: 4px;
-  }
-  .mini-dots i {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: #d9ddd9;
-  }
-  .mini-status {
-    margin-left: auto;
-    font-size: 8px;
-    font-family: inherit;
-    color: #648370;
-  }
-  .mini-app {
-    padding: 22px;
-    background: #f1f1f1;
-  }
-  .mini-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 20px;
-    flex-wrap: wrap;
-  }
-  .mini-header h2 {
-    font-size: 17px;
-    margin: 0;
-    font-weight: 650;
-    letter-spacing: -0.4px;
-  }
-  .mini-header p {
-    font-size: 10px;
-    color: #777;
-    margin: 3px 0 0;
-  }
-  .mini-grid {
-    display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    gap: 14px;
-  }
-  .mini-card {
-    min-width: 0;
-    background: #fff;
-    border-radius: 8px;
-    border: 1px solid #e3e3e3;
-    padding: 15px;
-  }
-  .mini-card:first-child {
-    padding: 0;
-  }
+
   .feature-strip {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -831,9 +739,7 @@
     .overview-heading h1 {
       font-size: 38px;
     }
-    .mini-grid {
-      grid-template-columns: 1fr;
-    }
+
     .feature-strip {
       grid-template-columns: 1fr;
       gap: 14px;
@@ -892,9 +798,7 @@
     .component-card {
       padding: 13px;
     }
-    .mini-app {
-      padding: 14px;
-    }
+
     .preview-footer > span:last-child {
       display: none;
     }

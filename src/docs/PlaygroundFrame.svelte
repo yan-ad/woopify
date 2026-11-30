@@ -52,10 +52,6 @@
   onDestroy(() => clearTimeout(copyTimer));
 </script>
 
-<svelte:head>
-  <link rel="stylesheet" href="https://cdn.shopify.com/static/fonts/shopifyinter/v0/styles.css" />
-</svelte:head>
-
 <div class="playground">
   <div class="example">
     <div class="canvas">
@@ -156,8 +152,7 @@
 
   .preview {
     font-family:
-      ShopifyInter, Inter, 'Noto Sans Arabic', 'Noto Sans Hebrew', ui-sans-serif, system-ui,
-      sans-serif;
+      Inter, 'Noto Sans Arabic', 'Noto Sans Hebrew', ui-sans-serif, system-ui, sans-serif;
     font-size: 13px;
     line-height: 20px;
     min-inline-size: 0;

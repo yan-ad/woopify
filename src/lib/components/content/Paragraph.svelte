@@ -48,7 +48,7 @@
   p {
     color: #101010;
     font-family:
-      ShopifyInter, 'Noto Sans Arabic', 'Noto Sans Hebrew', ui-sans-serif, system-ui, sans-serif;
+      Inter, 'Noto Sans Arabic', 'Noto Sans Hebrew', ui-sans-serif, system-ui, sans-serif;
     overflow-wrap: anywhere;
   }
   p {

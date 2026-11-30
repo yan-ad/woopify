@@ -142,8 +142,7 @@
     box-sizing: border-box;
     border-radius: 10px;
     font-family:
-      ShopifyInter, Inter, 'Noto Sans Arabic', 'Noto Sans Hebrew', ui-sans-serif, system-ui,
-      sans-serif;
+      Inter, 'Noto Sans Arabic', 'Noto Sans Hebrew', ui-sans-serif, system-ui, sans-serif;
     font-weight: 400;
     letter-spacing: -0.13px;
     max-width: min(260px, calc(100vw - 16px));

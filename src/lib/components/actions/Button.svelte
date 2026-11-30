@@ -151,8 +151,7 @@
     background: var(--button-fill);
     color: #101010;
     font-family:
-      ShopifyInter, Inter, 'Noto Sans Arabic', 'Noto Sans Hebrew', ui-sans-serif, system-ui,
-      sans-serif;
+      Inter, 'Noto Sans Arabic', 'Noto Sans Hebrew', ui-sans-serif, system-ui, sans-serif;
     font-size: 12px;
     font-weight: 500;
     letter-spacing: -0.12px;

@@ -254,9 +254,21 @@
     padding: 0;
     border: 0;
     border-radius: 9999px;
-    background: linear-gradient(to top, red 18px, #f0f, blue, cyan, #0f0, yellow, red 142px);
+    background: linear-gradient(
+      to bottom,
+      red 9px,
+      yellow 32.6667px,
+      #0f0 56.3333px,
+      cyan 80px,
+      blue 103.6667px,
+      #f0f 127.3333px,
+      red 151px
+    );
     box-shadow: inset 0 0 2px #0008;
     cursor: pointer;
+  }
+  .hue {
+    direction: ltr;
   }
   input.alpha {
     background:
@@ -266,6 +278,7 @@
   .hue::-webkit-slider-thumb,
   .alpha::-webkit-slider-thumb {
     appearance: none;
+    box-sizing: border-box;
     width: 18px;
     height: 18px;
     border: 4px solid white;

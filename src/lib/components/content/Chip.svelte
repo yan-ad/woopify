@@ -40,7 +40,7 @@
     line-height: 18px;
     font-weight: 500;
     letter-spacing: -0.06px;
-    font-family: ShopifyInter, Inter, ui-sans-serif, system-ui, sans-serif;
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
     box-sizing: border-box;
   }
   span[data-color='subdued'] {

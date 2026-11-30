@@ -34,7 +34,7 @@
     padding: 1px 6px;
     line-height: 18px;
     letter-spacing: -0.12px;
-    font-family: ShopifyInter, Inter, ui-sans-serif, system-ui, sans-serif;
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
     background: #0000000d;
     color: #4a4a4a;
   }
