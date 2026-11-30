@@ -196,4 +196,7 @@
     font-size: 12px;
     line-height: 1.6;
   }
+  .preview-content:has(:global(.calendar)) > :global(div) {
+    inline-size: 100%;
+  }
 </style>

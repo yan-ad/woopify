@@ -89,6 +89,23 @@
       );
     oninput?.(e);
   }
+  function increment(direction: number) {
+    if (disabled || readOnly || !(control instanceof HTMLInputElement)) return;
+    const before = control.value;
+    // stepUp/stepDown provide native decimal alignment without showing native spinner UI.
+    const originalStep = control.getAttribute('step');
+    if (originalStep === 'any') control.step = '1';
+    try {
+      if (direction > 0) control.stepUp();
+      else control.stepDown();
+    } finally {
+      if (originalStep === 'any') control.step = 'any';
+    }
+    if (control.value !== before) {
+      control.dispatchEvent(new Event('input', { bubbles: true }));
+      control.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+  }
 </script>
 
 <FieldShell {id} {label} {labelAccessibilityVisibility} {details} {error} {required}>
@@ -97,6 +114,7 @@
     class="control"
     class:color-control={kind === 'color'}
     class:search-control={kind === 'search'}
+    class:number-control={kind === 'number'}
     class:invalid={!!error}
     class:disabled
   >
@@ -199,6 +217,30 @@
       </button>
     {/if}
     {#if suffix}<span class="affix">{suffix}</span>{/if}
+    {#if kind === 'number'}
+      <span class="number-stepper">
+        <button
+          type="button"
+          aria-label="Increase value"
+          aria-controls={id}
+          disabled={disabled ||
+            readOnly ||
+            (value !== '' && max !== undefined && Number(value) >= Number(max))}
+          onclick={() => increment(1)}
+          ><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5 9 3-3 3 3" /></svg></button
+        >
+        <button
+          type="button"
+          aria-label="Decrease value"
+          aria-controls={id}
+          disabled={disabled ||
+            readOnly ||
+            (value !== '' && min !== undefined && Number(value) <= Number(min))}
+          onclick={() => increment(-1)}
+          ><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5 7 3 3 3-3" /></svg></button
+        >
+      </span>
+    {/if}
     {#if accessory}{@render accessory()}{/if}
   </div>
 </FieldShell>
@@ -357,5 +399,73 @@
   }
   input[type='password']::-ms-reveal {
     display: none;
+  }
+  .control.number-control {
+    padding-inline-end: 4px;
+  }
+  .number-control input {
+    appearance: textfield;
+    -moz-appearance: textfield;
+  }
+  .number-control input::-webkit-inner-spin-button,
+  .number-control input::-webkit-outer-spin-button {
+    appearance: none;
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  .number-stepper {
+    display: flex;
+    flex-direction: column;
+    flex: none;
+    width: 20px;
+    height: 24px;
+    border-radius: 8px;
+    background: #0000000d;
+  }
+  .number-stepper button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 12px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #606060;
+    cursor: pointer;
+  }
+  .number-stepper svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .number-stepper button:hover:not(:disabled) {
+    background: #00000014;
+    color: #101010;
+  }
+  .number-stepper button:focus-visible {
+    outline: 2px solid #5083f0;
+    outline-offset: 1px;
+    z-index: 1;
+  }
+  .number-stepper button:disabled {
+    color: #a6a6a6;
+    cursor: default;
+  }
+
+  .control.invalid:focus-within {
+    box-shadow:
+      0 2px 3px -1px #0000000a,
+      0 3px 4px -1.5px #0000000a,
+      0 4px 5px -2px #0000000a,
+      0 0 0 1px #ff394b,
+      0 0 0 3px rgb(235 0 20 / 8%),
+      0 4px 20px 2px rgb(235 0 20 / 6%),
+      inset 0 0 8px 1px rgb(216 59 78 / 5%);
   }
 </style>

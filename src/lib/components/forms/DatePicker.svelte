@@ -3,6 +3,10 @@
   import FieldShell from './FieldShell.svelte';
   import { resetControl, dateAllowed, type BaseProps } from './props';
   const generatedId = $props.id();
+  /** Current month in the user's local time zone (YYYY-MM), per the docs' defaultView default. */
+  function localMonth(d = new Date()) {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+  }
   let {
     id = generatedId,
     accessibilityLabel = 'Choose date',
@@ -15,7 +19,7 @@
     value = $bindable(defaultValue),
     type = 'single',
     defaultView,
-    view = $bindable(defaultView || new Date().toISOString().slice(0, 7)),
+    view = $bindable(defaultView || localMonth()),
     allow = '',
     disallow = '',
     allowDays = '',
@@ -24,9 +28,12 @@
     onchange,
     oninput,
     onviewchange,
+    onfocus,
+    onblur,
   }: Omit<BaseProps, 'label' | 'labelAccessibilityVisibility'> & {
     value?: string;
     defaultValue?: string;
+    /** `single` and `range` match Polaris. `multiple` is an extension Polaris doesn't have. */
     type?: 'single' | 'range' | 'multiple';
     view?: string;
     defaultView?: string;
@@ -34,21 +41,31 @@
     disallow?: string;
     allowDays?: string;
     disallowDays?: string;
-    visibleMonths?: number | 'auto';
+    visibleMonths?: 1 | 2 | '1' | '2' | 'auto';
     onchange?: (e: Event) => void;
     oninput?: (e: Event) => void;
     onviewchange?: (e: CustomEvent<string>) => void;
+    /** Fires when focus enters the picker (not when it moves between days). */
+    onfocus?: (e: FocusEvent) => void;
+    /** Fires when focus leaves the picker. */
+    onblur?: (e: FocusEvent) => void;
   } = $props();
   // svelte-ignore state_referenced_locally
   const initial = value,
     initialView = view;
   let rangeStart = $state('');
+  let lastValue = '';
+  $effect.pre(() => {
+    // value changed by the parent (e.g. a preset button) while a range was half-picked
+    if (value !== lastValue && rangeStart && value !== rangeStart) rangeStart = '';
+    lastValue = value;
+  });
   let calendar: HTMLDivElement;
   let focusedDay = $state('');
   const monthCount = $derived(
     visibleMonths === 'auto' || !Number.isFinite(Number(visibleMonths))
       ? 1
-      : Math.max(1, Math.min(Math.floor(Number(visibleMonths)), 3)),
+      : Math.max(1, Math.min(Math.floor(Number(visibleMonths)), 2)),
   );
   const enabledDays = $derived(
     Array.from({ length: monthCount }, (_, offset) => cells(offset))
@@ -189,6 +206,12 @@
     {id}
     aria-label={accessibilityLabel}
     aria-describedby={description}
+    onfocusin={(e) => {
+      if (!calendar.contains(e.relatedTarget as Node | null)) onfocus?.(e);
+    }}
+    onfocusout={(e) => {
+      if (!calendar.contains(e.relatedTarget as Node | null)) onblur?.(e);
+    }}
     use:resetControl={() => {
       value = initial;
       view = initialView;
@@ -403,20 +426,22 @@
     position: absolute;
     top: 0;
     bottom: 0;
-    width: 5px;
+    width: 12px;
     background: inherit;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 36'%3E%3Cpath d='M0 0C3.44 0 6.5 2.2 7.59 5.47L10.92 15.47C11.47 17.11 11.47 18.89 10.92 20.53L7.59 30.53C6.5 33.8 3.44 36 0 36Z' fill='black'/%3E%3C/svg%3E")
+      center / 100% 100% no-repeat;
+    pointer-events: none;
   }
   button.range-start,
   button.range-end {
     position: relative;
   }
   button.range-start::after {
-    right: -3px;
-    clip-path: polygon(0 0, 100% 50%, 0 100%);
+    right: -4px;
   }
   button.range-end::before {
-    left: -3px;
-    clip-path: polygon(100% 0, 0 50%, 100% 100%);
+    left: -4px;
+    transform: scaleX(-1);
   }
   button.today:not(.selected) {
     text-decoration: underline;

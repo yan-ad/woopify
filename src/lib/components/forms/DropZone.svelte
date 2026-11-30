@@ -78,7 +78,14 @@
 </script>
 
 <div class="drop-zone-field">
-  <FieldShell {id} {label} {labelAccessibilityVisibility} {details} error={error || rejection}>
+  <FieldShell
+    {id}
+    {label}
+    {labelAccessibilityVisibility}
+    {details}
+    error={error || rejection}
+    {required}
+  >
     <div
       class="zone"
       class:dragging
@@ -95,7 +102,9 @@
         e.preventDefault();
         if (!disabled) dragging = true;
       }}
-      ondragleave={() => (dragging = false)}
+      ondragleave={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) dragging = false;
+      }}
       ondrop={(e) => {
         e.preventDefault();
         dragging = false;
@@ -126,6 +135,9 @@
             ? `Accepts ${accept}`
             : 'Accepts all files'}</span
       >
+      {#if dragging && !disabled}<span class="drag-overlay" aria-live="polite"
+          >Drop files to upload</span
+        >{/if}
     </div>
     {#if files.length}<ul>
         {#each files as file}<li>
@@ -161,15 +173,32 @@
   .zone:focus-within {
     @apply outline-2 outline-offset-2 outline-blue-600;
   }
-  .zone:hover,
-  .dragging {
-    @apply border-zinc-700 bg-zinc-100;
+  .zone:hover:not(.disabled),
+  .zone.dragging:not(.disabled) {
+    border-color: #606060;
+    background: #f7f7f7;
+  }
+  .drag-overlay {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border-radius: inherit;
+    background: #f7f7f7;
+    color: #101010;
+    font-size: 13px;
+    line-height: 20px;
+    pointer-events: none;
   }
   input {
     @apply absolute inset-0 w-full h-full opacity-0 cursor-pointer;
+    z-index: 1;
   }
   .disabled {
     @apply opacity-50;
+  }
+  .disabled input {
+    cursor: default;
   }
   .action {
     padding: 6px 12px;

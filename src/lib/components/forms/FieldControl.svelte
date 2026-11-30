@@ -60,4 +60,15 @@
       outline-offset: 2px;
     }
   }
+
+  .control.invalid:focus-within {
+    box-shadow:
+      0 2px 3px -1px #0000000a,
+      0 3px 4px -1.5px #0000000a,
+      0 4px 5px -2px #0000000a,
+      0 0 0 1px #ff394b,
+      0 0 0 3px rgb(235 0 20 / 8%),
+      0 4px 20px 2px rgb(235 0 20 / 6%),
+      inset 0 0 8px 1px rgb(216 59 78 / 5%);
+  }
 </style>
