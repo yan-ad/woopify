@@ -251,22 +251,29 @@
     gap: 10px;
     flex: 1 1 100%;
   }
-  .actions > :global(button),
-  .actions > :global(a) {
+  /* Any button / link in the snippet, however deep (works with wrapper components). */
+  .actions > :global(*) {
+    flex: 1 1 calc(50% - 5px);
+    min-inline-size: 0;
+  }
+  .actions > :global(:not(button, a)) {
+    display: flex;
+  }
+  .actions :global(:is(button, a[href], [role='button'])) {
     all: unset;
     box-sizing: border-box;
     position: relative;
     display: inline-flex;
+    flex: 1 1 auto;
     align-items: center;
     justify-content: center;
     gap: 6px;
-    flex: 1 1 calc(50% - 5px);
     min-block-size: 28px;
     padding: 6px 12px;
     border-radius: 9999px;
     background-color: var(--action);
     color: var(--text);
-    font: inherit;
+    font-family: inherit;
     font-size: 12px;
     line-height: 16px;
     font-weight: 500;
@@ -279,26 +286,42 @@
       background-color 400ms cubic-bezier(0.2, 0.8, 0, 1),
       transform 400ms cubic-bezier(0.2, 0.8, 0, 1);
   }
-  .actions > :global(button:hover),
-  .actions > :global(a:hover),
-  .actions > :global(button:focus-visible),
-  .actions > :global(a:focus-visible) {
+  /* Hover + keyboard focus: Polaris paints --s-banner-action-bg-hover (multiplied on the banner). */
+  .actions
+    :global(
+      :is(button, a[href], [role='button']):is(:hover, :focus-visible):not(
+          :disabled,
+          [aria-disabled='true']
+        )
+    ) {
     background-color: var(--action-hover);
   }
-  .actions > :global(button:focus-visible),
-  .actions > :global(a:focus-visible) {
+  .actions :global(:is(button, a[href], [role='button']):focus-visible) {
     outline: 2px solid #005bd3;
     outline-offset: 1px;
   }
-  .actions > :global(button:active),
-  .actions > :global(a:active) {
+  /* Pressed, or a menu it opened is showing */
+  .actions
+    :global(
+      :is(button, a[href], [role='button']):is(:active, [aria-expanded='true']):not(
+          :disabled,
+          [aria-disabled='true']
+        )
+    ) {
     background-color: var(--action-active);
+  }
+  .actions
+    :global(:is(button, a[href], [role='button']):active:not(:disabled, [aria-disabled='true'])) {
     transform: scale(0.97);
   }
-  .actions > :global(button:disabled) {
+  .actions :global(:is(button, [role='button']):is(:disabled, [aria-disabled='true'])) {
     opacity: 0.5;
     cursor: default;
-    transform: none;
+  }
+  .actions :global(:is(button, a, [role='button']) svg) {
+    inline-size: 16px;
+    block-size: 16px;
+    flex: none;
   }
 
   .dismiss {
@@ -363,8 +386,7 @@
     .actions {
       flex: 0 0 auto;
     }
-    .actions > :global(button),
-    .actions > :global(a) {
+    .actions > :global(*) {
       flex: initial;
     }
     .dismiss {
@@ -384,8 +406,7 @@
   @media (prefers-reduced-motion: reduce) {
     .dismiss,
     .dismiss button,
-    .actions > :global(button),
-    .actions > :global(a) {
+    .actions :global(:is(button, a, [role='button'])) {
       transition: none;
     }
   }
