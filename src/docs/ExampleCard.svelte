@@ -150,10 +150,10 @@
   }
   .code-panel {
     margin-top: 12px;
-    border: 1px solid #b7d4d7;
+    border: 1px solid var(--woopify-code-border, #b7d4d7);
     border-radius: 8px;
-    background: #2e4a4d;
-    color: #c8e6df;
+    background: var(--woopify-code-background, #2e4a4d);
+    color: var(--woopify-code-foreground, #c8e6df);
     overflow: hidden;
   }
   .bar {
@@ -162,7 +162,7 @@
     justify-content: space-between;
     margin: 3px;
     padding-left: 8px;
-    background: #233c3f;
+    background: var(--woopify-code-header, #233c3f);
     border-radius: 4px;
     font:
       12px ui-monospace,
@@ -176,7 +176,7 @@
     padding: 6px;
   }
   .bar button :global(span) {
-    color: #a4dce7 !important;
+    color: var(--woopify-code-foreground, #a4dce7) !important;
   }
   button:focus-visible {
     outline: 2px solid #005bd3;

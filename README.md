@@ -87,7 +87,7 @@ Import the app theme after Tailwind v4:
 }
 ```
 
-Without Tailwind, import `@yan-ad/woopify/woopify.css` from your app entry. Component geometry remains scoped; the stylesheet supplies app styles, theme tokens, and optional namespaced Tailwind utilities. The current dark primary remains the default. Use **Theme color** in the docs sidebar to preview primary buttons, switches, checkboxes, and radios live. The picker prefers white on saturated colors and deepens the rendered shade when needed to meet 4.5:1 label contrast; light colors use black. Critical/error and disabled colors are preserved.
+Without Tailwind, import `@yan-ad/woopify/woopify.css` from your app entry. Component geometry remains scoped; the stylesheet supplies app styles, theme tokens, and optional namespaced Tailwind utilities. The current dark primary remains the default. Use the **Primary color** input in the Overview hero to theme primary controls and contrast-adjusted documentation accents live. The picker prefers white on saturated colors and deepens the rendered shade when needed to meet 4.5:1 label contrast; light colors use black. Critical/error and disabled colors are preserved.
 
 See [theming](docs/theming.md) for scoped themes, contrast fallbacks, and token details. Restart the dev server after changing the style compiler so old compiled colors are not cached.
 

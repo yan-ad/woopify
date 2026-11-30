@@ -9,6 +9,7 @@
   import ComponentExamples from './docs/ComponentExamples.svelte';
   import DocsSidebar from './docs/DocsSidebar.svelte';
   import ReferenceContent from './docs/ReferenceContent.svelte';
+  import ThemeCustomizer from './docs/ThemeCustomizer.svelte';
   import { usage } from './docs/examples';
   import Icon from './lib/components/content/Icon.svelte';
   let route = $state('overview'),
@@ -241,6 +242,7 @@
           Familiar components. Native reactivity. A considered foundation for your next Shopify app.
         </p>
         <div class="overview-actions">
+          <ThemeCustomizer />
           <Button variant="primary" href="#getting-started"
             >Start building <Icon type="arrow-right" size="small" /></Button
           >

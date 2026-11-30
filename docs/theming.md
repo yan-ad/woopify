@@ -58,6 +58,10 @@ Other app tokens: `--woopify-background`, `--woopify-surface`, `--woopify-text`,
 
 ## Live docs theme picker
 
-Open **Theme color** at the bottom of the documentation sidebar. The control uses Woopify's own ColorField and custom ColorPicker, updates the document theme immediately, and previews a primary Button, Switch, Checkbox, and Radio. Light backgrounds receive black foregrounds; saturated mid/dark backgrounds prefer white. If white needs additional contrast, the preview deepens the rendered fill until it meets 4.5:1 and shows the adjusted shade. The selected input value remains unchanged. **Reset theme** removes runtime overrides and restores CSS defaults. The customization is not persisted or shipped as a library-global side effect.
+The Overview hero contains a single **Primary color** input using Woopify's ColorField and custom picker. It has no extra preview controls or sidebar panel. Changes remain active while navigating between documentation pages (within the current app session), and returning to Overview restores the selected input value.
 
-Critical and invalid states stay red, while disabled controls retain their muted colors. Default rendering remains usable even if you omit the theme stylesheet because each component has local fallback values. Intentional `--woopify-*` variables survive package compilation; unrelated Tailwind implementation variables remain frozen.
+The selected color updates primary controls, both playground/example snippet panels, the active sidebar marker, and property-name labels. Documentation colors are derived separately: code surfaces use a dark brand tint with light text; property labels are darkened until they reach 4.5:1 against white; sidebar markers reach at least 3:1. Tests calculate these ratios for light, dark, and saturated colors.
+
+The primary-control foreground prefers white on saturated mid/dark colors; its rendered fill is deepened if needed for 4.5:1. Light colors use black. Critical/error and disabled colors stay semantic. Changing the input to `#101010` restores the default primary; documentation accents then use a neutral derived palette.
+
+Derived documentation tokens are `--woopify-code-background`, `--woopify-code-header`, `--woopify-code-foreground`, `--woopify-code-border`, `--woopify-sidebar-indicator`, and `--woopify-property-name`. These affect documentation styling, not validation semantics.

@@ -170,9 +170,9 @@
 
   .code {
     min-inline-size: 0;
-    background: #2e4a4d;
-    color: #c8e6df;
-    border: 1px solid #b7d4d7;
+    background: var(--woopify-code-background, #2e4a4d);
+    color: var(--woopify-code-foreground, #c8e6df);
+    border: 1px solid var(--woopify-code-border, #b7d4d7);
     border-radius: 8px;
   }
 
@@ -184,7 +184,7 @@
     margin: 3px;
     padding-inline: 8px 0;
     border-radius: 4px;
-    background: #233c3f;
+    background: var(--woopify-code-header, #233c3f);
     font:
       12px ui-monospace,
       monospace;
@@ -201,13 +201,13 @@
     font: inherit;
     color: inherit;
     border: 0;
-    border-inline-start: 3px solid #2e4a4d;
+    border-inline-start: 3px solid var(--woopify-code-background, #2e4a4d);
     background: transparent;
     cursor: pointer;
   }
 
   button :global(span) {
-    color: #a4dce7 !important;
+    color: var(--woopify-code-foreground, #a4dce7) !important;
   }
 
   pre {
@@ -232,7 +232,7 @@
     flex: 0 0 auto;
     min-inline-size: 2ch;
     margin-inline-end: 12px;
-    color: #8bb8bd;
+    color: var(--woopify-code-foreground, #8bb8bd);
     text-align: end;
     user-select: none;
   }

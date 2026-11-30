@@ -242,7 +242,7 @@
     border-bottom: 1px solid #d8dadd;
   }
   .property-title h3 {
-    color: #21738a;
+    color: var(--woopify-property-name, #21738a);
     font:
       600 13px/20px ui-monospace,
       monospace;

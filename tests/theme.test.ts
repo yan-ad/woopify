@@ -1,13 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/svelte';
 import ThemeCustomizer from '../src/docs/ThemeCustomizer.svelte';
+import { docsTheme, contrastRatio } from '../src/docs/docs-theme';
 import { compileStyle, freezeTheme } from '../scripts/styles.mjs';
-const tokens = [
-  '--woopify-primary',
-  '--woopify-primary-foreground',
-  '--woopify-primary-hover',
-  '--woopify-primary-pressed',
-];
 beforeEach(() => {
   vi.stubGlobal(
     'ResizeObserver',
@@ -20,7 +15,9 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
-  for (const token of tokens) document.documentElement.style.removeProperty(token);
+  for (const token of Object.keys(docsTheme('#101010')))
+    document.documentElement.style.removeProperty(token);
+  delete document.documentElement.dataset.woopifyPrimary;
 });
 
 describe('public theme API', () => {
@@ -35,30 +32,35 @@ describe('public theme API', () => {
     expect(compiled).toContain('var(--woopify-primary, #101010)');
     expect(compiled).toContain('display: flex');
   });
-  it('updates primary/contrast tokens and resets to stylesheet defaults', async () => {
-    const { container, getByLabelText, getByRole } = render(ThemeCustomizer);
-    await fireEvent.click(container.querySelector('summary')!);
-    const input = getByLabelText('Primary color');
-    await fireEvent.input(input, { target: { value: '#ffff00' } });
+  it('applies the input-only customizer and retains the theme across navigation', async () => {
+    const { container, getByLabelText, unmount } = render(ThemeCustomizer);
+    expect(container.querySelector('summary')).toBeNull();
+    await fireEvent.input(getByLabelText('Primary color'), { target: { value: '#ffff00' } });
     await waitFor(() =>
-      expect(
-        document.documentElement.style.getPropertyValue('--woopify-primary').toLowerCase(),
-      ).toBe('#ffff00'),
+      expect(document.documentElement.style.getPropertyValue('--woopify-primary')).toBe('#ffff00'),
     );
     expect(document.documentElement.style.getPropertyValue('--woopify-primary-foreground')).toBe(
       '#000000',
     );
-    await fireEvent.click(getByRole('button', { name: 'Reset theme' }));
-    for (const token of tokens)
-      expect(document.documentElement.style.getPropertyValue(token)).toBe('');
-  });
-  it('restores previous inline theme values on unmount', async () => {
-    document.documentElement.style.setProperty('--woopify-primary', '#123456', 'important');
-    const { unmount } = render(ThemeCustomizer);
     await unmount();
-    expect(document.documentElement.style.getPropertyValue('--woopify-primary')).toBe('#123456');
-    expect(document.documentElement.style.getPropertyPriority('--woopify-primary')).toBe(
-      'important',
-    );
+    expect(document.documentElement.style.getPropertyValue('--woopify-primary')).toBe('#ffff00');
   });
+  it.each(['#F11C1C', '#FFFF00', '#008060', '#ffffff', '#101010', '#0000ff'])(
+    'calculates readable docs accents for %s',
+    (color) => {
+      const theme = docsTheme(color);
+      expect(
+        contrastRatio(theme['--woopify-code-foreground'], theme['--woopify-code-background']),
+      ).toBeGreaterThanOrEqual(4.5);
+      expect(
+        contrastRatio(theme['--woopify-code-foreground'], theme['--woopify-code-header']),
+      ).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(theme['--woopify-property-name'], '#ffffff')).toBeGreaterThanOrEqual(
+        4.5,
+      );
+      expect(contrastRatio(theme['--woopify-sidebar-indicator'], '#ffffff')).toBeGreaterThanOrEqual(
+        3,
+      );
+    },
+  );
 });
