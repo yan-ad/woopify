@@ -50,3 +50,19 @@ This broad stylesheet union is not identical to any one WordPress screen. Plugin
 ## Documentation URLs
 
 Docs use pathname routes such as `/button`, `/combobox`, and `/getting-started`, with client-side navigation and browser Back/Forward support. Legacy `/#button` links redirect to `/button`; section anchors remain hashes. Vite serves direct routes during development. Production hosting must serve `index.html` for unknown application paths while preserving real assets (for example, nginx `try_files $uri $uri/ /index.html`). The build includes a `_redirects` SPA fallback for compatible hosts. This routing belongs to the documentation app, not consuming WordPress plugins.
+
+## Deploy documentation to Vercel
+
+1. Push this repository to your Git provider and import it as a new Vercel project.
+2. Set **Root Directory** to this repository's root (the folder containing package.json and vercel.json).
+3. Use these settings, already declared in vercel.json:
+   - **Framework Preset:** Vite
+   - **Install Command:** `npm ci`
+   - **Build Command:** `npm run build:docs`
+   - **Output Directory:** `build`
+4. Choose a current Node.js LTS version compatible with the project's Vite dependencies (Node 22.12+ or newer supported LTS). No environment variables or WordPress server are required for the docs.
+5. Deploy. Verify `/getting-started`, `/button`, and `/data-table` by opening each directly and refreshing it. Check that WordPress admin CSS, Dashicons, and code-highlight chunks load without 404 errors.
+
+The Vercel routing configuration serves existing files before falling back to index.html, so clean documentation paths work without breaking assets. `public/` is copied into the build, including the pinned WordPress compatibility fixture. Vercel does not use the Netlify-style public/_redirects file; vercel.json supplies its fallback.
+
+To verify locally: `npm run build:docs`, then `npx vite preview --outDir build`. `npm run package` produces the npm library in dist and is not the documentation deployment command. Deploying the docs does not publish the npm package. Deploy at the domain root with the default Vite base; subpath hosting requires a matching Vite base and rewrite configuration.

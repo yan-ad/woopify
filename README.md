@@ -94,3 +94,7 @@ Original Woopify code is licensed under **[MIT](LICENSE)**.
 Woopify is an independent implementation—not an official Shopify or WordPress package, a certified drop-in Polaris replacement, or a ready-to-install WordPress plugin. Shopify and Polaris are trademarks of Shopify Inc.; no affiliation or endorsement is claimed.
 
 Icons can also wrap Lucide or other SVG-based Svelte icon components while retaining Woopify sizing. See [external icons](docs/icons.md).
+
+### Deploy the docs
+
+Import this repository into Vercel. Use **Vite**, build command **`npm run build:docs`**, and output directory **`build`**. The included `vercel.json` handles direct documentation URLs such as `/button`. No environment variables are required. See [deployment instructions](docs/development.md#deploy-documentation-to-vercel).

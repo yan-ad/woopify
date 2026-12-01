@@ -37,7 +37,8 @@
     "playgrounds:build": "node scripts/build-playground-trees.mjs",
     "test:playgrounds": "node scripts/test-playgrounds.mjs",
     "audit:polaris": "node scripts/audit-polaris.mjs",
-    "examples:sync": "node scripts/sync-examples.mjs"
+    "examples:sync": "node scripts/sync-examples.mjs",
+    "build:docs": "vite build --outDir build"
   },
   "dependencies": {
     "@lucide/svelte": "1.85.0",
