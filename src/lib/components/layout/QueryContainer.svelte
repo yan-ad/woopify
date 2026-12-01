@@ -19,5 +19,8 @@
   div {
     @apply min-w-0;
     container-type: inline-size;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    box-sizing: border-box;
   }
 </style>

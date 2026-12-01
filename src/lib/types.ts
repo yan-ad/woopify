@@ -20,7 +20,9 @@ export type Spacing =
   | 'large'
   | 'large-100'
   | 'large-200'
-  | 'large-300';
+  | 'large-300'
+  | 'large-400'
+  | 'large-500';
 export const spacing: Record<Spacing, string> = {
   none: '0',
   'small-300': '2px',
@@ -32,6 +34,8 @@ export const spacing: Record<Spacing, string> = {
   'large-100': '24px',
   'large-200': '32px',
   'large-300': '40px',
+  'large-400': '48px',
+  'large-500': '64px',
 };
 export function safeHref(url?: string): string | undefined {
   if (!url) return url;

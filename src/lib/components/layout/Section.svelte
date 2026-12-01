@@ -144,8 +144,29 @@
   .padded {
     padding: 16px;
   }
+  .body > :global(* + *) {
+    margin-block-start: 16px;
+  }
+  .body > :global(section.nested:not(:first-child)) {
+    margin-block-start: 24px;
+  }
+  .nested > header {
+    padding-block-start: 0;
+    margin-block-end: 16px;
+  }
+  .nested > header .titles {
+    min-block-size: 20px;
+  }
+  .nested > header .title :is(h2, h3, h4, h5, h6) {
+    font-size: 0.8125rem;
+    line-height: 20px;
+  }
   .nested > .body {
     box-shadow: none;
-    border: 1px solid #f2f2f2;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: transparent;
+    overflow: visible;
   }
 </style>

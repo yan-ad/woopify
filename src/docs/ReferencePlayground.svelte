@@ -87,10 +87,6 @@
           previewChildren,
         ),
   );
-  const scriptEnd = '</' + 'script>';
-  const markup = $derived(
-    source.includes(scriptEnd) ? source.slice(source.indexOf(scriptEnd) + 9).trim() : source,
-  );
   $effect(() => {
     oncode?.(source);
   });
@@ -101,7 +97,7 @@
 
 <PlaygroundFrame
   centered={['ButtonGroup', 'ColorPicker', 'OrderedList', 'UnorderedList'].includes(name)}
-  code={markup}
+  code={source}
   copyCode={source}
   {compact}
   previewWidth={`${Math.max(100, Math.min(1000, Number(values['preview-width'] ?? definition.width)))}px`}

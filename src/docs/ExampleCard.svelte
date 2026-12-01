@@ -3,6 +3,7 @@
   import type { PreviewNode } from './playground-model';
   import { exampleSource } from './example-source';
   import Icon from '../lib/components/content/Icon.svelte';
+  import CodePanel from './CodePanel.svelte';
   let {
     example,
     index,
@@ -17,7 +18,6 @@
     index: number;
   } = $props();
   const uid = $props.id();
-  let copied = $state(false);
   let expanded = $state(false);
   function namespace(node: PreviewNode | string): PreviewNode | string {
     if (typeof node === 'string') return node;
@@ -28,16 +28,6 @@
   }
   const nodes = $derived(example.nodes.map(namespace));
   const source = $derived(exampleSource(example.nodes));
-  const markup = $derived(source.replace(/<script[\s\S]*?<\/script>\s*/g, '').trim());
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(source);
-      copied = true;
-      setTimeout(() => (copied = false), 1800);
-    } catch {
-      copied = false;
-    }
-  }
 </script>
 
 <svelte:window
@@ -68,6 +58,11 @@
         <!-- svelte-ignore a11y_no_static_element_interactions, a11y_click_events_have_key_events (Prevent example navigation without changing native control activation.) -->
         <div
           class="preview-content"
+          class:button-list={nodes.length > 1 &&
+            nodes.every((node) => typeof node !== 'string' && node.name === 'Button')}
+          class:box-containers={nodes.length > 0 &&
+            nodes.every((node) => typeof node !== 'string' && node.name === 'Box')}
+          class:nested-cards={example.title === 'Build nested card layouts'}
           class:badge-list={nodes.length > 0 &&
             nodes.every((node) => typeof node !== 'string' && node.name === 'Badge')}
           onclick={(event) => {
@@ -88,16 +83,7 @@
         </div>
       </div>
     </div>
-    <div class="code-panel">
-      <div class="bar">
-        <span>Svelte</span><button
-          type="button"
-          aria-label={copied ? 'Copied' : 'Copy example code'}
-          onclick={copy}><Icon type={copied ? 'check' : 'clipboard'} size="small" /></button
-        >
-      </div>
-      <pre><code>{markup}</code></pre>
-    </div>
+    <div class="snippet-panel"><CodePanel code={source} /></div>
   </div>
   {#if example.warnings.length}<details>
       <summary>Reference compatibility notes</summary>
@@ -109,6 +95,19 @@
 </article>
 
 <style>
+  .preview-content.button-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+  }
+  .preview-content.box-containers {
+    gap: 0;
+  }
+  .preview-content.nested-cards {
+    justify-items: stretch;
+  }
   .preview-content.badge-list {
     width: max-content;
     max-width: 100%;
@@ -173,14 +172,11 @@
   .example-columns.expanded .example-preview {
     min-height: min(70vh, 720px);
   }
-  .example-columns.expanded .code-panel {
+  .example-columns.expanded .snippet-panel {
     grid-column: 1 / -1;
   }
-  .example-columns .code-panel {
-    margin-top: 0;
-  }
-  .example-columns pre {
-    max-height: 400px;
+  .snippet-panel {
+    min-width: 0;
   }
   @media (max-width: 760px) {
     .example-columns {
@@ -221,6 +217,7 @@
     justify-items: center;
     width: 100%;
     min-width: 0;
+    max-width: 100%;
     font-family: Inter, system-ui, sans-serif;
     font-size: 13px;
     line-height: 20px;
@@ -228,28 +225,10 @@
   .preview-content > :global(*) {
     max-width: 100%;
   }
-  .preview-content > :global(section:has(.table-component)) {
+  .preview-content > :global(div:has(> section)),
+  .preview-content > :global([data-query-container]),
+  .preview-content > :global(section) {
     width: 100%;
-  }
-  .code-panel {
-    margin-top: 12px;
-    border: 1px solid var(--woopify-code-border, #b7d4d7);
-    border-radius: 8px;
-    background: var(--woopify-code-background, #2e4a4d);
-    color: var(--woopify-code-foreground, #c8e6df);
-    overflow: hidden;
-  }
-  .bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin: 3px;
-    padding-left: 8px;
-    background: var(--woopify-code-header, #233c3f);
-    border-radius: 4px;
-    font:
-      12px ui-monospace,
-      monospace;
   }
   button {
     border: 0;
@@ -258,20 +237,9 @@
     cursor: pointer;
     padding: 6px;
   }
-  .bar button :global(span) {
-    color: var(--woopify-code-foreground, #a4dce7) !important;
-  }
   button:focus-visible {
     outline: 2px solid #005bd3;
     outline-offset: 2px;
-  }
-  pre {
-    margin: 0;
-    padding: 8px 12px 12px;
-    overflow: auto;
-    font:
-      12px/1.7 ui-monospace,
-      monospace;
   }
   details {
     margin-top: 10px;

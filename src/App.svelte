@@ -8,6 +8,7 @@
   import ReferenceContent from './docs/ReferenceContent.svelte';
   import ThemeCustomizer from './docs/ThemeCustomizer.svelte';
   import OverviewDemo from './docs/OverviewDemo.svelte';
+  import CodePanel from './docs/CodePanel.svelte';
   import { usage } from './docs/examples';
   import Icon from './lib/components/content/Icon.svelte';
   let route = $state('overview'),
@@ -170,20 +171,20 @@
       </p>
       <section class="prose">
         <h2>Run this workspace</h2>
-        <pre><code>npm install{'\n'}npm run dev</code></pre>
+        <CodePanel code={'npm install\nnpm run dev'} language="bash" />
         <p>
           The documentation is a Vite application. The component source is in <code>src/lib</code>
           and the public entry point is <code>src/lib/index.ts</code>.
         </p>
         <h2>Build the library</h2>
-        <pre><code>npm run package{'\n'}npm pack</code></pre>
+        <CodePanel code={'npm run package\nnpm pack'} language="bash" />
         <p>
           This package is not published to npm. Install the generated tarball in your Svelte
           project, or link this workspace. The package command compiles Tailwind out of the scoped
           styles before creating a consumer-ready Svelte package.
         </p>
         <h2>Compose your first page</h2>
-        <pre><code>{quickstart}</code></pre>
+        <CodePanel code={quickstart} />
         <h2>Styling is part of the contract</h2>
         <p>
           Components accept explicit semantic props such as <code>variant</code>, <code>tone</code>,

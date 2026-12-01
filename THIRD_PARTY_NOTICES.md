@@ -17,3 +17,8 @@ Component styles are compiled with Tailwind CSS, MIT license, copyright Tailwind
 ## Inter font (documentation app)
 
 The documentation app self-hosts Inter from `@fontsource-variable/inter` 5.3.0, copyright 2016 The Inter Project Authors (https://github.com/rsms/inter), under the SIL Open Font License 1.1. Its full license is included in `public/fonts/Inter-OFL.txt` and copied into built documentation assets. The component package uses Inter-first fallback stacks but does not automatically load or bundle font files. ShopifyInter is not loaded by the app or included in the distributable components. Historical reference/audit records may still mention fonts observed on Shopify's website.
+
+## Documentation syntax highlighting and code font
+
+Shiki 4.6.0 is used by the documentation app under the MIT License (https://github.com/shikijs/shiki).
+JetBrains Mono is self-hosted from `@fontsource-variable/jetbrains-mono` 5.3.0 under the SIL Open Font License 1.1; the full font license is shipped at `public/fonts/JetBrainsMono-OFL.txt`. Neither is bundled into the Woopify component library.

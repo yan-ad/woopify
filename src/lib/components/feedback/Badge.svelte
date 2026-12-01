@@ -23,8 +23,9 @@
   data-tone={tone}
   data-color={color}
   data-size={size}
-  >{#if icon}<span class="badge-icon"><Icon type={icon} size="small" /></span
-    >{/if}{@render children?.()}</span
+  >{#if icon}<span class="badge-icon"><Icon type={icon} size="small" /></span>{/if}<span
+    class="badge-content">{@render children?.()}</span
+  ></span
 >
 
 <style>
@@ -40,6 +41,27 @@
   }
   .has-icon[data-size='base'] {
     padding-inline-start: 4px;
+  }
+  .badge-content {
+    display: contents;
+  }
+  .badge:has(.badge-content:empty).has-icon {
+    box-sizing: border-box;
+    justify-content: center;
+    gap: 0;
+    inline-size: 20px;
+    block-size: 20px;
+    padding: 2px;
+  }
+  .badge:has(.badge-content:empty).has-icon[data-size='large'] {
+    inline-size: 28px;
+    block-size: 28px;
+    padding: 6px;
+  }
+  .badge:has(.badge-content:empty).has-icon[data-size='large-100'] {
+    inline-size: 32px;
+    block-size: 32px;
+    padding: 8px;
   }
   .badge-icon {
     display: inline-flex;

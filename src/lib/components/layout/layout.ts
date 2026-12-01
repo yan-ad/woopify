@@ -119,7 +119,9 @@ function convert(key: string, value: string) {
       : value
           .split(' ')
           .map((v) => borders[v] ?? colors[v] ?? v)
-          .join(' ') + (/(solid|dashed|dotted)/.test(value) ? '' : ' solid');
+          .join(' ') +
+          (/(solid|dashed|dotted)/.test(value) ? '' : ' solid') +
+          (/^(none|small-100|small|base|large|large-100)$/.test(value) ? ' #e3e3e3' : '');
   if (key === 'direction') return value === 'inline' ? 'row' : 'column';
   if (key === 'display' && value === 'auto') return '';
   return value;

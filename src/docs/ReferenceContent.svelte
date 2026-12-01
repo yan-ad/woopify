@@ -164,6 +164,7 @@
     text-transform: uppercase;
   }
   h2 {
+    overflow-wrap: anywhere;
     margin: 0;
     font-size: 28px;
     letter-spacing: -0.025em;

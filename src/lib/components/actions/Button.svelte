@@ -279,6 +279,16 @@
   .button[data-variant='tertiary'][aria-disabled='true'] {
     background: transparent;
   }
+  .button[aria-busy='true']:not([data-variant='primary'], [data-variant='tertiary']) {
+    background: #f7f7f7;
+  }
+  @media (forced-colors: active) {
+    .spinner {
+      border-color: GrayText;
+      border-top-color: CanvasText;
+      border-left-color: CanvasText;
+    }
+  }
   .button[data-fill='true'] {
     inline-size: 100%;
   }
@@ -287,11 +297,12 @@
   }
   .spinner {
     position: absolute;
-    inline-size: 16px;
-    block-size: 16px;
+    inline-size: 14px;
+    block-size: 14px;
     box-sizing: border-box;
-    border: 2px solid #a6a6a6;
-    border-right-color: transparent;
+    border: 1.5px solid #00000021;
+    border-top-color: #101010;
+    border-left-color: #101010;
     border-radius: 50%;
     animation: spin 0.7s linear infinite;
   }

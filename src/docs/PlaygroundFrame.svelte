@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { onDestroy, type Snippet } from 'svelte';
-  import Icon from '../lib/components/content/Icon.svelte';
+  import type { Snippet } from 'svelte';
+  import CodePanel from './CodePanel.svelte';
   import Button from '../lib/components/actions/Button.svelte';
 
   interface Props {
     children: Snippet;
     properties: Snippet;
-    /** Markup displayed in the code panel, without imports or script content. */
+    /** Svelte source displayed in the shared code panel. */
     code: string;
     /** Complete source to copy; defaults to the displayed markup. */
     copyCode?: string;
@@ -29,28 +29,11 @@
     onreset,
   }: Props = $props();
 
-  let copied = $state(false);
-  let copyTimer: ReturnType<typeof setTimeout> | undefined;
-  const lines = $derived(code.split(/\r?\n/));
-
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(copyCode ?? code);
-      clearTimeout(copyTimer);
-      copied = true;
-      copyTimer = setTimeout(() => (copied = false), 1800);
-    } catch {
-      copied = false;
-    }
-  }
-
   function preventNavigation(event: MouseEvent) {
     if (event.target instanceof Element && event.target.closest('a[href]')) {
       event.preventDefault();
     }
   }
-
-  onDestroy(() => clearTimeout(copyTimer));
 </script>
 
 <div class="playground">
@@ -68,26 +51,7 @@
         {@render children()}
       </div>
     </div>
-    <div class="code">
-      <div class="bar">
-        <span>Svelte</span>
-        <button
-          type="button"
-          onclick={copy}
-          aria-label={copied ? 'Copied' : 'Copy code'}
-          title={copied ? 'Copied' : 'Copy code'}
-        >
-          <Icon type={copied ? 'check' : 'clipboard'} size="small" />
-        </button>
-      </div>
-      <pre><code
-          >{#each lines as line, index}<span class="code-line"
-              ><span class="line-number" aria-hidden="true">{index + 1}</span><span
-                >{line || '\n'}</span
-              ></span
-            >{/each}</code
-        ></pre>
-    </div>
+    <CodePanel code={copyCode ?? code} />
   </div>
   <aside aria-label={title}>
     <div class="properties-heading">
@@ -154,75 +118,6 @@
 
   .preview.compact {
     max-inline-size: min(240px, 100%);
-  }
-
-  .code {
-    min-inline-size: 0;
-    background: var(--woopify-code-background, #2e4a4d);
-    color: var(--woopify-code-foreground, #c8e6df);
-    border: 1px solid var(--woopify-code-border, #b7d4d7);
-    border-radius: 8px;
-  }
-
-  .bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    min-block-size: 28px;
-    margin: 3px;
-    padding-inline: 8px 0;
-    border-radius: 4px;
-    background: var(--woopify-code-header, #233c3f);
-    font:
-      12px ui-monospace,
-      monospace;
-    text-decoration: underline dotted #a5a5a5;
-    text-underline-offset: 3px;
-  }
-
-  button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    inline-size: 28px;
-    block-size: 28px;
-    font: inherit;
-    color: inherit;
-    border: 0;
-    border-inline-start: 3px solid var(--woopify-code-background, #2e4a4d);
-    background: transparent;
-    cursor: pointer;
-  }
-
-  button :global(span) {
-    color: var(--woopify-code-foreground, #a4dce7) !important;
-  }
-
-  pre {
-    margin: 0;
-    padding: 12px;
-    overflow: auto;
-    font:
-      12px/1.6 ui-monospace,
-      monospace;
-  }
-
-  code {
-    font: inherit;
-  }
-
-  .code-line {
-    display: flex;
-    min-block-size: 1.6em;
-  }
-
-  .line-number {
-    flex: 0 0 auto;
-    min-inline-size: 2ch;
-    margin-inline-end: 12px;
-    color: var(--woopify-code-foreground, #8bb8bd);
-    text-align: end;
-    user-select: none;
   }
 
   aside {

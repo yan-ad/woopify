@@ -74,6 +74,7 @@
     line-height: 20px;
     letter-spacing: -0.01em;
     box-sizing: border-box;
+    border: 0 solid #e3e3e3;
     min-inline-size: 0;
   }
   .exclusive {
