@@ -45,6 +45,19 @@
       props: [],
       actual: [],
     } as (typeof catalog)[number]);
+  groups
+    .find((group) => group.name === 'Layout')
+    ?.children.push({
+      name: 'AppRoot',
+      slug: 'app-root',
+      category: 'Layout',
+      family: 'layout',
+      description: 'WordPress app shell and header',
+      source: '#app-root',
+      props: [],
+      actual: [],
+    } as (typeof catalog)[number]);
+  for (const group of groups) group.children.sort((a, b) => a.name.localeCompare(b.name));
   let opened = $state('');
   let previousRoute = '';
   $effect(() => {

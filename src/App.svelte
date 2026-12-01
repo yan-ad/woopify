@@ -17,6 +17,7 @@
   import OverviewDemo from './docs/OverviewDemo.svelte';
   import CodePanel from './docs/CodePanel.svelte';
   import SaveBarDemo from './docs/SaveBarDemo.svelte';
+  import AppRootDocs from './docs/AppRootDocs.svelte';
   import DataTableDemo from './docs/DataTableDemo.svelte';
   import ToastDemo from './docs/ToastDemo.svelte';
   import { usage } from './docs/examples';
@@ -73,7 +74,7 @@
       code = usage(current.name);
     }
     if (typeof document !== 'undefined')
-      document.title = `${current?.name ?? (route === 'overview' ? 'Overview' : route === 'getting-started' ? 'Getting started' : route === 'save-bar' ? 'Save bar' : route === 'toast' ? 'Toast' : 'Compatibility')} · Woopify`;
+      document.title = `${current?.name ?? (route === 'app-root' ? 'AppRoot' : route === 'data-table' ? 'DataTable' : route === 'overview' ? 'Overview' : route === 'getting-started' ? 'Getting started' : route === 'save-bar' ? 'Save bar' : route === 'toast' ? 'Toast' : 'Compatibility')} · Woopify`;
   });
 
   // oxlint-disable-next-line no-useless-escape -- Escape the closing script tag inside Svelte source.
@@ -141,15 +142,17 @@
         <div id="wpbody-content">
           <AppRoot
             title={current?.name ??
-              (route === 'overview'
-                ? 'Dashboard'
-                : route === 'save-bar'
-                  ? 'Save bar'
-                  : route === 'toast'
-                    ? 'Toast'
-                    : route === 'getting-started'
-                      ? 'Getting started'
-                      : 'Compatibility')}
+              (route === 'app-root'
+                ? 'AppRoot'
+                : route === 'overview'
+                  ? 'Dashboard'
+                  : route === 'save-bar'
+                    ? 'Save bar'
+                    : route === 'toast'
+                      ? 'Toast'
+                      : route === 'getting-started'
+                        ? 'Getting started'
+                        : 'Compatibility')}
             breadcrumbs={current ? [{ label: current.category, href: '#overview' }] : []}
           >
             {#snippet moreActions()}
@@ -169,17 +172,19 @@
             <Page
               inlineSize="large"
               heading={current?.name ??
-                (route === 'data-table'
-                  ? 'DataTable'
-                  : route === 'overview'
-                    ? 'Dashboard'
-                    : route === 'save-bar'
-                      ? 'Save bar'
-                      : route === 'toast'
-                        ? 'Toast'
-                        : route === 'getting-started'
-                          ? 'Getting started'
-                          : 'Compatibility')}
+                (route === 'app-root'
+                  ? 'AppRoot'
+                  : route === 'data-table'
+                    ? 'DataTable'
+                    : route === 'overview'
+                      ? 'Dashboard'
+                      : route === 'save-bar'
+                        ? 'Save bar'
+                        : route === 'toast'
+                          ? 'Toast'
+                          : route === 'getting-started'
+                            ? 'Getting started'
+                            : 'Compatibility')}
             >
               {#snippet secondaryActions()}
                 {#if route === 'data-table'}<Button
@@ -212,6 +217,8 @@
                     >Compatibility and limitations ↗</a
                   >
                 </footer>
+              {:else if route === 'app-root'}
+                <AppRootDocs />
               {:else if route === 'data-table'}
                 <DataTableDemo showDocs={showDataTableDocs} />
               {:else if route === 'toast'}
