@@ -1,3 +1,4 @@
+import { beginFeedbackMorph } from './feedback-motion';
 import { writable } from 'svelte/store';
 export const feedbackPhase = writable<'toast' | 'save' | 'switching'>('toast');
 let host: HTMLDivElement | undefined;
@@ -6,6 +7,7 @@ let timer: ReturnType<typeof setTimeout> | undefined;
 const saves = new Set<object>();
 const errors = new Set<object>();
 let target: 'toast' | 'save' = 'toast';
+let morph: ReturnType<typeof beginFeedbackMorph>;
 export function setSaveBarVisible(owner: object, visible: boolean) {
   if (visible) saves.add(owner);
   else saves.delete(owner);
@@ -19,10 +21,18 @@ export function setErrorToastVisible(owner: object, visible: boolean) {
 function reconcile() {
   const next = saves.size && !errors.size ? 'save' : 'toast';
   if (next === target) return;
+  morph?.cancel();
+  morph = beginFeedbackMorph(host);
   target = next;
   clearTimeout(timer);
   feedbackPhase.set('switching');
-  timer = setTimeout(() => feedbackPhase.set(target), 240);
+  timer = setTimeout(
+    () => {
+      feedbackPhase.set(target);
+      morph?.finish();
+    },
+    morph ? 0 : 240,
+  );
 }
 /** Shared manual top-layer portal for both feedback utilities. */
 export function acquireFeedbackPortal() {
@@ -55,6 +65,8 @@ export function acquireFeedbackPortal() {
       if (released) return;
       released = true;
       if (--owners === 0) {
+        morph?.cancel();
+        morph = undefined;
         clearTimeout(timer);
         timer = undefined;
         saves.clear();

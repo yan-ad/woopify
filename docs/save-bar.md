@@ -54,4 +54,4 @@ saveBar.update({ message: 'Unsaved settings', saveLabel: 'Apply settings' });
 
 Entry and exit use a short fade and vertical slide. Reduced-motion users receive only a brief fade. Hidden bars are inert; their entry/exit wrapper is separate from the jiggle animation. Browsers without discrete display transitions hide immediately on exit.
 
-Toast and Save Bar share one feedback portal. Save Bar takes priority; toasts called before or during it wait until changes are resolved, then enter after the Save Bar exits. Toast timers are paused during this handoff. You can call `toast.show('Saved')` directly inside `onSave`.
+Toast and Save Bar share one feedback portal. Save Bar takes priority; toasts called before or during it wait until changes are resolved, then morph into the same top-center pill. Toast timers are paused during this handoff. You can call `toast.show('Saved')` directly inside `onSave`.

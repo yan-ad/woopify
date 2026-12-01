@@ -76,14 +76,18 @@
 </div>
 
 <style>
+  :global([data-feedback-morphing]) .positioner {
+    transition: none !important;
+  }
+
   .positioner[hidden] {
     display: none;
     opacity: 0;
     translate: 0 calc(-100% - 16px);
     transition:
-      translate 240ms cubic-bezier(0.4, 0, 1, 1),
-      opacity 60ms linear 180ms,
-      display 240ms;
+      translate 300ms cubic-bezier(0.4, 0, 1, 1),
+      opacity 70ms linear 230ms,
+      display 300ms;
     transition-behavior: allow-discrete;
   }
   .positioner {

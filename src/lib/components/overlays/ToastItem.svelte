@@ -49,6 +49,10 @@
 </div>
 
 <style>
+  :global([data-feedback-morphing]) .toast {
+    transition: none !important;
+  }
+
   .toast {
     position: relative;
     display: flex;
@@ -59,7 +63,8 @@
     box-sizing: border-box;
     padding: 10px 14px;
     border-radius: 999px;
-    background: #0a0a0a;
+    --toast-background: #0a0a0a;
+    background: var(--toast-background);
     color: #f2f2f2;
     box-shadow:
       0 2px 4px #0003,
@@ -71,7 +76,7 @@
     transition:
       opacity 180ms ease,
       translate 220ms ease,
-      display 220ms;
+      display 300ms;
     transition-behavior: allow-discrete;
   }
   .toast[hidden] {
@@ -79,13 +84,13 @@
     opacity: 0;
     translate: 0 calc(-100% - 16px);
     transition:
-      translate 220ms ease-in,
-      opacity 60ms linear 160ms,
-      display 220ms;
+      translate 300ms cubic-bezier(0.4, 0, 1, 1),
+      opacity 70ms linear 230ms,
+      display 300ms;
     transition-behavior: allow-discrete;
   }
   .toast.is-error {
-    background: #c5280c;
+    --toast-background: #c5280c;
     color: #fff;
   }
   .action :global(.button) {
@@ -116,17 +121,20 @@
   .toast:focus-within .dismiss {
     opacity: 1;
   }
-  .dismiss :global(.button) {
-    background: #242424;
+  .dismiss :global(.button[data-icon-only='true']) {
+    background: var(--toast-background);
     color: #fff;
     width: 24px;
     height: 24px;
+    border-radius: 50%;
+    aspect-ratio: 1;
     min-block-size: 24px;
-    min-inline-size: 24px;
+    min-inline-size: 24px !important;
+    max-inline-size: 24px;
     padding: 4px;
   }
   .dismiss :global(.button:hover) {
-    background: #404040;
+    background: var(--toast-background);
   }
   .dismiss :global(svg) {
     width: 16px;
@@ -157,7 +165,8 @@
   }
   @media (forced-colors: active) {
     .toast {
-      background: Canvas;
+      --toast-background: Canvas;
+      background: var(--toast-background);
       color: CanvasText;
       border: 1px solid CanvasText;
     }

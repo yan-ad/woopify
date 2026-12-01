@@ -36,7 +36,7 @@ Use toasts for supplementary, non-critical feedback only. Keep outcomes availabl
 
 ## Shared feedback portal
 
-Toast and Save Bar use the same manual top-layer portal. While any Save Bar is showing, toasts wait with their dismissal timers paused. A 240ms handoff lets the outgoing pill finish its exit before the next one enters at the same top-center position. Calling a toast inside `onSave` or `onDiscard` is supported: it appears after the Save Bar resolves. Showing a Save Bar while a toast is visible transitions the toast out and retains its remaining time for later. The portal is removed when its final utility owner is destroyed.
+Toast and Save Bar use the same manual top-layer portal. While any Save Bar is showing, toasts wait with their dismissal timers paused. Handoffs morph the pill in place over 280ms: its dimensions and background adapt while content crossfades, without moving upward or leaving an empty gap. Standalone dismissal instead slides upward over 300ms with its fade delayed until the final 70ms. Calling a toast inside `onSave` or `onDiscard` is supported: it appears after the Save Bar resolves. Showing a Save Bar while a toast is visible transitions the toast out and retains its remaining time for later. The portal is removed when its final utility owner is destroyed.
 
 ## Shopify-style options
 
