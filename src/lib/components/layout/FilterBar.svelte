@@ -17,7 +17,7 @@
   import { splitValues } from './filter-bar-types';
   import Popover from '../overlays/Popover.svelte';
   import Button from '../actions/Button.svelte';
-  import Select from '../forms/Select.svelte';
+  import FilterBarViewOptions from './FilterBarViewOptions.svelte';
   import Checkbox from '../forms/Checkbox.svelte';
   import TextField from '../forms/TextField.svelte';
   import DatePicker from '../forms/DatePicker.svelte';
@@ -39,13 +39,31 @@
     scope = $bindable('all'),
     scopeLabel = 'Filter scope',
     onscopechange,
+    onscopeaction,
     viewLabel = 'Toggle view options',
+    viewOptions = false,
+    columns = $bindable([]),
+    oncolumnschange,
+    sortOptions = [],
+    sortBy = $bindable(''),
+    onsortchange,
+    viewToggles = $bindable([]),
+    onviewtogglechange,
+    columnsLabel = 'Columns',
+    sortLabel = 'Sort by',
     onviewchange,
     leading,
     actions,
     formatValue,
   }: FilterBarProps = $props();
+  let scopeOpen = $state(false);
   let viewExpanded = $state(false);
+  $effect(() => {
+    if ((!columns.length || !viewOptions) && viewExpanded) {
+      viewExpanded = false;
+      onviewchange?.(false);
+    }
+  });
   let input: HTMLInputElement;
   let chipContainer: HTMLDivElement;
   let editor: HTMLDivElement;
@@ -286,12 +304,19 @@
 <div {id} class="filter-bar">
   <div class="bar" role="search" aria-label={label}>
     <div class="scope-control">
-      {#if leading}{@render leading()}{:else}<Select
-          accessibilityLabel={scopeLabel}
-          options={scopeOptions}
-          bind:value={scope}
-          onchange={() => onscopechange?.(scope)}
-        />{/if}
+      {#if leading}{@render leading()}{:else}
+        <span class="scope-button" class:open={scopeOpen}>
+          <Button
+            id={`${id}-scope-trigger`}
+            variant="tertiary"
+            accessibilityLabel={scopeLabel}
+            onclick={() => (scopeOpen = !scopeOpen)}
+            >{scopeOptions.find((option) => option.value === scope)?.label ?? scope}<Icon
+              type="select"
+            /></Button
+          >
+        </span>
+      {/if}
     </div>
     <span class="filter-search-icon"><Icon type="search" color="subdued" /></span>
     <div class="chips" bind:this={chipContainer} role="group" aria-label="Active filters">
@@ -377,8 +402,9 @@
             onclear?.();
             input.focus();
           }}
-        />{/if}{#if actions}{@render actions()}{:else}<Button
+        />{/if}{#if actions}{@render actions()}{:else if viewOptions && columns.length}<Button
           variant="tertiary"
+          id={`${id}-view-trigger`}
           icon="layout-columns3"
           accessibilityLabel={viewLabel}
           onclick={() => {
@@ -388,6 +414,72 @@
         />{/if}
     </div>
   </div>
+  <Popover
+    anchor={`${id}-scope-trigger`}
+    bind:open={scopeOpen}
+    inlineSize="188px"
+    accessibilityLabel={scopeLabel}
+  >
+    <div class="scope-menu" id={`${id}-scopes`} role="group" aria-label={scopeLabel}>
+      {#each scopeOptions as option}<div class="scope-row" class:selected={scope === option.value}>
+          <button
+            type="button"
+            class="scope-option"
+            disabled={option.disabled}
+            aria-pressed={scope === option.value}
+            onclick={() => {
+              scope = option.value;
+              onscopechange?.(scope);
+              scopeOpen = false;
+              document.getElementById(`${id}-scope-trigger`)?.focus();
+            }}
+            ><span class="scope-check"
+              >{#if scope === option.value}<Icon type="check" />{/if}</span
+            ><span>{option.label}</span></button
+          >
+          {#if onscopeaction && scope === option.value}<Button
+              variant="tertiary"
+              icon="menu-horizontal"
+              accessibilityLabel={`Actions for ${option.label}`}
+              onclick={() => onscopeaction?.(option.value)}
+            />{/if}
+        </div>{/each}
+    </div>
+  </Popover>
+  <Popover
+    anchor={`${id}-view-trigger`}
+    open={viewOptions && columns.length > 0 && viewExpanded}
+    onhide={() => {
+      viewExpanded = false;
+      onviewchange?.(false);
+    }}
+    align="end"
+    inlineSize="280px"
+    accessibilityLabel={viewLabel}
+  >
+    <FilterBarViewOptions
+      {columns}
+      {sortOptions}
+      {sortBy}
+      toggles={viewToggles}
+      {columnsLabel}
+      {sortLabel}
+      oncolumnschange={(next) => {
+        columns = next;
+        oncolumnschange?.(next);
+      }}
+      onsortchange={(next) => {
+        sortBy = next;
+        onsortchange?.(next);
+      }}
+      ontogglechange={(key, checked) => {
+        viewToggles = viewToggles.map((toggle) =>
+          toggle.key === key ? { ...toggle, checked } : toggle,
+        );
+        onviewtogglechange?.(key, checked);
+      }}
+    />
+  </Popover>
   <Popover
     anchor={`${id}-input`}
     open={pickerOpen}
@@ -585,23 +677,75 @@
     flex: none;
     min-width: 0;
   }
-  .scope-control :global(.field) {
-    gap: 0;
+  .scope-button {
+    display: inline-flex;
   }
-  .scope-control :global(.control) {
+  .scope-button :global(.woopify-button) {
+    min-height: 28px;
+    padding: 4px 6px;
+    border: 0;
     box-shadow: none;
     background: transparent;
+    font-size: 13px;
+    line-height: 20px;
+    color: #101010;
+    white-space: nowrap;
   }
-  .scope-control :global(button.woopify-select-trigger) {
-    min-height: 28px;
-    padding: 4px 2px 4px 4px;
+  .scope-button :global(.woopify-button .label) {
+    display: inline-flex;
+    align-items: center;
     gap: 4px;
   }
-  .scope-control :global(.selected-text) {
-    flex: none;
+  .scope-button :global(.woopify-button:hover),
+  .scope-button.open :global(.woopify-button) {
+    background: #dedede;
   }
-  .scope-control :global(.indicator) {
-    color: #303030;
+  .scope-option:focus-visible {
+    outline: 2px solid #005bd3;
+    outline-offset: -2px;
+  }
+  .scope-menu {
+    padding: 4px;
+    font:
+      13px/20px Inter,
+      system-ui,
+      sans-serif;
+  }
+  .scope-row {
+    display: flex;
+    align-items: center;
+    border-radius: 10px;
+  }
+  .scope-row:hover {
+    background: #ebebeb;
+  }
+  .scope-option {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 28px;
+    padding: 4px;
+    border: 0;
+    background: transparent;
+    color: #101010;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  .scope-option:disabled {
+    color: #a6a6a6;
+    cursor: default;
+  }
+  .scope-row.selected .scope-option {
+    font-weight: 600;
+  }
+  .scope-check {
+    display: flex;
+    flex: none;
+    width: 20px;
+    height: 20px;
   }
   .actions :global(.woopify-button) {
     color: #616161;
@@ -609,20 +753,19 @@
   .filter-search-icon {
     display: inline-flex;
     flex: none;
-    inline-size: 16px;
-    block-size: 16px;
+    inline-size: 20px;
+    block-size: 20px;
   }
-  .filter-search-icon :global(> span),
-  .scope-control :global(.indicator > span) {
-    inline-size: 16px;
-    block-size: 16px;
+  .filter-search-icon :global(> span) {
+    inline-size: 20px;
+    block-size: 20px;
   }
   .actions :global(.woopify-button .icon svg),
   .filter-search-icon :global(svg) {
-    width: 16px;
-    height: 16px;
-    inline-size: 16px;
-    block-size: 16px;
+    width: 20px;
+    height: 20px;
+    inline-size: 20px;
+    block-size: 20px;
   }
   .chips {
     display: flex;

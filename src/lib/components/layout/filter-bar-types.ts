@@ -25,6 +25,19 @@ export interface DateRangeField extends FieldBase {
 }
 export type FilterField = OptionsField | ValuesField | DateRangeField;
 export type FilterValues = Record<string, string[]>;
+export interface FilterColumn {
+  key: string;
+  label: string;
+  visible?: boolean;
+  locked?: boolean;
+}
+export interface FilterViewToggle {
+  key: string;
+  label: string;
+  checked?: boolean;
+  disabled?: boolean;
+  icon?: string;
+}
 export interface FilterBarProps extends LockedProps {
   id?: string;
   fields: FilterField[];
@@ -36,10 +49,21 @@ export interface FilterBarProps extends LockedProps {
   placeholderMore?: string;
   shortcut?: boolean;
   clearable?: boolean;
-  scopeOptions?: { value: string; label: string }[];
+  scopeOptions?: { value: string; label: string; disabled?: boolean }[];
   scope?: string;
   scopeLabel?: string;
+  onscopeaction?: (value: string) => void;
   onscopechange?: (value: string) => void;
+  viewOptions?: boolean;
+  columns?: FilterColumn[];
+  oncolumnschange?: (columns: FilterColumn[]) => void;
+  sortOptions?: { value: string; label: string }[];
+  sortBy?: string;
+  onsortchange?: (value: string) => void;
+  viewToggles?: FilterViewToggle[];
+  onviewtogglechange?: (key: string, checked: boolean) => void;
+  columnsLabel?: string;
+  sortLabel?: string;
   viewLabel?: string;
   onviewchange?: (expanded: boolean) => void;
   leading?: Snippet;

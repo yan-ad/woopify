@@ -43,3 +43,33 @@ Pickers use the library's viewport-aware popovers and keyboard focus stays with 
 ## Compact scope and view controls
 
 The default bar includes an `All` scope selector, search icon, and trailing view-options button. Configure `scopeOptions`, `bind:scope`, `scopeLabel`, and `onscopechange(value)` to connect the selector to your data. `viewLabel` labels the trailing button; `onviewchange(expanded)` receives its toggled state so your application can show its view settings. The component does not change the dataset or open a view-settings panel automatically. `leading` and `actions` snippets replace these defaults when custom controls are needed.
+
+## View-options panel (opt-in)
+
+`viewOptions` defaults to `false` and the built-in view button is hidden. Set it to true to open the right-aligned configuration panel:
+
+```svelte
+<FilterBar
+  {fields}
+  viewOptions
+  columns={[
+    { key: 'date', label: 'Date' },
+    { key: 'customer', label: 'Customer' },
+    { key: 'destination', label: 'Destination', visible: false },
+  ]}
+  oncolumnschange={(columns) => console.log(columns)}
+  sortOptions={[
+    { value: 'date', label: 'Date' },
+    { value: 'total', label: 'Total' },
+  ]}
+  sortBy="date"
+  onsortchange={(value) => console.log(value)}
+  viewToggles={[
+    { key: 'batch', label: 'Group by batch', checked: true },
+    { key: 'archived', label: 'Hide archived', icon: 'archive' },
+  ]}
+  onviewtogglechange={(key, checked) => console.log(key, checked)}
+/>
+```
+
+`columns`, `sortBy`, and `viewToggles` support bindings. Column entries accept `key`, `label`, `visible` (default true), and `locked` (prevents changing its visibility or moving it). Eye buttons toggle visibility. Drag handles reorder columns; keyboard users can focus a handle and use Up/Down/Home/End. `columnsLabel`, `sortLabel`, and `viewLabel` customize the panel labels. Sort uses our Select; view switches use our Switch. These controls emit settings only—your table/data integration applies the order, visibility, sort, and grouping behavior.

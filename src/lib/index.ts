@@ -90,3 +90,5 @@ export type {
   FilterValues,
   FilterBarProps,
 } from './components/layout/filter-bar-types';
+
+export type { FilterColumn, FilterViewToggle } from './components/layout/filter-bar-types';

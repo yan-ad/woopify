@@ -32691,6 +32691,21 @@
             "property": "clearable",
             "label": "clearable",
             "kind": "checkbox"
+          },
+          {
+            "order": 0,
+            "tag": "input",
+            "options": [],
+            "value": "",
+            "checked": false,
+            "min": null,
+            "max": null,
+            "step": null,
+            "disabled": false,
+            "supported": true,
+            "property": "viewOptions",
+            "label": "viewOptions",
+            "kind": "checkbox"
           }
         ],
         "container": {

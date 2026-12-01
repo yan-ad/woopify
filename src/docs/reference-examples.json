@@ -13152,6 +13152,127 @@
           "html": "",
           "unsupportedTags": [],
           "unsupportedProps": []
+        },
+        {
+          "title": "Configure view options and columns",
+          "description": "Opt in to view options. Toggle column visibility, reorder with drag handles or keyboard arrows, choose a sort field, and configure named view switches. These settings are emitted for your table to consume.",
+          "nodes": [
+            {
+              "name": "FilterBar",
+              "props": {
+                "fields": [],
+                "viewOptions": true,
+                "columns": [
+                  {
+                    "key": "date",
+                    "label": "Date",
+                    "visible": true
+                  },
+                  {
+                    "key": "customer",
+                    "label": "Customer",
+                    "visible": true
+                  },
+                  {
+                    "key": "channel",
+                    "label": "Channel",
+                    "visible": true
+                  },
+                  {
+                    "key": "total",
+                    "label": "Total",
+                    "visible": true
+                  },
+                  {
+                    "key": "payment-status",
+                    "label": "Payment status",
+                    "visible": true
+                  },
+                  {
+                    "key": "fulfillment-status",
+                    "label": "Fulfillment status",
+                    "visible": true
+                  },
+                  {
+                    "key": "items",
+                    "label": "Items",
+                    "visible": true
+                  },
+                  {
+                    "key": "delivery-status",
+                    "label": "Delivery status",
+                    "visible": true
+                  },
+                  {
+                    "key": "delivery-method",
+                    "label": "Delivery method",
+                    "visible": true
+                  },
+                  {
+                    "key": "tags",
+                    "label": "Tags",
+                    "visible": true
+                  },
+                  {
+                    "key": "destination",
+                    "label": "Destination",
+                    "visible": false
+                  },
+                  {
+                    "key": "return-status",
+                    "label": "Return status",
+                    "visible": false
+                  },
+                  {
+                    "key": "po-number",
+                    "label": "PO number",
+                    "visible": false
+                  },
+                  {
+                    "key": "fulfill-by",
+                    "label": "Fulfill by",
+                    "visible": false
+                  },
+                  {
+                    "key": "label-status",
+                    "label": "Label status",
+                    "visible": false
+                  }
+                ],
+                "sortOptions": [
+                  {
+                    "value": "date",
+                    "label": "Date"
+                  },
+                  {
+                    "value": "total",
+                    "label": "Total"
+                  }
+                ],
+                "sortBy": "date",
+                "viewToggles": [
+                  {
+                    "key": "batch",
+                    "label": "Group by batch",
+                    "checked": true
+                  },
+                  {
+                    "key": "archived",
+                    "label": "Hide archived",
+                    "icon": "archive",
+                    "checked": false
+                  }
+                ]
+              },
+              "children": []
+            }
+          ],
+          "warnings": [],
+          "source": "#filter-bar",
+          "status": "local",
+          "html": "",
+          "unsupportedTags": [],
+          "unsupportedProps": []
         }
       ]
     }

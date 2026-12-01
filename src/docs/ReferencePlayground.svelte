@@ -125,7 +125,9 @@
   code={source}
   copyCode={source}
   {compact}
-  previewWidth={`${Math.max(100, Math.min(1000, Number(values['preview-width'] ?? definition.width)))}px`}
+  previewWidth={name === 'FilterBar'
+    ? '100%'
+    : `${Math.max(100, Math.min(1000, Number(values['preview-width'] ?? definition.width)))}px`}
   title="Properties"
   onreset={() => {
     values = Object.fromEntries(

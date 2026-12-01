@@ -857,7 +857,52 @@
             "type": "dateRange"
           }
         ],
-        "values": {}
+        "values": {},
+        "columns": [
+          {
+            "key": "date",
+            "label": "Date"
+          },
+          {
+            "key": "customer",
+            "label": "Customer"
+          },
+          {
+            "key": "status",
+            "label": "Delivery status"
+          },
+          {
+            "key": "total",
+            "label": "Total"
+          },
+          {
+            "key": "destination",
+            "label": "Destination",
+            "visible": false
+          }
+        ],
+        "scopeOptions": [
+          {
+            "value": "all",
+            "label": "All"
+          },
+          {
+            "value": "unfulfilled",
+            "label": "Unfulfilled"
+          },
+          {
+            "value": "unpaid",
+            "label": "Unpaid"
+          },
+          {
+            "value": "open",
+            "label": "Open"
+          },
+          {
+            "value": "archived",
+            "label": "Archived"
+          }
+        ]
       },
       "children": []
     }
@@ -1729,7 +1774,18 @@
       "formatValue",
       "onchange",
       "onclear",
-      "id"
+      "id",
+      "viewOptions",
+      "columns",
+      "sortOptions",
+      "sortBy",
+      "viewToggles",
+      "columnsLabel",
+      "sortLabel",
+      "scopeOptions",
+      "scope",
+      "scopeLabel",
+      "onscopeaction"
     ]
   }
 }

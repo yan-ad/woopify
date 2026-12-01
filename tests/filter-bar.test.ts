@@ -65,3 +65,52 @@ it('adds multiple pasted values without duplicates and completes the values edit
   await fireEvent.keyDown(input, { key: 'Enter' });
   expect(getByRole('combobox', { name: 'Search and filter' })).toHaveFocus();
 });
+it('disables view options by default and exposes configurable columns when enabled', async () => {
+  const oncolumnschange = vi.fn(),
+    onsortchange = vi.fn(),
+    onviewtogglechange = vi.fn();
+  const { getByRole, rerender } = render(FilterBar, { fields });
+  expect(document.querySelector('button[aria-label="Toggle view options"]')).toBeNull();
+  await rerender({ columns: [{ key: 'date', label: 'Date' }] });
+  expect(document.querySelector('button[aria-label="Toggle view options"]')).toBeNull();
+  await rerender({
+    viewOptions: true,
+    columns: [
+      { key: 'date', label: 'Date' },
+      { key: 'customer', label: 'Customer', visible: false },
+    ],
+    sortOptions: [{ value: 'date', label: 'Date' }],
+    sortBy: 'date',
+    viewToggles: [{ key: 'batch', label: 'Group by batch' }],
+    oncolumnschange,
+    onsortchange,
+    onviewtogglechange,
+  });
+  await fireEvent.click(getByRole('button', { name: 'Toggle view options' }));
+  await fireEvent.click(getByRole('button', { name: 'Show Customer column', hidden: true }));
+  expect(oncolumnschange.mock.calls.at(-1)![0][1].visible).toBe(true);
+  await fireEvent.keyDown(getByRole('button', { name: 'Reorder Customer', hidden: true }), {
+    key: 'ArrowUp',
+  });
+  expect(oncolumnschange.mock.calls.at(-1)![0].map((c: { key: string }) => c.key)).toEqual([
+    'customer',
+    'date',
+  ]);
+  await fireEvent.click(getByRole('switch', { name: 'Group by batch', hidden: true }));
+  expect(onviewtogglechange).toHaveBeenCalledWith('batch', true);
+});
+it('enables the view-options button from the playground property toggle', async () => {
+  const { default: Playground } = await import('../src/docs/ReferencePlayground.svelte');
+  const { getByRole, queryByRole } = render(Playground, { name: 'FilterBar' });
+  expect(queryByRole('button', { name: 'Toggle view options' })).toBeNull();
+  await fireEvent.click(getByRole('checkbox', { name: 'viewOptions' }));
+  const button = getByRole('button', { name: 'Toggle view options' });
+  expect(button).toBeEnabled();
+  await fireEvent.click(button);
+  expect(getByRole('button', { name: 'Hide Date column', hidden: true })).toBeInTheDocument();
+  expect(
+    getByRole('button', { name: 'Show Destination column', hidden: true }),
+  ).toBeInTheDocument();
+  await fireEvent.click(getByRole('checkbox', { name: 'viewOptions' }));
+  expect(queryByRole('button', { name: 'Toggle view options' })).toBeNull();
+});
