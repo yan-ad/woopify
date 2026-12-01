@@ -125,7 +125,7 @@
   code={source}
   copyCode={source}
   {compact}
-  previewWidth={name === 'FilterBar'
+  previewWidth={name === 'FilterBar' || (name === 'Button' && values.inlineSize === 'fill')
     ? '100%'
     : `${Math.max(100, Math.min(1000, Number(values['preview-width'] ?? definition.width)))}px`}
   title="Properties"

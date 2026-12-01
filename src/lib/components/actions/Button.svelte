@@ -335,6 +335,10 @@
   .woopify-button[aria-busy='true']:not([data-variant='primary'], [data-variant='tertiary']) {
     background: #f7f7f7;
   }
+  .woopify-button[data-variant][data-tone][aria-busy='true'] {
+    background-image: none;
+    box-shadow: none;
+  }
   @media (forced-colors: active) {
     .woopify-button-spinner {
       border-color: GrayText;
@@ -344,6 +348,7 @@
   }
   .woopify-button[data-fill='true'] {
     inline-size: 100%;
+    min-inline-size: 0;
   }
   .sr-only {
     @apply sr-only;
