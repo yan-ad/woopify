@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onDestroy, type Snippet } from 'svelte';
   import Icon from '../lib/components/content/Icon.svelte';
+  import Button from '../lib/components/actions/Button.svelte';
 
   interface Props {
     children: Snippet;
@@ -91,7 +92,7 @@
   <aside aria-label={title}>
     <div class="properties-heading">
       <h3>{title}</h3>
-      {#if onreset}<button type="button" class="reset" onclick={onreset}>Reset</button>{/if}
+      {#if onreset}<Button variant="tertiary" onclick={onreset}>Reset</Button>{/if}
     </div>
     {@render properties()}
   </aside>
@@ -103,14 +104,6 @@
     align-items: baseline;
     justify-content: space-between;
     gap: 12px;
-  }
-  .properties-heading .reset {
-    width: auto;
-    padding: 0;
-    border: 0;
-    color: #4b689f;
-    font: inherit;
-    font-size: 11px;
   }
   .preview.centered {
     display: grid;
@@ -256,55 +249,8 @@
     font-size: 13px;
   }
 
-  aside :global(label) {
-    display: block;
-    margin: 10px 0 4px;
-    overflow-wrap: anywhere;
-    font:
-      11px/16px ui-monospace,
-      monospace;
-    text-decoration: underline dotted #a5a5a5;
-    text-underline-offset: 3px;
-  }
-
-  aside :global(input:not([type='checkbox'])),
-  aside :global(select),
-  aside :global(textarea) {
-    inline-size: 100%;
-    min-inline-size: 0;
-    max-inline-size: 100%;
-    box-sizing: border-box;
-    block-size: 28px;
-    padding: 3px 7px;
-    border: 1px solid #8a8e92;
-    border-radius: 12px;
-    background: white;
-    color: #303030;
-    font:
-      12px system-ui,
-      sans-serif;
-  }
-
-  aside :global(textarea) {
-    min-block-size: 56px;
-    resize: vertical;
-  }
-
-  aside :global(label.boolean) {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-  }
-
-  aside :global(input[type='checkbox']) {
-    margin: 0;
-    accent-color: #e63946;
-  }
-
-  button:focus-visible,
-  aside :global(:is(button, input, select, textarea):focus-visible) {
-    outline: 2px solid #005bd3;
-    outline-offset: 2px;
+  aside :global(.field) {
+    margin-block: 8px;
   }
 
   @media (max-width: 760px) {
