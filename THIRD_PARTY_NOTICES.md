@@ -25,4 +25,4 @@ JetBrains Mono is self-hosted from `@fontsource-variable/jetbrains-mono` 5.3.0 u
 
 ## WordPress admin CSS simulation (documentation only)
 
-The opt-in preview simulation includes unmodified WordPress 7.1.5 admin CSS, core screen dependencies, fonts, and referenced image assets, licensed GPL-2.0-or-later. See `src/docs/wordpress-admin/README.md` for source URLs and transformations, and `public/WordPress-license.txt` for the license. This CSS is not distributed in the Woopify component package.
+The always-on documentation compatibility environment includes unmodified WordPress 7.1.5 admin CSS, core screen dependencies, fonts, and referenced image assets, licensed GPL-2.0-or-later. See `src/docs/wordpress-admin/README.md` for source URLs and transformations, and `public/WordPress-license.txt` for the license. This CSS is not distributed in the Woopify component package.
