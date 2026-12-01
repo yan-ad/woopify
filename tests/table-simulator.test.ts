@@ -35,3 +35,20 @@ it('edits table headers and rows, updates source, and resets everything', async 
   expect(container.querySelectorAll('.preview tbody tr')).toHaveLength(2);
   expect(container.querySelector('pre')?.textContent).not.toContain('Inventory');
 });
+it('uses tertiary chevrons in the simulator, including while loading', async () => {
+  const { getByRole } = render(ReferencePlayground, { name: 'Table' });
+  await fireEvent.click(getByRole('checkbox', { name: 'paginate' }));
+  await fireEvent.click(getByRole('checkbox', { name: 'hasNextPage' }));
+  await fireEvent.click(getByRole('checkbox', { name: 'hasPreviousPage' }));
+  for (const name of ['Previous', 'Next']) {
+    const button = getByRole('button', { name });
+    expect(button).toHaveAttribute('data-variant', 'tertiary');
+    expect(button).toHaveAttribute('data-icon-only', 'true');
+    expect(button.textContent?.trim()).toBe('');
+    expect(button.querySelector('svg')).not.toBeNull();
+    expect(button).toBeEnabled();
+  }
+  await fireEvent.click(getByRole('checkbox', { name: 'loading' }));
+  expect(getByRole('button', { name: 'Previous' })).toBeDisabled();
+  expect(getByRole('button', { name: 'Next' })).toBeDisabled();
+});

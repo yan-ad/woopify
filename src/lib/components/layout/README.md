@@ -6,6 +6,6 @@ All layout styling uses explicit semantic props rather than DOM rest-prop forwar
 
 Responsive layout strings support a single documented branch such as `@container (inline-size > 400px) 1fr 1fr 1fr, 1fr`, with <, <=, >, >=, px or rem. Arbitrary multi-branch/named query expressions are not implemented. Plain CSS grid track strings including repeat(), minmax(), and subgrid pass as semantic grid props. Stack direction is block or inline (or a supported responsive string).
 
-Table auto variant keeps native table layout with accessible keyboard scrolling. The explicit list variant switches to a labeled card layout below 600px container width. Cells get header labels, format and listSlot metadata automatically. TableRow clickDelegate only clicks a matching interactive descendant; keyboard users access that original control normally.
+Table auto variant keeps native table layout with accessible keyboard scrolling. The explicit list variant always renders divided records, with kicker, primary/secondary, inline and labeled cell placement. Cells get header labels, format and listSlot metadata automatically. TableRow clickDelegate only clicks a matching interactive descendant; keyboard users access that original control normally.
 
 Native callbacks are `onload`, `onerror`, `onnextpage`, `onpreviouspage`, and `onremove`; snippet slots use camelCase.

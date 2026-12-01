@@ -54,6 +54,9 @@
     {...node.children.some((child) => typeof child !== 'string' && child.slot === 'accessory')
       ? { accessory: renderAccessory }
       : {}}
+    {...node.children.some((child) => typeof child !== 'string' && child.slot === 'filters')
+      ? { filters: renderFilters }
+      : {}}
     oninput={changed}
     onchange={changed}
   >
@@ -81,4 +84,8 @@
 
 {#snippet renderAccessory()}{@render nodes(
     node.children.filter((child) => typeof child !== 'string' && child.slot === 'accessory'),
+  )}{/snippet}
+
+{#snippet renderFilters()}{@render nodes(
+    node.children.filter((child) => typeof child !== 'string' && child.slot === 'filters'),
   )}{/snippet}

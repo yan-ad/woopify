@@ -127,6 +127,8 @@
     font-size: 0.8125rem;
   }
   .body {
+    overflow: clip;
+    display: flow-root;
     background: #fff;
     /* Pixel-matched to the reference: 20px corners, a tight 2px edge shadow
        (acts as the border, no 1px line) + a soft 24px drop shadow, 3px down. */

@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
+  import Button from '../actions/Button.svelte';
   import type { ChildrenProps } from '../../types';
   interface Props extends ChildrenProps {
     caption?: string;
@@ -55,7 +56,7 @@
 <!-- Keyboard focus enables scrolling the overflow region. -->
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 <div {id} class="table-component" data-variant={variant}>
-  {@render filters?.()}
+  {#if filters}<div class="filters">{@render filters()}</div>{/if}
   <div
     class="scroll"
     role="region"
@@ -73,9 +74,20 @@
   {#if loading}<p role="status" class="loading">Loading results…</p>{/if}{#if paginate}<nav
       aria-label="Table pagination"
     >
-      <button type="button" disabled={!hasPreviousPage || loading} onclick={onpreviouspage}
-        >Previous</button
-      ><button type="button" disabled={!hasNextPage || loading} onclick={onnextpage}>Next</button>
+      <Button
+        variant="tertiary"
+        accessibilityLabel="Previous"
+        icon="chevron-left"
+        disabled={!hasPreviousPage || loading}
+        onclick={onpreviouspage}
+      />
+      <Button
+        variant="tertiary"
+        accessibilityLabel="Next"
+        icon="chevron-right"
+        disabled={!hasNextPage || loading}
+        onclick={onnextpage}
+      />
     </nav>{/if}
 </div>
 
@@ -89,6 +101,9 @@
     container-type: inline-size;
     min-inline-size: 0;
   }
+  .filters {
+    padding: 8px;
+  }
   .scroll {
     overflow: auto;
     max-inline-size: 100%;
@@ -100,6 +115,7 @@
   }
   table {
     inline-size: 100%;
+    table-layout: fixed;
     border-collapse: separate;
     border-spacing: 0;
     font-size: 0.75rem;
@@ -157,63 +173,79 @@
     background: #fafafa;
   }
   nav {
-    @apply flex justify-end gap-2;
-    padding: 12px 16px;
-    border-block-start: 1px solid #e3e3e3;
-  }
-  button {
-    font: inherit;
-    font-size: 0.8125rem;
-    font-weight: 550;
-    cursor: pointer;
+    @apply flex justify-start;
+    gap: 4px;
+    position: relative;
     background: white;
-    color: #303030;
-    border: 1px solid #c9c9c9;
-    border-radius: 8px;
-    padding: 6px 12px;
-    box-shadow: 0 1px 0 #0000000d;
+    padding: 8px;
+    border-block-start: 1px solid #dedede;
   }
-  button:disabled {
-    opacity: 0.45;
-    cursor: default;
-  }
-  button:focus-visible {
-    outline: 2px solid #005bd3;
-    outline-offset: 2px;
+  :global([dir='rtl']) nav :global(svg) {
+    transform: scaleX(-1);
   }
   .loading {
-    padding: 8px 16px;
-    margin: 0;
-    color: #616161;
+    @apply sr-only;
   }
-  @container (inline-size < 600px) {
-    [data-variant='list'] table :global(thead) {
-      display: none;
-    }
-    [data-variant='list'] table :global(tbody),
-    [data-variant='list'] table :global(tr),
-    [data-variant='list'] table :global(td) {
-      display: block;
-    }
-    [data-variant='list'] table :global(tr) {
-      padding: 8px 0;
-      border-block-start: 1px solid #e3e3e3;
-    }
-    [data-variant='list'] table :global(td) {
-      border: 0;
-      padding: 4px 16px;
-      text-align: start;
-    }
-    [data-variant='list'] table :global(td[data-list-slot='labeled'])::before {
-      content: attr(data-label) ': ';
-      font-weight: 600;
-    }
-    [data-variant='list'] table :global(td[data-list-slot='primary']) {
-      font-weight: 600;
-    }
-    [data-variant='list'] table :global(td[data-list-slot='secondary']),
-    [data-variant='list'] table :global(td[data-list-slot='kicker']) {
-      color: #616161;
-    }
+  table[aria-busy='true'] :global(tbody) {
+    opacity: 0.2;
+  }
+  [data-variant='list'] .scroll {
+    border-radius: 20px;
+  }
+  [data-variant='list'] table {
+    display: block;
+    font-size: 0.8125rem;
+    line-height: 20px;
+  }
+  [data-variant='list'] table :global(thead) {
+    display: none;
+  }
+  [data-variant='list'] table :global(tbody) {
+    display: block;
+  }
+  [data-variant='list'] table :global(tbody tr) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px 16px;
+    padding: 12px 16px;
+  }
+  [data-variant='list'] table :global(tbody tr + tr) {
+    border-block-start: 1px solid #dedede;
+  }
+  [data-variant='list'] table :global(tbody tr:hover) {
+    background: transparent;
+  }
+  [data-variant='list'] table :global(tbody tr > *) {
+    display: block;
+    min-inline-size: 0;
+    padding: 0;
+    border: 0;
+    position: static;
+    overflow-wrap: anywhere;
+    text-align: start;
+    grid-column: 1 / -1;
+  }
+  [data-variant='list'] table :global(td[data-list-slot='kicker']) {
+    color: #4a4a4a;
+  }
+  [data-variant='list'] table :global(td[data-list-slot='primary']) {
+    grid-column: 1;
+    font-weight: 600;
+  }
+  [data-variant='list'] table :global(td[data-list-slot='secondary']) {
+    grid-column: 2;
+    text-align: end;
+    font-weight: 600;
+  }
+  [data-variant='list'] table :global(td[data-list-slot='labeled']) {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    text-align: end;
+  }
+  [data-variant='list'] table :global(td[data-list-slot='labeled'])::before {
+    content: attr(data-label);
+    text-align: start;
+    font-weight: 400;
   }
 </style>

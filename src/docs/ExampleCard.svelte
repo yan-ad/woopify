@@ -148,6 +148,9 @@
   .preview-content > :global(*) {
     max-width: 100%;
   }
+  .preview-content > :global(section:has(.table-component)) {
+    width: 100%;
+  }
   .code-panel {
     margin-top: 12px;
     border: 1px solid var(--woopify-code-border, #b7d4d7);
