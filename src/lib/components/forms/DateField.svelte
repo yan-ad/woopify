@@ -20,7 +20,7 @@
     name,
     defaultValue = '',
     value = $bindable(defaultValue),
-    placeholder,
+    placeholder = 'YYYY-MM-DD',
     autocomplete,
     allow = '',
     disallow = '',
@@ -43,6 +43,7 @@
   let draft = $state('');
   let focused = $state(false);
   let restoringFocus = false;
+  let pointerFocusing = false;
   const monthNames = [
     'january',
     'february',
@@ -88,7 +89,7 @@
       : text;
   }
   $effect(() => {
-    draft = focused ? (parse(value) ?? value) : format(value);
+    draft = focused && !readOnly ? (parse(value) ?? value) : format(value);
   });
   function validate(text = draft) {
     const iso = parse(text);
@@ -127,11 +128,12 @@
   }
 </script>
 
-<FieldShell {id} {label} {labelAccessibilityVisibility} {details} {error} {required}>
+<FieldShell {id} {label} {labelAccessibilityVisibility} {details} {error} {required} {disabled}>
   <div
     id={`${uid}-anchor`}
     class="date-control"
     class:disabled
+    class:readonly={readOnly}
     class:invalid={!!error}
     use:focusControl={() => input}
   >
@@ -169,20 +171,33 @@
       use:resetControl={() => {
         value = initial;
         view = initialView;
-        draft = focused ? (parse(initial) ?? initial) : format(initial);
+        draft = focused && !readOnly ? (parse(initial) ?? initial) : format(initial);
         open = false;
         input.setCustomValidity('');
+      }}
+      onpointerdown={() => {
+        pointerFocusing = true;
+      }}
+      onpointerup={() => {
+        pointerFocusing = false;
+      }}
+      onpointercancel={() => {
+        pointerFocusing = false;
+      }}
+      onclick={() => {
+        pointerFocusing = false;
+        if (!disabled && !readOnly) open = true;
       }}
       oninput={edit}
       onchange={(event) => {
         validate();
-        draft = focused ? (parse(value) ?? value) : format(value);
+        draft = focused && !readOnly ? (parse(value) ?? value) : format(value);
         onchange?.(event);
       }}
       onfocus={(event) => {
         focused = true;
-        draft = parse(value) ?? value;
-        if (!restoringFocus && !disabled && !readOnly) open = true;
+        draft = readOnly ? format(value) : (parse(value) ?? value);
+        if (!restoringFocus && !pointerFocusing && !disabled && !readOnly) open = true;
         onfocus?.(event);
       }}
       onblur={(event) => {
@@ -242,7 +257,7 @@
       0 3px 4px -1.5px #0000000a,
       0 0 0 1px #00000021;
   }
-  .date-control:focus-within {
+  .date-control:not(.readonly, .disabled):focus-within {
     box-shadow:
       0 0 0 1px #5083f0,
       0 0 0 3px rgb(53 115 246 / 6%),
@@ -289,10 +304,20 @@
     outline: 2px solid #5083f0;
     outline-offset: 1px;
   }
-  .disabled {
-    opacity: 0.5;
+  .date-control.readonly:not(.disabled) {
     background: #f7f7f7;
+    color: #4a4a4a;
+    box-shadow: none;
   }
+  .date-control.disabled {
+    background: #fff;
+    color: #a3a3a3;
+    box-shadow: 0 0 0 1px #e3e3e3;
+  }
+  .disabled .calendar-trigger {
+    color: #a3a3a3;
+  }
+
   .calendar-trigger:disabled {
     cursor: default;
   }

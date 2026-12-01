@@ -83,3 +83,32 @@ it('selects a date from the custom calendar and closes it', async () => {
   );
   expect(onchange).toHaveBeenCalledOnce();
 });
+it('keeps read-only dates human-readable on focus and change', async () => {
+  const { getByLabelText, rerender } = render(DateField, {
+    label: 'Creation date',
+    value: '2024-01-01',
+    readOnly: true,
+  });
+  const input = getByLabelText('Creation date');
+  await fireEvent.focus(input);
+  expect(input).toHaveValue('January 1, 2024');
+  await rerender({ value: '2024-02-15' });
+  expect(input).toHaveValue('February 15, 2024');
+});
+it('opens after the pointer gesture rather than during pointer focus', async () => {
+  const { getByLabelText, getByRole } = render(DateField, { label: 'Date' });
+  const input = getByLabelText('Date');
+  const trigger = getByRole('button', { name: 'Choose date', hidden: true });
+  await fireEvent.pointerDown(input);
+  await fireEvent.focus(input);
+  expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  await fireEvent.pointerUp(input);
+  await fireEvent.click(input);
+  expect(trigger).toHaveAttribute('aria-expanded', 'true');
+});
+it('defaults to the ISO date placeholder and allows a custom placeholder', async () => {
+  const { getByLabelText, rerender } = render(DateField, { label: 'Date' });
+  expect(getByLabelText('Date')).toHaveAttribute('placeholder', 'YYYY-MM-DD');
+  await rerender({ placeholder: 'Choose a date' });
+  expect(getByLabelText('Date')).toHaveAttribute('placeholder', 'Choose a date');
+});

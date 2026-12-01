@@ -225,16 +225,6 @@
     background-color: #f7f7f7;
   }
 
-  /* error, unchecked */
-  input:not(.checked, .indeterminate, .disabled) + .box.error {
-    box-shadow:
-      0 0 0 1px #eb0014,
-      0 4px 5px -2px rgba(0, 0, 0, 0.04),
-      0 3px 4px -1.5px rgba(0, 0, 0, 0.04),
-      0 2px 3px -1px rgba(0, 0, 0, 0.04),
-      inset 0 0 8px 1px rgba(216, 59, 78, 0.05);
-  }
-
   /* checked / indeterminate: grows to 16px */
   :is(.checked, .indeterminate):not(.disabled) + .box {
     inline-size: 16px;
@@ -245,13 +235,6 @@
     box-shadow:
       0 1px 1px -0.5px rgba(0, 0, 0, 0.13),
       inset 0 0 0 0.5px rgba(0, 0, 0, 0.4),
-      inset 0 1.5px 2px -1px rgba(255, 255, 255, 0.42);
-  }
-  :is(.checked, .indeterminate):not(.disabled) + .box.error {
-    background-color: #e30000;
-    box-shadow:
-      0 1px 1px -0.5px rgba(0, 0, 0, 0.13),
-      inset 0 0 0 0.5px rgba(0, 0, 0, 0.1),
       inset 0 1.5px 2px -1px rgba(255, 255, 255, 0.42);
   }
 
@@ -422,11 +405,9 @@
   .switch .field-details {
     padding-inline-start: 44px;
   }
-  .box.error :is(.icon-checked path, .icon-minus),
   .disabled + .box :is(.icon-checked path, .icon-minus) {
     stroke: #fff;
   }
-  .box.error .icon-minus,
   .disabled + .box .icon-minus {
     fill: #fff;
   }

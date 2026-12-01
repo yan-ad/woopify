@@ -113,12 +113,6 @@
   .choice-item {
     display: contents;
   }
-  .radio[data-error='true']:not(:disabled) {
-    box-shadow: 0 0 0 1px #eb0014;
-  }
-  .radio[data-error='true']:checked:not(:disabled) {
-    background-color: #e30000;
-  }
   .choice-item *,
   .choice-item *::before,
   .choice-item *::after {
@@ -259,14 +253,6 @@
   .cb:not(.checked, .disabled):hover + .box {
     background-color: #f7f7f7;
   }
-  .cb:not(.checked, .disabled) + .box.error {
-    box-shadow:
-      0 0 0 1px #eb0014,
-      0 4px 5px -2px rgba(0, 0, 0, 0.04),
-      0 3px 4px -1.5px rgba(0, 0, 0, 0.04),
-      0 2px 3px -1px rgba(0, 0, 0, 0.04),
-      inset 0 0 8px 1px rgba(216, 59, 78, 0.05);
-  }
   .cb.checked:not(.disabled) + .box {
     inline-size: 16px;
     block-size: 16px;
@@ -276,13 +262,6 @@
     box-shadow:
       0 1px 1px -0.5px rgba(0, 0, 0, 0.13),
       inset 0 0 0 0.5px rgba(0, 0, 0, 0.4),
-      inset 0 1.5px 2px -1px rgba(255, 255, 255, 0.42);
-  }
-  .cb.checked:not(.disabled) + .box.error {
-    background-color: #e30000;
-    box-shadow:
-      0 1px 1px -0.5px rgba(0, 0, 0, 0.13),
-      inset 0 0 0 0.5px rgba(0, 0, 0, 0.1),
       inset 0 1.5px 2px -1px rgba(255, 255, 255, 0.42);
   }
   .cb.disabled + .box {
@@ -401,11 +380,7 @@
       filter: none;
     }
   }
-  .box.error .icon-checked path,
   .cb.disabled + .box .icon-checked path {
     stroke: #fff;
-  }
-  .radio[data-error='true']:checked::after {
-    background: #fff;
   }
 </style>

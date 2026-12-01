@@ -127,7 +127,7 @@
     if (native) {
       if (open && !panel.matches(':popover-open')) {
         source ??= document.activeElement as HTMLElement;
-        panel.showPopover();
+        panel.showPopover({ source: source ?? undefined });
         position();
         void tick().then(position);
       } else if (!open && panel.matches(':popover-open')) panel.hidePopover();

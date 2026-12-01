@@ -38,3 +38,19 @@ describe('Choice defaults and group semantics', () => {
     expect(queryByText('Hidden help')).toBeNull();
   });
 });
+
+it.each([false, true])(
+  'retains error semantics for radio and checkbox lists (multiple=%s)',
+  (multiple) => {
+    const { getByRole, getByText } = render(ChoiceList, {
+      label: 'Product visibility',
+      multiple,
+      error: 'Please select an option',
+      options: [{ value: 'optional', label: 'Optional' }],
+      values: ['optional'],
+    });
+    const input = getByRole(multiple ? 'checkbox' : 'radio', { name: 'Optional' });
+    expect(multiple ? input : getByRole('radiogroup')).toHaveAttribute('aria-invalid', 'true');
+    expect(input).toHaveAttribute('aria-describedby', getByText('Please select an option').id);
+  },
+);

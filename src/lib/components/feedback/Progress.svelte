@@ -4,7 +4,7 @@
     id,
     accessibilityLabel = 'Progress',
     max = 1,
-    value = 0,
+    value,
     tone = 'auto',
   }: LockedProps & {
     id?: string;
@@ -15,57 +15,91 @@
   } = $props();
 </script>
 
-<progress
-  {id}
-  aria-label={accessibilityLabel}
-  max={Math.max(0.0001, max)}
-  value={Math.max(0, Math.min(value, max))}
-  data-tone={tone}
-></progress>
+<div class="track" class:indeterminate={value === undefined} data-tone={tone}>
+  {#key value === undefined}
+    <progress
+      {id}
+      aria-label={accessibilityLabel}
+      max={Math.max(0.0001, max)}
+      value={value === undefined ? undefined : Math.max(0, Math.min(value, max))}
+    ></progress>
+  {/key}
+  {#if value === undefined}<span class="segment" aria-hidden="true"></span>{/if}
+</div>
 
 <style>
   @reference 'tailwindcss';
+  .track {
+    position: relative;
+    width: 100%;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 99px;
+    background: #f2f2f2;
+    --progress-fill: #101010;
+    --sweep-duration: 1.5s;
+  }
   progress {
     @apply block w-full overflow-hidden rounded-full;
     appearance: none;
     height: 6px;
     border: 0;
-    background: #0000000d;
-    color: #101010;
+    background: #f2f2f2;
+    color: var(--progress-fill);
+  }
+  .indeterminate progress {
+    opacity: 0;
+  }
+  .segment {
+    position: absolute;
+    inset: 0;
+    border-radius: 99px;
+    background: var(--progress-fill);
+    animation: sweep var(--sweep-duration) linear infinite;
   }
   progress::-webkit-progress-bar {
-    background: #0000000d;
+    background: transparent;
     border-radius: 99px;
   }
   progress::-webkit-progress-value {
-    background: #101010;
+    background: var(--progress-fill);
     border-radius: 99px;
     transition: width 0.2s;
   }
   progress::-moz-progress-bar {
-    background: #101010;
+    background: var(--progress-fill);
     border-radius: 99px;
   }
-  progress[data-tone='success']::-webkit-progress-value {
-    background: #008060;
+  .track[data-tone='success'] {
+    --progress-fill: #008060;
   }
-  progress[data-tone='info']::-webkit-progress-value {
-    background: #005bd3;
+  .track[data-tone='info'] {
+    --progress-fill: #005bd3;
   }
-  progress[data-tone='critical']::-webkit-progress-value {
-    background: #c5280c;
+  .track[data-tone='critical'] {
+    --progress-fill: #d52200;
   }
-  progress[data-tone='warning']::-webkit-progress-value,
-  progress[data-tone='caution']::-webkit-progress-value {
-    background: #b98900;
+  .track[data-tone='warning'],
+  .track[data-tone='caution'] {
+    --progress-fill: #bc8b00;
   }
-  progress[data-tone='success']::-moz-progress-bar {
-    background: #008060;
+  @keyframes sweep {
+    from {
+      transform: translateX(-30%) scaleX(0.3);
+    }
+    to {
+      transform: translateX(100%) scaleX(0.3);
+    }
   }
-  progress[data-tone='info']::-moz-progress-bar {
-    background: #005bd3;
+  .segment {
+    transform-origin: left;
   }
-  progress[data-tone='critical']::-moz-progress-bar {
-    background: #c5280c;
+  @media (prefers-reduced-motion: reduce) {
+    .track {
+      --sweep-duration: 10s;
+    }
+    progress::-webkit-progress-value {
+      transition: none;
+    }
   }
 </style>

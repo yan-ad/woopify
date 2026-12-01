@@ -265,6 +265,24 @@ async function capture(entry) {
       unsupportedProps: [],
     });
   }
+  // Stretch the labeled progress composition; block Stack otherwise aligns children to start.
+  if (entry.name === 'Progress') {
+    for (const example of examples) {
+      const stack = example.nodes[0];
+      if (
+        stack?.name === 'Stack' &&
+        stack.children.some((child) => typeof child !== 'string' && child.props?.tone === 'info')
+      )
+        Object.assign(stack.props, { inlineSize: '130px', alignItems: 'stretch' });
+    }
+    const labeled = examples.find((example) => example.title === 'Pair progress with a label');
+    if (labeled?.nodes[0]?.name === 'Stack')
+      Object.assign(labeled.nodes[0].props, {
+        inlineSize: '100%',
+        alignItems: 'stretch',
+        gap: 'small',
+      });
+  }
   return { name: entry.name, slug: entry.slug, source, status, warnings, examples };
 }
 

@@ -1221,7 +1221,7 @@
         {
           "title": "Set the language for a link",
           "description": "Set the `lang` property so screen readers pronounce the link text correctly. This example shows a French-language link with the `lang` attribute set.",
-          "html": "<s-paragraph>\n  Voir en français: <s-link lang=\"fr\">Gérer les produits</s-link>\n</s-paragraph>",
+          "html": "<s-paragraph>\n  Voir en fran\u00e7ais: <s-link lang=\"fr\">G\u00e9rer les produits</s-link>\n</s-paragraph>",
           "source": "https://shopify.dev/docs/api/app-home/latest/web-components/actions/link.md",
           "status": "captured",
           "nodes": [
@@ -1229,13 +1229,13 @@
               "name": "Paragraph",
               "props": {},
               "children": [
-                " Voir en français: ",
+                " Voir en fran\u00e7ais: ",
                 {
                   "name": "Link",
                   "props": {
                     "lang": "fr"
                   },
-                  "children": ["Gérer les produits"]
+                  "children": ["G\u00e9rer les produits"]
                 }
               ]
             }
@@ -2421,7 +2421,9 @@
             {
               "name": "Stack",
               "props": {
-                "gap": "base"
+                "gap": "base",
+                "inlineSize": "130px",
+                "alignItems": "stretch"
               },
               "children": [
                 {
@@ -2471,7 +2473,9 @@
             {
               "name": "Stack",
               "props": {
-                "gap": "small-200"
+                "gap": "small",
+                "inlineSize": "100%",
+                "alignItems": "stretch"
               },
               "children": [
                 {
@@ -2542,7 +2546,7 @@
         },
         {
           "title": "Use spinners of different sizes",
-          "description": "Use the `size` property to match the spinner to its context. This example shows all three sizes—base for inline use, large for section loading, and large-100 for full-page states.",
+          "description": "Use the `size` property to match the spinner to its context. This example shows all three sizes\u2014base for inline use, large for section loading, and large-100 for full-page states.",
           "html": "<s-stack direction=\"inline\" alignItems=\"center\" gap=\"large\">\n  <s-spinner accessibilityLabel=\"Loading\" size=\"base\"></s-spinner>\n  <s-spinner accessibilityLabel=\"Loading\" size=\"large\"></s-spinner>\n  <s-spinner accessibilityLabel=\"Loading\" size=\"large-100\"></s-spinner>\n</s-stack>",
           "source": "https://shopify.dev/docs/api/app-home/latest/web-components/feedback-and-status-indicators/spinner.md",
           "status": "captured",
@@ -4782,7 +4786,7 @@
         {
           "title": "Display a requirement checklist",
           "description": "Display a password requirements checklist alongside the field. This example lists requirements like character length and case requirements.",
-          "html": "<s-stack gap=\"large-100\">\n  <s-password-field\n    label=\"Create password\"\n    name=\"password\"\n    value=\"example-password\"\n    autocomplete=\"new-password\"\n    required\n  ></s-password-field>\n  <s-stack gap=\"small-200\">\n    <s-text tone=\"success\">✓ At least 8 characters</s-text>\n    <s-text color=\"subdued\">○ Contains uppercase letter</s-text>\n    <s-text color=\"subdued\">○ Contains lowercase letter</s-text>\n    <s-text color=\"subdued\">○ Contains number</s-text>\n  </s-stack>\n</s-stack>",
+          "html": "<s-stack gap=\"large-100\">\n  <s-password-field\n    label=\"Create password\"\n    name=\"password\"\n    value=\"example-password\"\n    autocomplete=\"new-password\"\n    required\n  ></s-password-field>\n  <s-stack gap=\"small-200\">\n    <s-text tone=\"success\">\u2713 At least 8 characters</s-text>\n    <s-text color=\"subdued\">\u25cb Contains uppercase letter</s-text>\n    <s-text color=\"subdued\">\u25cb Contains lowercase letter</s-text>\n    <s-text color=\"subdued\">\u25cb Contains number</s-text>\n  </s-stack>\n</s-stack>",
           "source": "https://shopify.dev/docs/api/app-home/latest/web-components/forms/password-field.md",
           "status": "captured",
           "nodes": [
@@ -4814,28 +4818,28 @@
                       "props": {
                         "tone": "success"
                       },
-                      "children": ["✓ At least 8 characters"]
+                      "children": ["\u2713 At least 8 characters"]
                     },
                     {
                       "name": "Text",
                       "props": {
                         "color": "subdued"
                       },
-                      "children": ["○ Contains uppercase letter"]
+                      "children": ["\u25cb Contains uppercase letter"]
                     },
                     {
                       "name": "Text",
                       "props": {
                         "color": "subdued"
                       },
-                      "children": ["○ Contains lowercase letter"]
+                      "children": ["\u25cb Contains lowercase letter"]
                     },
                     {
                       "name": "Text",
                       "props": {
                         "color": "subdued"
                       },
-                      "children": ["○ Contains number"]
+                      "children": ["\u25cb Contains number"]
                     }
                   ]
                 }
@@ -5018,7 +5022,7 @@
         {
           "title": "Add sorting options",
           "description": "Provide sorting controls for lists or tables. This example configures sort options with a pre-selected default value.",
-          "html": "<s-select label=\"Sort products by\" value=\"newest\">\n  <s-option value=\"newest\">Newest first</s-option>\n  <s-option value=\"oldest\">Oldest first</s-option>\n  <s-option value=\"title\">Title A–Z</s-option>\n  <s-option value=\"price-low\">Price: low to high</s-option>\n  <s-option value=\"price-high\">Price: high to low</s-option>\n</s-select>",
+          "html": "<s-select label=\"Sort products by\" value=\"newest\">\n  <s-option value=\"newest\">Newest first</s-option>\n  <s-option value=\"oldest\">Oldest first</s-option>\n  <s-option value=\"title\">Title A\u2013Z</s-option>\n  <s-option value=\"price-low\">Price: low to high</s-option>\n  <s-option value=\"price-high\">Price: high to low</s-option>\n</s-select>",
           "source": "https://shopify.dev/docs/api/app-home/latest/web-components/forms/select.md",
           "status": "captured",
           "nodes": [
@@ -5048,7 +5052,7 @@
                   "props": {
                     "value": "title"
                   },
-                  "children": ["Title A–Z"]
+                  "children": ["Title A\u2013Z"]
                 },
                 {
                   "name": "Option",
@@ -7604,7 +7608,7 @@
         {
           "title": "Add a content section with a heading",
           "description": "Create a section with a heading to group related content. This example shows a basic section with a title and description text.",
-          "html": "<s-section heading=\"Online store dashboard\">\n  <s-paragraph>View a summary of your online store’s performance.</s-paragraph>\n</s-section>",
+          "html": "<s-section heading=\"Online store dashboard\">\n  <s-paragraph>View a summary of your online store\u2019s performance.</s-paragraph>\n</s-section>",
           "source": "https://shopify.dev/docs/api/app-home/latest/web-components/layout-and-structure/section.md",
           "status": "captured",
           "nodes": [
@@ -7617,7 +7621,7 @@
                 {
                   "name": "Paragraph",
                   "props": {},
-                  "children": ["View a summary of your online store’s performance."]
+                  "children": ["View a summary of your online store\u2019s performance."]
                 }
               ]
             }
@@ -11046,7 +11050,7 @@
         },
         {
           "title": "Communicate status with tones",
-          "description": "Apply semantic tones to convey different types of information through color. This example shows all five tones—`info`, `success`, `caution`, `warning`, and `critical`—for common merchant-facing messages.",
+          "description": "Apply semantic tones to convey different types of information through color. This example shows all five tones\u2014`info`, `success`, `caution`, `warning`, and `critical`\u2014for common merchant-facing messages.",
           "html": "<s-section>\n  <s-paragraph tone=\"info\" color=\"base\">\n    Your order will be processed within 2-3 business days.\n  </s-paragraph>\n\n\n  <s-paragraph tone=\"success\" color=\"base\">\n    Payment successfully processed.\n  </s-paragraph>\n\n\n  <s-paragraph tone=\"caution\" color=\"base\">\n    Review shipping address before processing.\n  </s-paragraph>\n\n\n  <s-paragraph tone=\"warning\" color=\"base\">\n    Inventory levels are running low for this product.\n  </s-paragraph>\n\n\n  <s-paragraph tone=\"critical\" color=\"base\">\n    This order requires immediate attention due to shipping delays.\n  </s-paragraph>\n</s-section>",
           "source": "https://shopify.dev/docs/api/app-home/latest/web-components/typography-and-content/paragraph.md",
           "status": "captured",
@@ -11193,7 +11197,7 @@
         {
           "title": "Render right-to-left text",
           "description": "Set the `dir` property to rtl for right-to-left languages like Arabic and Hebrew. This example shows a paragraph rendered in Arabic with right-to-left text direction.",
-          "html": "<s-paragraph dir=\"rtl\">\n  محتوى النص باللغة العربية\n</s-paragraph>",
+          "html": "<s-paragraph dir=\"rtl\">\n  \u0645\u062d\u062a\u0648\u0649 \u0627\u0644\u0646\u0635 \u0628\u0627\u0644\u0644\u063a\u0629 \u0627\u0644\u0639\u0631\u0628\u064a\u0629\n</s-paragraph>",
           "source": "https://shopify.dev/docs/api/app-home/latest/web-components/typography-and-content/paragraph.md",
           "status": "captured",
           "nodes": [
@@ -11202,7 +11206,9 @@
               "props": {
                 "dir": "rtl"
               },
-              "children": [" محتوى النص باللغة العربية "]
+              "children": [
+                " \u0645\u062d\u062a\u0648\u0649 \u0627\u0644\u0646\u0635 \u0628\u0627\u0644\u0644\u063a\u0629 \u0627\u0644\u0639\u0631\u0628\u064a\u0629 "
+              ]
             }
           ],
           "warnings": [],
@@ -11432,7 +11438,7 @@
         {
           "title": "Render right-to-left text",
           "description": "Set the `dir` property to `rtl` for right-to-left languages like Arabic and Hebrew. This example shows text rendered in Arabic with right-to-left direction.",
-          "html": "<s-text dir=\"rtl\">\n  محتوى النص باللغة العربية\n</s-text>",
+          "html": "<s-text dir=\"rtl\">\n  \u0645\u062d\u062a\u0648\u0649 \u0627\u0644\u0646\u0635 \u0628\u0627\u0644\u0644\u063a\u0629 \u0627\u0644\u0639\u0631\u0628\u064a\u0629\n</s-text>",
           "source": "https://shopify.dev/docs/api/app-home/latest/web-components/typography-and-content/text.md",
           "status": "captured",
           "nodes": [
@@ -11441,7 +11447,9 @@
               "props": {
                 "dir": "rtl"
               },
-              "children": [" محتوى النص باللغة العربية "]
+              "children": [
+                " \u0645\u062d\u062a\u0648\u0649 \u0627\u0644\u0646\u0635 \u0628\u0627\u0644\u0644\u063a\u0629 \u0627\u0644\u0639\u0631\u0628\u064a\u0629 "
+              ]
             }
           ],
           "warnings": [],
@@ -11451,7 +11459,7 @@
         {
           "title": "Set the size and weight of inline text",
           "description": "Use the `fontSize` and `fontWeight` properties to emphasize or de-emphasize a run of text without changing its meaning. This example bolds a location and shrinks a delivery estimate inside the same paragraph.",
-          "html": "<s-paragraph>\n  Ships from <s-text fontWeight=\"semibold\">Toronto, ON</s-text> in\n  <s-text fontSize=\"small\">2–3 business days</s-text>.\n</s-paragraph>",
+          "html": "<s-paragraph>\n  Ships from <s-text fontWeight=\"semibold\">Toronto, ON</s-text> in\n  <s-text fontSize=\"small\">2\u20133 business days</s-text>.\n</s-paragraph>",
           "source": "https://shopify.dev/docs/api/app-home/latest/web-components/typography-and-content/text.md",
           "status": "captured",
           "nodes": [
@@ -11473,7 +11481,7 @@
                   "props": {
                     "fontSize": "small"
                   },
-                  "children": ["2–3 business days"]
+                  "children": ["2\u20133 business days"]
                 },
                 ". "
               ]
@@ -12730,7 +12738,7 @@
         {
           "title": "Show a keyboard shortcut in a tooltip",
           "description": "Include a keyboard shortcut in a tooltip to help merchants discover faster ways to perform actions. This example shows a Save button with a tooltip that displays the keyboard shortcut.",
-          "html": "<s-tooltip id=\"save-shortcut\">Save (⌘S)</s-tooltip>\n<s-button interestFor=\"save-shortcut\">Save</s-button>",
+          "html": "<s-tooltip id=\"save-shortcut\">Save (\u2318S)</s-tooltip>\n<s-button interestFor=\"save-shortcut\">Save</s-button>",
           "source": "https://shopify.dev/docs/api/app-home/latest/web-components/typography-and-content/tooltip.md",
           "status": "captured",
           "nodes": [
@@ -12739,7 +12747,7 @@
               "props": {
                 "id": "save-shortcut"
               },
-              "children": ["Save (⌘S)"]
+              "children": ["Save (\u2318S)"]
             },
             {
               "name": "Button",
