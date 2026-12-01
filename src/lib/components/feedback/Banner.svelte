@@ -201,9 +201,6 @@
     color: var(--icon);
     /* fills the glyph cut-outs (the "i", "!" and check) */
   }
-  .icon svg {
-    display: block;
-  }
 
   .title {
     margin: 0;
@@ -362,12 +359,6 @@
   }
   .dismiss button:active {
     transform: scale(0.97);
-  }
-  .dismiss svg {
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.5;
-    stroke-linecap: round;
   }
 
   /* Desktop (same breakpoint Polaris uses) */

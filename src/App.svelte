@@ -191,31 +191,8 @@
 </div>
 
 <style>
-  .copy-markdown {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    border: 0;
-    padding: 0;
-    background: transparent;
-    color: #4b689f;
-    font-size: 12px;
-  }
   .mobile-browse {
     display: none;
-  }
-  .reference-title {
-    display: flex;
-    align-items: center;
-    gap: 28px;
-    margin-bottom: 18px;
-  }
-  .reference-title h1 {
-    margin: 0;
-  }
-  .reference-title a {
-    font-size: 12px;
-    color: #4767a7;
   }
   @media (max-width: 600px) {
     .mobile-browse {
@@ -347,10 +324,6 @@
     padding: 32px 28px 24px;
     min-width: 0;
   }
-  .breadcrumb span {
-    margin: 0 8px;
-    color: #b5b5b5;
-  }
   h1 {
     font-size: 34px;
     line-height: 1.15;
@@ -358,106 +331,8 @@
     margin: 0;
     font-weight: 650;
   }
-  .lead {
-    font-size: 14px;
-    line-height: 1.8;
-    color: #616161;
-    max-width: 580px;
-    margin: 14px 0 24px;
-  }
-  .preview-section {
-    border: 1px solid #dedede;
-    border-radius: 10px;
-    overflow: hidden;
-  }
-  .playground-title {
-    font-size: 12px;
-    font-weight: 500;
-  }
-  .preview-toolbar {
-    padding: 10px 14px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid #e8e8e8;
-    background: #fff;
-    gap: 8px;
-  }
-
-  .preview-actions {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .preview-actions button {
-    border: 0;
-    background: transparent;
-    color: #616161;
-    font-size: 10px;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    padding: 3px;
-  }
-  .preview-actions button.pressed {
-    background: #e8f3ed;
-    color: #006b50;
-  }
-  .preview-actions > span {
-    height: 14px;
-    width: 1px;
-    background: #e3e3e3;
-  }
-
-  @supports not (content-visibility: hidden) {
-  }
-  .preview-footer {
-    display: flex;
-    justify-content: space-between;
-    padding: 9px 14px;
-    background: #fff;
-    border-top: 1px solid #e8e8e8;
-    color: #8a8a8a;
-    font-size: 9px;
-  }
   .api-section {
     margin-top: 36px;
-  }
-  .section-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 14px;
-  }
-  .section-heading h2 {
-    font-size: 17px;
-    letter-spacing: -0.35px;
-    margin: 0;
-    font-weight: 600;
-  }
-  pre {
-    box-sizing: border-box;
-    margin: 0;
-    overflow: auto;
-    background: #f8f9f8;
-    border: 1px solid #e3e6e3;
-    border-radius: 8px;
-    padding: 22px;
-    color: #3b5949;
-    font:
-      11px/1.85 ui-monospace,
-      SFMono-Regular,
-      Menlo,
-      monospace;
-    tab-size: 2;
-  }
-
-  .prose p code {
-    background: #f3f3f3;
-    border-radius: 3px;
-    padding: 2px 4px;
-    font-size: 0.95em;
   }
   .page-footer {
     border-top: 1px solid #ebebeb;
@@ -468,51 +343,6 @@
     display: flex;
     gap: 12px;
     justify-content: space-between;
-  }
-
-  .catalog-heading {
-    margin-top: 32px;
-  }
-  .catalog-heading > span {
-    font-size: 10px;
-    color: #8a8a8a;
-  }
-  .component-card:hover {
-    border-color: #9ab3a1;
-    background: #fbfdfb;
-  }
-  .card-icon {
-    border: 1px solid #e3e8e3;
-    background: #f7faf7;
-    border-radius: 6px;
-    padding: 6px;
-    display: flex;
-    color: #537260;
-  }
-  .component-card h3 {
-    font-size: 12px;
-    margin: 0;
-    font-weight: 600;
-  }
-  .prose {
-    max-width: 680px;
-  }
-  .prose h2 {
-    font-size: 18px;
-    letter-spacing: -0.3px;
-    margin: 32px 0 12px;
-  }
-  .prose p {
-    font-size: 13px;
-    line-height: 1.9;
-    color: #616161;
-  }
-  .prose pre {
-    margin: 15px 0 20px;
-  }
-  .text-link {
-    color: #006b50;
-    font-size: 13px;
   }
 
   .skip {
@@ -556,15 +386,6 @@
     main {
       padding: 28px 24px;
     }
-    .preview-toolbar {
-      padding: 8px;
-    }
-    .preview-actions {
-      gap: 5px;
-    }
-    .preview-actions button {
-      font-size: 9px;
-    }
   }
   @media (max-width: 600px) {
     .shell {
@@ -589,19 +410,8 @@
     h1 {
       font-size: 30px;
     }
-    .lead {
-      font-size: 13px;
-    }
-
-    .preview-footer > span:last-child {
-      display: none;
-    }
     .page-footer {
       flex-direction: column;
-    }
-    .preview-actions > button:first-child,
-    .preview-actions > span {
-      display: none;
     }
   }
   @media (prefers-reduced-motion: reduce) {

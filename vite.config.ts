@@ -1,4 +1,24 @@
 import { defineConfig } from 'vite';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 import tailwindcss from '@tailwindcss/vite';
-export default defineConfig({ plugins: [tailwindcss(), svelte()], server: { host: '0.0.0.0' } });
+import { docsMetadataPlugin } from './scripts/docs-build.mjs';
+export default defineConfig({
+  plugins: [docsMetadataPlugin(), tailwindcss(), svelte()],
+  server: { host: '0.0.0.0' },
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: 'reference-pages', test: /reference-pages\.json/ },
+            { name: 'reference-examples', test: /reference-examples\.json/ },
+            { name: 'reference-playgrounds', test: /reference-playgrounds\.json/ },
+            { name: 'woopify-components', test: /\/src\/lib\// },
+            { name: 'lucide', test: /\/node_modules\/@lucide\// },
+            { name: 'tanstack-table', test: /\/node_modules\/@tanstack\// },
+          ],
+        },
+      },
+    },
+  },
+});

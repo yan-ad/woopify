@@ -207,9 +207,4 @@
   .menu-section > .body > :global(*) {
     margin-block-start: 0;
   }
-  .menu-section + .menu-section {
-    margin-top: 8px;
-    padding-top: 8px;
-    border-top: 1px solid #f2f2f2;
-  }
 </style>
