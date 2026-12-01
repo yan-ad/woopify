@@ -150,7 +150,6 @@
                     : route === 'getting-started'
                       ? 'Getting started'
                       : 'Compatibility')}
-            backHref={route === 'overview' ? undefined : '#overview'}
             breadcrumbs={current ? [{ label: current.category, href: '#overview' }] : []}
           >
             {#snippet moreActions()}

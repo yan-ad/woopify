@@ -72,6 +72,7 @@
   const headerTitle = $derived($pageHeader?.heading ?? title);
   const uid = $props.id();
   let root: HTMLDivElement;
+  let scrolled = $state(false);
   let appTheme: ReturnType<typeof installAppRootTheme> | undefined;
   $effect(() => {
     void primaryColor;
@@ -96,7 +97,9 @@
         if (toolbar) observer?.observe(toolbar);
       }
       const bottom = toolbar?.getBoundingClientRect().bottom ?? 0;
-      root.style.setProperty('--app-toolbar-offset', `${Math.max(0, bottom)}px`);
+      const offset = Math.max(0, bottom);
+      root.style.setProperty('--app-toolbar-offset', `${offset}px`);
+      scrolled = root.getBoundingClientRect().top < offset - 1;
     };
     const mutations = new MutationObserver(position);
     mutations.observe(document.body, { childList: true, subtree: true });
@@ -119,7 +122,7 @@
 </script>
 
 <div bind:this={root} {id} class="woopify-app-root">
-  <header class="app-header">
+  <header class="app-header" class:scrolled>
     <div class="identity">
       {#if backHref || onback}<div class="back">
           <Button
@@ -210,9 +213,12 @@
     min-height: 60px;
     padding: 12px 16px;
     box-sizing: border-box;
-    border-bottom: 1px solid #f2f2f2;
+    border-bottom: 1px solid transparent;
     border-radius: inherit;
     background: #fff;
+  }
+  .app-header.scrolled {
+    border-bottom-color: #f2f2f2;
   }
   .identity {
     display: flex;
