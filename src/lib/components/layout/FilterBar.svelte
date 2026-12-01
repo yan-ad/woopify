@@ -680,25 +680,32 @@
   .scope-button {
     display: inline-flex;
   }
-  .scope-button :global(.woopify-button) {
+  .scope-control
+    .scope-button
+    :global(.woopify-button[data-variant='tertiary']:has(.label > span:only-child svg)) {
     min-height: 28px;
-    padding: 4px 6px;
+    padding: 4px 8px;
     border: 0;
     box-shadow: none;
-    background: transparent;
+    background: var(--filter-scope-background, transparent);
     font-size: 13px;
     line-height: 20px;
     color: #101010;
     white-space: nowrap;
+  }
+  .scope-button :global(.woopify-button .label > span) {
+    inline-size: 16px;
+    block-size: 16px;
   }
   .scope-button :global(.woopify-button .label) {
     display: inline-flex;
     align-items: center;
     gap: 4px;
   }
-  .scope-button :global(.woopify-button:hover),
-  .scope-button.open :global(.woopify-button) {
-    background: #dedede;
+  .scope-button:hover,
+  .scope-button:focus-within,
+  .scope-button.open {
+    --filter-scope-background: #dedede;
   }
   .scope-option:focus-visible {
     outline: 2px solid #005bd3;
