@@ -1,0 +1,225 @@
+<script lang="ts">
+  import { feedbackPhase } from '../../utilities/feedback-portal';
+  import Button from '../actions/Button.svelte';
+  import type { SaveBarController } from '../../utilities/save-bar-types';
+  let { controller }: { controller: SaveBarController } = $props();
+  const saveState = $derived(controller.state);
+  let bar = $state<HTMLDivElement>();
+  let visiblePending = $state<'save' | 'discard' | null>(null);
+  $effect.pre(() => {
+    // Delay activity feedback for quick actions; retain the painted state during exit.
+    const pending = $saveState.pending;
+    if (!$saveState.showing) return;
+    if (!pending) {
+      visiblePending = null;
+      return;
+    }
+    const timer = setTimeout(() => {
+      visiblePending = pending;
+    }, 120);
+    return () => clearTimeout(timer);
+  });
+  let lastJiggle = 0;
+  $effect(() => {
+    const revision = $saveState.jiggle;
+    if (!revision || revision === lastJiggle || !bar?.animate) return;
+    lastJiggle = revision;
+    bar.getAnimations?.().forEach((animation) => animation.cancel());
+    if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      bar.animate(
+        [
+          { transform: 'translateX(0)' },
+          { transform: 'translateX(-8px) rotate(-1deg)' },
+          { transform: 'translateX(7px) rotate(1deg)' },
+          { transform: 'translateX(-5px)' },
+          { transform: 'translateX(3px)' },
+          { transform: 'translateX(0)' },
+        ],
+        { duration: 380, easing: 'ease-out' },
+      );
+    }
+  });
+</script>
+
+<div
+  class="positioner"
+  hidden={!$saveState.showing || $feedbackPhase !== 'save'}
+  inert={!$saveState.showing || $feedbackPhase !== 'save'}
+  aria-hidden={!$saveState.showing || $feedbackPhase !== 'save'}
+>
+  <div
+    bind:this={bar}
+    class="save-bar"
+    id={controller.id || undefined}
+    role="region"
+    aria-label={$saveState.options.message ?? 'Unsaved changes'}
+    aria-busy={$saveState.pending !== null}
+  >
+    <span class="message" role="status">{$saveState.options.message ?? 'Unsaved changes'}</span>
+    <div class="actions">
+      <Button
+        variant="secondary"
+        disabled={visiblePending !== null}
+        loading={visiblePending === 'discard'}
+        onclick={() => void controller.discard()}
+        >{$saveState.options.discardLabel ?? 'Discard'}</Button
+      >
+      <Button
+        variant="primary"
+        disabled={visiblePending !== null}
+        loading={visiblePending === 'save'}
+        onclick={() => void controller.save()}>{$saveState.options.saveLabel ?? 'Save'}</Button
+      >
+    </div>
+  </div>
+  {#if $saveState.error}<p class="error" role="alert">{$saveState.error}</p>{/if}
+</div>
+
+<style>
+  .positioner[hidden] {
+    display: none;
+    opacity: 0;
+    translate: 0 calc(-100% - 16px);
+    transition:
+      translate 240ms cubic-bezier(0.4, 0, 1, 1),
+      opacity 60ms linear 180ms,
+      display 240ms;
+    transition-behavior: allow-discrete;
+  }
+  .positioner {
+    opacity: 1;
+    translate: 0;
+    transition:
+      opacity 200ms cubic-bezier(0.2, 0, 0, 1),
+      translate 200ms cubic-bezier(0.2, 0, 0, 1),
+      display 200ms;
+    transition-behavior: allow-discrete;
+    position: fixed;
+    inset-block-start: 8px;
+    inset-inline: 12px;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    pointer-events: none;
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  }
+  @starting-style {
+    .positioner {
+      opacity: 0;
+      translate: 0 -8px;
+    }
+  }
+  .save-bar {
+    --woopify-primary: #fff;
+    --woopify-primary-foreground: #101010;
+    --woopify-primary-hover: #f2f2f2;
+    --woopify-primary-pressed: #e3e3e3;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    max-inline-size: 100%;
+    box-sizing: border-box;
+    padding: 4px 4px 4px 12px;
+    border-radius: 999px;
+    background: #080808;
+    color: #f2f2f2;
+    box-shadow:
+      0 2px 4px #0003,
+      0 8px 20px #00000026;
+    pointer-events: auto;
+  }
+  .message {
+    font-size: 14px;
+    line-height: 20px;
+    overflow-wrap: anywhere;
+    min-inline-size: 0;
+  }
+  .actions {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 4px;
+  }
+  .actions :global(.button) {
+    font-size: 14px;
+    line-height: 20px;
+    min-block-size: 32px;
+    padding: 6px 14px;
+  }
+  .actions :global(.button[data-variant='secondary']) {
+    background: #303030;
+    color: #f2f2f2;
+    box-shadow: none;
+  }
+  .actions :global(.button[data-variant='secondary']:not(:disabled):hover) {
+    background: #404040;
+  }
+  .actions :global(.button[data-variant='secondary']:not(:disabled):active) {
+    background: #505050;
+  }
+  .actions :global(.button[data-variant='primary']) {
+    background: #fff;
+    color: #101010;
+    box-shadow: none;
+  }
+  .actions :global(.button:focus-visible) {
+    outline-color: #8cc8ff;
+    outline-offset: 1px;
+  }
+  .actions :global(.spinner) {
+    border-color: #ffffff40;
+    border-top-color: #fff;
+    border-left-color: #fff;
+  }
+  .actions :global(.button[data-variant='primary'] .spinner) {
+    border-color: #0002;
+    border-top-color: #101010;
+    border-left-color: #101010;
+  }
+  .error {
+    margin: 8px 0 0;
+    max-inline-size: min(480px, 100%);
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: #fff0ee;
+    color: #8e1f0b;
+    font-size: 13px;
+    pointer-events: auto;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .positioner,
+    .positioner[hidden] {
+      translate: none;
+      transition:
+        opacity 80ms linear,
+        display 80ms;
+      transition-behavior: allow-discrete;
+    }
+    @starting-style {
+      .positioner {
+        translate: none;
+      }
+    }
+  }
+  @media (max-width: 400px) {
+    .save-bar {
+      gap: 8px;
+      padding-inline-start: 12px;
+    }
+    .message {
+      font-size: 12px;
+    }
+    .actions :global(.button) {
+      font-size: 13px;
+      padding-inline: 10px;
+    }
+  }
+  @media (forced-colors: active) {
+    .save-bar {
+      border: 1px solid CanvasText;
+      background: Canvas;
+      color: CanvasText;
+    }
+  }
+</style>

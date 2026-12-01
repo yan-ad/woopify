@@ -64,3 +64,9 @@ export { default as Tooltip } from './components/overlays/Tooltip.svelte';
 export type { LockedProps, ChildrenProps, Tone, Size, Spacing } from './types';
 export type { FieldProps } from './components/forms/props';
 export type { ButtonProps } from './components/actions/Button.svelte';
+
+export { useSaveBar } from './utilities/use-save-bar';
+export type { SaveBarController, SaveBarOptions, SaveBarState } from './utilities/save-bar-types';
+
+export { useToast } from './utilities/use-toast';
+export type { ToastController, ToastOptions, ToastState } from './utilities/toast-types';

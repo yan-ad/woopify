@@ -9,6 +9,8 @@
   import ThemeCustomizer from './docs/ThemeCustomizer.svelte';
   import OverviewDemo from './docs/OverviewDemo.svelte';
   import CodePanel from './docs/CodePanel.svelte';
+  import SaveBarDemo from './docs/SaveBarDemo.svelte';
+  import ToastDemo from './docs/ToastDemo.svelte';
   import { usage } from './docs/examples';
   import Icon from './lib/components/content/Icon.svelte';
   let route = $state('overview'),
@@ -57,7 +59,7 @@
       code = usage(current.name);
     }
     if (typeof document !== 'undefined')
-      document.title = `${current?.name ?? (route === 'overview' ? 'Overview' : route === 'getting-started' ? 'Getting started' : 'Compatibility')} · Woopify`;
+      document.title = `${current?.name ?? (route === 'overview' ? 'Overview' : route === 'getting-started' ? 'Getting started' : route === 'save-bar' ? 'Save bar' : route === 'toast' ? 'Toast' : 'Compatibility')} · Woopify`;
   });
 
   // oxlint-disable-next-line no-useless-escape -- Escape the closing script tag inside Svelte source.
@@ -162,6 +164,10 @@
           >Compatibility and limitations ↗</a
         >
       </footer>
+    {:else if route === 'toast'}
+      <ToastDemo />
+    {:else if route === 'save-bar'}
+      <SaveBarDemo />
     {:else if route === 'getting-started'}
       <div class="breadcrumb">Documentation <span>/</span> Getting started</div>
       <h1 id="main-content" tabindex="-1">A familiar system.<br />A native Svelte API.</h1>

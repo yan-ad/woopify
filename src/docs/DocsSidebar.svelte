@@ -114,7 +114,7 @@
   </div>
   <nav aria-label="Documentation">
     <div class="intro">
-      {#each [['overview', 'Overview'], ['getting-started', 'Getting started'], ['compatibility', 'Compatibility']] as [slug, label]}<a
+      {#each [['overview', 'Overview'], ['getting-started', 'Getting started'], ['compatibility', 'Compatibility'], ['save-bar', 'Save bar'], ['toast', 'Toast']] as [slug, label]}<a
           href={`#${slug}`}
           aria-current={route === slug ? 'page' : undefined}>{label}</a
         >{/each}

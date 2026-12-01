@@ -1,0 +1,165 @@
+<script lang="ts">
+  import Button from '../actions/Button.svelte';
+  import type { ToastEntry } from '../../utilities/toast-types';
+  let { entry }: { entry: ToastEntry } = $props();
+  let card: HTMLDivElement;
+  let returnFocus: HTMLElement | null = null;
+  function rememberFocus() {
+    if (document.activeElement instanceof HTMLElement && !card.contains(document.activeElement))
+      returnFocus = document.activeElement;
+  }
+  $effect(() => {
+    if (entry.showing) rememberFocus();
+  });
+  function dismiss() {
+    if (card.contains(document.activeElement) && returnFocus?.isConnected) returnFocus.focus();
+    entry.dismiss();
+  }
+</script>
+
+<!-- svelte-ignore a11y_no_static_element_interactions (Non-interactive notification container tracks pointer/focus only to pause its timer.) -->
+<div
+  bind:this={card}
+  class="toast"
+  class:is-error={entry.isError}
+  hidden={!entry.showing}
+  inert={!entry.showing}
+  aria-hidden={!entry.showing}
+  onpointerenter={() => entry.pause('hover')}
+  onpointerleave={() => entry.resume('hover')}
+  onfocusin={() => entry.pause('focus')}
+  onfocusout={(event) => {
+    if (!card.contains(event.relatedTarget as Node)) entry.resume('focus');
+  }}
+  onkeydown={(event) => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      dismiss();
+    }
+  }}
+>
+  <span class="message">{entry.message}</span>
+  {#if entry.action}<div class="action">
+      <Button variant="tertiary" onclick={entry.activate}>{entry.action}</Button>
+    </div>{/if}
+  <div class="dismiss">
+    <Button variant="tertiary" icon="x" accessibilityLabel={entry.dismissLabel} onclick={dismiss} />
+  </div>
+</div>
+
+<style>
+  .toast {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    pointer-events: auto;
+    max-inline-size: min(560px, 100%);
+    box-sizing: border-box;
+    padding: 10px 14px;
+    border-radius: 999px;
+    background: #0a0a0a;
+    color: #f2f2f2;
+    box-shadow:
+      0 2px 4px #0003,
+      0 8px 20px #00000026;
+    font-size: 14px;
+    line-height: 20px;
+    opacity: 1;
+    translate: 0;
+    transition:
+      opacity 180ms ease,
+      translate 220ms ease,
+      display 220ms;
+    transition-behavior: allow-discrete;
+  }
+  .toast[hidden] {
+    display: none;
+    opacity: 0;
+    translate: 0 calc(-100% - 16px);
+    transition:
+      translate 220ms ease-in,
+      opacity 60ms linear 160ms,
+      display 220ms;
+    transition-behavior: allow-discrete;
+  }
+  .toast.is-error {
+    background: #c5280c;
+    color: #fff;
+  }
+  .action :global(.button) {
+    color: inherit;
+    background: #ffffff21;
+    white-space: nowrap;
+  }
+  .action :global(.button:hover) {
+    background: #ffffff38;
+  }
+  @starting-style {
+    .toast {
+      opacity: 0;
+      translate: 0 -12px;
+    }
+  }
+  .message {
+    overflow-wrap: anywhere;
+  }
+  .dismiss {
+    position: absolute;
+    inset-block-start: -6px;
+    inset-inline-start: -6px;
+    opacity: 0;
+    transition: opacity 120ms ease;
+  }
+  .toast:hover .dismiss,
+  .toast:focus-within .dismiss {
+    opacity: 1;
+  }
+  .dismiss :global(.button) {
+    background: #242424;
+    color: #fff;
+    width: 24px;
+    height: 24px;
+    min-block-size: 24px;
+    min-inline-size: 24px;
+    padding: 4px;
+  }
+  .dismiss :global(.button:hover) {
+    background: #404040;
+  }
+  .dismiss :global(svg) {
+    width: 16px;
+    height: 16px;
+  }
+  .dismiss :global(.button:focus-visible) {
+    outline-color: #8cc8ff;
+  }
+  @media (hover: none) {
+    .dismiss {
+      opacity: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .toast,
+    .toast[hidden] {
+      translate: none;
+      transition:
+        opacity 80ms linear,
+        display 80ms;
+      transition-behavior: allow-discrete;
+    }
+    @starting-style {
+      .toast {
+        translate: none;
+      }
+    }
+  }
+  @media (forced-colors: active) {
+    .toast {
+      background: Canvas;
+      color: CanvasText;
+      border: 1px solid CanvasText;
+    }
+  }
+</style>

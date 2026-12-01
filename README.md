@@ -140,3 +140,11 @@ Original library code is covered by the [MIT license](LICENSE). Existing copyrig
 **Important for WordPress use:** bundled Polaris icons have Shopify's separate Design System License, not the project's MIT license. Review its terms for the intended WordPress/KiriminAja use case and replace or separately license assets where necessary. Do not assume the library's MIT license grants unrestricted use of third-party icons, reference documentation, fonts, or branding.
 
 See [third-party notices](THIRD_PARTY_NOTICES.md). Shopify and Polaris are trademarks of Shopify Inc. WordPress and KiriminAja names identify the intended ecosystem and integration target; no endorsement is claimed.
+
+### Unsaved changes
+
+Use `useSaveBar` to show a floating save/discard bar with navigation protection. See [Save bar usage and router integration](docs/save-bar.md), or the Save bar page in the documentation app.
+
+### Toast notifications
+
+Use `useToast()` for compact, top-centered notifications with hover/focus dismissal and pausable timers. See [Toast usage](docs/toast.md) or the Toast page in the documentation app.
