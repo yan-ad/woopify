@@ -98,6 +98,7 @@
   {data}
   {columns}
   getRowId={(row) => row.id}
+  onrowclick={(row) => toast.show(`Opening ${row.id}`)}
   sorting={[{ id: 'date', desc: true }]}
   filters={[
     {

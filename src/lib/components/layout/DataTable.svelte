@@ -52,6 +52,7 @@
     error,
     emptyHeading = 'No results found',
     emptyDescription = 'Try changing your search or filters.',
+    clickDelegate,
     rowHref,
     onrowclick,
     toolbar,
@@ -285,6 +286,45 @@
     const pin = column.getIsPinned();
     return `width:${column.getSize()}px;min-width:${column.getSize()}px;${pin ? `position:sticky;${pin === 'left' ? 'left' : 'right'}:${pin === 'left' ? column.getStart('left') : column.getAfter('right')}px;z-index:2;` : ''}`;
   }
+  function delegateId(row: T, rowId: string) {
+    return typeof clickDelegate === 'function'
+      ? clickDelegate(row)
+      : (clickDelegate ??
+          (rowHref || onrowclick ? `${id}-link-${encodeURIComponent(rowId)}` : undefined));
+  }
+  function delegateRow(event: MouseEvent, targetId: string | undefined) {
+    if (
+      !targetId ||
+      loading ||
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return;
+    if (
+      !(event.target instanceof Element) ||
+      event.target.closest(
+        'a,button,input,select,textarea,label,[role="button"],[contenteditable="true"]',
+      )
+    )
+      return;
+    if (window.getSelection()?.toString()) return;
+    const row = event.currentTarget as HTMLTableRowElement;
+    const control = Array.from(row.querySelectorAll<HTMLElement>('[id]')).find(
+      (element) => element.id === targetId,
+    );
+    if (
+      !control ||
+      !control.matches('a[href],button,input,[role="button"]') ||
+      control.matches(':disabled,[aria-disabled="true"],[hidden]') ||
+      control.closest('[inert]')
+    )
+      return;
+    control.click();
+  }
   function changeFilters(next: typeof filterValues) {
     filterValues = next;
     setPage({ ...pagination, pageIndex: 0 });
@@ -433,7 +473,14 @@
         >
 
         <tbody class:loading>
-          {#each rows as row (row.id)}<tr class:selected={row.getIsSelected()}>
+          {#each rows as row (row.id)}
+            {@const delegate = delegateId(row.original, row.id)}
+            <!-- svelte-ignore a11y_click_events_have_key_events a11y_no_static_element_interactions (Keyboard users activate the original delegated link/button.) -->
+            <tr
+              class:selected={row.getIsSelected()}
+              class:clickable={!!delegate && !loading}
+              onclick={(event) => delegateRow(event, delegate)}
+            >
               {#each row.getVisibleCells() as cell}
                 {@const column = columnOf(cell.column.id)}
                 <td
@@ -479,6 +526,7 @@
                         icon={badge.icon}>{badge.label}</Badge
                       >
                     {:else if column.id === columns[0]?.id && (rowHref || onrowclick)}<a
+                        id={`${id}-link-${encodeURIComponent(row.id)}`}
                         class="row-link"
                         href={safeHref(rowHref?.(row.original) ?? '#')}
                         onclick={(event) => {
@@ -649,10 +697,13 @@
     --pinned-fade-color: #fff;
     background: #fff;
   }
-  tr:hover td,
+  tr.clickable:hover td,
   tr.selected td {
     --pinned-fade-color: #f2f2f2;
     background-color: #f2f2f2;
+  }
+  tr.clickable {
+    cursor: pointer;
   }
   th:first-child,
   td:first-child {

@@ -57,6 +57,8 @@ export interface DataTableProps<T> extends LockedProps {
   error?: string;
   emptyHeading?: string;
   emptyDescription?: string;
+  /** ID of an interactive descendant, or a per-row target ID. */
+  clickDelegate?: string | ((row: T) => string | undefined);
   rowHref?: (row: T) => string;
   onrowclick?: (row: T) => void;
   toolbar?: Snippet;

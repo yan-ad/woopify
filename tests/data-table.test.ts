@@ -146,3 +146,25 @@ it('keeps pagination on the last page with Previous enabled and Next disabled', 
   await fireEvent.click(getByRole('button', { name: 'Previous page' }));
   expect(getByRole('button', { name: 'Next page' })).toBeEnabled();
 });
+it('delegates noninteractive row clicks without hijacking selection or double-activating links', async () => {
+  const onrowclick = vi.fn();
+  const { container, getByRole } = render(DataTable, {
+    data,
+    columns,
+    getRowId: (row) => row.id,
+    onrowclick,
+  });
+  const row = container.querySelector('tbody tr')!;
+  expect(row).toHaveClass('clickable');
+  await fireEvent.click(row.querySelector('td:last-child')!);
+  expect(onrowclick).toHaveBeenCalledWith(data[0]);
+  expect(onrowclick).toHaveBeenCalledOnce();
+  await fireEvent.click(getByRole('checkbox', { name: 'Select row 1' }));
+  expect(onrowclick).toHaveBeenCalledOnce();
+  await fireEvent.click(getByRole('link', { name: 'Charlie' }));
+  expect(onrowclick).toHaveBeenCalledTimes(2);
+});
+it('does not mark ordinary rows as hover-delegated', () => {
+  const { container } = render(DataTable, { data, columns, getRowId: (row) => row.id });
+  expect(container.querySelector('tbody tr')).not.toHaveClass('clickable');
+});

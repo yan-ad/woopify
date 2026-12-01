@@ -47,3 +47,9 @@ Other props: `selectable`, `showFilterBar`, `viewOptions`, `accessibilityLabel`,
 The Layout sidebar contains a live order-table demo with 125 sample rows, badges, actions and column settings. This is a local Woopify extension inspired by the supplied reference, not a claim of an upstream DataTable API match.
 
 The demo uses the compact reference density: 32px rows, explicit pixel column widths, small status badges, and stable column headers during selection. The selection checkbox and first data column are opaque sticky cells at the left edge; the action column is opaque and sticky at the right edge. Horizontal scrolling is contained inside the table region, so long delivery methods do not overlap actions or the pinned columns.
+
+## Row click delegation
+
+Set `clickDelegate="control-id"` or `clickDelegate={row => `order-${row.id}`}` to activate an interactive descendant with that ID when the noninteractive part of its row is clicked. Custom cell snippets can supply the target link or button. `rowHref` and `onrowclick` automatically delegate to the generated first-column link. Delegated rows show a pointer cursor and hover fill, including the matching pinned-edge fades. Ordinary rows do not receive a hover fill; selected rows retain their selection fill.
+
+Checkboxes, labels, links, buttons, editable controls, modified clicks, text selection, disabled targets, and loading rows are not hijacked. Keyboard users activate the original link/button; the table row is not added as a redundant tab stop.
