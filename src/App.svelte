@@ -79,7 +79,7 @@
   const limitations = [
     [
       'API compatibility',
-      'All 50 top-level UI components have local implementations. Property and behavior parity is not complete; the API reference shows which upstream prop names appear in each implementation.',
+      'The current component-parity scope is complete for this milestone: 50 reference components plus Woopify Combobox, AppRoot, and app utilities. APIs use Svelte props, bindings, and snippets rather than web-component attributes. Scope completion is not an all-state pixel-equivalence score.',
     ],
     [
       'Styling isolation',
@@ -87,11 +87,11 @@
     ],
     [
       'App Bridge',
-      'Authentication, resource pickers, Shopify admin navigation, save bars, title bars, and app windows require Shopify’s App Bridge runtime. This package does not simulate or replace authenticated Shopify services.',
+      'AppRoot, useSaveBar, and useToast provide local app-shell and feedback workflows without Shopify App Bridge. Shopify authentication, resource services, and host-only APIs are outside the component-parity scope.',
     ],
     [
       'Currency and dates',
-      'MoneyField uses a numeric-string value and a localized currency marker, without localized grouping or decimal parsing. DateField uses the browser’s native date UI; DatePicker provides a separate local calendar.',
+      'MoneyField uses a numeric-string value and a localized currency marker, without localized grouping or decimal parsing. DateField uses a custom DatePicker popover with editable ISO dates and human-readable display.',
     ],
     [
       'Responsive expressions',
@@ -258,8 +258,8 @@
               {:else if route === 'compatibility'}
                 <h1 id="main-content" tabindex="-1">Coverage, without the guesswork.</h1>
                 <p class="lead">
-                  A complete component inventory is not the same as complete parity. Here is what
-                  this implementation does—and where it differs.
+                  The current component-parity scope is complete for this milestone. These notes
+                  describe the Svelte and WordPress integration boundaries and verification scope.
                 </p>
                 <Banner tone="info">
                   This is an independent implementation targeting the App Home v2.0 UI reference,

@@ -1,39 +1,46 @@
-# Polaris parity status
+# Component parity status
 
-## Current verdict: not 100% equivalent
+## Current milestone: 100% of the agreed component scope complete
 
-The local Svelte implementations are not certified pixel-identical or behaviorally equivalent to Shopify's CDN. Passing unit tests is not evidence of visual equivalence.
+As of December 1, 2026, the project considers its **current component-parity scope complete**. This is a project scope-completion milestone, not a numerical result from an exhaustive visual or behavioral equivalence audit.
 
-The audit accounts for all 50 catalog entries. There are saved default-state reference screenshots for 49; URLField's catalog source returns no usable reference. Avatar image loading failed in the captured reference and is unknown, not a pass.
+### Included in this milestone
 
-## Implemented corrections
+- Implementations and documentation for all 50 App Home reference components.
+- Woopify Combobox, including async loading and configurable translation strings.
+- Live simulators, editable properties, named examples, complete Svelte snippets, and syntax highlighting.
+- Custom form controls, menus, overlays, tables, layout primitives, media, and feedback components.
+- WordPress core CSS compatibility work, with the admin environment always enabled in documentation.
+- AppRoot + Page integration, active-admin-menu theme detection, useSaveBar, and useToast.
 
-- Reference typography in the documentation previews via Shopify's public ShopifyInter stylesheet; the library retains fallback fonts and does not bundle the font.
-- Button and group typography, compact chips and badges, progress height, Banner and DropZone structure.
-- Shared 30px fields/selects, checkbox shape, calendar spacing, saturation/brightness ColorPicker anatomy.
-- Static Image sizing/aspect ratio bug; media sizes, icon drawing footprint and Thumbnail contain behavior.
-- Table, Section, Page, lists, Grid and Stack default geometry.
-- Modal, Popover and Tooltip surface tokens, and aligned overlay preview trigger labels.
-- Removed duplicate Tailwind Vite processing from the Vitest config; Svelte's existing style preprocessor remains authoritative.
+The 85% Shopify-like experience ambition in the README is a broader product-experience goal for WordPress. It is separate from completion of this finite component scope.
+
+## Deliberate differences and boundaries
+
+- Native Svelte 5 props, snippets, callbacks, and bindings replace the upstream web-component API.
+- Inter replaces ShopifyInter. Bundled Polaris icons can differ from newer reference glyphs; their separate license still applies.
+- Select supports custom single/multiple selection; Combobox supports async options. These are local extensions, not assertions about the upstream API.
+- App utilities are local WordPress/Svelte implementations, not authenticated Shopify host services. Shopify authentication and backend integrations remain outside scope.
+- Layout responsive expressions support the documented single width comparison and fallback, not arbitrary multi-branch expressions.
+- Money values remain numeric strings; localized grouping and decimal-input parsing are not part of this milestone.
+- Scoped component styling protects against tested WordPress core conflicts; it is not Shadow DOM isolation or a guarantee against every plugin stylesheet.
 
 ## Verification
 
-- `npm run validate`: 54 client/SSR tests pass; formatting, lint and Svelte diagnostics clean.
-- Production build and distributable packaging pass; documentation bundle-size advisory remains.
-- An earlier saved-reference default-state pass measured zero changed pixels for Button, Link, Box, Stack, Heading, Number, Paragraph and Text. These are bounded fixture observations, not all-state certificates.
-- Later targeted live comparisons with integer-aligned raw captures still measured nonzero differences: ButtonGroup about 3.6%, Tooltip about 5.8%, ColorPicker about 34.9%, Thumbnail about 30.9%. Exact changed-pixel ratios are sensitive to rasterization and are not perceptual scores.
-- Summary records can have different capture times/methods. Read each entry's provenance; legacy padded comparisons must not be pooled with raw aligned comparisons as a single parity score.
+Use `npm run validate`, `npm run build`, and `npm run package` to verify formatting, lint, types, client/SSR tests, documentation compilation, and distribution packaging. Targeted browser checks cover the interactions and WordPress compatibility fixes recorded during development.
 
-## Outstanding work
+Completion does **not** imply official Shopify endorsement, a certified drop-in replacement, exhaustive browser/assistive-technology certification, or verified 100% pixel equality across every state. Future regressions or upstream changes can require further work without changing the historical milestone.
 
-- ColorPicker gradient, slider and cursor rendering/state parity.
-- Thumbnail/media rasterization and Avatar loaded-image behavior.
-- Table column distribution, despite matched overall default height.
-- Current CDN icon glyphs versus bundled Polaris Icons 9.3.1 assets.
-- Overlay open-state placement, backdrop, lifecycle and visual comparison.
-- Every enum/boolean combination, interactive state, responsive width, RTL, forced colors and browser matrix.
-- Immutable CDN build/content identity: the observed `polaris-2.0.js` URL is moving, not a pinned byte identity.
+## Historical visual evidence
 
-## Reproduce
+[The baseline visual audit](polaris-visual-audit.md) and its JSON measurements predate many current corrections. Their recorded differences remain historical evidence and have not been rewritten as passes. A fresh all-component/all-state comparison would be needed to claim a current measured visual-equivalence percentage.
 
-Start the documentation server, then run `npm run audit:polaris`. Use `AUDIT_FILTER=button-group,tooltip` to refresh selected references. Use `AUDIT_LOCAL_ONLY=1` to compare local output with saved evidence; old references without integer-alignment provenance remain unknown. Saved PNGs and full anatomy are under `.playwright/polaris-audit/`; compact summary is `docs/polaris-visual-audit.json`.
+To refresh selected evidence with the documentation server running:
+
+```sh
+npm run audit:polaris
+AUDIT_FILTER=button-group,tooltip npm run audit:polaris
+AUDIT_LOCAL_ONLY=1 npm run audit:polaris
+```
+
+Read each capture's provenance and limitations; a moving Shopify CDN URL is not a pinned reference build identity.

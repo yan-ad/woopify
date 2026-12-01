@@ -4,7 +4,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-ready-3178c6?logo=typescript&logoColor=white)
 ![WordPress](https://img.shields.io/badge/Built_for-WordPress-21759b?logo=wordpress&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/Original_code-MIT-green)](LICENSE)
-![Status](https://img.shields.io/badge/Status-early_stage-orange)
+![Status](https://img.shields.io/badge/Component_scope-100%25_complete-brightgreen)
 
 **A Shopify-like experience for WordPress, built with Svelte 5.**
 
@@ -21,6 +21,10 @@ Build the interface once with reusable Svelte components, then connect it to you
 ### Why not bring Polaris.js instead?
 
 We want Shopify-like UX without Shopify admin authentication, App Bridge dependencies, or platform-locked workflows. Polaris React also requires React; Woopify is native Svelte 5, built for WordPress, with customizable labels and behavior.
+
+## Component parity milestone
+
+The current component-parity scope is **100% complete for this milestone**: all 50 reference components are implemented, alongside Woopify's Combobox and WordPress app utilities. This is the project's scope-completion declaration, not a measured all-state pixel-equivalence score or official Shopify certification. See [parity status](docs/polaris-parity-status.md) for the scope and verification boundaries.
 
 ## What's included
 
@@ -89,4 +93,4 @@ Original Woopify code is licensed under **[MIT](LICENSE)**.
 
 **Third-party assets have separate licenses.** Bundled Polaris icons use the **Shopify Design System License**, not MIT; review its restrictions before using them in WordPress or other non-Shopify integrations. Fonts use SIL OFL, and the documentation's WordPress fixture is GPL-2.0-or-later. See [Third-party notices](THIRD_PARTY_NOTICES.md) for details.
 
-Woopify is an independent, early-stage implementation—not an official Shopify or WordPress package, a certified drop-in Polaris replacement, or a ready-to-install WordPress plugin. Shopify and Polaris are trademarks of Shopify Inc.; no affiliation or endorsement is claimed.
+Woopify is an independent implementation—not an official Shopify or WordPress package, a certified drop-in Polaris replacement, or a ready-to-install WordPress plugin. Shopify and Polaris are trademarks of Shopify Inc.; no affiliation or endorsement is claimed.

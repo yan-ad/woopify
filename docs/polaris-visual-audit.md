@@ -1,5 +1,7 @@
 # Polaris baseline visual audit
 
+> Historical measurements from an earlier implementation, retained unchanged as audit evidence. They do not describe the current component-completion milestone or establish a current pixel-parity percentage. See [current parity status](polaris-parity-status.md).
+
 Run with the local playground already serving at `http://localhost:5173`:
 
 ```sh
