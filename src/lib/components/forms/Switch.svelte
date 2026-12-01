@@ -116,9 +116,9 @@
     margin: 0;
     position: relative;
     padding: 0;
-    border: 1px solid #8c8c8c;
+    border: 1px solid transparent;
     border-radius: 9999px;
-    background: #fff;
+    background: #dedede;
     cursor: inherit;
     transition:
       background-color 150ms ease,
@@ -140,7 +140,8 @@
     inline-size: 16px;
     block-size: 12px;
     border-radius: 9999px;
-    background: #606060;
+    background: #fff;
+    box-shadow: 0 1px 3px #0000001a;
     transform: translateX(0);
     transition:
       transform 150ms ease,
@@ -159,11 +160,11 @@
     outline-offset: 2px;
   }
   label:hover input.woopify-switch[type='checkbox']:not(:disabled):not(:checked) {
-    background: #f7f7f7;
-    border-color: #606060;
+    background: #d4d4d4;
+    border-color: transparent;
   }
   label:active input.woopify-switch[type='checkbox']:not(:disabled) {
-    border-color: #101010;
+    border-color: transparent;
   }
   input.woopify-switch[type='checkbox']::after {
     content: none;
@@ -193,7 +194,7 @@
     border-color: transparent;
   }
   input.woopify-switch[type='checkbox']:disabled:not(:checked)::before {
-    background: #00000008;
+    background: #ffffffb3;
   }
   .woopify-error {
     color: #360200;
