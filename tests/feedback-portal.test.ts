@@ -43,7 +43,7 @@ it.each(['toast-first', 'save-first'])(
     expect(toast.showing).toBe(false);
   },
 );
-it('temporarily shows an error toast without releasing the Save Bar guard', async () => {
+it('unlocks navigation while an error toast replaces the Save Bar and reactivates on return', async () => {
   vi.useFakeTimers();
   let save!: SaveBarController, toast!: ToastController;
   render(SaveHarness, { ready: (value) => (save = value) });
@@ -55,11 +55,16 @@ it('temporarily shows an error toast without releasing the Save Bar guard', asyn
   await tick();
   expect(get(feedbackPhase)).toBe('toast');
   expect(save.showing).toBe(true);
-  expect(await save.guardNavigation(() => {})).toBe(false);
+  expect(await save.guardNavigation(() => {})).toBe(true);
+  await expect(save.leaveConfirmation()).resolves.toBeUndefined();
+  const event = new Event('beforeunload', { cancelable: true });
+  window.dispatchEvent(event);
+  expect(event.defaultPrevented).toBe(false);
   expect(document.querySelector('.toast')).not.toHaveAttribute('hidden');
   toast.hide(id);
   expect(get(feedbackPhase)).toBe('switching');
   await vi.advanceTimersByTimeAsync(240);
   expect(get(feedbackPhase)).toBe('save');
   expect(save.showing).toBe(true);
+  expect(await save.guardNavigation(() => {})).toBe(false);
 });

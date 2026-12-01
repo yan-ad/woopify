@@ -1,6 +1,6 @@
 import { mount, onDestroy, onMount, tick, unmount } from 'svelte';
-import { writable } from 'svelte/store';
-import { acquireFeedbackPortal, setSaveBarVisible } from './feedback-portal';
+import { get, writable } from 'svelte/store';
+import { acquireFeedbackPortal, feedbackPhase, setSaveBarVisible } from './feedback-portal';
 import SaveBar from '../components/overlays/SaveBar.svelte';
 import { registerSaveBarGuard } from './save-bar-navigation';
 import type { SaveBarController, SaveBarOptions, SaveBarState } from './save-bar-types';
@@ -18,6 +18,8 @@ export function useSaveBar(options: SaveBarOptions = {}): SaveBarController {
   let disposed = false;
   const waiters = new Set<{ resolve(): void; reject(error: Error): void }>();
   let detach: (() => void) | undefined;
+  let unsubscribePhase: (() => void) | undefined;
+  const guarded = () => value.showing && get(feedbackPhase) !== 'toast';
   let host: HTMLDivElement | undefined;
   let releasePortal: (() => void) | undefined;
   let component: ReturnType<typeof mount> | undefined;
@@ -84,12 +86,12 @@ export function useSaveBar(options: SaveBarOptions = {}): SaveBarController {
     discard: () => perform('discard'),
     leaveConfirmation() {
       if (disposed) return Promise.reject(new DOMException('Save bar destroyed', 'AbortError'));
-      if (!value.showing) return Promise.resolve();
+      if (!guarded()) return Promise.resolve();
       controller.jiggle();
       return new Promise<void>((resolve, reject) => waiters.add({ resolve, reject }));
     },
     async guardNavigation(navigate) {
-      if (value.showing) {
+      if (guarded()) {
         controller.jiggle();
         return false;
       }
@@ -105,6 +107,8 @@ export function useSaveBar(options: SaveBarOptions = {}): SaveBarController {
     destroy() {
       if (disposed) return;
       disposed = true;
+      unsubscribePhase?.();
+      unsubscribePhase = undefined;
       detach?.();
       detach = undefined;
       set({ showing: false, pending: null });
@@ -128,7 +132,18 @@ export function useSaveBar(options: SaveBarOptions = {}): SaveBarController {
     portal.target.append(host);
     setSaveBarVisible(controller, value.showing);
     component = mount(SaveBar, { target: host, props: { controller } });
-    detach = registerSaveBarGuard(controller);
+    detach = registerSaveBarGuard({
+      get showing() {
+        return guarded();
+      },
+      jiggle: controller.jiggle,
+    });
+    unsubscribePhase = feedbackPhase.subscribe((phase) => {
+      if (phase === 'toast') {
+        waiters.forEach((w) => w.resolve());
+        waiters.clear();
+      }
+    });
     return controller.destroy;
   });
   onDestroy(controller.destroy);

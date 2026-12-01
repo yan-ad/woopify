@@ -55,3 +55,5 @@ saveBar.update({ message: 'Unsaved settings', saveLabel: 'Apply settings' });
 Entry and exit use a short fade and vertical slide. Reduced-motion users receive only a brief fade. Hidden bars are inert; their entry/exit wrapper is separate from the jiggle animation. Browsers without discrete display transitions hide immediately on exit.
 
 Toast and Save Bar share one feedback portal. Save Bar takes priority; toasts called before or during it wait until changes are resolved, then morph into the same top-center pill. Toast timers are paused during this handoff. You can call `toast.show('Saved')` directly inside `onSave`.
+
+Navigation protection follows the visible feedback: toast mode allows navigation (including explicit router guards and leave confirmation), even if unsaved changes remain. Returning to Save Bar mode restores protection. Navigating away while an error toast is displayed can therefore abandon unsaved changes.

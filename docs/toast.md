@@ -54,4 +54,6 @@ const id = toast.show('Could not save. Your changes are still here.', {
 });
 ```
 
-Error toasts temporarily take priority over an unresolved Save Bar. Its navigation guard stays active; after the error toast exits, the Save Bar returns. Normal confirmation toasts continue waiting behind unsaved changes. Close dismissal slides the toast upward before it disappears; reduced-motion users receive a short fade.
+Error toasts temporarily take priority over an unresolved Save Bar. Navigation is unlocked while the toast is displayed; after it exits, the Save Bar returns and navigation protection reactivates. Normal confirmation toasts continue waiting behind unsaved changes. Close dismissal slides the toast upward before it disappears; reduced-motion users receive a short fade.
+
+Navigation protection follows the visible feedback: toast mode allows navigation (including explicit router guards and leave confirmation), even if unsaved changes remain. Returning to Save Bar mode restores protection. Navigating away while an error toast is displayed can therefore abandon unsaved changes.
