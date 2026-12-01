@@ -1508,7 +1508,8 @@
                 {
                   "name": "Button",
                   "props": {
-                    "target": "_blank"
+                    "target": "_blank",
+                    "href": "#overview"
                   },
                   "children": [" View product page "]
                 },
@@ -1522,7 +1523,8 @@
                 {
                   "name": "Button",
                   "props": {
-                    "download": ""
+                    "download": "report.csv",
+                    "href": "/examples/report.csv"
                   },
                   "children": ["Download report"]
                 }
@@ -5391,6 +5393,41 @@
             }
           ],
           "warnings": [],
+          "unsupportedTags": [],
+          "unsupportedProps": []
+        },
+        {
+          "title": "Select multiple options",
+          "description": "Use multiple with bind:values. Each option uses a Woopify checkbox; the picker stays open while selecting.",
+          "nodes": [
+            {
+              "name": "Select",
+              "props": {
+                "label": "Delivery services",
+                "multiple": true,
+                "values": ["standard"],
+                "options": [
+                  {
+                    "value": "standard",
+                    "label": "Standard delivery"
+                  },
+                  {
+                    "value": "express",
+                    "label": "Express delivery"
+                  },
+                  {
+                    "value": "pickup",
+                    "label": "Store pickup"
+                  }
+                ]
+              },
+              "children": []
+            }
+          ],
+          "warnings": [],
+          "source": "#select",
+          "status": "local",
+          "html": "",
           "unsupportedTags": [],
           "unsupportedProps": []
         }
@@ -12758,6 +12795,178 @@
             }
           ],
           "warnings": [],
+          "unsupportedTags": [],
+          "unsupportedProps": []
+        }
+      ]
+    },
+    {
+      "name": "Combobox",
+      "slug": "combobox",
+      "source": "#combobox",
+      "status": "local",
+      "warnings": [],
+      "examples": [
+        {
+          "title": "Search and select an option",
+          "description": "Type to filter options, then use arrows and Enter or click a result.",
+          "nodes": [
+            {
+              "name": "Combobox",
+              "props": {
+                "label": "Delivery service",
+                "options": [
+                  {
+                    "value": "standard",
+                    "label": "Standard delivery"
+                  },
+                  {
+                    "value": "express",
+                    "label": "Express delivery"
+                  },
+                  {
+                    "value": "pickup",
+                    "label": "Store pickup"
+                  },
+                  {
+                    "value": "unavailable",
+                    "label": "Unavailable service",
+                    "disabled": true
+                  }
+                ],
+                "value": "standard",
+                "placeholder": "Search delivery services"
+              },
+              "children": []
+            }
+          ],
+          "warnings": [],
+          "source": "#combobox",
+          "status": "local",
+          "html": "",
+          "unsupportedTags": [],
+          "unsupportedProps": []
+        },
+        {
+          "title": "Show validation feedback",
+          "description": "Keep helper and validation feedback associated with the combobox.",
+          "nodes": [
+            {
+              "name": "Combobox",
+              "props": {
+                "label": "Delivery service",
+                "options": [
+                  {
+                    "value": "standard",
+                    "label": "Standard delivery"
+                  },
+                  {
+                    "value": "express",
+                    "label": "Express delivery"
+                  },
+                  {
+                    "value": "pickup",
+                    "label": "Store pickup"
+                  },
+                  {
+                    "value": "unavailable",
+                    "label": "Unavailable service",
+                    "disabled": true
+                  }
+                ],
+                "value": "",
+                "placeholder": "Search delivery services",
+                "error": "Please select a delivery service"
+              },
+              "children": []
+            }
+          ],
+          "warnings": [],
+          "source": "#combobox",
+          "status": "local",
+          "html": "",
+          "unsupportedTags": [],
+          "unsupportedProps": []
+        },
+        {
+          "title": "Keep a value read-only",
+          "description": "Readonly fields keep their label and do not open.",
+          "nodes": [
+            {
+              "name": "Combobox",
+              "props": {
+                "label": "Delivery service",
+                "options": [
+                  {
+                    "value": "standard",
+                    "label": "Standard delivery"
+                  },
+                  {
+                    "value": "express",
+                    "label": "Express delivery"
+                  },
+                  {
+                    "value": "pickup",
+                    "label": "Store pickup"
+                  },
+                  {
+                    "value": "unavailable",
+                    "label": "Unavailable service",
+                    "disabled": true
+                  }
+                ],
+                "value": "standard",
+                "placeholder": "Search delivery services",
+                "readOnly": true
+              },
+              "children": []
+            }
+          ],
+          "warnings": [],
+          "source": "#combobox",
+          "status": "local",
+          "html": "",
+          "unsupportedTags": [],
+          "unsupportedProps": []
+        },
+        {
+          "title": "Disable unavailable fields",
+          "description": "Disabled fields cannot be edited or submitted.",
+          "nodes": [
+            {
+              "name": "Combobox",
+              "props": {
+                "label": "Delivery service",
+                "options": [
+                  {
+                    "value": "standard",
+                    "label": "Standard delivery"
+                  },
+                  {
+                    "value": "express",
+                    "label": "Express delivery"
+                  },
+                  {
+                    "value": "pickup",
+                    "label": "Store pickup"
+                  },
+                  {
+                    "value": "unavailable",
+                    "label": "Unavailable service",
+                    "disabled": true
+                  }
+                ],
+                "value": "standard",
+                "placeholder": "Search delivery services",
+                "disabled": true
+              },
+              "children": []
+            }
+          ],
+          "warnings": [],
+          "source": "#combobox",
+          "status": "local",
+          "html": "",
           "unsupportedTags": [],
           "unsupportedProps": []
         }

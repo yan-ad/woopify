@@ -192,6 +192,12 @@ async function fetchMarkdown(source) {
 }
 
 async function capture(entry) {
+  if (entry.source?.startsWith('#')) {
+    const previous = JSON.parse(
+      await readFile(new URL('src/docs/reference-examples.json', root), 'utf8'),
+    );
+    return previous.entries.find((item) => item.name === entry.name);
+  }
   let source = `${entry.source}.md`;
   let status = 'captured';
   let parsed;
@@ -300,7 +306,7 @@ await Promise.all(
     }
   }),
 );
-if (entries.length !== 50 || entries.some((entry) => !entry.examples.length))
+if (entries.length !== catalog.length || entries.some((entry) => !entry.examples.length))
   throw new Error('Expected all 50 components to have examples');
 await writeFile(
   new URL('src/docs/reference-examples.json', root),

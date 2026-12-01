@@ -654,11 +654,11 @@
           "description": [
             {
               "kind": "paragraph",
-              "text": "The semantic meaning of the component’s content. When set, the role will be used by assistive technologies to help users navigate the page."
+              "text": "The semantic meaning of the component\u2019s content. When set, the role will be used by assistive technologies to help users navigate the page."
             }
           ],
           "paragraphs": [
-            "The semantic meaning of the component’s content. When set, the role will be used by assistive technologies to help users navigate the page."
+            "The semantic meaning of the component\u2019s content. When set, the role will be used by assistive technologies to help users navigate the page."
           ]
         },
         {
@@ -1027,8 +1027,8 @@
             {
               "kind": "list",
               "items": [
-                "visible: the content that extends beyond the element’s container is visible.",
-                "hidden: clips the content when it is larger than the element’s container. The element will not be scrollable and the users will not be able to access the clipped content by dragging or using a scroll wheel on a mouse."
+                "visible: the content that extends beyond the element\u2019s container is visible.",
+                "hidden: clips the content when it is larger than the element\u2019s container. The element will not be scrollable and the users will not be able to access the clipped content by dragging or using a scroll wheel on a mouse."
               ]
             }
           ],
@@ -2814,11 +2814,11 @@
               "description": [
                 {
                   "kind": "paragraph",
-                  "text": "An alternative action, rendered beside the primary one. Accepts a single Button with a variant of secondary or auto — despite the plural name, only one is rendered."
+                  "text": "An alternative action, rendered beside the primary one. Accepts a single Button with a variant of secondary or auto \u2014 despite the plural name, only one is rendered."
                 }
               ],
               "paragraphs": [
-                "An alternative action, rendered beside the primary one. Accepts a single Button with a variant of secondary or auto — despite the plural name, only one is rendered."
+                "An alternative action, rendered beside the primary one. Accepts a single Button with a variant of secondary or auto \u2014 despite the plural name, only one is rendered."
               ]
             },
             {
@@ -6743,7 +6743,7 @@
               "items": [
                 "The component outputs values as strings, but converting to JavaScript numbers for arithmetic can cause floating-point precision errors. Always perform critical financial calculations on the server using decimal-precise arithmetic or integer cents (multiply by 100).",
                 "The component formats currency based on the merchant's store currency and locale. The same numeric value might display as $1,234.56 (en-US) vs 1 234,56 $ (fr-FR). Test your UI with various currency/locale combinations if you operate internationally.",
-                "Currencies like JPY (¥), KRW (₩), and VND (₫) don't use decimal places. The component might still allow decimal input but this will be invalid for these currencies. Validate the currency's decimal places on the backend.",
+                "Currencies like JPY (\u00a5), KRW (\u20a9), and VND (\u20ab) don't use decimal places. The component might still allow decimal input but this will be invalid for these currencies. Validate the currency's decimal places on the backend.",
                 "The component doesn't perform currency conversion. If you need to display amounts in multiple currencies, you must handle conversion rates and calculations separately."
               ]
             }
@@ -8108,11 +8108,7 @@
       "intro": [
         {
           "kind": "paragraph",
-          "text": "The select component allows users to choose one option from a dropdown menu. Use select when presenting four or more choices to keep interfaces uncluttered and scannable, or when space is limited."
-        },
-        {
-          "kind": "paragraph",
-          "text": "Select components support option grouping, placeholder text, help text, and validation states to create clear selection interfaces. For more visual selection layouts with radio buttons or checkboxes, use choice list."
+          "text": "Select uses a custom dropdown to choose one or multiple values. Multiple selection renders Woopify checkboxes on the left and keeps the popup open."
         }
       ],
       "useCases": [
@@ -8582,6 +8578,15 @@
                 "Browser native select dropdowns have limited styling capabilities. Dropdown appearance varies by browser and OS, and can't be fully customized with CSS. For custom-styled dropdowns, you must build a custom component using button and menu.",
                 "Options only support plain text. You can't include icons, images, badges, or formatted text within option labels. For rich option content, build a custom dropdown using menu components."
               ]
+            }
+          ]
+        },
+        {
+          "title": "Multiple selection",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Use multiple and bind:values with a string array. Single selection retains bind:value. Escape closes the picker; standard form submission sends repeated values for the same name."
             }
           ]
         }
@@ -10345,11 +10350,11 @@
           "description": [
             {
               "kind": "paragraph",
-              "text": "The semantic meaning of the component’s content. When set, the role will be used by assistive technologies to help users navigate the page."
+              "text": "The semantic meaning of the component\u2019s content. When set, the role will be used by assistive technologies to help users navigate the page."
             }
           ],
           "paragraphs": [
-            "The semantic meaning of the component’s content. When set, the role will be used by assistive technologies to help users navigate the page."
+            "The semantic meaning of the component\u2019s content. When set, the role will be used by assistive technologies to help users navigate the page."
           ]
         },
         {
@@ -10603,8 +10608,8 @@
             {
               "kind": "list",
               "items": [
-                "visible: the content that extends beyond the element’s container is visible.",
-                "hidden: clips the content when it is larger than the element’s container. The element will not be scrollable and the users will not be able to access the clipped content by dragging or using a scroll wheel on a mouse."
+                "visible: the content that extends beyond the element\u2019s container is visible.",
+                "hidden: clips the content when it is larger than the element\u2019s container. The element will not be scrollable and the users will not be able to access the clipped content by dragging or using a scroll wheel on a mouse."
               ]
             }
           ],
@@ -11145,11 +11150,11 @@
           "description": [
             {
               "kind": "paragraph",
-              "text": "The semantic meaning of the component’s content. When set, the role will be used by assistive technologies to help users navigate the page."
+              "text": "The semantic meaning of the component\u2019s content. When set, the role will be used by assistive technologies to help users navigate the page."
             }
           ],
           "paragraphs": [
-            "The semantic meaning of the component’s content. When set, the role will be used by assistive technologies to help users navigate the page."
+            "The semantic meaning of the component\u2019s content. When set, the role will be used by assistive technologies to help users navigate the page."
           ]
         },
         {
@@ -11551,8 +11556,8 @@
             {
               "kind": "list",
               "items": [
-                "visible: the content that extends beyond the element’s container is visible.",
-                "hidden: clips the content when it is larger than the element’s container. The element will not be scrollable and the users will not be able to access the clipped content by dragging or using a scroll wheel on a mouse."
+                "visible: the content that extends beyond the element\u2019s container is visible.",
+                "hidden: clips the content when it is larger than the element\u2019s container. The element will not be scrollable and the users will not be able to access the clipped content by dragging or using a scroll wheel on a mouse."
               ]
             }
           ],
@@ -12108,11 +12113,11 @@
               "description": [
                 {
                   "kind": "paragraph",
-                  "text": "The semantic meaning of the component’s content. When set, the role will be used by assistive technologies to help users navigate the page."
+                  "text": "The semantic meaning of the component\u2019s content. When set, the role will be used by assistive technologies to help users navigate the page."
                 }
               ],
               "paragraphs": [
-                "The semantic meaning of the component’s content. When set, the role will be used by assistive technologies to help users navigate the page."
+                "The semantic meaning of the component\u2019s content. When set, the role will be used by assistive technologies to help users navigate the page."
               ]
             },
             {
@@ -12404,8 +12409,8 @@
                 {
                   "kind": "list",
                   "items": [
-                    "visible: the content that extends beyond the element’s container is visible.",
-                    "hidden: clips the content when it is larger than the element’s container. The element will not be scrollable and the users will not be able to access the clipped content by dragging or using a scroll wheel on a mouse."
+                    "visible: the content that extends beyond the element\u2019s container is visible.",
+                    "hidden: clips the content when it is larger than the element\u2019s container. The element will not be scrollable and the users will not be able to access the clipped content by dragging or using a scroll wheel on a mouse."
                   ]
                 }
               ],
@@ -13398,11 +13403,11 @@
           "description": [
             {
               "kind": "paragraph",
-              "text": "The semantic meaning of the component’s content. When set, the role will be used by assistive technologies to help users navigate the page."
+              "text": "The semantic meaning of the component\u2019s content. When set, the role will be used by assistive technologies to help users navigate the page."
             }
           ],
           "paragraphs": [
-            "The semantic meaning of the component’s content. When set, the role will be used by assistive technologies to help users navigate the page."
+            "The semantic meaning of the component\u2019s content. When set, the role will be used by assistive technologies to help users navigate the page."
           ]
         },
         {
@@ -13789,8 +13794,8 @@
             {
               "kind": "list",
               "items": [
-                "visible: the content that extends beyond the element’s container is visible.",
-                "hidden: clips the content when it is larger than the element’s container. The element will not be scrollable and the users will not be able to access the clipped content by dragging or using a scroll wheel on a mouse."
+                "visible: the content that extends beyond the element\u2019s container is visible.",
+                "hidden: clips the content when it is larger than the element\u2019s container. The element will not be scrollable and the users will not be able to access the clipped content by dragging or using a scroll wheel on a mouse."
               ]
             }
           ],
@@ -15337,8 +15342,8 @@
               "items": [
                 "Use icons to support actions and status, not decorate: Icons should clarify what an action does or indicate state. Use the trash icon for delete actions, a checkmark for completed status, or a warning icon for errors. Avoid adding icons purely for visual interest.",
                 "Maintain consistency across your interface: Always use the same icon for the same action or concept throughout your extension. If you use a pencil for edit in one place, use it everywhere. Inconsistent icon usage confuses merchants.",
-                "Pair icons with text labels whenever possible: Icons work best as visual reinforcement alongside text. Without text, even common icons can be ambiguous—a gear might mean settings, preferences, or configuration. Only use icons alone in space-constrained contexts like icon-only buttons with proper accessibility labels.",
-                "Choose icons that are universally recognizable: Stick to icons with established meanings like magnifying glass (search), trash (delete), and plus (add). Test any icon you're unsure about—if it needs explanation, it's not the right choice.",
+                "Pair icons with text labels whenever possible: Icons work best as visual reinforcement alongside text. Without text, even common icons can be ambiguous\u2014a gear might mean settings, preferences, or configuration. Only use icons alone in space-constrained contexts like icon-only buttons with proper accessibility labels.",
+                "Choose icons that are universally recognizable: Stick to icons with established meanings like magnifying glass (search), trash (delete), and plus (add). Test any icon you're unsure about\u2014if it needs explanation, it's not the right choice.",
                 "Use semantic tones to communicate meaning: Apply tones like critical for destructive actions, success for positive states, and warning for caution. Tones should convey information, not serve as decoration."
               ]
             }
@@ -15402,7 +15407,7 @@
           "description": [
             {
               "kind": "paragraph",
-              "text": "The semantic meaning of the component’s content. When set, the role will be used by assistive technologies to help users navigate the page."
+              "text": "The semantic meaning of the component\u2019s content. When set, the role will be used by assistive technologies to help users navigate the page."
             },
             {
               "kind": "list",
@@ -15414,7 +15419,7 @@
             }
           ],
           "paragraphs": [
-            "The semantic meaning of the component’s content. When set, the role will be used by assistive technologies to help users navigate the page."
+            "The semantic meaning of the component\u2019s content. When set, the role will be used by assistive technologies to help users navigate the page."
           ]
         },
         {
@@ -16243,7 +16248,7 @@
             {
               "kind": "list",
               "items": [
-                "Use chips to label and categorize content: Chip works best for displaying tags, statuses, and categories that help merchants quickly understand content attributes. Don't use chips for actions—they're visual indicators, not buttons. For interactive or dismissible chips, use clickable chip instead.",
+                "Use chips to label and categorize content: Chip works best for displaying tags, statuses, and categories that help merchants quickly understand content attributes. Don't use chips for actions\u2014they're visual indicators, not buttons. For interactive or dismissible chips, use clickable chip instead.",
                 "Keep chip text concise and scannable: Short labels like \"Featured\" or \"On sale\" are instantly recognizable. Long chip text defeats the purpose of quick scanning and might truncate, hiding important information.",
                 "Choose the right visual weight: Use subdued chips for secondary metadata and standard chips for typical tags and categories.",
                 "Position chips near what they describe: Place chips adjacent to the items they categorize for immediate context. In lists, position chips consistently to help merchants scan efficiently.",
@@ -16310,7 +16315,7 @@
           "description": [
             {
               "kind": "paragraph",
-              "text": "The semantic meaning of the component’s content. When set, the role will be used by assistive technologies to help users navigate the page."
+              "text": "The semantic meaning of the component\u2019s content. When set, the role will be used by assistive technologies to help users navigate the page."
             },
             {
               "kind": "list",
@@ -16322,7 +16327,7 @@
             }
           ],
           "paragraphs": [
-            "The semantic meaning of the component’s content. When set, the role will be used by assistive technologies to help users navigate the page."
+            "The semantic meaning of the component\u2019s content. When set, the role will be used by assistive technologies to help users navigate the page."
           ]
         },
         {
@@ -16533,7 +16538,7 @@
           "description": [
             {
               "kind": "paragraph",
-              "text": "Indicates the directionality of the element’s text."
+              "text": "Indicates the directionality of the element\u2019s text."
             },
             {
               "kind": "list",
@@ -16545,7 +16550,7 @@
               ]
             }
           ],
-          "paragraphs": ["Indicates the directionality of the element’s text."]
+          "paragraphs": ["Indicates the directionality of the element\u2019s text."]
         },
         {
           "name": "fontSize",
@@ -16714,7 +16719,7 @@
           "description": [
             {
               "kind": "paragraph",
-              "text": "Indicates the directionality of the element’s text."
+              "text": "Indicates the directionality of the element\u2019s text."
             },
             {
               "kind": "list",
@@ -16726,7 +16731,7 @@
               ]
             }
           ],
-          "paragraphs": ["Indicates the directionality of the element’s text."]
+          "paragraphs": ["Indicates the directionality of the element\u2019s text."]
         },
         {
           "name": "fontSize",
@@ -16858,7 +16863,7 @@
               "kind": "list",
               "items": [
                 "Write in short, scannable blocks: Keep paragraphs to 2-4 sentences to improve readability. Merchants scan more than they read, so break long content into digestible chunks. Use plain language and avoid jargon.",
-                "Apply tones to communicate intent: Use semantic tones like critical for errors, caution for warnings, and success for confirmations. Tones help merchants quickly understand the nature of information, but don't rely on color alone—pair with clear language.",
+                "Apply tones to communicate intent: Use semantic tones like critical for errors, caution for warnings, and success for confirmations. Tones help merchants quickly understand the nature of information, but don't rely on color alone\u2014pair with clear language.",
                 "Consider accessibility in all contexts: Use screen-reader-only text to provide context that sighted merchants get from layout or icons. Make sure tone colors have sufficient contrast for readability.",
                 "Use line clamping strategically: Line clamping helps manage space in constrained layouts like cards or previews, but truncated content should never hide critical information."
               ]
@@ -16964,7 +16969,7 @@
           "description": [
             {
               "kind": "paragraph",
-              "text": "Indicates the directionality of the element’s text."
+              "text": "Indicates the directionality of the element\u2019s text."
             },
             {
               "kind": "list",
@@ -16976,7 +16981,7 @@
               ]
             }
           ],
-          "paragraphs": ["Indicates the directionality of the element’s text."]
+          "paragraphs": ["Indicates the directionality of the element\u2019s text."]
         },
         {
           "name": "fontSize",
@@ -17457,7 +17462,7 @@
                 "Don't nest modals (avoid launching one modal from another).",
                 "Use specific action verbs: Label buttons with clear verbs like \"Delete\", \"Save\", or \"Continue\" rather than vague terms like \"Yes\", \"OK\", or \"Submit\".",
                 "For destructive actions, explain the consequences in the modal body.",
-                "Use thoughtfully and sparingly—don't create unnecessary interruptions.",
+                "Use thoughtfully and sparingly\u2014don't create unnecessary interruptions.",
                 "Use as a last resort for important decisions, not for contextual tools or actions that could happen on the page directly."
               ]
             }
@@ -17970,6 +17975,318 @@
         "localPath": "docs/reference/typography-and-content-tooltip.md",
         "origin": "local-markdown",
         "sha256": "4ad2901f136f7a3356f102bc38ebdced8f9ebb96c996ba6c5a4a679a7717b2c8"
+      }
+    },
+    "Combobox": {
+      "name": "Combobox",
+      "slug": "combobox",
+      "title": "Combobox",
+      "intro": [
+        {
+          "kind": "paragraph",
+          "text": "Search and choose one option from an accessible dropdown."
+        }
+      ],
+      "useCases": [
+        "Searchable selections: Find an option in a long list.",
+        "Form submission: Submit the selected value, not the search query."
+      ],
+      "propertiesTitle": "Properties",
+      "content": [],
+      "properties": [
+        {
+          "name": "label",
+          "type": "Content",
+          "defaultValue": null,
+          "description": [
+            {
+              "kind": "paragraph",
+              "text": "Visible input label."
+            }
+          ],
+          "paragraphs": ["Visible input label."]
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "defaultValue": null,
+          "description": [
+            {
+              "kind": "paragraph",
+              "text": "Selected option value; bind:value is supported."
+            }
+          ],
+          "paragraphs": ["Selected option value; bind:value is supported."]
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "defaultValue": null,
+          "description": [
+            {
+              "kind": "paragraph",
+              "text": "Initial selected value and form-reset baseline."
+            }
+          ],
+          "paragraphs": ["Initial selected value and form-reset baseline."]
+        },
+        {
+          "name": "options",
+          "type": "ComboboxOption[]",
+          "defaultValue": null,
+          "description": [
+            {
+              "kind": "paragraph",
+              "text": "Options with value, label, and optional disabled."
+            }
+          ],
+          "paragraphs": ["Options with value, label, and optional disabled."]
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "defaultValue": null,
+          "description": [
+            {
+              "kind": "paragraph",
+              "text": "Placeholder when nothing is selected."
+            }
+          ],
+          "paragraphs": ["Placeholder when nothing is selected."]
+        },
+        {
+          "name": "emptyMessage",
+          "type": "string",
+          "defaultValue": null,
+          "description": [
+            {
+              "kind": "paragraph",
+              "text": "Message when filtering has no matches."
+            }
+          ],
+          "paragraphs": ["Message when filtering has no matches."]
+        },
+        {
+          "name": "details",
+          "type": "Content",
+          "defaultValue": null,
+          "description": [
+            {
+              "kind": "paragraph",
+              "text": "Helper text below the field."
+            }
+          ],
+          "paragraphs": ["Helper text below the field."]
+        },
+        {
+          "name": "error",
+          "type": "Content",
+          "defaultValue": null,
+          "description": [
+            {
+              "kind": "paragraph",
+              "text": "Validation error replacing helper text."
+            }
+          ],
+          "paragraphs": ["Validation error replacing helper text."]
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "defaultValue": null,
+          "description": [
+            {
+              "kind": "paragraph",
+              "text": "Disables input and form submission."
+            }
+          ],
+          "paragraphs": ["Disables input and form submission."]
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean",
+          "defaultValue": null,
+          "description": [
+            {
+              "kind": "paragraph",
+              "text": "Preserves the selected label without opening the popup."
+            }
+          ],
+          "paragraphs": ["Preserves the selected label without opening the popup."]
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "defaultValue": null,
+          "description": [
+            {
+              "kind": "paragraph",
+              "text": "Requires a selected value."
+            }
+          ],
+          "paragraphs": ["Requires a selected value."]
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "defaultValue": null,
+          "description": [
+            {
+              "kind": "paragraph",
+              "text": "Form key submitted with the selected option value."
+            }
+          ],
+          "paragraphs": ["Form key submitted with the selected option value."]
+        },
+        {
+          "name": "accessibilityLabel",
+          "type": "string",
+          "defaultValue": null,
+          "description": [
+            {
+              "kind": "paragraph",
+              "text": "Accessible name when no visible label is used."
+            }
+          ],
+          "paragraphs": ["Accessible name when no visible label is used."]
+        },
+        {
+          "name": "labelAccessibilityVisibility",
+          "type": "'visible' | 'exclusive'",
+          "defaultValue": null,
+          "description": [
+            {
+              "kind": "paragraph",
+              "text": "Controls label visibility."
+            }
+          ],
+          "paragraphs": ["Controls label visibility."]
+        },
+        {
+          "name": "oninput",
+          "type": "(event: Event) => void",
+          "defaultValue": null,
+          "description": [
+            {
+              "kind": "paragraph",
+              "text": "Fires while typing to filter options."
+            }
+          ],
+          "paragraphs": ["Fires while typing to filter options."]
+        },
+        {
+          "name": "onchange",
+          "type": "(event: Event) => void",
+          "defaultValue": null,
+          "description": [
+            {
+              "kind": "paragraph",
+              "text": "Fires when an option is committed."
+            }
+          ],
+          "paragraphs": ["Fires when an option is committed."]
+        },
+        {
+          "name": "loadOptions",
+          "type": "(query: string, context: { signal: AbortSignal }) => Promise<ComboboxOption[]>",
+          "defaultValue": null,
+          "description": [
+            {
+              "kind": "paragraph",
+              "text": "Fetch options when opened or when the search changes. Aborted and stale responses are ignored."
+            }
+          ],
+          "paragraphs": [
+            "Fetch options when opened or when the search changes. Aborted and stale responses are ignored."
+          ]
+        },
+        {
+          "name": "debounce",
+          "type": "number",
+          "defaultValue": null,
+          "description": [
+            {
+              "kind": "paragraph",
+              "text": "Delay before invoking loadOptions, in milliseconds. Defaults to 250."
+            }
+          ],
+          "paragraphs": ["Delay before invoking loadOptions, in milliseconds. Defaults to 250."]
+        },
+        {
+          "name": "loadingMessage",
+          "type": "string",
+          "defaultValue": null,
+          "description": [
+            {
+              "kind": "paragraph",
+              "text": "Text while options are loading."
+            }
+          ],
+          "paragraphs": ["Text while options are loading."]
+        },
+        {
+          "name": "loadErrorMessage",
+          "type": "string | ((error: unknown) => string)",
+          "defaultValue": null,
+          "description": [
+            {
+              "kind": "paragraph",
+              "text": "Fetch error text or translator/formatter. Override to avoid displaying raw server messages."
+            }
+          ],
+          "paragraphs": [
+            "Fetch error text or translator/formatter. Override to avoid displaying raw server messages."
+          ]
+        },
+        {
+          "name": "requiredMessage",
+          "type": "string",
+          "defaultValue": null,
+          "description": [
+            {
+              "kind": "paragraph",
+              "text": "Native validation message when a required selection is missing."
+            }
+          ],
+          "paragraphs": ["Native validation message when a required selection is missing."]
+        },
+        {
+          "name": "optionsAccessibilityLabel",
+          "type": "string",
+          "defaultValue": null,
+          "description": [
+            {
+              "kind": "paragraph",
+              "text": "Accessible label for the popup and its listbox."
+            }
+          ],
+          "paragraphs": ["Accessible label for the popup and its listbox."]
+        }
+      ],
+      "subsections": [],
+      "guidance": [
+        {
+          "title": "Keyboard interaction",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Arrow keys move the active option while focus remains in the input. Enter selects, Escape closes without changing the selection, and Tab leaves the field. Disabled options are skipped."
+            }
+          ]
+        },
+        {
+          "title": "Best practices",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Use unique option values and a visible label. This is a single-select component with client-side filtering, not a free-text or multi-select field. Typing does not commit a value until an option is chosen."
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "status": "locally-authored",
+        "source": "Woopify"
       }
     }
   }

@@ -22,3 +22,7 @@ The documentation app self-hosts Inter from `@fontsource-variable/inter` 5.3.0, 
 
 Shiki 4.6.0 is used by the documentation app under the MIT License (https://github.com/shikijs/shiki).
 JetBrains Mono is self-hosted from `@fontsource-variable/jetbrains-mono` 5.3.0 under the SIL Open Font License 1.1; the full font license is shipped at `public/fonts/JetBrainsMono-OFL.txt`. Neither is bundled into the Woopify component library.
+
+## WordPress admin CSS simulation (documentation only)
+
+The opt-in preview simulation includes unmodified WordPress 7.1.5 admin CSS, core screen dependencies, fonts, and referenced image assets, licensed GPL-2.0-or-later. See `src/docs/wordpress-admin/README.md` for source URLs and transformations, and `public/WordPress-license.txt` for the license. This CSS is not distributed in the Woopify component package.

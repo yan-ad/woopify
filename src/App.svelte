@@ -1,18 +1,29 @@
 <script lang="ts">
+  import { installWordPressSimulation } from './docs/wordpress-admin';
+  import Page from './lib/components/layout/Page.svelte';
+  import AppRoot from './lib/components/layout/AppRoot.svelte';
   import Button from './lib/components/actions/Button.svelte';
+  import Banner from './lib/components/feedback/Banner.svelte';
+  import Badge from './lib/components/feedback/Badge.svelte';
   import { onMount } from 'svelte';
   import catalog from './docs/catalog.json';
   import Playground from './docs/Playground.svelte';
+  import ComponentCatalogCard from './docs/ComponentCatalogCard.svelte';
   import ComponentExamples from './docs/ComponentExamples.svelte';
-  import DocsSidebar from './docs/DocsSidebar.svelte';
+  import WordPressSidebar from './docs/WordPressSidebar.svelte';
+  import WordPressToolbar from './docs/WordPressToolbar.svelte';
   import ReferenceContent from './docs/ReferenceContent.svelte';
-  import ThemeCustomizer from './docs/ThemeCustomizer.svelte';
   import OverviewDemo from './docs/OverviewDemo.svelte';
   import CodePanel from './docs/CodePanel.svelte';
   import SaveBarDemo from './docs/SaveBarDemo.svelte';
   import ToastDemo from './docs/ToastDemo.svelte';
   import { usage } from './docs/examples';
   import Icon from './lib/components/content/Icon.svelte';
+  onMount(installWordPressSimulation);
+  let wpCollapsed = $state(false);
+  $effect(() => {
+    document.body.classList.toggle('folded', wpCollapsed);
+  });
   let route = $state('overview'),
     search = $state(''),
     mobile = $state(false),
@@ -116,202 +127,220 @@
   aria-expanded={menu}
   aria-controls="sidebar">{menu ? 'Close navigation' : 'Browse components'}</button
 >
-<div class="shell">
+<div class="shell" class:wordpress-shell={true} class:wp-folded={wpCollapsed}>
   <aside id="sidebar" class:menu-open={menu}>
-    <DocsSidebar
-      {route}
-      onsection={(section) => {
-        menu = false;
-        const target = document.getElementById(section);
-        target?.focus({ preventScroll: true });
-        target?.scrollIntoView({
-          behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-        });
-      }}
-    />
+    <WordPressSidebar {route} bind:collapsed={wpCollapsed} />
   </aside>
-  <main>
-    {#if current}
-      <div class="reference-title">
-        <h1 id="main-content" tabindex="-1">{current.name.replace(/([a-z])([A-Z])/g, '$1 $2')}</h1>
-        <a href={current.source} target="_blank" rel="noreferrer">Shopify reference ↗</a><button
-          class="copy-markdown"
-          type="button"
-          onclick={() =>
-            copy(
-              `# ${current.name}\n\n${current.description}\n\n` + '```svelte\n' + code + '\n```',
-            )}
-          ><Icon type={copied ? 'check' : 'clipboard'} size="small" />{copied
-            ? 'Copied'
-            : 'Copy MD'}</button
-        >
-      </div>
-      <ReferenceContent name={current.name} section="intro" />
-      <div class="playground-view relative" id="docs-playground" tabindex="-1">
-        {#key current.name}<Playground
-            name={current.name}
-            compact={mobile}
-            oncode={(value) => (code = value)}
-          />{/key}
-      </div>
-      <section class="api-section" id="docs-properties" tabindex="-1">
-        <ReferenceContent name={current.name} section="properties" />
-      </section>
-      {#key current.name}<ComponentExamples name={current.name} />{/key}
-      <ReferenceContent name={current.name} section="guidance" />
-      <footer class="page-footer">
-        <span>Woopify · Independent Svelte implementation</span><a href="#compatibility"
-          >Compatibility and limitations ↗</a
-        >
-      </footer>
-    {:else if route === 'toast'}
-      <ToastDemo />
-    {:else if route === 'save-bar'}
-      <SaveBarDemo />
-    {:else if route === 'getting-started'}
-      <div class="breadcrumb">Documentation <span>/</span> Getting started</div>
-      <h1 id="main-content" tabindex="-1">A familiar system.<br />A native Svelte API.</h1>
-      <p class="lead">
-        Build Shopify-style interfaces with Svelte 5 components. No React runtime, no CDN
-        dependency, no style overrides.
-      </p>
-      <section class="prose">
-        <h2>Run this workspace</h2>
-        <CodePanel code={'npm install\nnpm run dev'} language="bash" />
-        <p>
-          The documentation is a Vite application. The component source is in <code>src/lib</code>
-          and the public entry point is <code>src/lib/index.ts</code>.
-        </p>
-        <h2>Build the library</h2>
-        <CodePanel code={'npm run package\nnpm pack'} language="bash" />
-        <p>
-          This package is not published to npm. Install the generated tarball in your Svelte
-          project, or link this workspace. The package command compiles Tailwind out of the scoped
-          styles before creating a consumer-ready Svelte package.
-        </p>
-        <h2>Compose your first page</h2>
-        <CodePanel code={quickstart} />
-        <h2>Styling is part of the contract</h2>
-        <p>
-          Components accept explicit semantic props such as <code>variant</code>, <code>tone</code>,
-          and <code>padding</code>. They do not accept <code>class</code>, <code>style</code>, or
-          arbitrary HTML attribute forwarding. Tailwind is a build-time implementation detail, not a
-          consumer requirement.
-        </p>
-        <h2>SvelteKit and SSR</h2>
-        <p>
-          Import the same components in SvelteKit. Basic layout styles render on the server; browser
-          features, native dialogs, file inputs, and responsive container expressions initialize on
-          the client.
-        </p>
-        <h2>Bring your own application logic</h2>
-        <p>
-          Components do not call Shopify APIs or store merchant data. Supply your own event
-          callbacks and keep App Bridge for authenticated admin integrations.
-        </p>
-        <a class="text-link" href="#button">Explore the Button component ↗</a>
-      </section>
-    {:else if route === 'compatibility'}
-      <div class="breadcrumb">Documentation <span>/</span> Compatibility</div>
-      <h1 id="main-content" tabindex="-1">Coverage, without the guesswork.</h1>
-      <p class="lead">
-        A complete component inventory is not the same as complete parity. Here is what this
-        implementation does—and where it differs.
-      </p>
-      <div class="compatibility-banner">
-        <Icon type="info" />This is an independent implementation targeting the App Home v2.0 UI
-        reference, not an official Shopify package or a certified drop-in replacement.
-      </div>
-      <section class="prose">
-        {#each limitations as [title, body]}<h2>{title}</h2>
-          <p>{body}</p>{/each}
-        <h2>Child components</h2>
-        <p>
-          Choice, Option, OptionGroup, GridItem, ListItem, TableBody, TableCell, TableHeader,
-          TableHeaderCell, TableHeaderRow, TableRow, TableHead, and TableFooter are exported for
-          composing their parent components.
-        </p>
-        <h2>License and attribution</h2>
-        <p>
-          Original Woopify code is MIT licensed. Polaris icon assets retain the Shopify Design
-          System License; see <code>THIRD_PARTY_NOTICES.md</code>. Shopify and Polaris are
-          trademarks of Shopify Inc. This project is not affiliated with or endorsed by Shopify.
-        </p>
-      </section>
-    {:else}
-      <div class="breadcrumb">Documentation <span>/</span> Overview</div>
-      <div class="overview-heading">
-        <span class="framework-pill"><span class="green-dot"></span>Built for Svelte 5</span>
-        <h1 id="main-content" tabindex="-1">Polaris, in your<br />Svelte vocabulary.</h1>
-        <p class="lead">
-          Familiar components. Native reactivity. A considered foundation for your next Shopify app.
-        </p>
-        <div class="overview-actions">
-          <ThemeCustomizer />
-          <Button variant="primary" href="#getting-started"
-            >Start building <Icon type="arrow-right" size="small" /></Button
+  <div class="admin-content-root" data-wordpress-admin="true">
+    <main id="wpcontent">
+      <WordPressToolbar onmenu={() => (menu = !menu)} />
+      <div id="wpbody">
+        <div id="wpbody-content">
+          <AppRoot
+            title={current?.name ??
+              (route === 'overview'
+                ? 'Dashboard'
+                : route === 'save-bar'
+                  ? 'Save bar'
+                  : route === 'toast'
+                    ? 'Toast'
+                    : route === 'getting-started'
+                      ? 'Getting started'
+                      : 'Compatibility')}
+            backHref={route === 'overview' ? undefined : '#overview'}
+            breadcrumbs={current ? [{ label: current.category, href: '#overview' }] : []}
           >
-          <Button variant="tertiary" href="#compatibility"
-            >View compatibility notes <Icon type="external" size="small" /></Button
-          >
+            {#snippet moreActions()}
+              <Button
+                onclick={() =>
+                  copy(
+                    current
+                      ? `# ${current.name}\n\n${current.description}\n\n` +
+                          '```svelte\n' +
+                          code +
+                          '\n```'
+                      : 'Woopify documentation',
+                  )}>{copied ? 'Copied' : 'Copy MD'}</Button
+              >
+              <Button href="#compatibility">Compatibility</Button>
+            {/snippet}
+            <Page
+              inlineSize="large"
+              heading={current?.name ??
+                (route === 'overview'
+                  ? 'Dashboard'
+                  : route === 'save-bar'
+                    ? 'Save bar'
+                    : route === 'toast'
+                      ? 'Toast'
+                      : route === 'getting-started'
+                        ? 'Getting started'
+                        : 'Compatibility')}
+            >
+              {#snippet secondaryActions()}
+                {#if current}<Button variant="secondary" href={current.source} target="_blank"
+                    >Shopify reference <Icon type="external" size="small" /></Button
+                  >{/if}
+              {/snippet}
+
+              {#if current}
+                <h1 id="main-content" class="screen-reader-text" tabindex="-1">{current.name}</h1>
+                <ReferenceContent name={current.name} section="intro" />
+                <div class="playground-view relative" id="docs-playground" tabindex="-1">
+                  {#key current.name}<Playground
+                      name={current.name}
+                      compact={mobile}
+                      oncode={(value) => (code = value)}
+                    />{/key}
+                </div>
+                <section class="api-section" id="docs-properties" tabindex="-1">
+                  <ReferenceContent name={current.name} section="properties" />
+                </section>
+                {#key current.name}<ComponentExamples name={current.name} />{/key}
+                <ReferenceContent name={current.name} section="guidance" />
+                <footer class="page-footer">
+                  <span>Woopify · Independent Svelte implementation</span><a href="#compatibility"
+                    >Compatibility and limitations ↗</a
+                  >
+                </footer>
+              {:else if route === 'toast'}
+                <ToastDemo />
+              {:else if route === 'save-bar'}
+                <SaveBarDemo />
+              {:else if route === 'getting-started'}
+                <h1 id="main-content" tabindex="-1">
+                  A familiar system.<br />A native Svelte API.
+                </h1>
+                <p class="lead">
+                  Build Shopify-style interfaces with Svelte 5 components. No React runtime, no CDN
+                  dependency, no style overrides.
+                </p>
+                <section class="prose">
+                  <h2>Run this workspace</h2>
+                  <CodePanel code={'npm install\nnpm run dev'} language="bash" />
+                  <p>
+                    The documentation is a Vite application. The component source is in <code
+                      >src/lib</code
+                    >
+                    and the public entry point is <code>src/lib/index.ts</code>.
+                  </p>
+                  <h2>Build the library</h2>
+                  <CodePanel code={'npm run package\nnpm pack'} language="bash" />
+                  <p>
+                    This package is not published to npm. Install the generated tarball in your
+                    Svelte project, or link this workspace. The package command compiles Tailwind
+                    out of the scoped styles before creating a consumer-ready Svelte package.
+                  </p>
+                  <h2>Compose your first page</h2>
+                  <CodePanel code={quickstart} />
+                  <h2>Styling is part of the contract</h2>
+                  <p>
+                    Components accept explicit semantic props such as <code>variant</code>,
+                    <code>tone</code>, and <code>padding</code>. They do not accept
+                    <code>class</code>,
+                    <code>style</code>, or arbitrary HTML attribute forwarding. Tailwind is a
+                    build-time implementation detail, not a consumer requirement.
+                  </p>
+                  <h2>SvelteKit and SSR</h2>
+                  <p>
+                    Import the same components in SvelteKit. Basic layout styles render on the
+                    server; browser features, native dialogs, file inputs, and responsive container
+                    expressions initialize on the client.
+                  </p>
+                  <h2>Bring your own application logic</h2>
+                  <p>
+                    Components do not call Shopify APIs or store merchant data. Supply your own
+                    event callbacks and keep App Bridge for authenticated admin integrations.
+                  </p>
+                  <a class="text-link" href="#button">Explore the Button component ↗</a>
+                </section>
+              {:else if route === 'compatibility'}
+                <h1 id="main-content" tabindex="-1">Coverage, without the guesswork.</h1>
+                <p class="lead">
+                  A complete component inventory is not the same as complete parity. Here is what
+                  this implementation does—and where it differs.
+                </p>
+                <Banner tone="info">
+                  This is an independent implementation targeting the App Home v2.0 UI reference,
+                  not an official Shopify package or a certified drop-in replacement.
+                </Banner>
+                <section class="prose">
+                  {#each limitations as [title, body]}<h2>{title}</h2>
+                    <p>{body}</p>{/each}
+                  <h2>Child components</h2>
+                  <p>
+                    Choice, Option, OptionGroup, GridItem, ListItem, TableBody, TableCell,
+                    TableHeader, TableHeaderCell, TableHeaderRow, TableRow, TableHead, and
+                    TableFooter are exported for composing their parent components.
+                  </p>
+                  <h2>License and attribution</h2>
+                  <p>
+                    Original Woopify code is MIT licensed. Polaris icon assets retain the Shopify
+                    Design System License; see <code>THIRD_PARTY_NOTICES.md</code>. Shopify and
+                    Polaris are trademarks of Shopify Inc. This project is not affiliated with or
+                    endorsed by Shopify.
+                  </p>
+                </section>
+              {:else}
+                <div class="overview-heading">
+                  <Badge tone="success">Built for Svelte 5</Badge>
+                  <h1 id="main-content" tabindex="-1">Polaris, in your<br />Svelte vocabulary.</h1>
+                  <p class="lead">
+                    Familiar components. Native reactivity. A considered foundation for your next
+                    Shopify app.
+                  </p>
+                  <div class="overview-actions">
+                    <Button variant="primary" href="#getting-started"
+                      >Start building <Icon type="arrow-right" size="small" /></Button
+                    >
+                    <Button variant="tertiary" href="#compatibility"
+                      >View compatibility notes <Icon type="external" size="small" /></Button
+                    >
+                  </div>
+                </div>
+                <OverviewDemo />
+                <div class="feature-strip">
+                  <div>
+                    <Icon type="apps" /><span
+                      ><strong>50 core components</strong><small
+                        >The complete App Home UI inventory</small
+                      ></span
+                    >
+                  </div>
+                  <div>
+                    <Icon type="lock" /><span
+                      ><strong>Styles that stay put</strong><small
+                        >Scoped CSS. No class overrides.</small
+                      ></span
+                    >
+                  </div>
+                  <div>
+                    <Icon type="code" /><span
+                      ><strong>Svelte all the way down</strong><small
+                        >Runes, snippets, and bindable state</small
+                      ></span
+                    >
+                  </div>
+                </div>
+                <div class="section-heading catalog-heading">
+                  <h2>Explore the components</h2>
+                  <span>{visible.length} components</span>
+                </div>
+                <div class="component-grid">
+                  {#each visible as c}<ComponentCatalogCard component={c} />{/each}
+                </div>
+                <footer class="page-footer">
+                  <span>Built with Svelte 5 and Tailwind CSS</span><a href="#compatibility"
+                    >Independent. Open source. Explicit about parity.</a
+                  >
+                </footer>
+              {/if}
+            </Page>
+          </AppRoot>
         </div>
       </div>
-      <OverviewDemo />
-      <div class="feature-strip">
-        <div>
-          <Icon type="apps" /><span
-            ><strong>50 core components</strong><small>The complete App Home UI inventory</small
-            ></span
-          >
-        </div>
-        <div>
-          <Icon type="lock" /><span
-            ><strong>Styles that stay put</strong><small>Scoped CSS. No class overrides.</small
-            ></span
-          >
-        </div>
-        <div>
-          <Icon type="code" /><span
-            ><strong>Svelte all the way down</strong><small
-              >Runes, snippets, and bindable state</small
-            ></span
-          >
-        </div>
-      </div>
-      <div class="section-heading catalog-heading">
-        <h2>Explore the components</h2>
-        <span>{visible.length} components</span>
-      </div>
-      <div class="component-grid">
-        {#each visible as c}<a class="component-card" href={'#' + c.slug}
-            ><div class="card-top">
-              <span class="card-icon"
-                ><Icon
-                  type={c.family === 'forms'
-                    ? 'forms'
-                    : c.family === 'actions'
-                      ? 'cursor'
-                      : c.family === 'feedback'
-                        ? 'check-circle'
-                        : c.family === 'overlays'
-                          ? 'overlay'
-                          : c.family === 'layout'
-                            ? 'layout-blocks'
-                            : 'text'}
-                /></span
-              ><span class="card-arrow">↗</span>
-            </div>
-            <h3>{c.name}</h3>
-            <p>{c.description}</p></a
-          >{/each}
-      </div>
-      <footer class="page-footer">
-        <span>Built with Svelte 5 and Tailwind CSS</span><a href="#compatibility"
-          >Independent. Open source. Explicit about parity.</a
-        >
-      </footer>
-    {/if}
-  </main>
+    </main>
+  </div>
 </div>
 
 <style>
@@ -413,24 +442,63 @@
     scrollbar-width: thin;
   }
 
-  .green-dot {
-    display: inline-block;
-    vertical-align: middle;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #248560;
-    margin-right: 6px;
+  .shell.wordpress-shell {
+    grid-template-columns: 160px minmax(0, 1fr);
+    padding-top: 32px;
   }
-
+  .shell.wordpress-shell.wp-folded {
+    grid-template-columns: 36px minmax(0, 1fr);
+  }
+  .shell.wordpress-shell > aside:first-child {
+    background: #1d2327;
+    border: 0;
+    top: 32px;
+    height: calc(100dvh - 32px);
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+  @media (max-width: 782px) {
+    .shell.wordpress-shell {
+      padding-top: 46px;
+    }
+    .shell.wordpress-shell > aside:first-child {
+      top: 46px;
+      height: calc(100dvh - 46px);
+    }
+  }
+  @media (max-width: 600px) {
+    .shell.wordpress-shell {
+      display: block;
+    }
+    .shell.wordpress-shell > aside.menu-open {
+      display: block;
+      position: fixed;
+      left: 0;
+      width: 160px;
+      z-index: 9999;
+      overflow-y: auto;
+    }
+  }
+  .shell.wordpress-shell.wp-folded > aside:first-child {
+    overflow: visible;
+  }
+  .admin-content-root {
+    min-width: 0;
+  }
+  #wpbody {
+    min-width: 0;
+  }
+  #wpbody-content {
+    display: flow-root;
+    min-width: 0;
+  }
+  /* The docs grid already reserves its sidebar; do not reserve WordPress's a second time. */
+  .admin-content-root[data-wordpress-admin='true'] #wpcontent {
+    margin-left: 0;
+  }
   main {
     padding: 32px 28px 24px;
     min-width: 0;
-  }
-  .breadcrumb {
-    color: #7b7b7b;
-    font-size: 11px;
-    margin-bottom: 25px;
   }
   .breadcrumb span {
     margin: 0 8px;
@@ -505,10 +573,6 @@
     color: #8a8a8a;
     font-size: 9px;
   }
-  .preview-footer .green-dot {
-    width: 4px;
-    height: 4px;
-  }
   .api-section {
     margin-top: 36px;
   }
@@ -561,17 +625,6 @@
 
   .overview-heading {
     padding-top: 3px;
-  }
-  .framework-pill {
-    display: inline-flex;
-    align-items: center;
-    font-size: 10px;
-    color: #537260;
-    border: 1px solid #e1e9e2;
-    background: #f7faf7;
-    border-radius: 20px;
-    padding: 3px 9px;
-    margin-bottom: 20px;
   }
   .overview-heading h1 {
     font-size: 46px;
@@ -626,23 +679,9 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
   }
-  .component-card {
-    padding: 16px;
-    border: 1px solid #e3e3e3;
-    border-radius: 8px;
-    transition:
-      border-color 0.15s,
-      background 0.15s;
-  }
   .component-card:hover {
     border-color: #9ab3a1;
     background: #fbfdfb;
-  }
-  .card-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 14px;
   }
   .card-icon {
     border: 1px solid #e3e8e3;
@@ -652,20 +691,10 @@
     display: flex;
     color: #537260;
   }
-  .card-arrow {
-    color: #aaa;
-    font-size: 13px;
-  }
   .component-card h3 {
     font-size: 12px;
     margin: 0;
     font-weight: 600;
-  }
-  .component-card p {
-    font-size: 10px;
-    line-height: 1.8;
-    color: #7b7b7b;
-    margin: 7px 0 0;
   }
   .prose {
     max-width: 680px;
@@ -687,18 +716,7 @@
     color: #006b50;
     font-size: 13px;
   }
-  .compatibility-banner {
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-    padding: 16px;
-    background: #eff5f1;
-    border: 1px solid #dce6de;
-    border-radius: 8px;
-    font-size: 12px;
-    line-height: 1.8;
-    color: #365741;
-  }
+
   .skip {
     position: fixed;
     left: 16px;
@@ -787,9 +805,6 @@
     main {
       padding: 28px 20px;
     }
-    .breadcrumb {
-      margin-bottom: 22px;
-    }
     h1 {
       font-size: 30px;
     }
@@ -801,9 +816,6 @@
     }
     .component-grid {
       gap: 10px;
-    }
-    .component-card {
-      padding: 13px;
     }
 
     .preview-footer > span:last-child {

@@ -1,0 +1,16 @@
+/* WordPress 7.1.5 core admin compatibility fixture, GPL-2.0-or-later. */
+@import url("./wp-includes/css/dashicons.css");
+@import url("./wp-includes/css/buttons.css");
+@import url("./wp-admin/css/wp-admin.css");
+@import url("./wp-includes/css/admin-bar.css");
+@import url("./wp-includes/css/wp-auth-check.css");
+@import url("./wp-includes/css/editor.css");
+@import url("./wp-includes/css/media-views.css");
+@import url("./wp-includes/css/wp-pointer.css");
+@import url("./wp-includes/css/jquery-ui-dialog.css");
+@import url("./wp-includes/js/thickbox/thickbox.css");
+@import url("./wp-admin/css/color-picker.css");
+@import url("./wp-includes/js/imgareaselect/imgareaselect.css");
+@import url("./wp-includes/js/mediaelement/mediaelementplayer-legacy.min.css");
+@import url("./wp-includes/js/mediaelement/wp-mediaelement.css");
+@import url("./wp-includes/css/dist/components/style.css");

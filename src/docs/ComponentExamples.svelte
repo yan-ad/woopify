@@ -1,5 +1,6 @@
 <script lang="ts">
   import reference from './reference-examples.json';
+  import ComboboxFetchExample from './ComboboxFetchExample.svelte';
   import ExampleCard from './ExampleCard.svelte';
   let { name }: { name: string } = $props();
   const entry = $derived(reference.entries.find((entry) => entry.name === name));
@@ -15,6 +16,7 @@
   {#each entry?.examples ?? [] as example, index}
     <ExampleCard {example} {index} />
   {/each}
+  {#if name === 'Combobox'}<ComboboxFetchExample />{/if}
 </section>
 
 <style>

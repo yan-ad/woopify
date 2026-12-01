@@ -140,6 +140,13 @@ const sources = await Promise.all(
 );
 const pages = {};
 for (const component of catalog) {
+  if (component.source?.startsWith('#')) {
+    const previous = JSON.parse(
+      await readFile(new URL('src/docs/reference-pages.json', root), 'utf8'),
+    );
+    pages[component.name] = previous.pages[component.name];
+    continue;
+  }
   const local =
     sources.find((s) => s.url === normalize(component.source)) ??
     sources.find(

@@ -1,0 +1,142 @@
+import { afterEach, expect, it } from 'vitest';
+import { cleanup, render } from '@testing-library/svelte';
+import AppRoot from '../src/lib/components/layout/AppRoot.svelte';
+import { integrateWordPress } from '../src/lib/components/layout/app-root-wordpress';
+afterEach(cleanup);
+it('renders breadcrumbs and back navigation using Woopify buttons', () => {
+  const { getByRole } = render(AppRoot, {
+    title: 'Account Configuration',
+    backHref: '#settings',
+    breadcrumbs: [{ label: 'Settings', href: '#settings' }],
+  });
+  expect(getByRole('navigation', { name: 'Breadcrumbs' })).toBeInTheDocument();
+  expect(getByRole('link', { name: 'Account Configuration' })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+  expect(getByRole('link', { name: 'Back' })).toHaveClass('woopify-button');
+});
+it('integrates WordPress once per content root and restores existing styles after final cleanup', () => {
+  const content = document.createElement('div');
+  content.id = 'wpcontent';
+  content.style.paddingLeft = '20px';
+  const a = document.createElement('div'),
+    b = document.createElement('div');
+  content.append(a, b);
+  document.body.append(content);
+  const releaseA = integrateWordPress(a),
+    releaseB = integrateWordPress(b);
+  expect(content).toHaveAttribute('data-woopify-app-content');
+  expect(document.querySelectorAll('[data-woopify-app-root-styles]')).toHaveLength(1);
+  releaseA();
+  expect(content).toHaveAttribute('data-woopify-app-content');
+  releaseB();
+  expect(content).not.toHaveAttribute('data-woopify-app-content');
+  expect(content.style.paddingLeft).toBe('20px');
+  expect(document.querySelector('[data-woopify-app-root-styles]')).toBeNull();
+  content.remove();
+});
+it('normalizes page slugs in back and breadcrumb links', () => {
+  const { getByRole } = render(AppRoot, {
+    title: 'Pickup',
+    backHref: 'kiriminaja-setting',
+    breadcrumbs: [{ label: 'Requests', href: 'kiriminaja-request-pickup' }],
+  });
+  expect(getByRole('link', { name: 'Back' })).toHaveAttribute(
+    'href',
+    'admin.php?page=kiriminaja-setting',
+  );
+  expect(getByRole('link', { name: 'Requests' })).toHaveAttribute(
+    'href',
+    'admin.php?page=kiriminaja-request-pickup',
+  );
+});
+it('delegates only allowed same-origin WordPress routes, including external sidebar markup', async () => {
+  const { vi } = await import('vitest');
+  const navigate = vi.fn();
+  const { unmount } = render(AppRoot, {
+    navigationPages: ['kiriminaja-request-pickup'],
+    onnavigate: navigate,
+  });
+  const anchor = document.createElement('a');
+  anchor.href = 'admin.php?page=kiriminaja-request-pickup';
+  document.body.append(anchor);
+  const click = (props = {}) => {
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0, ...props });
+    anchor.dispatchEvent(event);
+    return event;
+  };
+  expect(click().defaultPrevented).toBe(true);
+  expect(navigate.mock.calls[0][0]).toBe('kiriminaja-request-pickup');
+  expect(navigate.mock.calls[0][1]).toBeInstanceOf(URL);
+  expect(click({ ctrlKey: true }).defaultPrevented).toBe(false);
+  anchor.target = '_blank';
+  expect(click().defaultPrevented).toBe(false);
+  anchor.target = '';
+  anchor.href = 'https://example.org/wp-admin/admin.php?page=kiriminaja-request-pickup';
+  expect(click().defaultPrevented).toBe(false);
+  anchor.href = 'admin.php?page=unrelated-plugin';
+  expect(click().defaultPrevented).toBe(false);
+  anchor.href = 'admin.php?page=kiriminaja-request-pickup';
+  unmount();
+  expect(click().defaultPrevented).toBe(false);
+  expect(navigate).toHaveBeenCalledOnce();
+  anchor.remove();
+});
+it('does not bypass an active Save Bar navigation guard', async () => {
+  const { vi } = await import('vitest');
+  const { registerSaveBarGuard } = await import('../src/lib/utilities/save-bar-navigation');
+  const navigate = vi.fn(),
+    jiggle = vi.fn();
+  const release = registerSaveBarGuard({ showing: true, jiggle });
+  const { getByRole } = render(AppRoot, {
+    title: 'Pickup',
+    backHref: 'kiriminaja-request-pickup',
+    navigationPages: ['kiriminaja-request-pickup'],
+    onnavigate: navigate,
+  });
+  const event = new MouseEvent('click', { bubbles: true, cancelable: true });
+  getByRole('link', { name: 'Back' }).dispatchEvent(event);
+  expect(event.defaultPrevented).toBe(true);
+  expect(navigate).not.toHaveBeenCalled();
+  expect(jiggle).toHaveBeenCalledOnce();
+  release();
+});
+it('renders a supplied logo and configured overflow items', async () => {
+  const { fireEvent } = await import('@testing-library/svelte');
+  let clicks = 0;
+  const { container, getByRole } = render(AppRoot, {
+    title: 'Settings',
+    logo: '/brand.svg',
+    menuItems: [
+      { label: 'Manage app', icon: 'apps', onClick: () => clicks++ },
+      { label: 'Unpin from your navigation', icon: 'pin' },
+      { label: 'Uninstall', icon: 'delete', tone: 'critical' },
+    ],
+  });
+  expect(container.querySelector('.brand img')).toHaveAttribute('src', '/brand.svg');
+  expect(getByRole('button', { name: 'More actions' })).toBeInTheDocument();
+  const uninstall = getByRole('button', { name: 'Uninstall', hidden: true });
+  expect(uninstall).toHaveAttribute('data-tone', 'critical');
+  await fireEvent.click(getByRole('button', { name: 'Manage app', hidden: true }));
+  expect(clicks).toBe(1);
+});
+it('derives primary tokens from the active WordPress menu without altering the menu', async () => {
+  const { waitFor } = await import('@testing-library/svelte');
+  const menu = document.createElement('ul');
+  menu.id = 'adminmenu';
+  menu.innerHTML =
+    '<li class="wp-has-current-submenu"><a class="wp-has-current-submenu" style="background-color: rgb(34, 113, 177)">Settings</a></li>';
+  document.body.append(menu);
+  const { container, rerender, unmount } = render(AppRoot, { title: 'Settings' });
+  const root = container.querySelector('.woopify-app-root') as HTMLElement;
+  expect(root.style.getPropertyValue('--woopify-primary')).toBe('#2271b1');
+  expect(root.style.getPropertyValue('--woopify-primary-foreground')).toBe('#ffffff');
+  (menu.querySelector('a') as HTMLElement).style.backgroundColor = 'rgb(0, 100, 80)';
+  await waitFor(() => expect(root.style.getPropertyValue('--woopify-primary')).toBe('#006450'));
+  await rerender({ primaryColor: '#101010' });
+  expect(root.style.getPropertyValue('--woopify-primary')).toBe('#101010');
+  expect((menu.querySelector('a') as HTMLElement).style.backgroundColor).toBe('rgb(0, 100, 80)');
+  unmount();
+  menu.remove();
+});

@@ -38,6 +38,7 @@
 
 <script lang="ts">
   import { getContext, setContext } from 'svelte';
+  import { menuContext } from './menu-context';
   import { surfaceContext } from './surface-context';
 
   let {
@@ -54,6 +55,7 @@
     supplemental,
   }: SectionProps = $props();
 
+  const inMenu = getContext<boolean>(menuContext) ?? false;
   const level = Math.min(getContext<number>(headingContext) ?? 2, 6);
   setContext(headingContext, Math.min(level + 1, 6));
   const uid = $props.id();
@@ -62,6 +64,7 @@
 </script>
 
 <section
+  class:menu-section={inMenu}
   class:nested
   {id}
   aria-label={accessibilityLabel}
@@ -168,5 +171,37 @@
     padding: 0;
     background: transparent;
     overflow: visible;
+  }
+  .menu-section > header {
+    padding: 6px 8px 2px;
+    margin: 0;
+  }
+  .menu-section > header .titles {
+    min-block-size: 20px;
+  }
+  .menu-section > header .title :is(h2, h3, h4, h5, h6) {
+    color: #616161;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 20px;
+  }
+  .menu-section > .body {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+    overflow: visible;
+  }
+  .menu-section > .body > :global(*) {
+    margin-block-start: 0;
+  }
+  .menu-section + .menu-section {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #f2f2f2;
   }
 </style>

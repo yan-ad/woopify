@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { Snippet } from 'svelte';
   import PreviewTree from './PreviewTree.svelte';
   import type { PreviewNode } from './playground-model';
   import { exampleSource } from './example-source';
@@ -7,6 +8,8 @@
   let {
     example,
     index,
+    preview,
+    sourceCode,
   }: {
     example: {
       title: string;
@@ -16,6 +19,8 @@
       source: string;
     };
     index: number;
+    preview?: Snippet;
+    sourceCode?: string;
   } = $props();
   const uid = $props.id();
   let expanded = $state(false);
@@ -27,7 +32,7 @@
     return { ...node, props, children: node.children.map(namespace) };
   }
   const nodes = $derived(example.nodes.map(namespace));
-  const source = $derived(exampleSource(example.nodes));
+  const source = $derived(sourceCode ?? exampleSource(example.nodes));
 </script>
 
 <svelte:window
@@ -58,6 +63,7 @@
         <!-- svelte-ignore a11y_no_static_element_interactions, a11y_click_events_have_key_events (Prevent example navigation without changing native control activation.) -->
         <div
           class="preview-content"
+          data-wordpress-admin="true"
           class:button-list={nodes.length > 1 &&
             nodes.every((node) => typeof node !== 'string' && node.name === 'Button')}
           class:box-containers={nodes.length > 0 &&
@@ -72,9 +78,11 @@
           onsubmit={(event) => event.preventDefault()}
         >
           <svelte:boundary>
-            {#each nodes as node}{#if typeof node === 'string'}{node}{:else}<PreviewTree
-                  {node}
-                />{/if}{/each}
+            {#if preview}{@render preview()}{:else}
+              {#each nodes as node}{#if typeof node === 'string'}{node}{:else}<PreviewTree
+                    {node}
+                  />{/if}{/each}
+            {/if}
             {#snippet failed(_error, reset)}<p role="alert">
                 This reference example uses a combination not yet supported locally.
               </p>

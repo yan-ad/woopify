@@ -33,9 +33,10 @@
   const message = $derived(error || details);
 </script>
 
-<div class="wrapper" class:disabled class:error={!!error}>
+<div class="wrapper" class:disabled class:woopify-error={!!error}>
   <label for={id}>
     <input
+      class="woopify-switch"
       {id}
       type="checkbox"
       role="switch"
@@ -83,11 +84,11 @@
     font-weight: 400;
     line-height: 20px;
   }
-  :dir(rtl) input:not(:checked)::before {
-    transform: translateX(1px);
+  :dir(rtl) input.woopify-switch[type='checkbox']:not(:checked)::before {
+    transform: translateX(0);
   }
-  input:not(:checked)::before {
-    transform: translateX(-1px);
+  input.woopify-switch[type='checkbox']:not(:checked)::before {
+    transform: translateX(0);
   }
   label {
     display: flex;
@@ -97,7 +98,13 @@
     padding-block: 4px;
     cursor: pointer;
   }
-  input {
+  input.woopify-switch[type='checkbox'] {
+    color: inherit;
+    min-width: 0;
+    min-height: 0;
+    max-width: none;
+    box-shadow: none;
+    vertical-align: middle;
     appearance: none;
     -webkit-appearance: none;
     display: flex;
@@ -107,7 +114,8 @@
     inline-size: 32px;
     block-size: 16px;
     margin: 0;
-    padding: 0 2px;
+    position: relative;
+    padding: 0;
     border: 1px solid #8c8c8c;
     border-radius: 9999px;
     background: #fff;
@@ -116,8 +124,17 @@
       background-color 150ms ease,
       border-color 150ms ease;
   }
-  input::before {
+  input.woopify-switch[type='checkbox']::before {
     content: '';
+    position: absolute;
+    inset-inline-start: 1px;
+    top: 1px;
+    width: 16px;
+    height: 12px;
+    margin: 0;
+    float: none;
+    border: 0;
+    box-shadow: none;
     display: block;
     flex-shrink: 0;
     inline-size: 16px;
@@ -129,24 +146,31 @@
       transform 150ms ease,
       background-color 150ms ease;
   }
-  input:checked {
+  input.woopify-switch[type='checkbox']:checked {
     background: var(--woopify-primary, #101010);
     border-color: transparent;
   }
-  input:checked::before {
+  input.woopify-switch[type='checkbox']:checked::before {
     background: var(--woopify-primary-foreground, white);
-    transform: translateX(11px);
+    transform: translateX(12px);
   }
-  input:focus-visible {
+  input.woopify-switch[type='checkbox']:focus-visible {
     outline: 2px solid #005bd3;
     outline-offset: 2px;
   }
-  label:hover input:not(:disabled):not(:checked) {
+  label:hover input.woopify-switch[type='checkbox']:not(:disabled):not(:checked) {
     background: #f7f7f7;
     border-color: #606060;
   }
-  label:active input:not(:disabled) {
+  label:active input.woopify-switch[type='checkbox']:not(:disabled) {
     border-color: #101010;
+  }
+  input.woopify-switch[type='checkbox']::after {
+    content: none;
+    display: none;
+  }
+  input.woopify-switch[type='checkbox']:focus {
+    box-shadow: none;
   }
   .description {
     display: flex;
@@ -164,31 +188,31 @@
   .disabled label {
     cursor: default;
   }
-  input:disabled {
+  input.woopify-switch[type='checkbox']:disabled {
     background: #00000008;
     border-color: transparent;
   }
-  input:disabled:not(:checked)::before {
+  input.woopify-switch[type='checkbox']:disabled:not(:checked)::before {
     background: #00000008;
   }
-  .error {
+  .woopify-error {
     color: #360200;
   }
-  .error input:not(:checked) {
+  .woopify-error input.woopify-switch[type='checkbox']:not(:checked) {
     background: #ffe7e6;
     border-color: #e2221a;
   }
-  .error input:not(:checked):not(:disabled)::before {
+  .woopify-error input.woopify-switch[type='checkbox']:not(:checked):not(:disabled)::before {
     background: #d82019;
   }
-  .error input:checked {
+  .woopify-error input.woopify-switch[type='checkbox']:checked {
     background: #d82019;
   }
-  .error input:checked::before,
-  input:checked:disabled::before {
+  .woopify-error input.woopify-switch[type='checkbox']:checked::before,
+  input.woopify-switch[type='checkbox']:checked:disabled::before {
     background: white;
   }
-  .error .description {
+  .woopify-error .description {
     color: #ce1f18;
   }
   .disabled .description {
@@ -204,26 +228,26 @@
   .exclusive {
     @apply sr-only;
   }
-  :dir(rtl) input:checked::before {
-    transform: translateX(-11px);
+  :dir(rtl) input.woopify-switch[type='checkbox']:checked::before {
+    transform: translateX(-12px);
   }
   @media (prefers-reduced-motion: reduce) {
-    input,
-    input::before {
+    input.woopify-switch[type='checkbox'],
+    input.woopify-switch[type='checkbox']::before {
       transition: none;
     }
   }
   @media (forced-colors: active) {
-    input {
+    input.woopify-switch[type='checkbox'] {
       border-color: ButtonText;
     }
-    input::before {
+    input.woopify-switch[type='checkbox']::before {
       background: ButtonText;
     }
-    input:checked {
+    input.woopify-switch[type='checkbox']:checked {
       background: Highlight;
     }
-    input:checked::before {
+    input.woopify-switch[type='checkbox']:checked::before {
       background: HighlightText;
     }
   }

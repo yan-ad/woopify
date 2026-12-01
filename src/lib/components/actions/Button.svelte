@@ -94,7 +94,7 @@
     {download}
     target={target === 'auto' ? undefined : target}
     rel={target === '_blank' ? 'noopener noreferrer' : undefined}
-    class="button"
+    class="woopify-button"
     data-variant={resolvedVariant}
     data-tone={tone}
     data-icon-only={!!icon && !children}
@@ -115,7 +115,7 @@
     {id}
     type={commandFor ? 'button' : type}
     disabled={disabled || loading}
-    class="button"
+    class="woopify-button"
     data-variant={resolvedVariant}
     data-tone={tone}
     data-icon-only={!!icon && !children}
@@ -133,7 +133,7 @@
 
 <style>
   @reference 'tailwindcss';
-  .button {
+  .woopify-button {
     --button-fill: #ebebeb;
     --button-hover: #dedede;
     --button-pressed: #ddd;
@@ -185,27 +185,27 @@
     inline-size: 20px;
     block-size: 20px;
   }
-  .button:has(.icon) {
+  .woopify-button:has(.icon) {
     padding-block: 4px;
     white-space: nowrap;
   }
-  .button:has(.icon):not([data-fill='true']) {
+  .woopify-button:has(.icon):not([data-fill='true']) {
     min-inline-size: max-content;
   }
-  .button:has(.icon) .label {
+  .woopify-button:has(.icon) .label {
     white-space: nowrap;
   }
-  .button:has(.icon) {
+  .woopify-button:has(.icon) {
     padding-inline-start: 6px;
   }
-  .button:has(.label > :global(span:last-child svg)) {
+  .woopify-button:has(.label > :global(span:last-child svg)) {
     padding-inline-end: 6px;
   }
   /* A slotted icon keeps normal pill padding, unlike the compact icon prop. */
-  .button:has(.label > :global(span:only-child svg)):not(:has(.icon)) {
+  .woopify-button:has(.label > :global(span:only-child svg)):not(:has(.icon)) {
     padding: 6px 12px;
   }
-  .button:has(.label > :global(span:only-child svg)):not(:has(.icon)) .label {
+  .woopify-button:has(.label > :global(span:only-child svg)):not(:has(.icon)) .label {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -213,30 +213,30 @@
   .label:empty {
     display: none;
   }
-  .button[data-icon-only='true'],
-  .button:has(.icon):has(.label:empty) {
+  .woopify-button[data-icon-only='true'],
+  .woopify-button:has(.icon):has(.label:empty) {
     padding: 4px;
     min-inline-size: 28px;
   }
-  .button:hover:not(:disabled):not([aria-disabled='true']) {
+  .woopify-button:hover:not(:disabled):not([aria-disabled='true']) {
     background-color: var(--button-hover);
   }
-  .button:active:not(:disabled):not([aria-disabled='true']) {
+  .woopify-button:active:not(:disabled):not([aria-disabled='true']) {
     background-color: var(--button-pressed);
     transform: scale(0.97);
   }
-  .button:focus-visible {
+  .woopify-button:focus-visible {
     outline: 2px solid #005bd3;
     outline-offset: 2px;
     z-index: 1;
   }
-  .button[data-tone='critical'] {
+  .woopify-button[data-tone='critical'] {
     --button-fill: #ffe7e6;
     --button-hover: #ffd0cc;
     --button-pressed: #fcb5b1;
     color: #7e100c;
   }
-  .button[data-variant='primary'] {
+  .woopify-button[data-variant='primary'] {
     --button-fill: var(--woopify-primary, #101010);
     --button-hover: var(--woopify-primary-hover, #0a0a0a);
     --button-pressed: var(--woopify-primary-pressed, #0a0a0a);
@@ -253,7 +253,7 @@
       inset 0 0 4px 2px #ffffff1a,
       inset 0 0 12px -6px #ffffffbf;
   }
-  .button[data-variant='primary'][data-tone='critical'] {
+  .woopify-button[data-variant='primary'][data-tone='critical'] {
     color: #fff;
     --button-fill: #d82019;
     --button-hover: #ce1f18;
@@ -267,28 +267,28 @@
       inset 0 0 4px 2px #ffffff1a,
       inset 0 0 12px -6px #ffffffbf;
   }
-  .button[data-variant='tertiary'] {
+  .woopify-button[data-variant='tertiary'] {
     --button-fill: transparent;
     --button-hover: #00000014;
     --button-pressed: #00000021;
   }
-  .button:disabled,
-  .button[aria-disabled='true'] {
+  .woopify-button:disabled,
+  .woopify-button[aria-disabled='true'] {
     background: #0000000d;
     color: #a6a6a6;
     box-shadow: none;
     cursor: default;
   }
-  .button[data-variant='primary']:disabled,
-  .button[data-variant='primary'][aria-disabled='true'] {
+  .woopify-button[data-variant='primary']:disabled,
+  .woopify-button[data-variant='primary'][aria-disabled='true'] {
     background: #00000021;
     color: #fff;
   }
-  .button[data-variant='tertiary']:disabled,
-  .button[data-variant='tertiary'][aria-disabled='true'] {
+  .woopify-button[data-variant='tertiary']:disabled,
+  .woopify-button[data-variant='tertiary'][aria-disabled='true'] {
     background: transparent;
   }
-  .button[aria-busy='true']:not([data-variant='primary'], [data-variant='tertiary']) {
+  .woopify-button[aria-busy='true']:not([data-variant='primary'], [data-variant='tertiary']) {
     background: #f7f7f7;
   }
   @media (forced-colors: active) {
@@ -298,7 +298,7 @@
       border-left-color: CanvasText;
     }
   }
-  .button[data-fill='true'] {
+  .woopify-button[data-fill='true'] {
     inline-size: 100%;
   }
   .sr-only {
@@ -321,10 +321,10 @@
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .button {
+    .woopify-button {
       transition: none;
     }
-    .button:active:not(:disabled):not([aria-disabled='true']) {
+    .woopify-button:active:not(:disabled):not([aria-disabled='true']) {
       transform: none;
     }
     .spinner {

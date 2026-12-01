@@ -70,3 +70,10 @@ export type { SaveBarController, SaveBarOptions, SaveBarState } from './utilitie
 
 export { useToast } from './utilities/use-toast';
 export type { ToastController, ToastOptions, ToastState } from './utilities/toast-types';
+
+export { default as AppRoot } from './components/layout/AppRoot.svelte';
+export type { AppRootBreadcrumb, AppRootMenuItem } from './components/layout/AppRoot.svelte';
+export { default as Combobox } from './components/forms/Combobox.svelte';
+export type { ComboboxOption } from './components/forms/Combobox.svelte';
+
+export type { SelectOption } from './components/forms/Select.svelte';

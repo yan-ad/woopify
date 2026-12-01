@@ -32,6 +32,10 @@
   function enhance(table: HTMLTableElement) {
     function update() {
       const headers = Array.from(table.querySelectorAll('thead th'));
+      for (const cell of table.querySelectorAll<HTMLTableCellElement>('.empty-state-cell')) {
+        const count = Math.max(1, headers.length);
+        if (cell.colSpan !== count) cell.colSpan = count;
+      }
       for (const row of table.querySelectorAll('tbody tr')) {
         Array.from(row.children).forEach((cell, i) => {
           const header = headers[i] as HTMLElement | undefined;
@@ -171,6 +175,29 @@
   }
   table :global(tbody tr:hover) {
     background: #fafafa;
+  }
+  table:has(> :global(tbody > .empty-state-row:only-child)) > :global(thead) {
+    display: none;
+  }
+  table :global(.empty-state-row) {
+    background: transparent;
+  }
+  table :global(.empty-state-row > .empty-state-cell) {
+    padding: 40px 24px;
+    text-align: center;
+  }
+  table :global(.empty-state-cell > .empty-state) {
+    inline-size: 100%;
+    padding: 0;
+    min-block-size: 112px;
+  }
+  [data-variant='list'] table :global(.empty-state-row) {
+    display: block;
+    padding: 0;
+  }
+  [data-variant='list'] table :global(.empty-state-row > .empty-state-cell) {
+    display: block;
+    padding: 40px 24px;
   }
   nav {
     @apply flex justify-start;

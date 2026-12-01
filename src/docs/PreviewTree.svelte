@@ -13,6 +13,22 @@
       node.props.onchange(event);
     if (!onchange) return;
     const target = event.target;
+    if (node.name === 'Select' && node.props.multiple && target instanceof HTMLSelectElement) {
+      onchange?.(
+        'values',
+        Array.from(target.selectedOptions, (option) => option.value),
+      );
+      return;
+    }
+    if (node.name === 'Combobox') {
+      if (event.type === 'change' && target instanceof HTMLInputElement) {
+        const selected = target
+          .closest('.field')
+          ?.querySelector<HTMLInputElement>('input[type=hidden]');
+        if (selected) void tick().then(() => onchange?.('value', selected.value));
+      }
+      return;
+    }
     if (node.name === 'ColorPicker' && target instanceof HTMLElement) {
       const input = target
         .closest('.picker')

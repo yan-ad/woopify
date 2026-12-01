@@ -148,3 +148,7 @@ Use `useSaveBar` to show a floating save/discard bar with navigation protection.
 ### Toast notifications
 
 Use `useToast()` for compact, top-centered notifications with hover/focus dismissal and pausable timers. See [Toast usage](docs/toast.md) or the Toast page in the documentation app.
+
+### WordPress app shell
+
+Wrap plugin pages in `AppRoot` for a compact header, breadcrumbs, actions, and automatic WordPress content-gutter removal. See [AppRoot usage](docs/app-root.md).

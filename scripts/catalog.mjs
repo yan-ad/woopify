@@ -2,7 +2,7 @@ import fs from 'node:fs';
 const families = {
   actions: ['Actions', 'actions', 'Button ButtonGroup Clickable ClickableChip Link Menu'],
   feedback: [
-    'Feedback and status',
+    'Feedback',
     'feedback-and-status-indicators',
     'Badge Banner EmptyState Progress Spinner',
   ],
@@ -12,15 +12,11 @@ const families = {
     'Checkbox ChoiceList ColorField ColorPicker DateField DatePicker DropZone EmailField MoneyField NumberField PasswordField SearchField Select Switch TextArea TextField URLField',
   ],
   layout: [
-    'Layout and structure',
+    'Layout',
     'layout-and-structure',
     'Box Divider Grid OrderedList Page QueryContainer Section Stack Table UnorderedList',
   ],
-  content: [
-    'Media and content',
-    '',
-    'Avatar Icon Image Thumbnail Chip Heading Number Paragraph Text',
-  ],
+  content: ['Media', '', 'Avatar Icon Image Thumbnail Chip Heading Number Paragraph Text'],
   overlays: ['Overlays', 'overlays', 'Modal Popover Tooltip'],
 };
 const descriptions = {
@@ -147,5 +143,8 @@ fs.writeFileSync(
   exports.join('\n') +
     "\nexport type { LockedProps, ChildrenProps, Tone, Size, Spacing } from './types';\nexport type { FieldProps } from './components/forms/props';\nexport type { ButtonProps } from './components/actions/Button.svelte';\n",
 );
-fs.writeFileSync('src/docs/catalog.json', JSON.stringify(catalog, null, 2) + '\n');
+const local = JSON.parse(fs.readFileSync('src/docs/catalog.json', 'utf8')).filter((entry) =>
+  entry.source?.startsWith('#'),
+);
+fs.writeFileSync('src/docs/catalog.json', JSON.stringify([...catalog, ...local], null, 2) + '\n');
 console.log(`Catalog: ${catalog.length} components; ${exports.length} exports.`);

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Icon from '../lib/components/content/Icon.svelte';
   import pages from './reference-pages.json';
   import { sectionId } from './doc-sections';
 
@@ -29,9 +30,31 @@
   const page = $derived((pages.pages as unknown as Record<string, Page>)[name]);
 </script>
 
+{#snippet inlineText(text: string = '')}
+  {@const event = text.match(/^Learn more about the ([a-z]+) event\.$/i)}
+  {#if event}Learn more about the <a
+      href={`https://developer.mozilla.org/en-US/docs/Web/API/Element/${event[1]}_event`}
+      target="_blank"
+      rel="noreferrer">{event[1]} event <Icon type="external" size="small" /></a
+    >.
+  {:else if text.includes('Learn more about handling events.')}{text.replace(
+      'Learn more about handling events.',
+      '',
+    )}Learn more about
+    <a href="https://svelte.dev/docs/svelte/basic-markup#Events">handling events</a>.
+  {:else}{text}{/if}
+{/snippet}
+{#snippet declaration(type: string)}
+  {#if type.startsWith('CallbackEventListener')}<a
+      href="https://svelte.dev/docs/svelte/typescript#Typing-component-props"
+      target="_blank"
+      rel="noreferrer">CallbackEventListener</a
+    >{type.slice('CallbackEventListener'.length)}{:else}{type}{/if}
+{/snippet}
+
 {#snippet prose(content: Block[])}
   {#each content as block}
-    {#if block.kind === 'paragraph'}<p>{block.text}</p>
+    {#if block.kind === 'paragraph'}<p>{@render inlineText(block.text)}</p>
     {:else if block.kind === 'heading'}<h3>{block.text}</h3>
     {:else if block.kind === 'list'}<ul>
         {#each block.items ?? [] as item}<li>
@@ -73,14 +96,14 @@
               <article class="property">
                 <div class="property-title">
                   <h3>{property.name}</h3>
-                  {#if property.type}<code>{property.type}</code>{/if}
+                  {#if property.type}<code>{@render declaration(property.type)}</code>{/if}
                   {#if property.defaultValue !== null}<span class="default"
                       >Default: {property.defaultValue}</span
                     >{/if}
                 </div>
                 <div class="prose">
                   {#each property.description as block}{#if block.kind === 'paragraph'}<p>
-                        {block.text}
+                        {@render inlineText(block.text)}
                       </p>{:else if block.kind === 'list'}<ul>
                         {#each block.items ?? [] as item}<li>
                             {#if item.includes(':')}<strong
@@ -105,7 +128,7 @@
                   <article class="property">
                     <div class="property-title">
                       <h3>{property.name}</h3>
-                      {#if property.type}<code>{property.type}</code>{/if}
+                      {#if property.type}<code>{@render declaration(property.type)}</code>{/if}
                       {#if property.defaultValue !== null}<span class="default"
                           >Default: {property.defaultValue}</span
                         >{/if}
@@ -188,6 +211,8 @@
     line-height: 1.45;
   }
   .prose p {
+    font-size: 15px;
+    line-height: 1.5;
     margin: 0 0 16px;
   }
   .prose ul,
@@ -235,7 +260,7 @@
     gap: 0;
   }
   .property {
-    padding: 12px 4px;
+    padding: 16px 4px;
     border-top: 1px solid #d8dadd;
   }
   .property:last-child {
@@ -245,7 +270,8 @@
   .property-title h3 {
     color: var(--woopify-property-name, #21738a);
     font:
-      600 13px/20px ui-monospace,
+      600 14px/22px 'JetBrains Mono',
+      ui-monospace,
       monospace;
   }
   .property-title h3::after {
@@ -259,22 +285,48 @@
     align-items: baseline;
     margin-bottom: 2px;
   }
-  code {
+  .property-title code {
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    box-shadow: none;
     max-width: 100%;
     overflow-wrap: anywhere;
     color: #4a4a4a;
     font:
-      12px/1.45 ui-monospace,
+      13px/1.5 'JetBrains Mono',
+      ui-monospace,
       SFMono-Regular,
       Menlo,
       monospace;
     text-align: left;
   }
+  .prose a,
+  .property-title code a {
+    color: #4767a1;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .prose a :global(span) {
+    display: inline-flex;
+    vertical-align: -2px;
+    color: inherit !important;
+  }
+  .property-title code a {
+    color: inherit;
+  }
+  .prose a:focus-visible,
+  .property-title code a:focus-visible {
+    outline: 2px solid #005bd3;
+    outline-offset: 2px;
+  }
   .default {
     margin: 0;
     color: #4a4a4a;
     font:
-      12px/1.45 ui-monospace,
+      13px/1.5 'JetBrains Mono',
+      ui-monospace,
       monospace;
   }
   .guidance .prose li {
@@ -304,12 +356,11 @@
       padding: 40px 0;
     }
     .property-title {
-      display: block;
+      display: flex;
     }
-    code {
-      display: block;
-      max-width: none;
-      margin-top: 8px;
+    .property-title code {
+      max-width: 100%;
+      margin-top: 0;
       text-align: left;
     }
   }

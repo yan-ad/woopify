@@ -46,7 +46,7 @@
     {#if details}<span id={`${id}-details`} class="exclusive"
         >{#if typeof details === 'string'}{details}{:else}{@render details()}{/if}</span
       >{/if}
-    <div class="details is-error error" aria-live="polite">
+    <div class="details is-error" aria-live="polite">
       <span class="details-icon" aria-hidden="true">
         <svg viewBox="0 0 16 16"
           ><circle cx="8" cy="7.999" r="6.25" /><path d="M8 8.246v-3.496" /><circle

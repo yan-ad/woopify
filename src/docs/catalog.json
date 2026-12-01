@@ -683,7 +683,7 @@
   {
     "name": "Badge",
     "slug": "badge",
-    "category": "Feedback and status",
+    "category": "Feedback",
     "family": "feedback",
     "description": "Communicate the status of a resource at a glance.",
     "source": "https://shopify.dev/docs/api/app-home/latest/web-components/feedback-and-status-indicators/badge",
@@ -729,7 +729,7 @@
   {
     "name": "Banner",
     "slug": "banner",
-    "category": "Feedback and status",
+    "category": "Feedback",
     "family": "feedback",
     "description": "Bring important information and next steps into focus.",
     "source": "https://shopify.dev/docs/api/app-home/latest/web-components/feedback-and-status-indicators/banner",
@@ -789,7 +789,7 @@
   {
     "name": "EmptyState",
     "slug": "empty-state",
-    "category": "Feedback and status",
+    "category": "Feedback",
     "family": "feedback",
     "description": "Explain what comes next when there is nothing to show.",
     "source": "https://shopify.dev/docs/api/app-home/latest/web-components/feedback-and-status-indicators/empty-state",
@@ -821,7 +821,7 @@
   {
     "name": "Progress",
     "slug": "progress",
-    "category": "Feedback and status",
+    "category": "Feedback",
     "family": "feedback",
     "description": "Show how far a measurable task has advanced.",
     "source": "https://shopify.dev/docs/api/app-home/latest/web-components/feedback-and-status-indicators/progress",
@@ -860,7 +860,7 @@
   {
     "name": "Spinner",
     "slug": "spinner",
-    "category": "Feedback and status",
+    "category": "Feedback",
     "family": "feedback",
     "description": "Indicate that an action or content is loading.",
     "source": "https://shopify.dev/docs/api/app-home/latest/web-components/feedback-and-status-indicators/spinner",
@@ -2536,11 +2536,193 @@
     ]
   },
   {
+    "name": "Combobox",
+    "slug": "combobox",
+    "category": "Forms",
+    "family": "forms",
+    "description": "Search and choose one option from an accessible dropdown.",
+    "source": "#combobox",
+    "props": [
+      {
+        "name": "label",
+        "type": "Content",
+        "description": "Visible input label.",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "description": "Selected option value; bind:value is supported.",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "description": "Initial selected value and form-reset baseline.",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "options",
+        "type": "ComboboxOption[]",
+        "description": "Options with value, label, and optional disabled.",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "description": "Placeholder when nothing is selected.",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "emptyMessage",
+        "type": "string",
+        "description": "Message when filtering has no matches.",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "details",
+        "type": "Content",
+        "description": "Helper text below the field.",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "error",
+        "type": "Content",
+        "description": "Validation error replacing helper text.",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "description": "Disables input and form submission.",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "readOnly",
+        "type": "boolean",
+        "description": "Preserves the selected label without opening the popup.",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "description": "Requires a selected value.",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "Form key submitted with the selected option value.",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "accessibilityLabel",
+        "type": "string",
+        "description": "Accessible name when no visible label is used.",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "labelAccessibilityVisibility",
+        "type": "'visible' | 'exclusive'",
+        "description": "Controls label visibility.",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "oninput",
+        "type": "(event: Event) => void",
+        "description": "Fires while typing to filter options.",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "onchange",
+        "type": "(event: Event) => void",
+        "description": "Fires when an option is committed.",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "loadOptions",
+        "type": "(query: string, context: { signal: AbortSignal }) => Promise<ComboboxOption[]>",
+        "description": "Fetch options when opened or when the search changes. Aborted and stale responses are ignored.",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "debounce",
+        "type": "number",
+        "description": "Delay before invoking loadOptions, in milliseconds. Defaults to 250.",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "loadingMessage",
+        "type": "string",
+        "description": "Text while options are loading.",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "loadErrorMessage",
+        "type": "string | ((error: unknown) => string)",
+        "description": "Fetch error text or translator/formatter. Override to avoid displaying raw server messages.",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "requiredMessage",
+        "type": "string",
+        "description": "Native validation message when a required selection is missing.",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "optionsAccessibilityLabel",
+        "type": "string",
+        "description": "Accessible label for the popup and its listbox.",
+        "defaultValue": "",
+        "supported": true
+      }
+    ],
+    "actual": [
+      "label",
+      "value",
+      "defaultValue",
+      "options",
+      "placeholder",
+      "emptyMessage",
+      "details",
+      "error",
+      "disabled",
+      "readOnly",
+      "required",
+      "name",
+      "accessibilityLabel",
+      "labelAccessibilityVisibility",
+      "oninput",
+      "onchange"
+    ]
+  },
+  {
     "name": "Select",
     "slug": "select",
     "category": "Forms",
     "family": "forms",
-    "description": "Choose one option from a compact native dropdown.",
+    "description": "Choose one or multiple options from a custom dropdown.",
     "source": "https://shopify.dev/docs/api/app-home/latest/web-components/forms/select",
     "props": [
       {
@@ -2696,6 +2878,34 @@
         "description": "",
         "defaultValue": "",
         "supported": false
+      },
+      {
+        "name": "multiple",
+        "type": "boolean",
+        "description": "multiple",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "values",
+        "type": "string[]",
+        "description": "Multi-select selection state.",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "defaultValues",
+        "type": "string[]",
+        "description": "Multi-select selection state.",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "readOnly",
+        "type": "boolean",
+        "description": "readOnly",
+        "defaultValue": "",
+        "supported": true
       }
     ],
     "actual": []
@@ -3161,7 +3371,7 @@
   {
     "name": "Box",
     "slug": "box",
-    "category": "Layout and structure",
+    "category": "Layout",
     "family": "layout",
     "description": "Build a surface with explicit, constrained layout props.",
     "source": "https://shopify.dev/docs/api/app-home/latest/web-components/layout-and-structure/box",
@@ -3374,7 +3584,7 @@
   {
     "name": "Divider",
     "slug": "divider",
-    "category": "Layout and structure",
+    "category": "Layout",
     "family": "layout",
     "description": "Separate related content without adding visual noise.",
     "source": "https://shopify.dev/docs/api/app-home/latest/web-components/layout-and-structure/divider",
@@ -3403,7 +3613,7 @@
   {
     "name": "Grid",
     "slug": "grid",
-    "category": "Layout and structure",
+    "category": "Layout",
     "family": "layout",
     "description": "Arrange content in responsive rows and columns.",
     "source": "https://shopify.dev/docs/api/app-home/latest/web-components/layout-and-structure/grid",
@@ -3893,7 +4103,7 @@
   {
     "name": "OrderedList",
     "slug": "ordered-list",
-    "category": "Layout and structure",
+    "category": "Layout",
     "family": "layout",
     "description": "Present related steps in a meaningful sequence.",
     "source": "https://shopify.dev/docs/api/app-home/latest/web-components/layout-and-structure/ordered-list",
@@ -3921,7 +4131,7 @@
   {
     "name": "Page",
     "slug": "page",
-    "category": "Layout and structure",
+    "category": "Layout",
     "family": "layout",
     "description": "Give a page a heading, actions, and a consistent content layout.",
     "source": "https://shopify.dev/docs/api/app-home/latest/web-components/layout-and-structure/page",
@@ -3971,7 +4181,7 @@
   {
     "name": "QueryContainer",
     "slug": "query-container",
-    "category": "Layout and structure",
+    "category": "Layout",
     "family": "layout",
     "description": "Respond to available container space rather than viewport size.",
     "source": "https://shopify.dev/docs/api/app-home/latest/web-components/layout-and-structure/query-container",
@@ -4000,7 +4210,7 @@
   {
     "name": "Section",
     "slug": "section",
-    "category": "Layout and structure",
+    "category": "Layout",
     "family": "layout",
     "description": "Group related information with a heading and optional actions.",
     "source": "https://shopify.dev/docs/api/app-home/latest/web-components/layout-and-structure/section",
@@ -4079,7 +4289,7 @@
   {
     "name": "Stack",
     "slug": "stack",
-    "category": "Layout and structure",
+    "category": "Layout",
     "family": "layout",
     "description": "Arrange content horizontally or vertically with consistent gaps.",
     "source": "https://shopify.dev/docs/api/app-home/latest/web-components/layout-and-structure/stack",
@@ -4348,7 +4558,7 @@
   {
     "name": "Table",
     "slug": "table",
-    "category": "Layout and structure",
+    "category": "Layout",
     "family": "layout",
     "description": "Compare structured information with a semantic data table.",
     "source": "https://shopify.dev/docs/api/app-home/latest/web-components/layout-and-structure/table",
@@ -4491,7 +4701,7 @@
   {
     "name": "UnorderedList",
     "slug": "unordered-list",
-    "category": "Layout and structure",
+    "category": "Layout",
     "family": "layout",
     "description": "Present a group of related, unordered items.",
     "source": "https://shopify.dev/docs/api/app-home/latest/web-components/layout-and-structure/unordered-list",
@@ -4519,7 +4729,7 @@
   {
     "name": "Avatar",
     "slug": "avatar",
-    "category": "Media and content",
+    "category": "Media",
     "family": "content",
     "description": "Represent a person with a profile image or initials.",
     "source": "https://shopify.dev/docs/api/app-home/latest/web-components/media-and-visuals/avatar",
@@ -4581,7 +4791,7 @@
   {
     "name": "Icon",
     "slug": "icon",
-    "category": "Media and content",
+    "category": "Media",
     "family": "content",
     "description": "Communicate actions and concepts using Polaris icon assets.",
     "source": "https://shopify.dev/docs/api/app-home/latest/web-components/media-and-visuals/icon",
@@ -4635,7 +4845,7 @@
   {
     "name": "Image",
     "slug": "image",
-    "category": "Media and content",
+    "category": "Media",
     "family": "content",
     "description": "Display an image with explicit sizing and presentation.",
     "source": "https://shopify.dev/docs/api/app-home/latest/web-components/media-and-visuals/image",
@@ -4776,7 +4986,7 @@
   {
     "name": "Thumbnail",
     "slug": "thumbnail",
-    "category": "Media and content",
+    "category": "Media",
     "family": "content",
     "description": "Show a compact product or media preview.",
     "source": "https://shopify.dev/docs/api/app-home/latest/web-components/media-and-visuals/thumbnail",
@@ -4837,7 +5047,7 @@
   {
     "name": "Chip",
     "slug": "chip",
-    "category": "Media and content",
+    "category": "Media",
     "family": "content",
     "description": "Label, categorize, and remove user-supplied keywords.",
     "source": "https://shopify.dev/docs/api/app-home/latest/web-components/typography-and-content/chip",
@@ -4891,7 +5101,7 @@
   {
     "name": "Heading",
     "slug": "heading",
-    "category": "Media and content",
+    "category": "Media",
     "family": "content",
     "description": "Create a clear and accessible content hierarchy.",
     "source": "https://shopify.dev/docs/api/app-home/latest/web-components/typography-and-content/heading",
@@ -4945,7 +5155,7 @@
   {
     "name": "Number",
     "slug": "number",
-    "category": "Media and content",
+    "category": "Media",
     "family": "content",
     "description": "Align numeric values using tabular numerals.",
     "source": "https://shopify.dev/docs/api/app-home/latest/web-components/typography-and-content/number",
@@ -5008,7 +5218,7 @@
   {
     "name": "Paragraph",
     "slug": "paragraph",
-    "category": "Media and content",
+    "category": "Media",
     "family": "content",
     "description": "Display a block of readable, consistent body text.",
     "source": "https://shopify.dev/docs/api/app-home/latest/web-components/typography-and-content/paragraph",
@@ -5093,7 +5303,7 @@
   {
     "name": "Text",
     "slug": "text",
-    "category": "Media and content",
+    "category": "Media",
     "family": "content",
     "description": "Apply emphasis and semantic tones to inline text.",
     "source": "https://shopify.dev/docs/api/app-home/latest/web-components/typography-and-content/text",

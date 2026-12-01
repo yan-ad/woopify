@@ -1,6 +1,7 @@
 <script lang="ts">
-  import { onMount, type Snippet } from 'svelte';
+  import { onMount, setContext, type Snippet } from 'svelte';
   import type { ChildrenProps } from '../../types';
+  import { menuContext } from '../layout/menu-context';
   import Button from './Button.svelte';
   import Popover from '../overlays/Popover.svelte';
   import Icon from '../content/Icon.svelte';
@@ -10,18 +11,22 @@
     id,
     accessibilityLabel = 'More actions',
     label,
+    align = 'start',
     trigger,
     open = $bindable(false),
   }: ChildrenProps & {
     accessibilityLabel?: string;
     label?: string;
+    align?: 'start' | 'end';
     trigger?: Snippet;
     open?: boolean;
   } = $props();
+  setContext(menuContext, true);
   let items: HTMLDivElement;
   onMount(() => {
     const close = (e: MouseEvent) => {
-      if ((e.target as HTMLElement).closest('button,a')) open = false;
+      const item = (e.target as HTMLElement).closest('button,a');
+      if (item && !item.matches(':disabled, [aria-disabled="true"]')) open = false;
     };
     const element = items;
     element.addEventListener('click', close);
@@ -38,7 +43,7 @@
       command="--toggle">{label ?? accessibilityLabel}<Icon type="chevron-down" /></Button
     >{/if}</span
 >
-<Popover id={popoverId} bind:open {accessibilityLabel}
+<Popover id={popoverId} bind:open {accessibilityLabel} {align}
   ><div class="items" bind:this={items} role="group" aria-label={accessibilityLabel}>
     {@render children?.()}
   </div></Popover
@@ -50,7 +55,7 @@
     display: inline-flex;
     inline-size: max-content;
   }
-  .trigger > :global(.button) {
+  .trigger > :global(.woopify-button) {
     white-space: nowrap;
     padding: 4px 6px 4px 12px;
   }
@@ -64,7 +69,12 @@
     max-inline-size: 100%;
     box-sizing: border-box;
   }
-  .items > :global(.button) {
+  .items > :global(section.menu-section + section.menu-section) {
+    margin-block-start: 8px;
+    padding-block-start: 8px;
+    border-block-start: 1px solid #f2f2f2;
+  }
+  .items :global(.woopify-button) {
     display: flex;
     justify-content: flex-start;
     min-block-size: 32px;
@@ -78,14 +88,36 @@
     letter-spacing: -0.13px;
     white-space: nowrap;
   }
-  .items > :global(.button .content) {
+  .items :global(.woopify-button:not(:has(.icon))) {
+    padding-inline: 8px;
+  }
+  .items :global(.woopify-button:disabled),
+  .items :global(.woopify-button[aria-disabled='true']) {
+    color: #a6a6a6;
+    background: transparent;
+    box-shadow: none;
+    cursor: default;
+  }
+  .items :global(.woopify-button .icon) {
+    color: #606060;
+  }
+  .items :global(.woopify-button[data-tone='critical'] .icon),
+  .items :global(.woopify-button:disabled .icon),
+  .items :global(.woopify-button[aria-disabled='true'] .icon) {
+    color: inherit;
+  }
+  .items :global(.woopify-button .icon svg) {
+    width: 20px;
+    height: 20px;
+  }
+  .items :global(.woopify-button .content) {
     justify-content: flex-start;
     gap: 8px;
   }
-  .items > :global(.button:hover:not(:disabled):not([aria-disabled='true'])) {
+  .items :global(.woopify-button:hover:not(:disabled):not([aria-disabled='true'])) {
     background: #f7f7f7;
   }
-  .items > :global(.button:active:not(:disabled):not([aria-disabled='true'])) {
+  .items :global(.woopify-button:active:not(:disabled):not([aria-disabled='true'])) {
     background: #ebebeb;
     transform: none;
   }

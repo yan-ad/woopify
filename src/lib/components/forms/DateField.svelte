@@ -154,6 +154,7 @@
       >
     </button>
     <input
+      class="woopify-input"
       bind:this={input}
       {id}
       type="text"
@@ -244,6 +245,7 @@
     max-width: calc(100vw - 32px);
   }
   .date-control {
+    outline: 0;
     display: flex;
     align-items: center;
     gap: 4px;
@@ -267,7 +269,7 @@
   .date-control.invalid {
     box-shadow: inset 0 0 0 1px #e2221a;
   }
-  input[type='text'] {
+  input.woopify-input[type='text'] {
     width: 100%;
     min-width: 0;
     box-sizing: border-box;
@@ -336,5 +338,28 @@
       0 0 0 3px rgb(235 0 20 / 8%),
       0 4px 20px 2px rgb(235 0 20 / 6%),
       inset 0 0 8px 1px rgb(216 59 78 / 5%);
+  }
+
+  .date-control input.woopify-input[type='text'] {
+    appearance: none;
+    margin: 0;
+    min-height: 0;
+    box-shadow: none;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    border: 0;
+    vertical-align: middle;
+  }
+  .date-control input.woopify-input[type='text']:focus {
+    border: 0;
+    box-shadow: none;
+    outline: none;
+  }
+  .date-control input.woopify-input[type='text']:disabled {
+    background: transparent;
+    color: inherit;
+    opacity: 1;
+    -webkit-text-fill-color: currentColor;
   }
 </style>

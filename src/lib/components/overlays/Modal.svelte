@@ -183,7 +183,8 @@
   footer {
     @apply flex flex-wrap justify-end gap-2 px-4 pt-3 pb-4;
   }
-  footer :global(.button[data-variant='secondary']:not([aria-disabled='true']):not(:disabled)) {
+  footer
+    :global(.woopify-button[data-variant='secondary']:not([aria-disabled='true']):not(:disabled)) {
     --button-fill: #fff;
     --button-hover: #f7f7f7;
     --button-pressed: #ebebeb;

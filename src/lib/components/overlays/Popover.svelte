@@ -6,6 +6,7 @@
     id,
     open = $bindable(false),
     anchor,
+    align = 'start',
     accessibilityLabel,
     inlineSize = 'auto',
     blockSize = 'auto',
@@ -21,6 +22,7 @@
   }: ChildrenProps & {
     open?: boolean;
     anchor?: string;
+    align?: 'start' | 'end';
     accessibilityLabel?: string;
     inlineSize?: string;
     blockSize?: string;
@@ -57,7 +59,13 @@
     if (!trigger) return;
     const rect = trigger.getBoundingClientRect();
     const box = panel.getBoundingClientRect();
-    left = Math.max(8, Math.min(rect.left, window.innerWidth - box.width - 8));
+    left = Math.max(
+      8,
+      Math.min(
+        align === 'end' ? rect.right - box.width : rect.left,
+        window.innerWidth - box.width - 8,
+      ),
+    );
     const below = rect.bottom + 6;
     top = Math.max(
       8,

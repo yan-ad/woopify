@@ -1,24 +1,38 @@
+<script module lang="ts">
+  export interface SelectOption {
+    value: string;
+    label: string;
+    disabled?: boolean;
+    group?: string;
+  }
+</script>
+
 <script lang="ts">
-  import type { Snippet } from 'svelte';
-  import { focusControl } from './focus-control';
-  import FieldShell from './FieldShell.svelte';
+  import { onMount, tick, type Snippet } from 'svelte';
+  import FieldShell, { describedById } from './FieldShell.svelte';
   import Icon from '../content/Icon.svelte';
+  import Checkbox from './Checkbox.svelte';
+  import Popover from '../overlays/Popover.svelte';
   import { resetControl, type BaseProps } from './props';
-  const generatedId = $props.id();
+  const uid = $props.id();
   let {
-    id = generatedId,
+    id = uid,
     label,
     labelAccessibilityVisibility,
     accessibilityLabel,
     details,
     error,
     disabled = false,
+    readOnly = false,
     required = false,
     name,
     placeholder,
     icon,
     defaultValue = '',
     value = $bindable(defaultValue),
+    multiple = false,
+    defaultValues = [],
+    values = $bindable(defaultValues),
     children,
     options = [],
     onchange,
@@ -26,128 +40,337 @@
   }: BaseProps & {
     value?: string;
     defaultValue?: string;
+    multiple?: boolean;
+    values?: string[];
+    defaultValues?: string[];
     placeholder?: string;
     icon?: string;
     children?: Snippet;
-    options?: { value: string; label: string; disabled?: boolean; group?: string }[];
-    onchange?: (e: Event) => void;
-    oninput?: (e: Event) => void;
+    options?: SelectOption[];
+    onchange?: (event: Event) => void;
+    oninput?: (event: Event) => void;
   } = $props();
   // svelte-ignore state_referenced_locally
-  const initial = value;
-  let control: HTMLSelectElement;
+  const initial = value,
+    initialValues = [...values];
+  let native: HTMLSelectElement;
+  let trigger: HTMLButtonElement;
+  let open = $state(false),
+    active = $state(-1),
+    width = $state(240);
+  let legacyOptions = $state<SelectOption[]>([]);
+  const items = $derived(options.length ? options : legacyOptions);
+  const selected = $derived(multiple ? values : [value]);
+  const text = $derived(
+    items
+      .filter((option) => selected.includes(option.value))
+      .map((option) => option.label)
+      .join(', '),
+  );
+  onMount(() => {
+    legacyOptions = Array.from(native.options).map((option) => ({
+      value: option.value,
+      label: option.label,
+      disabled: option.disabled,
+    }));
+  });
+  $effect(() => {
+    if (disabled || readOnly) open = false;
+  });
+  $effect(() => {
+    if (!open) active = -1;
+  });
+  $effect(() => {
+    if (!native) return;
+    for (const option of native.options) option.selected = selected.includes(option.value);
+    trigger?.setCustomValidity(
+      required && !(multiple ? values.length : value) ? 'Please select an option.' : '',
+    );
+  });
+  function show() {
+    if (disabled || readOnly) return;
+    width = trigger.getBoundingClientRect().width;
+    open = true;
+  }
+  async function commit(option: SelectOption) {
+    if (option.disabled || disabled || readOnly) return;
+    if (multiple)
+      values = values.includes(option.value)
+        ? values.filter((v) => v !== option.value)
+        : [...values, option.value];
+    else {
+      value = option.value;
+      open = false;
+    }
+    await tick();
+    const inputEvent = new Event('input', { bubbles: true });
+    native.dispatchEvent(inputEvent);
+    oninput?.(inputEvent);
+    const changeEvent = new Event('change', { bubbles: true });
+    native.dispatchEvent(changeEvent);
+    onchange?.(changeEvent);
+  }
+  async function move(delta: number) {
+    show();
+    const enabled = items
+      .map((option, index) => (option.disabled ? -1 : index))
+      .filter((index) => index >= 0);
+    if (!enabled.length) return;
+    const position = enabled.indexOf(active);
+    active =
+      position < 0
+        ? delta > 0
+          ? enabled[0]
+          : enabled.at(-1)!
+        : enabled[(position + delta + enabled.length) % enabled.length];
+    await tick();
+    document.getElementById(`${id}-option-${active}`)?.scrollIntoView?.({ block: 'nearest' });
+  }
 </script>
 
-<FieldShell {id} {label} {labelAccessibilityVisibility} {details} {error}>
-  <div class="control" class:with-icon={!!icon} use:focusControl={() => control}>
-    {#if icon}<span class="icon"><Icon type={icon} /></span>{/if}
-    <select
-      bind:this={control}
-      aria-label={accessibilityLabel}
-      use:resetControl={() => (value = initial)}
+<FieldShell {id} {label} {labelAccessibilityVisibility} {details} {error} {disabled} {required}>
+  <div class="control" class:readonly={readOnly} class:disabled class:invalid={!!error}>
+    <button
+      bind:this={trigger}
       {id}
-      {name}
+      class="woopify-select-trigger"
+      type="button"
+      role={multiple ? 'button' : 'combobox'}
+      aria-label={accessibilityLabel ?? (typeof label === 'string' ? label : undefined)}
+      aria-haspopup={multiple ? 'dialog' : 'listbox'}
+      aria-expanded={open}
+      aria-controls={`${id}-options`}
+      aria-activedescendant={!multiple && open && active >= 0
+        ? `${id}-option-${active}`
+        : undefined}
+      aria-invalid={error ? true : undefined}
+      aria-describedby={describedById(id, details, error)}
+      aria-readonly={!multiple && readOnly ? true : undefined}
+      aria-required={!multiple && required ? true : undefined}
       {disabled}
-      {required}
-      bind:value
-      {onchange}
-      {oninput}
-      aria-invalid={error ? 'true' : undefined}
-      aria-describedby={[details ? `${id}-details` : '', error ? `${id}-error` : '']
-        .filter(Boolean)
-        .join(' ') || undefined}
+      use:resetControl={() => {
+        value = initial;
+        values = [...initialValues];
+        open = false;
+      }}
+      onclick={() => {
+        trigger.focus();
+        if (open) open = false;
+        else show();
+      }}
+      onkeydown={(event) => {
+        if (disabled || readOnly || multiple) return;
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+          event.preventDefault();
+          void move(event.key === 'ArrowDown' ? 1 : -1);
+        } else if (open && event.key === 'Enter' && active >= 0) {
+          event.preventDefault();
+          void commit(items[active]);
+        } else if (event.key === 'Escape') {
+          event.preventDefault();
+          open = false;
+        } else if (event.key === 'Tab') open = false;
+      }}
     >
-      {#if placeholder}<option value="" disabled>{placeholder}</option>{/if}
-      {#each options as option}<option value={option.value} disabled={option.disabled}
-          >{option.label}</option
-        >{/each}
-      {@render children?.()}
-    </select>
-    <span class="indicator" aria-hidden="true">
-      <svg viewBox="0 0 16 16"><path d="m5 5.5 3-2.75 3 2.75M5 10.5l3 2.75 3-2.75" /></svg>
-    </span>
+      {#if icon}<span class="icon"><Icon type={icon} /></span>{/if}<span class="selected-text"
+        >{text || placeholder || 'Select an option'}</span
+      ><span class="indicator"><Icon type="chevron-down" /></span>
+    </button>
   </div>
+  <select
+    bind:this={native}
+    class="woopify-select-data"
+    hidden
+    aria-hidden="true"
+    tabindex="-1"
+    {name}
+    {multiple}
+    {disabled}
+    {required}
+    oninvalid={(event) => {
+      event.preventDefault();
+      trigger.focus();
+    }}
+  >
+    {#each options as option}<option value={option.value} disabled={option.disabled}
+        >{option.label}</option
+      >{/each}
+    {@render children?.()}
+  </select>
 </FieldShell>
+<Popover
+  anchor={id}
+  bind:open
+  inlineSize={`${width}px`}
+  accessibilityLabel={multiple ? 'Select options' : undefined}
+>
+  <div
+    class="select-options"
+    id={`${id}-options`}
+    role={multiple ? 'dialog' : 'listbox'}
+    aria-label={`${typeof label === 'string' ? label : (accessibilityLabel ?? 'Select')} options`}
+    onkeydown={(event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        open = false;
+        trigger.focus();
+      }
+    }}
+  >
+    {#each items as option, index}
+      {#if option.group && (index === 0 || option.group !== items[index - 1].group)}<p
+          class="group-label"
+        >
+          {option.group}
+        </p>{/if}
+      {#if multiple}<div class="checkbox-option">
+          <Checkbox
+            label={option.label}
+            value={option.value}
+            checked={values.includes(option.value)}
+            disabled={option.disabled || disabled}
+            {readOnly}
+            onchange={() => void commit(option)}
+          />
+        </div>
+      {:else}
+        <!-- svelte-ignore a11y_click_events_have_key_events (Keyboard handled by the focused select trigger.) -->
+        <div
+          role="option"
+          tabindex="-1"
+          id={`${id}-option-${index}`}
+          aria-selected={value === option.value}
+          aria-disabled={option.disabled || undefined}
+          class:active={active === index}
+          onpointerdown={(event) => event.preventDefault()}
+          onclick={() => void commit(option)}
+        >
+          {option.label}{#if value === option.value}<Icon type="check" />{/if}
+        </div>
+      {/if}
+    {:else}<p class="empty">No options available</p>{/each}
+  </div>
+</Popover>
 
 <style>
-  @reference 'tailwindcss';
   .control {
-    @apply relative;
     border-radius: 12px;
-  }
-  .icon {
-    @apply absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none;
-  }
-  .with-icon select {
-    @apply pl-10;
-  }
-  select {
-    @apply w-full bg-white;
-    appearance: none;
-    padding: 5px 28px 5px 12px;
-    color: inherit;
-    border: 0;
-    border-radius: 12px;
+    background: #fff;
+    color: #101010;
     box-shadow:
       0 2px 3px -1px #0000000a,
       0 3px 4px -1.5px #0000000a,
       0 0 0 1px #00000021;
-    min-height: 32px;
-    box-sizing: border-box;
-    font: inherit;
   }
-  .indicator {
-    position: absolute;
-    inset-inline-end: 8px;
-    top: 5px;
-    width: 20px;
-    height: 20px;
-    display: grid;
-    place-items: center;
-    pointer-events: none;
-    color: #707070;
-  }
-  .indicator svg {
-    width: 16px;
-    height: 16px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  select:focus {
-    outline: none;
+  .control:focus-within {
     box-shadow:
-      0 2px 3px -1px #0000000a,
-      0 3px 4px -1.5px #0000000a,
-      0 4px 5px -2px #0000000a,
       0 0 0 1px #5083f0,
-      0 0 0 3px rgb(53 115 246 / 6%),
-      0 4px 20px 2px rgb(53 115 246 / 6%),
-      inset 0 0 8px 1px rgb(53 115 246 / 5%);
+      0 0 0 3px #3573f60f;
   }
-  select:disabled {
-    @apply opacity-50 bg-zinc-100;
-  }
-  select[aria-invalid='true'] {
+  .control.invalid {
     box-shadow: inset 0 0 0 1px #e2221a;
   }
-  @media (forced-colors: active) {
-    select:focus {
-      outline: 2px solid Highlight;
-      outline-offset: 2px;
-    }
-  }
-
-  select[aria-invalid='true']:focus {
+  .control.invalid:focus-within {
     box-shadow:
-      0 2px 3px -1px #0000000a,
-      0 3px 4px -1.5px #0000000a,
-      0 4px 5px -2px #0000000a,
       0 0 0 1px #ff394b,
-      0 0 0 3px rgb(235 0 20 / 8%),
-      0 4px 20px 2px rgb(235 0 20 / 6%),
-      inset 0 0 8px 1px rgb(216 59 78 / 5%);
+      0 0 0 3px #eb001414;
+  }
+  .control.readonly {
+    background: #f7f7f7;
+    color: #606060;
+    box-shadow: none;
+  }
+  .control.disabled {
+    background: #fff;
+    color: #a6a6a6;
+    box-shadow: 0 0 0 1px #00000014;
+  }
+  .control button.woopify-select-trigger {
+    appearance: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 32px;
+    margin: 0;
+    padding: 6px 8px 6px 12px;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    color: inherit;
+    box-shadow: none;
+    outline: none;
+    font: inherit;
+    line-height: 20px;
+    cursor: pointer;
+    box-sizing: border-box;
+    text-align: start;
+  }
+  .control.readonly button,
+  .control.disabled button {
+    cursor: default;
+  }
+  .selected-text {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .icon,
+  .indicator {
+    display: flex;
+    flex: none;
+  }
+  select.woopify-select-data[hidden] {
+    display: none !important;
+  }
+  .select-options {
+    padding: 4px;
+    max-height: 260px;
+    overflow-y: auto;
+    font:
+      13px/20px Inter,
+      system-ui,
+      sans-serif;
+  }
+  .select-options [role='option'] {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 8px;
+    border-radius: 8px;
+    color: #101010;
+    cursor: pointer;
+  }
+  .select-options [role='option']:hover,
+  .select-options .active,
+  .checkbox-option:hover {
+    background: #f2f2f2;
+  }
+  .select-options [aria-disabled='true'] {
+    color: #a6a6a6;
+    cursor: default;
+  }
+  .checkbox-option {
+    border-radius: 8px;
+    padding: 0 8px;
+  }
+  .group-label,
+  .empty {
+    margin: 0;
+    padding: 8px;
+    color: #616161;
+  }
+  .group-label {
+    font-weight: 600;
+  }
+  @media (forced-colors: active) {
+    .control {
+      border: 1px solid CanvasText;
+    }
+    .control:focus-within {
+      outline: 2px solid Highlight;
+    }
   }
 </style>

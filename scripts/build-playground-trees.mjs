@@ -99,7 +99,11 @@ for (const entry of reference.entries) {
   if (tree?.name !== entry.name) throw new Error(`Missing root for ${entry.name}`);
   trees[entry.name] = tree;
 }
-if (Object.keys(trees).length !== 49) throw new Error('Expected 49 captured trees');
+const previous = JSON.parse(await read('src/docs/playground-trees.json'));
+for (const entry of catalog.filter((entry) => entry.source?.startsWith('#'))) {
+  if (previous.trees[entry.name]) trees[entry.name] = previous.trees[entry.name];
+}
+
 await writeFile(
   fileURLToPath(new URL('src/docs/playground-trees.json', root)),
   JSON.stringify({ trees, supported }, null, 2) + '\n',

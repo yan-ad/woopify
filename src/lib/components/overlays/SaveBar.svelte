@@ -145,29 +145,29 @@
     align-items: center;
     gap: 4px;
   }
-  .actions :global(.button) {
+  .actions :global(.woopify-button) {
     font-size: 14px;
     line-height: 20px;
     min-block-size: 32px;
     padding: 6px 14px;
   }
-  .actions :global(.button[data-variant='secondary']) {
+  .actions :global(.woopify-button[data-variant='secondary']) {
     background: #303030;
     color: #f2f2f2;
     box-shadow: none;
   }
-  .actions :global(.button[data-variant='secondary']:not(:disabled):hover) {
+  .actions :global(.woopify-button[data-variant='secondary']:not(:disabled):hover) {
     background: #404040;
   }
-  .actions :global(.button[data-variant='secondary']:not(:disabled):active) {
+  .actions :global(.woopify-button[data-variant='secondary']:not(:disabled):active) {
     background: #505050;
   }
-  .actions :global(.button[data-variant='primary']) {
+  .actions :global(.woopify-button[data-variant='primary']) {
     background: #fff;
     color: #101010;
     box-shadow: none;
   }
-  .actions :global(.button:focus-visible) {
+  .actions :global(.woopify-button:focus-visible) {
     outline-color: #8cc8ff;
     outline-offset: 1px;
   }
@@ -176,7 +176,7 @@
     border-top-color: #fff;
     border-left-color: #fff;
   }
-  .actions :global(.button[data-variant='primary'] .spinner) {
+  .actions :global(.woopify-button[data-variant='primary'] .spinner) {
     border-color: #0002;
     border-top-color: #101010;
     border-left-color: #101010;
@@ -214,7 +214,7 @@
     .message {
       font-size: 12px;
     }
-    .actions :global(.button) {
+    .actions :global(.woopify-button) {
       font-size: 13px;
       padding-inline: 10px;
     }

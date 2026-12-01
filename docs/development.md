@@ -40,3 +40,9 @@ Oxfmt owns whitespace and formatting; Oxlint owns supported correctness rules. `
 Generated build output, the generated component catalog, bundled icon data, upstream reference snapshots, lockfiles, and third-party notices/licenses are excluded from formatting. Generated icon data is also excluded from linting. Rebuild generated outputs using their corresponding scripts rather than editing them manually.
 
 A few inline lint exceptions preserve intentional behavior: Svelte dependency tracking, an escaped closing script tag in a documentation example, and control-character stripping in URL sanitization. Keep exceptions narrow and explain why they exist.
+
+## WordPress admin CSS stress test
+
+The documentation app always loads the pinned, unmodified WordPress 7.1.5 core admin bundle and common screen dependencies, including Dashicons and referenced assets, across the **whole document**. It adds the real WordPress body classes and keeps the `#wpcontent > #wpbody > #wpbody-content` hierarchy. Properties, portals, and code panels are intentionally exposed to selector conflicts too. There is no simulation toggle; the environment remains active across every documentation route. Loading errors are reported to the console. It does not require CSS `@scope`.
+
+This broad stylesheet union is not identical to any one WordPress screen. Plugin styles, admin JavaScript, alternate color schemes, and block-editor iframe styles are not included. See `src/docs/wordpress-admin/README.md` and the public fixture manifest for exact coverage and a reproducible build command.

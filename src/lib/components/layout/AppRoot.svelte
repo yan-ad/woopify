@@ -1,0 +1,330 @@
+<script module lang="ts">
+  export interface AppRootMenuItem {
+    label: string;
+    icon?: string;
+    href?: string;
+    disabled?: boolean;
+    tone?: 'auto' | 'critical';
+    onClick?: (event: MouseEvent) => void;
+  }
+  export interface AppRootBreadcrumb {
+    label: string;
+    href: string;
+  }
+</script>
+
+<script lang="ts">
+  import { onMount, setContext, type Snippet } from 'svelte';
+  import { writable } from 'svelte/store';
+  import { pageHeaderContext, type PageHeader } from './page-header-context';
+  import type { ChildrenProps } from '../../types';
+  import { safeHref } from '../../types';
+  import Button from '../actions/Button.svelte';
+  import Menu from '../actions/Menu.svelte';
+  import Icon from '../content/Icon.svelte';
+  import { installAppRootNavigation, wordpressPageHref } from './app-root-navigation';
+  import { installAppRootTheme } from './app-root-theme';
+  import { integrateWordPress } from './app-root-wordpress';
+  let {
+    children,
+    id,
+    title = 'Dashboard',
+    titleHref,
+    logo,
+    brand,
+    breadcrumbs = [],
+    backHref,
+    backLabel = 'Back',
+    onback,
+    actions,
+    moreActions,
+    menuItems = [],
+    moreActionsLabel = 'More actions',
+    wordpress = true,
+    primaryColor = 'auto',
+    navigationPages = [],
+    onnavigate,
+  }: ChildrenProps & {
+    title?: string;
+    titleHref?: string;
+    /** Optional image; brand snippet takes precedence. */
+    logo?: string;
+    brand?: Snippet;
+    breadcrumbs?: AppRootBreadcrumb[];
+    backHref?: string;
+    backLabel?: string;
+    onback?: (event: MouseEvent) => void;
+    actions?: Snippet;
+    moreActions?: Snippet;
+    menuItems?: AppRootMenuItem[];
+    moreActionsLabel?: string;
+    wordpress?: boolean;
+    /** auto reads the active WordPress admin menu; a hex color overrides it. */
+    primaryColor?: string;
+    /** Same-origin admin.php page IDs owned by this Svelte application. */
+    navigationPages?: string[];
+    /** Delegate to your router; it owns both route rendering and URL updates. */
+    onnavigate?: (page: string, url: URL) => void | Promise<void>;
+  } = $props();
+  const pageHeader = writable<PageHeader | undefined>();
+  setContext(pageHeaderContext, pageHeader);
+  const headerTitle = $derived($pageHeader?.heading ?? title);
+  const uid = $props.id();
+  let root: HTMLDivElement;
+  let appTheme: ReturnType<typeof installAppRootTheme> | undefined;
+  $effect(() => {
+    void primaryColor;
+    appTheme?.update();
+  });
+  onMount(() => {
+    appTheme = installAppRootTheme(root, () =>
+      primaryColor === 'auto' && !wordpress ? undefined : primaryColor,
+    );
+    const cleanupNavigation = installAppRootNavigation(() =>
+      onnavigate ? { pages: navigationPages, navigate: onnavigate } : undefined,
+    );
+    const cleanup = wordpress ? integrateWordPress(root) : undefined;
+    let toolbar: HTMLElement | null = null;
+    const observer =
+      typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(() => position());
+    const position = () => {
+      const current = document.getElementById('wpadminbar');
+      if (current !== toolbar) {
+        if (toolbar) observer?.unobserve(toolbar);
+        toolbar = current;
+        if (toolbar) observer?.observe(toolbar);
+      }
+      const bottom = toolbar?.getBoundingClientRect().bottom ?? 0;
+      root.style.setProperty('--app-toolbar-offset', `${Math.max(0, bottom)}px`);
+    };
+    const mutations = new MutationObserver(position);
+    mutations.observe(document.body, { childList: true, subtree: true });
+    document.addEventListener('load', position, true);
+    position();
+    window.addEventListener('resize', position);
+    window.addEventListener('scroll', position, { passive: true });
+    return () => {
+      appTheme?.destroy();
+      appTheme = undefined;
+      cleanupNavigation();
+      cleanup?.();
+      observer?.disconnect();
+      mutations.disconnect();
+      document.removeEventListener('load', position, true);
+      window.removeEventListener('resize', position);
+      window.removeEventListener('scroll', position);
+    };
+  });
+</script>
+
+<div bind:this={root} {id} class="woopify-app-root">
+  <header class="app-header">
+    <div class="identity">
+      {#if backHref || onback}<div class="back">
+          <Button
+            variant="secondary"
+            icon="chevron-left"
+            href={backHref ? wordpressPageHref(backHref) : undefined}
+            onclick={onback}
+            accessibilityLabel={backLabel}
+          />
+        </div>{/if}
+      <span class="brand" aria-hidden="true"
+        >{#if brand}{@render brand()}{:else if logo}<img src={logo} alt="" />{:else}<Icon
+            type="apps"
+          />{/if}</span
+      >
+      {#if $pageHeader?.breadcrumbActions}<nav
+          class="page-breadcrumb-actions"
+          aria-label="Page navigation"
+        >
+          {@render $pageHeader.breadcrumbActions()}
+        </nav>{/if}
+      <nav class="app-breadcrumbs" aria-label="Breadcrumbs">
+        <ol>
+          {#each breadcrumbs as crumb}<li>
+              <a href={safeHref(wordpressPageHref(crumb.href))}>{crumb.label}</a>
+            </li>{/each}
+          <li>
+            <a
+              href={safeHref(wordpressPageHref(titleHref ?? '#'))}
+              aria-current="page"
+              onclick={(event) => {
+                if (!titleHref) event.preventDefault();
+              }}>{headerTitle}</a
+            >
+          </li>
+        </ol>
+      </nav>
+    </div>
+    <div class="header-actions">
+      {@render actions?.()}
+      {@render $pageHeader?.secondaryActions?.()}
+      {@render $pageHeader?.primaryAction?.()}
+      {#if moreActions || menuItems.length}<Menu
+          id={`${uid}-more`}
+          accessibilityLabel={moreActionsLabel}
+          align="end"
+        >
+          {#snippet trigger()}<div class="more">
+              <Button
+                icon="menu-horizontal"
+                accessibilityLabel={moreActionsLabel}
+                commandFor={`${uid}-more`}
+                command="--toggle"
+              />
+            </div>{/snippet}
+          {#if moreActions}{@render moreActions()}{:else}
+            {#each menuItems as item}<Button
+                variant="tertiary"
+                tone={item.tone ?? 'auto'}
+                icon={item.icon}
+                href={item.href ? wordpressPageHref(item.href) : undefined}
+                disabled={item.disabled}
+                onclick={item.onClick}>{item.label}</Button
+              >{/each}
+          {/if}
+        </Menu>{/if}
+    </div>
+  </header>
+  <div class="app-content">{@render children?.()}</div>
+</div>
+
+<style>
+  .woopify-app-root {
+    background: #fff;
+    color: #101010;
+    min-inline-size: 0;
+    min-block-size: 100%;
+    border-start-start-radius: 20px;
+    border-start-end-radius: 20px;
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  }
+  .app-header {
+    position: sticky;
+    top: var(--app-toolbar-offset, 0px);
+    z-index: 100;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 60px;
+    padding: 12px 16px;
+    box-sizing: border-box;
+    border-bottom: 1px solid #f2f2f2;
+    border-radius: inherit;
+    background: #fff;
+  }
+  .identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    flex: 1;
+  }
+  .brand {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+  }
+  .brand img {
+    display: block;
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    border-radius: 5px;
+  }
+  .page-breadcrumb-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .app-breadcrumbs {
+    min-width: 0;
+  }
+  .app-breadcrumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .app-breadcrumbs li {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin: 0;
+    font-size: 13px;
+    line-height: 20px;
+  }
+  .app-breadcrumbs li + li::before {
+    content: '/' / '';
+    color: #c3c3c3;
+  }
+  .app-breadcrumbs a {
+    color: #616161;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .app-breadcrumbs a[aria-current] {
+    color: #101010;
+    font-weight: 600;
+  }
+  .app-breadcrumbs a:hover {
+    text-decoration: underline;
+  }
+  .app-breadcrumbs a:focus-visible {
+    outline: 2px solid #005bd3;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .header-actions
+    > :global(.woopify-button:not([data-variant='primary'], [data-variant='tertiary'])) {
+    min-height: 32px;
+    padding: 6px 12px;
+    background: #fff;
+    border: 1px solid #ebebeb;
+    box-shadow: 0 2px 8px #00000008;
+  }
+  .header-actions
+    > :global(.woopify-button:not([data-variant='primary'], [data-variant='tertiary']):hover) {
+    background: #f7f7f7;
+  }
+  .back :global(.woopify-button),
+  .more :global(.woopify-button) {
+    width: 32px;
+    height: 32px;
+    min-inline-size: 32px;
+    padding: 6px;
+    background: #fff;
+    border: 1px solid #ebebeb;
+    box-shadow: 0 2px 8px #00000008;
+  }
+  .app-content {
+    padding: 24px 28px;
+    min-width: 0;
+  }
+  @media (max-width: 600px) {
+    .app-header {
+      padding: 12px 16px;
+    }
+    .app-content {
+      padding: 20px 16px;
+    }
+    .header-actions {
+      margin-inline-start: auto;
+    }
+  }
+</style>

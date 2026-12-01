@@ -1,7 +1,9 @@
 <script lang="ts">
-  import { setContext } from 'svelte';
+  import { getContext, setContext } from 'svelte';
   import type { Snippet } from 'svelte';
   import type { ChildrenProps, Size } from '../../types';
+  import { get } from 'svelte/store';
+  import { pageHeaderContext, type PageHeaderContext } from './page-header-context';
   import { headingContext } from './heading-context';
   interface Props extends ChildrenProps {
     heading?: string;
@@ -26,18 +28,34 @@
     supplementalStart,
   }: Props = $props();
   setContext(headingContext, 2);
+  const parentHeader = getContext<PageHeaderContext | undefined>(pageHeaderContext);
+  // Nested Page demos keep their own headers rather than replacing the active page.
+  setContext(pageHeaderContext, undefined);
+  const owner = Symbol('page');
+  $effect(() => {
+    if (!parentHeader) return;
+    const header = { owner, heading, breadcrumbActions, primaryAction, secondaryActions };
+    parentHeader.set(header);
+    return () => {
+      if (get(parentHeader)?.owner === owner) parentHeader.set(undefined);
+    };
+  });
 </script>
 
-<div {id} class="page" data-size={inlineSize}>
-  {#if breadcrumbActions}<nav aria-label="Breadcrumb">{@render breadcrumbActions()}</nav>{/if}
-  <header>
-    <div class="title">
-      {#if heading}<span class="compact-title" aria-hidden="true">{heading}</span>{/if}
-    </div>
-    <div class="actions">{@render secondaryActions?.()}{@render primaryAction?.()}</div>
-  </header>
+<div {id} class="page" data-size={inlineSize} class:in-app={!!parentHeader}>
+  {#if !parentHeader}
+    {#if breadcrumbActions}<nav aria-label="Breadcrumb">{@render breadcrumbActions()}</nav>{/if}
+    <header>
+      <div class="title">
+        {#if heading}<span class="compact-title" aria-hidden="true">{heading}</span>{/if}
+      </div>
+      <div class="actions">{@render secondaryActions?.()}{@render primaryAction?.()}</div>
+    </header>
+  {/if}
   {#if heading || accessory}<div class="page-heading">
-      {#if heading}<h1>{heading}</h1>{/if}{@render accessory?.()}
+      {#if heading}<h1 class:visually-hidden={!!parentHeader}>
+          {heading}
+        </h1>{/if}{@render accessory?.()}
     </div>{/if}
   {@render supplementalStart?.()}
   <div class="columns" class:with-aside={!!aside && inlineSize === 'base'}>
@@ -58,6 +76,23 @@
     margin-inline: auto;
     padding-block-end: 16px;
     inline-size: 100%;
+  }
+  .page.in-app {
+    max-inline-size: none;
+  }
+  .in-app .columns {
+    padding-inline: 0;
+  }
+  .in-app .page-heading {
+    padding: 0;
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   .page[data-size='small'] {
     max-inline-size: 720px;

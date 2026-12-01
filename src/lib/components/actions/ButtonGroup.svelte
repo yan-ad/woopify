@@ -36,18 +36,18 @@
     gap: 0;
     flex-wrap: nowrap;
   }
-  div[data-gap='none'] > :global(.button) {
+  div[data-gap='none'] > :global(.woopify-button) {
     border-radius: 0;
   }
-  div[data-gap='none'] > :global(.button:first-child) {
+  div[data-gap='none'] > :global(.woopify-button:first-child) {
     border-start-start-radius: 9999px;
     border-end-start-radius: 9999px;
   }
-  div[data-gap='none'] > :global(.button:last-child) {
+  div[data-gap='none'] > :global(.woopify-button:last-child) {
     border-start-end-radius: 9999px;
     border-end-end-radius: 9999px;
   }
-  div[data-gap='none'] > :global(.button + .button)::before {
+  div[data-gap='none'] > :global(.woopify-button + .woopify-button)::before {
     content: '';
     position: absolute;
     inset-inline-start: 0;

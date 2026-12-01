@@ -7,7 +7,7 @@ import type { PreviewNode } from '../src/docs/playground-model';
 
 describe('component examples', () => {
   it('provides named previews for all 50 components', () => {
-    expect(reference.entries).toHaveLength(50);
+    expect(reference.entries).toHaveLength(51);
     for (const component of catalog) {
       const entry = reference.entries.find((entry) => entry.name === component.name);
       expect(entry?.examples.length, component.name).toBeGreaterThan(0);

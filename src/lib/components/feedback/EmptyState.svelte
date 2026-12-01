@@ -28,6 +28,9 @@
 </script>
 
 <script lang="ts">
+  import { getContext } from 'svelte';
+  import { tableBodyContext } from '../layout/table-context';
+  const inTableBody = getContext<boolean>(tableBodyContext) ?? false;
   let {
     children,
     id,
@@ -55,27 +58,34 @@
   const hasActions = $derived(!!primaryAction || !!secondaryActions);
 </script>
 
-<div {id} class="empty-state">
-  {#if graphic}
-    <div bind:this={graphicEl} class="graphic" class:is-icon={isIcon}>{@render graphic()}</div>
-  {/if}
+{#snippet content()}
+  <div {id} class="empty-state">
+    {#if graphic}
+      <div bind:this={graphicEl} class="graphic" class:is-icon={isIcon}>{@render graphic()}</div>
+    {/if}
 
-  <div class="stack">
-    <div class="text-content">
-      {#if heading}<h2 class="heading">{heading}</h2>{/if}
-      {#if hasText}
-        <div class="subheading">{@render subheading?.()}{@render children?.()}</div>
+    <div class="stack">
+      <div class="text-content">
+        {#if heading}<h2 class="heading">{heading}</h2>{/if}
+        {#if hasText}
+          <div class="subheading">{@render subheading?.()}{@render children?.()}</div>
+        {/if}
+      </div>
+
+      {#if hasActions}
+        <div class="actions">
+          {#if secondaryActions}<div class="action secondary">
+              {@render secondaryActions()}
+            </div>{/if}
+          {#if primaryAction}<div class="action primary">{@render primaryAction()}</div>{/if}
+        </div>
       {/if}
     </div>
-
-    {#if hasActions}
-      <div class="actions">
-        {#if secondaryActions}<div class="action secondary">{@render secondaryActions()}</div>{/if}
-        {#if primaryAction}<div class="action primary">{@render primaryAction()}</div>{/if}
-      </div>
-    {/if}
   </div>
-</div>
+{/snippet}
+{#if inTableBody}<tr class="empty-state-row"
+    ><td class="empty-state-cell" colspan="1000">{@render content()}</td></tr
+  >{:else}{@render content()}{/if}
 
 <style>
   /* Values measured from Polaris `s-empty-state` (polaris-2.0.js, App Home admin). */

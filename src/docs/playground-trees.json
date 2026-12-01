@@ -788,6 +788,34 @@
       "name": "Tooltip",
       "props": {},
       "children": ["Changes are saved automatically."]
+    },
+    "Combobox": {
+      "name": "Combobox",
+      "props": {
+        "label": "Delivery service",
+        "options": [
+          {
+            "value": "standard",
+            "label": "Standard delivery"
+          },
+          {
+            "value": "express",
+            "label": "Express delivery"
+          },
+          {
+            "value": "pickup",
+            "label": "Store pickup"
+          },
+          {
+            "value": "unavailable",
+            "label": "Unavailable service",
+            "disabled": true
+          }
+        ],
+        "value": "standard",
+        "placeholder": "Search delivery services"
+      },
+      "children": []
     }
   },
   "supported": {
@@ -1235,7 +1263,11 @@
       "placeholder",
       "readOnly",
       "required",
-      "value"
+      "value",
+      "multiple",
+      "values",
+      "defaultValues",
+      "readOnly"
     ],
     "Switch": [
       "accessibilityLabel",
@@ -1614,6 +1646,31 @@
       "minInlineSize",
       "open"
     ],
-    "Tooltip": ["children", "content", "open", "trigger"]
+    "Tooltip": ["children", "content", "open", "trigger"],
+    "Combobox": [
+      "label",
+      "value",
+      "defaultValue",
+      "options",
+      "placeholder",
+      "emptyMessage",
+      "details",
+      "error",
+      "disabled",
+      "readOnly",
+      "required",
+      "name",
+      "accessibilityLabel",
+      "labelAccessibilityVisibility",
+      "oninput",
+      "onchange",
+      "children",
+      "loadOptions",
+      "debounce",
+      "loadingMessage",
+      "loadErrorMessage",
+      "requiredMessage",
+      "optionsAccessibilityLabel"
+    ]
   }
 }

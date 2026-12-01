@@ -147,8 +147,13 @@
   }
 
   /* ---------- radio (single) ---------- */
-  .radio {
+  input.radio[type='radio'] {
     appearance: none;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+    min-height: 0;
+    vertical-align: middle;
     flex: 0 0 auto;
     inline-size: 14px;
     block-size: 14px;
@@ -162,7 +167,7 @@
       0 0 0 1px rgba(0, 0, 0, 0.2);
     cursor: inherit;
   }
-  .radio::after {
+  input.radio[type='radio']::after {
     content: '';
     display: block;
     inline-size: 100%;
@@ -175,27 +180,27 @@
       transform 100ms cubic-bezier(0.19, 0.91, 0.38, 1);
   }
   /* hover anywhere on the row */
-  .choice:hover .radio:not(:disabled, :checked)::after {
+  .choice:hover input.radio[type='radio']:not(:disabled, :checked)::after {
     background: #f7f7f7;
   }
   /* pressing an unselected row shrinks the inner circle (the ring thickens) */
-  .choice:active .radio:not(:disabled, :checked)::after {
+  .choice:active input.radio[type='radio']:not(:disabled, :checked)::after {
     transform: scale(0.75);
   }
   /* selected: black disc, white dot pops in */
-  .radio:checked {
+  input.radio[type='radio']:checked {
     background-color: var(--woopify-primary, #101010);
     box-shadow:
       0 1px 1px -0.5px rgba(0, 0, 0, 0.13),
       inset 0 0 0 0.5px rgba(0, 0, 0, 0.4),
       inset 0 1.5px 2px -1px rgba(255, 255, 255, 0.42);
   }
-  .radio:checked:not(:disabled) {
+  input.radio[type='radio']:checked:not(:disabled) {
     inline-size: 16px;
     block-size: 16px;
     margin: 0;
   }
-  .radio:checked::after {
+  input.radio[type='radio']:checked::after {
     background: var(--woopify-primary-foreground, #fff);
     transform: scale(0.5);
     opacity: 1;
@@ -207,23 +212,34 @@
       opacity: 0;
     }
   }
-  .radio:disabled {
+  input.radio[type='radio']:disabled {
     background-color: rgba(0, 0, 0, 0.08);
     box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
   }
-  .radio:disabled::after {
+  input.radio[type='radio']:disabled::after {
     background-color: transparent;
   }
-  .radio:focus-visible {
+  input.radio[type='radio']:focus-visible {
     outline: 2px solid #447fff;
     outline-offset: 2px;
   }
-  .radio:checked:focus-visible {
+  input.radio[type='radio']:checked:focus-visible {
     outline-offset: 1px;
   }
 
+  input.radio[type='radio']::before,
+  input.cb[type='checkbox']::before {
+    content: none;
+    display: none;
+  }
+
   /* ---------- checkbox (multiple) — same as s-checkbox ---------- */
-  .cb {
+  input.cb[type='checkbox'] {
+    appearance: none;
+    border: 0;
+    padding: 0;
+    min-width: 0;
+    min-height: 0;
     position: absolute;
     inline-size: 14px;
     block-size: 14px;
@@ -250,10 +266,10 @@
       background-color 100ms cubic-bezier(0.19, 0.91, 0.38, 1),
       box-shadow 100ms cubic-bezier(0.19, 0.91, 0.38, 1);
   }
-  .cb:not(.checked, .disabled):hover + .box {
+  input.cb[type='checkbox']:not(.checked, .disabled):hover + .box {
     background-color: #f7f7f7;
   }
-  .cb.checked:not(.disabled) + .box {
+  input.cb[type='checkbox'].checked:not(.disabled) + .box {
     inline-size: 16px;
     block-size: 16px;
     margin: 0;
@@ -264,16 +280,16 @@
       inset 0 0 0 0.5px rgba(0, 0, 0, 0.4),
       inset 0 1.5px 2px -1px rgba(255, 255, 255, 0.42);
   }
-  .cb.disabled + .box {
+  input.cb[type='checkbox'].disabled + .box {
     background-color: rgba(0, 0, 0, 0.08);
     box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
     transition: none;
   }
-  .cb:focus-visible + .box {
+  input.cb[type='checkbox']:focus-visible + .box {
     outline: 2px solid #447fff;
     outline-offset: 2px;
   }
-  .cb.checked:focus-visible + .box {
+  input.cb[type='checkbox'].checked:focus-visible + .box {
     outline-offset: 1px;
   }
   .icon-checked {
@@ -283,7 +299,7 @@
     filter: drop-shadow(rgba(0, 0, 0, 0.12) 0 2px 2px) drop-shadow(rgba(0, 0, 0, 0.12) 0 1px 1px)
       drop-shadow(rgba(0, 0, 0, 0.06) 0 0 0);
   }
-  .cb.disabled + .box .icon-checked {
+  input.cb[type='checkbox'].disabled + .box .icon-checked {
     filter: none;
   }
   .icon-checked path {
@@ -336,11 +352,11 @@
     .choice {
       padding-block: 12px;
     }
-    .radio,
-    .radio:checked:not(:disabled),
-    .cb,
+    input.radio[type='radio'],
+    input.radio[type='radio']:checked:not(:disabled),
+    input.cb[type='checkbox'],
     .box,
-    .cb.checked:not(.disabled) + .box,
+    input.cb[type='checkbox'].checked:not(.disabled) + .box,
     .icon-checked {
       inline-size: 20px;
       block-size: 20px;
@@ -353,11 +369,11 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .radio::after,
+    input.radio[type='radio']::after,
     .box {
       transition: none;
     }
-    .radio:checked::after {
+    input.radio[type='radio']:checked::after {
       animation: none;
     }
     .icon-checked .path-checked {
@@ -366,11 +382,11 @@
   }
 
   @media (forced-colors: active) {
-    .radio,
+    input.radio[type='radio'],
     .box {
       border: 2px solid transparent;
     }
-    .radio:checked::after {
+    input.radio[type='radio']:checked::after {
       border: 2px solid transparent;
     }
     .icon-checked path {
@@ -380,7 +396,7 @@
       filter: none;
     }
   }
-  .cb.disabled + .box .icon-checked path {
+  input.cb[type='checkbox'].disabled + .box .icon-checked path {
     stroke: #fff;
   }
 </style>

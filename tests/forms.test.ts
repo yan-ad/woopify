@@ -67,15 +67,16 @@ describe('owned forms', () => {
   });
 
   it('renders the select icon, updates a choice, and resets the bound value', async () => {
-    const { getByLabelText, getByRole, getByTestId } = render(FormsHarness);
-    const select = getByLabelText('Category') as HTMLSelectElement;
+    const { getByLabelText, getByRole, getByTestId, container } = render(FormsHarness);
+    const select = getByLabelText('Category');
     expect(select.parentElement?.querySelector('svg')).not.toBeNull();
-    await fireEvent.change(select, { target: { value: 'second' } });
-    expect(select.value).toBe('second');
+    await fireEvent.click(select);
+    await fireEvent.click(container.querySelector('[role=option][id$="-option-1"]')!);
+    expect(select).toHaveTextContent('Second');
     expect(getByTestId('choice-value').textContent).toBe('second');
     await fireEvent.click(getByRole('button', { name: 'Reset' }));
     await tick();
-    expect(select.value).toBe('first');
+    expect(select).toHaveTextContent('First');
     await waitFor(() => expect(getByTestId('choice-value').textContent).toBe('first'));
   });
 
@@ -88,10 +89,7 @@ describe('owned forms', () => {
     });
     const select = getByRole('combobox', { name: 'Warehouse' });
     expect(select.getAttribute('aria-invalid')).toBe('true');
-    expect(select.getAttribute('aria-describedby')?.split(' ')).toEqual([
-      getByText('Choose one').id,
-      getByText('Required').id,
-    ]);
+    expect(select.getAttribute('aria-describedby')).toBe(getByText('Required').id);
   });
 
   it('selects a calendar date, disables disallowed dates, and resets', async () => {

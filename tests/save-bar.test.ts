@@ -23,7 +23,7 @@ it('shows the pill with actual Woopify buttons and saves before hiding', async (
   const { bar } = setup({ onSave });
   await bar.show();
   const region = document.querySelector('[aria-label="Unsaved changes"]')!;
-  expect(region.querySelectorAll('.button')).toHaveLength(2);
+  expect(region.querySelectorAll('.woopify-button')).toHaveLength(2);
   expect(region.querySelector('[data-variant="primary"]')).toHaveTextContent('Save');
   expect(bar.showing).toBe(true);
   await bar.save();

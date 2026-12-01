@@ -93,12 +93,12 @@
     --toast-background: #c5280c;
     color: #fff;
   }
-  .action :global(.button) {
+  .action :global(.woopify-button) {
     color: inherit;
     background: #ffffff21;
     white-space: nowrap;
   }
-  .action :global(.button:hover) {
+  .action :global(.woopify-button:hover) {
     background: #ffffff38;
   }
   @starting-style {
@@ -121,7 +121,7 @@
   .toast:focus-within .dismiss {
     opacity: 1;
   }
-  .dismiss :global(.button[data-icon-only='true']) {
+  .dismiss :global(.woopify-button[data-icon-only='true']) {
     background: var(--toast-background);
     color: #fff;
     width: 24px;
@@ -133,14 +133,14 @@
     max-inline-size: 24px;
     padding: 4px;
   }
-  .dismiss :global(.button:hover) {
+  .dismiss :global(.woopify-button:hover) {
     background: var(--toast-background);
   }
   .dismiss :global(svg) {
     width: 16px;
     height: 16px;
   }
-  .dismiss :global(.button:focus-visible) {
+  .dismiss :global(.woopify-button:focus-visible) {
     outline-color: #8cc8ff;
   }
   @media (hover: none) {

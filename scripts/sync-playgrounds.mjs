@@ -41,6 +41,12 @@ async function firstSubject(page) {
 }
 
 async function capture(context, item) {
+  if (item.source?.startsWith('#')) {
+    const previous = JSON.parse(
+      await readFile(new URL('src/docs/reference-playgrounds.json', root), 'utf8'),
+    );
+    return previous.entries.find((entry) => entry.name === item.name);
+  }
   const page = await context.newPage();
   page.setDefaultTimeout(2000);
   page.setDefaultNavigationTimeout(navigationTimeoutMs);

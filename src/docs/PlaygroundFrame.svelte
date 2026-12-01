@@ -42,6 +42,7 @@
       <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions (Delegated default prevention keeps preview links and forms on this page without changing control behavior.) -->
       <div
         class="preview"
+        data-wordpress-admin="true"
         class:compact
         class:centered
         style:inline-size={previewWidth}

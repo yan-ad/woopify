@@ -150,6 +150,7 @@
       ></button>{/if}
     {#if kind === 'textarea'}
       <textarea
+        class="woopify-input"
         bind:this={control}
         use:resetControl={() => (value = initial)}
         {id}
@@ -173,6 +174,7 @@
         {oninvalid}></textarea>
     {:else}
       <input
+        class="woopify-input"
         bind:this={control}
         use:resetControl={() => {
           value = initial;
@@ -294,6 +296,7 @@
   }
   @reference 'tailwindcss';
   .control {
+    outline: 0;
     @apply flex items-center gap-2 bg-white px-3;
     border-radius: 12px;
     box-shadow:
@@ -329,8 +332,8 @@
     color: #606060;
     box-shadow: none;
   }
-  input,
-  textarea {
+  input.woopify-input,
+  textarea.woopify-input {
     @apply min-w-0 w-full bg-transparent outline-none;
     color: inherit;
     border: 0;
@@ -415,14 +418,15 @@
   .control.number-control {
     padding-inline-end: 4px;
   }
-  .number-control input {
+  .control.number-control input.woopify-input[type='number'] {
     appearance: textfield;
     -moz-appearance: textfield;
   }
-  .number-control input::-webkit-inner-spin-button,
-  .number-control input::-webkit-outer-spin-button {
+  .control.number-control input.woopify-input[type='number']::-webkit-inner-spin-button,
+  .control.number-control input.woopify-input[type='number']::-webkit-outer-spin-button {
     appearance: none;
     -webkit-appearance: none;
+    display: none;
     margin: 0;
   }
   .number-stepper {
@@ -479,5 +483,31 @@
       0 0 0 3px rgb(235 0 20 / 8%),
       0 4px 20px 2px rgb(235 0 20 / 6%),
       inset 0 0 8px 1px rgb(216 59 78 / 5%);
+  }
+
+  .control input.woopify-input,
+  .control textarea.woopify-input {
+    appearance: none;
+    margin: 0;
+    min-height: 0;
+    box-shadow: none;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    border: 0;
+    vertical-align: middle;
+  }
+  .control input.woopify-input:focus,
+  .control textarea.woopify-input:focus {
+    border: 0;
+    box-shadow: none;
+    outline: none;
+  }
+  .control input.woopify-input:disabled,
+  .control textarea.woopify-input:disabled {
+    background: transparent;
+    color: inherit;
+    opacity: 1;
+    -webkit-text-fill-color: currentColor;
   }
 </style>
