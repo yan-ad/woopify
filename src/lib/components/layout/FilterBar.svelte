@@ -5,6 +5,7 @@
     OptionsField,
     ValuesField,
     DateRangeField,
+    DateFieldFilter,
     FilterField,
     FilterValues,
     FilterBarProps,
@@ -14,6 +15,8 @@
 <script lang="ts">
   import { tick } from 'svelte';
   import type { FilterBarProps, FilterField, FilterValues, ValuesField } from './filter-bar-types';
+  import { filterSearchScore } from './filter-search';
+  import { filterSuggestions, type FilterSuggestion } from './filter-suggestions';
   import { splitValues } from './filter-bar-types';
   import Popover from '../overlays/Popover.svelte';
   import Button from '../actions/Button.svelte';
@@ -85,7 +88,7 @@
     if (formatValue) return formatValue(field, list);
     if (field.type === 'options')
       return summarize(list.map((v) => field.options.find((o) => o.value === v)?.label ?? v));
-    if (field.type === 'dateRange')
+    if (field.type === 'dateRange' || field.type === 'date')
       return list
         .map((iso) => {
           const date = new Date(`${iso}T12:00:00`);
@@ -111,28 +114,39 @@
     editingField?.type === 'options'
       ? editingField.options.filter((o) =>
           [o.label, o.value, ...(o.keywords ?? [])].some((s) =>
-            s.toLocaleLowerCase().includes(editorQuery.toLocaleLowerCase()),
+            Number.isFinite(filterSearchScore(s, editorQuery)),
           ),
         )
       : [],
   );
-  const pickerItems = $derived.by(() => {
+  const pickerItems = $derived.by<FilterSuggestion[]>(() => {
     const raw = text.trim(),
       query = raw.toLocaleLowerCase();
-    const list = fields
-      .filter((f) => !query || f.label.toLocaleLowerCase().includes(query))
-      .map((f) => ({ key: f.key, label: f.label, search: false, list: [] as string[] }));
+    const availableFields = fields.filter(
+      (field) => !values[field.key]?.length && pending !== field.key,
+    );
+    const list = availableFields
+      .filter((f) => Number.isFinite(filterSearchScore(f.label, query)))
+      .sort((a, b) => filterSearchScore(a.label, query) - filterSearchScore(b.label, query))
+      .map((f) => ({
+        key: f.key,
+        label: f.label,
+        search: false,
+        list: [] as string[],
+        kind: 'field' as const,
+      }));
     if (!raw) return list;
-    const search = fields
+    const search = availableFields
       .filter((f): f is ValuesField => f.type === 'values')
       .sort((a, b) => Number(!!b.match?.(raw)) - Number(!!a.match?.(raw)))
       .map((f) => ({
         key: f.key,
         label: `${f.label}: ${raw}`,
         search: true,
+        kind: 'search' as const,
         list: splitValues(raw, f.spaced),
       }));
-    return [...list, ...search];
+    return [...filterSuggestions(availableFields, raw), ...list, ...search];
   });
   $effect(() => {
     void pickerItems;
@@ -217,7 +231,8 @@
     if (!item) return;
     text = '';
     if (item.search) {
-      add(item.key, item.list);
+      if (item.kind === 'date') commit(item.key, item.list);
+      else add(item.key, item.list);
       pickerOpen = false;
       input.focus();
     } else void openEditor(item.key);
@@ -564,11 +579,15 @@
   >
     <div class="picker-list" id={`${id}-picker`} role="listbox" aria-label="Filters">
       {#each pickerItems as item, index}
-        {#if index === 0 || pickerItems[index - 1].search !== item.search}<p
+        {#if index === 0 || (pickerItems[index - 1].kind === 'option' || pickerItems[index - 1].kind === 'date' ? 'suggestion' : pickerItems[index - 1].kind) !== (item.kind === 'option' || item.kind === 'date' ? 'suggestion' : item.kind)}<p
             class="group-label"
             role="presentation"
           >
-            {item.search ? 'Search by' : 'Filters'}
+            {item.kind === 'option' || item.kind === 'date'
+              ? 'Suggestions'
+              : item.search
+                ? 'Search by'
+                : 'Filters'}
           </p>{/if}
         <!-- svelte-ignore a11y_click_events_have_key_events (Active descendant keyboard handling belongs to the bar input.) -->
         <div
@@ -581,9 +600,7 @@
           onpointermove={() => (highlighted = index)}
           onclick={() => pick(index)}
         >
-          {item.label}{#if !item.search && values[item.key]?.length}<span class="in-use"
-              >in use</span
-            >{/if}
+          {item.label}
         </div>
       {:else}<p class="empty">No filters found.</p>{/each}
     </div>
@@ -596,7 +613,9 @@
       editing = null;
       pending = null;
     }}
-    inlineSize={editingField?.type === 'dateRange' ? '344px' : '288px'}
+    inlineSize={editingField?.type === 'dateRange' || editingField?.type === 'date'
+      ? '344px'
+      : '288px'}
   >
     <!-- svelte-ignore a11y_no_noninteractive_element_interactions (Escape and arrow keys support editor controls.) -->
     <div
@@ -658,7 +677,6 @@
               }}
             />{:else}<p class="empty">No match.</p>{/each}
         </div>
-        <Button variant="tertiary" onclick={() => closeEditor(true)}>Done</Button>
       {:else if editingField?.type === 'values'}
         {@const field = editingField}
         <div class="value-pills">
@@ -694,21 +712,19 @@
         <p class="hints">
           {field.spaced ? 'Enter or comma' : 'Enter, space or comma'} to add. Paste a list to add many.
         </p>
-        <Button
-          variant="tertiary"
-          onclick={() => {
-            if (draft.trim()) add(field.key, splitValues(draft, field.spaced));
-            void closeEditor(true);
-          }}>Done</Button
-        >
-      {:else if editingField?.type === 'dateRange'}
+      {:else if editingField?.type === 'dateRange' || editingField?.type === 'date'}
         {@const field = editingField}
         <DatePicker
-          type="range"
+          type={field.type === 'date' ? 'single' : 'range'}
           accessibilityLabel={`${field.label} date range`}
           bind:value={period}
           allow={field.allow ?? ''}
           onchange={() => {
+            if (field.type === 'date') {
+              commit(field.key, [period]);
+              void closeEditor(true);
+              return;
+            }
             const [start, end] = period.split('--');
             if (start && end) {
               commit(field.key, [start, end]);
@@ -887,8 +903,13 @@
   }
   .filter-chip.editing,
   .filter-chip:focus-within {
-    outline: 2px solid #005bd3;
+    outline: 2px solid #5083f0;
     outline-offset: 1px;
+  }
+  .filter-bar .filter-chip > button.chip-edit:focus,
+  .filter-chip :global(.woopify-button:focus-visible) {
+    outline: none;
+    box-shadow: none;
   }
   .chip-edit {
     appearance: none;
@@ -967,11 +988,6 @@
     font-size: 12px;
     font-weight: 600;
     color: #616161;
-  }
-  .in-use {
-    margin-inline-start: auto;
-    font-size: 11px;
-    color: #8a8a8a;
   }
   .hints {
     margin: 0;

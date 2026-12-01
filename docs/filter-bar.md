@@ -34,7 +34,7 @@ Use `leading` and `actions` snippets for additional controls. `formatValue(field
 - `/` focuses the bar outside editable controls and native dialogs.
 - Bar: arrows loop suggestions; Enter selects; Tab accepts a typed suggestion. Escape closes, then clears text, then blurs. Left at the beginning or Backspace when empty focuses the last chip.
 - Chips: Left/Right/Home/End navigate; Enter/Down edit; Backspace/Delete remove; Escape returns to the bar.
-- Options: arrows navigate checkboxes; Space or Enter toggles; Escape or Done closes. Search filters labels, values and keywords.
+- Options: arrows navigate checkboxes; Space or Enter toggles; Escape or clicking outside closes. Search filters labels, values and keywords.
 - Values: Enter/comma/space add tokens; spaced fields preserve spaces. Paste splits lists; empty Backspace removes the last value; empty Enter or Escape finishes.
 - Date ranges: DatePicker commits after the end date is selected.
 
@@ -73,3 +73,11 @@ The default bar includes an `All` scope selector, search icon, and trailing view
 ```
 
 `columns`, `sortBy`, and `viewToggles` support bindings. Column entries accept `key`, `label`, `visible` (default true), and `locked` (prevents changing its visibility or moving it). Eye buttons toggle visibility. Drag handles reorder columns; keyboard users can focus a handle and use Up/Down/Home/End. `columnsLabel`, `sortLabel`, and `viewLabel` customize the panel labels. Sort uses our Select; view switches use our Switch. These controls emit settings only—your table/data integration applies the order, visibility, sort, and grouping behavior.
+
+## Automatic suggestions
+
+Typing matches option labels, values, and `keywords`, so `JNE` suggests `Courier: JNE Express` directly. Up to eight direct matches appear above generic Search by suggestions. Selecting an option adds it without duplicates.
+
+Date filters recognize explicit year-first numeric dates (`2025-01-31`, `2025/01/31`, `2025 01 31`), day/month numeric dates, and English month names (`31 January 2025`, `Jan 31, 2025`). Two complete dates form a range, separated by spaces, punctuation, or `to`/`until`/`through`. Dates must be real calendar dates; malformed or incomplete input is not suggested. Four-digit years are required. Numeric ambiguity uses `dateOrder: 'DMY'` by default; set `'MDY'` for month-first input. No browser-dependent Date.parse guessing occurs.
+
+A single date in `type: 'dateRange'` becomes `[date, date]`; a range replaces the current endpoints in chronological order. Use `type: 'date'` for a single-date field stored as `[date]`. The existing `allow` rule applies to suggested endpoints. For other languages or date formats, provide `parseDates(raw)` returning one or two ISO dates (or undefined); those results are still validated. Arbitrary natural-language input is not guaranteed to parse.

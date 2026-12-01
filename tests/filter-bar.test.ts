@@ -29,7 +29,10 @@ it('toggles options with reusable checkboxes and clears committed filters', asyn
   await fireEvent.click(getByRole('option', { name: 'Status', hidden: true }));
   await fireEvent.click(getByRole('checkbox', { name: 'Delivered', hidden: true }));
   expect(onchange).toHaveBeenLastCalledWith({ status: ['delivered'] }, 'status');
-  await fireEvent.click(getByRole('button', { name: 'Done', hidden: true }));
+  expect(document.querySelector('.editor')?.textContent).not.toContain('Done');
+  await fireEvent.keyDown(getByRole('checkbox', { name: 'Delivered', hidden: true }), {
+    key: 'Escape',
+  });
   await fireEvent.click(getByRole('button', { name: 'Clear all filters' }));
   expect(onchange).toHaveBeenLastCalledWith({}, null);
   expect(onclear).toHaveBeenCalledOnce();
@@ -141,4 +144,45 @@ it('navigates scope views with arrows and selects with Enter-style activation', 
   expect(onscopechange).toHaveBeenCalledWith('open');
   expect(trigger).toHaveFocus();
   expect(container.querySelector('.scope-button')).not.toHaveClass('open');
+});
+it('commits automatically suggested option and date matches from the bar', async () => {
+  const onchange = vi.fn();
+  const { getByRole } = render(FilterBar, {
+    fields: [
+      ...fields,
+      {
+        key: 'courier',
+        label: 'Courier',
+        type: 'options',
+        options: [{ value: 'jne', label: 'JNE Express' }],
+      },
+    ],
+    onchange,
+  });
+  const input = getByRole('combobox', { name: 'Search and filter' });
+  await fireEvent.input(input, { target: { value: 'JNE' } });
+  await fireEvent.keyDown(input, { key: 'Enter' });
+  expect(onchange).toHaveBeenLastCalledWith({ courier: ['jne'] }, 'courier');
+  await fireEvent.input(input, { target: { value: '31/01/2025 to 01/01/2025' } });
+  await fireEvent.keyDown(input, { key: 'Enter' });
+  expect(onchange).toHaveBeenLastCalledWith(
+    { courier: ['jne'], period: ['2025-01-01', '2025-01-31'] },
+    'period',
+  );
+});
+it('only suggests fields that have not been added and makes them available again after removal', async () => {
+  const { getByRole, queryByRole, container } = render(FilterBar, {
+    fields,
+    values: { status: ['delivered'], awb: ['ABC'] },
+  });
+  const input = getByRole('combobox', { name: 'Search and filter' });
+  await fireEvent.click(input);
+  expect(queryByRole('option', { name: 'Status', hidden: true })).toBeNull();
+  expect(queryByRole('option', { name: 'Tracking', hidden: true })).toBeNull();
+  await fireEvent.input(input, { target: { value: 'delivered' } });
+  expect(queryByRole('option', { name: 'Status: Delivered', hidden: true })).toBeNull();
+  expect(container.textContent).not.toContain('in use');
+  await fireEvent.click(getByRole('button', { name: 'Remove Status filter' }));
+  await fireEvent.input(input, { target: { value: 'Status' } });
+  expect(getByRole('option', { name: 'Status', hidden: true })).toBeInTheDocument();
 });

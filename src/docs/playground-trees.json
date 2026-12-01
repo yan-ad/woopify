@@ -855,6 +855,22 @@
             "key": "period",
             "label": "Period",
             "type": "dateRange"
+          },
+          {
+            "key": "courier",
+            "label": "Courier",
+            "type": "options",
+            "options": [
+              {
+                "value": "jne",
+                "label": "JNE Express"
+              },
+              {
+                "value": "jnt",
+                "label": "J&T Express",
+                "keywords": ["JNT", "JT"]
+              }
+            ]
           }
         ],
         "values": {},

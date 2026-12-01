@@ -22,8 +22,13 @@ export interface ValuesField extends FieldBase {
 export interface DateRangeField extends FieldBase {
   type: 'dateRange';
   allow?: string;
+  dateOrder?: 'DMY' | 'MDY';
+  parseDates?: (raw: string) => string[] | undefined;
 }
-export type FilterField = OptionsField | ValuesField | DateRangeField;
+export interface DateFieldFilter extends Omit<DateRangeField, 'type'> {
+  type: 'date';
+}
+export type FilterField = OptionsField | ValuesField | DateRangeField | DateFieldFilter;
 export type FilterValues = Record<string, string[]>;
 export interface FilterColumn {
   key: string;
