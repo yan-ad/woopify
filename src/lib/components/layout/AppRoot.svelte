@@ -293,14 +293,27 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
+    --app-action-border: #e3e3e3;
+    --app-action-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.025), 0 4px 12px rgba(0, 0, 0, 0.035),
+      0 8px 24px rgba(0, 0, 0, 0.025);
   }
   .header-actions
-    > :global(.woopify-button:not([data-variant='primary'], [data-variant='tertiary'])) {
+    > :global(.woopify-button:not([data-variant='primary'], [data-variant='tertiary'])),
+  .header-actions
+    > :global(
+      [role='group'] > .woopify-button:not([data-variant='primary'], [data-variant='tertiary'])
+    ) {
     min-height: 32px;
     padding: 6px 12px;
     background: #fff;
-    border: 1px solid #ebebeb;
-    box-shadow: 0 2px 8px #00000008;
+    border: 1px solid var(--app-action-border, #e3e3e3);
+    box-shadow: var(
+      --app-action-shadow,
+      0 1px 2px #00000006,
+      0 4px 12px #00000009,
+      0 8px 24px #00000006
+    );
   }
   .header-actions
     > :global(.woopify-button:not([data-variant='primary'], [data-variant='tertiary']):hover) {
@@ -313,8 +326,13 @@
     min-inline-size: 32px;
     padding: 6px;
     background: #fff;
-    border: 1px solid #ebebeb;
-    box-shadow: 0 2px 8px #00000008;
+    border: 1px solid var(--app-action-border, #e3e3e3);
+    box-shadow: var(
+      --app-action-shadow,
+      0 1px 2px #00000006,
+      0 4px 12px #00000009,
+      0 8px 24px #00000006
+    );
   }
   .app-content {
     padding: 1rem;
