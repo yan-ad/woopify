@@ -27,9 +27,31 @@ try {
     stdio: 'inherit',
   });
   if (result.status !== 0) throw Error('Package build failed');
+  await verifyEsm('dist');
   await fs.copyFile('THIRD_PARTY_NOTICES.md', 'dist/THIRD_PARTY_NOTICES.md');
   await fs.copyFile('LICENSE', 'dist/LICENSE');
   console.log('Packaged scoped CSS, fixed Tailwind tokens, Svelte sources, and declarations.');
 } finally {
   await fs.rm(staging, { recursive: true, force: true });
+}
+
+/** Keep .js ESM output; package.json declares type: module and rejects require. */
+async function verifyEsm(directory) {
+  for (const item of await fs.readdir(directory, { withFileTypes: true })) {
+    const file = path.join(directory, item.name);
+    if (item.isDirectory()) {
+      await verifyEsm(file);
+      continue;
+    }
+    if (/\.(?:cjs|cts)$/.test(file)) throw new Error(`CommonJS artifact is not supported: ${file}`);
+    if (!file.endsWith('.js') && !file.endsWith('.mjs')) continue;
+    const source = await fs.readFile(file, 'utf8');
+    if (/\b(?:module\.exports|exports\.[a-zA-Z_$]|require\s*\()/.test(source))
+      throw new Error(`CommonJS code is not supported: ${file}`);
+    const result = spawnSync(process.execPath, ['--input-type=module', '--check'], {
+      input: source,
+      encoding: 'utf8',
+    });
+    if (result.status !== 0) throw new Error(`Invalid ESM output: ${file}\n${result.stderr}`);
+  }
 }

@@ -17,6 +17,7 @@ it('excludes capture-only HTML while keeping live playground controls', () => {
     }),
     '/repo/src/docs/reference-playgrounds.json',
   );
+  if (!result) throw new Error('Expected a projected metadata result');
   expect(JSON.parse(result.code)).toEqual({
     entries: [
       {

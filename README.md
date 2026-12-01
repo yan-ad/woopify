@@ -37,7 +37,7 @@ The current component-parity scope is **100% complete for this milestone**: all 
 
 ## Quick start
 
-Requires **Svelte 5.20+** and a Svelte-capable build tool.
+Requires **Svelte 5.20+** and a Svelte-capable build tool. **ESM only**: use `import`; CommonJS `require()` is not supported. JavaScript output uses `.js` files with `type: module`.
 
 ```sh
 npm install @yan-ad/woopify
