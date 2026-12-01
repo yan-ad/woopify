@@ -330,6 +330,29 @@
   });
 </script>
 
+{#snippet scrollControls()}
+  <nav class="scroll-helpers" aria-label="Table horizontal scrolling">
+    <Button
+      variant="tertiary"
+      icon="chevron-left"
+      accessibilityLabel="Scroll table left"
+      interestFor={`${id}-scroll-left-tip`}
+      disabled={!canScrollLeft}
+      onclick={() => scrollHorizontally(-1)}
+    />
+    <Button
+      variant="tertiary"
+      icon="chevron-right"
+      accessibilityLabel="Scroll table right"
+      interestFor={`${id}-scroll-right-tip`}
+      disabled={!canScrollRight}
+      onclick={() => scrollHorizontally(1)}
+    />
+    <Tooltip id={`${id}-scroll-left-tip`}>Scroll Left</Tooltip>
+    <Tooltip id={`${id}-scroll-right-tip`}>Scroll Right</Tooltip>
+  </nav>
+{/snippet}
+
 {#snippet headerCells()}
   <tr
     >{#each table.getVisibleLeafColumns() as column}<th
@@ -382,103 +405,108 @@
     />{/if}
   {@render toolbar?.()}
   {#if error}<Banner tone="critical">{error}</Banner>{/if}
-  <!-- svelte-ignore a11y_no_noninteractive_tabindex (Keyboard users must be able to scroll wide tables.) -->
-  <div
-    class="table-scroll"
-    bind:this={scrollRegion}
-    bind:clientWidth={viewportWidth}
-    role="region"
-    aria-label={accessibilityLabel}
-    tabindex="0"
-  >
-    <table
+  <div class="table-shell">
+    <!-- svelte-ignore a11y_no_noninteractive_tabindex (Keyboard users must be able to scroll wide tables.) -->
+    <div
+      class="table-scroll"
+      bind:this={scrollRegion}
+      bind:clientWidth={viewportWidth}
+      role="region"
       aria-label={accessibilityLabel}
-      aria-busy={loading}
-      style:width={`${table.getTotalSize()}px`}
+      tabindex="0"
     >
-      <colgroup
-        >{#each table.getVisibleLeafColumns() as column}<col
-            style:width={`${column.getSize()}px`}
-          />{/each}</colgroup
+      <table
+        aria-label={accessibilityLabel}
+        aria-busy={loading}
+        style:width={`${table.getTotalSize()}px`}
       >
-      <thead
-        bind:this={originalHead}
-        aria-hidden={floating ? true : undefined}
-        inert={floating}
-        style:visibility={floating ? 'hidden' : undefined}>{@render headerCells()}</thead
-      >
+        <colgroup
+          >{#each table.getVisibleLeafColumns() as column}<col
+              style:width={`${column.getSize()}px`}
+            />{/each}</colgroup
+        >
+        <thead
+          bind:this={originalHead}
+          aria-hidden={floating ? true : undefined}
+          inert={floating}
+          style:visibility={floating ? 'hidden' : undefined}>{@render headerCells()}</thead
+        >
 
-      <tbody class:loading>
-        {#each rows as row (row.id)}<tr class:selected={row.getIsSelected()}>
-            {#each row.getVisibleCells() as cell}
-              {@const column = columnOf(cell.column.id)}
-              <td
-                style={`${pinnedStyle(cell.column)}text-align:${column?.align ?? 'start'};`}
-                class:pinned={!!cell.column.getIsPinned()}
-                class:fade-left={canScrollLeft &&
-                  cell.column.getIsPinned() === 'left' &&
-                  cell.column.getIsLastColumn('left')}
-                class:fade-right={canScrollRight &&
-                  cell.column.getIsPinned() === 'right' &&
-                  cell.column.getIsFirstColumn('right')}
-              >
-                {#if cell.column.id === '__select'}<Checkbox
-                    accessibilityLabel={`Select row ${row.id}`}
-                    checked={row.getIsSelected()}
-                    disabled={loading}
-                    onchange={(event) =>
-                      row.toggleSelected((event.target as HTMLInputElement).checked)}
-                  />
-                {:else if cell.column.id === '__actions'}<Button
-                    icon="menu-horizontal"
-                    variant="tertiary"
-                    accessibilityLabel={`${rowActionsLabel}: ${row.id}`}
-                    commandFor={`${id}-row-${encodeURIComponent(row.id)}`}
-                  /><Menu
-                    id={`${id}-row-${encodeURIComponent(row.id)}`}
-                    align="end"
-                    accessibilityLabel={`${rowActionsLabel}: ${row.id}`}
-                    >{#each rowActions as action}<Button
-                        icon={action.icon}
-                        tone={action.tone ?? 'auto'}
-                        disabled={typeof action.disabled === 'function'
-                          ? action.disabled(row.original)
-                          : action.disabled}
-                        onclick={() => action.onClick(row.original)}>{action.label}</Button
-                      >{/each}</Menu
-                  >
-                {:else if column}
-                  {@const value = cell.getValue()}
-                  {#if column.cell}{@render column.cell({ row: row.original, value })}
-                  {:else if column.badge}{@const badge = column.badge(value, row.original)}<Badge
-                      tone={badge.tone ?? 'auto'}
-                      icon={badge.icon}>{badge.label}</Badge
+        <tbody class:loading>
+          {#each rows as row (row.id)}<tr class:selected={row.getIsSelected()}>
+              {#each row.getVisibleCells() as cell}
+                {@const column = columnOf(cell.column.id)}
+                <td
+                  style={`${pinnedStyle(cell.column)}text-align:${column?.align ?? 'start'};`}
+                  class:pinned={!!cell.column.getIsPinned()}
+                  class:fade-left={canScrollLeft &&
+                    cell.column.getIsPinned() === 'left' &&
+                    cell.column.getIsLastColumn('left')}
+                  class:fade-right={canScrollRight &&
+                    cell.column.getIsPinned() === 'right' &&
+                    cell.column.getIsFirstColumn('right')}
+                >
+                  {#if cell.column.id === '__select'}<Checkbox
+                      accessibilityLabel={`Select row ${row.id}`}
+                      checked={row.getIsSelected()}
+                      disabled={loading}
+                      onchange={(event) =>
+                        row.toggleSelected((event.target as HTMLInputElement).checked)}
+                    />
+                  {:else if cell.column.id === '__actions'}<Button
+                      icon="menu-horizontal"
+                      variant="tertiary"
+                      accessibilityLabel={`${rowActionsLabel}: ${row.id}`}
+                      commandFor={`${id}-row-${encodeURIComponent(row.id)}`}
+                    /><Menu
+                      id={`${id}-row-${encodeURIComponent(row.id)}`}
+                      align="end"
+                      accessibilityLabel={`${rowActionsLabel}: ${row.id}`}
+                      >{#each rowActions as action}<Button
+                          icon={action.icon}
+                          tone={action.tone ?? 'auto'}
+                          disabled={typeof action.disabled === 'function'
+                            ? action.disabled(row.original)
+                            : action.disabled}
+                          onclick={() => action.onClick(row.original)}>{action.label}</Button
+                        >{/each}</Menu
                     >
-                  {:else if column.id === columns[0]?.id && (rowHref || onrowclick)}<a
-                      class="row-link"
-                      href={safeHref(rowHref?.(row.original) ?? '#')}
-                      onclick={(event) => {
-                        if (!rowHref) event.preventDefault();
-                        onrowclick?.(row.original);
-                      }}>{column.format?.(value, row.original) ?? String(value ?? '')}</a
-                    >
-                  {:else}<span
-                      class="cell-text"
-                      title={column.format?.(value, row.original) ?? String(value ?? '')}
-                      >{column.format?.(value, row.original) ?? String(value ?? '')}</span
-                    >{/if}
-                {/if}
-              </td>
-            {/each}
-          </tr>{:else}<tr
-            ><td colspan={table.getVisibleLeafColumns().length} class="empty-cell"
-              ><div class="empty-visible" style:width={`${Math.max(0, viewportWidth - 48)}px`}>
-                <EmptyState heading={emptyHeading}>{emptyDescription}</EmptyState>
-              </div></td
-            ></tr
-          >{/each}
-      </tbody>
-    </table>
+                  {:else if column}
+                    {@const value = cell.getValue()}
+                    {#if column.cell}{@render column.cell({ row: row.original, value })}
+                    {:else if column.badge}{@const badge = column.badge(value, row.original)}<Badge
+                        tone={badge.tone ?? 'auto'}
+                        icon={badge.icon}>{badge.label}</Badge
+                      >
+                    {:else if column.id === columns[0]?.id && (rowHref || onrowclick)}<a
+                        class="row-link"
+                        href={safeHref(rowHref?.(row.original) ?? '#')}
+                        onclick={(event) => {
+                          if (!rowHref) event.preventDefault();
+                          onrowclick?.(row.original);
+                        }}>{column.format?.(value, row.original) ?? String(value ?? '')}</a
+                      >
+                    {:else}<span
+                        class="cell-text"
+                        title={column.format?.(value, row.original) ?? String(value ?? '')}
+                        >{column.format?.(value, row.original) ?? String(value ?? '')}</span
+                      >{/if}
+                  {/if}
+                </td>
+              {/each}
+            </tr>{:else}<tr
+              ><td colspan={table.getVisibleLeafColumns().length} class="empty-cell"
+                ><div class="empty-visible" style:width={`${Math.max(0, viewportWidth - 48)}px`}>
+                  <EmptyState heading={emptyHeading}>{emptyDescription}</EmptyState>
+                </div></td
+              ></tr
+            >{/each}
+        </tbody>
+      </table>
+    </div>
+    {#if hasHorizontalOverflow && !floating}<div class="header-scroll-controls">
+        {@render scrollControls()}
+      </div>{/if}
   </div>
   {#if floating}
     <div
@@ -504,7 +532,14 @@
       </table>
     </div>
   {/if}
-  {#if total > 0 || hasHorizontalOverflow}
+  {#if hasHorizontalOverflow && floating}<div
+      class="floating-scroll-controls"
+      style:top={`${floatingTop + 5}px`}
+      style:left={`${floatingLeft + floatingWidth - 56}px`}
+    >
+      {@render scrollControls()}
+    </div>{/if}
+  {#if total > 0}
     <div class="pagination-dock">
       {#if total > 0}<nav class="pagination" aria-label="Table pagination">
           <Button
@@ -525,24 +560,6 @@
         </nav>
         <Tooltip id={`${id}-previous-tip`}>Previous page · J</Tooltip>
         <Tooltip id={`${id}-next-tip`}>Next page · K</Tooltip>{/if}
-      {#if hasHorizontalOverflow}
-        <nav class="pagination scroll-helpers" aria-label="Table horizontal scrolling">
-          <Button
-            variant="tertiary"
-            icon="chevron-left"
-            accessibilityLabel="Scroll table left"
-            disabled={!canScrollLeft}
-            onclick={() => scrollHorizontally(-1)}
-          />
-          <Button
-            variant="tertiary"
-            icon="chevron-right"
-            accessibilityLabel="Scroll table right"
-            disabled={!canScrollRight}
-            onclick={() => scrollHorizontally(1)}
-          />
-        </nav>
-      {/if}
     </div>
   {/if}
 </div>
@@ -586,7 +603,10 @@
     z-index: 90;
     overflow: hidden;
     background: #fff;
-    box-shadow: 0 1px 0 #f2f2f2;
+    padding-block-start: 4px;
+    box-sizing: border-box;
+    border: 0;
+    box-shadow: none;
   }
   .floating-header table {
     margin: 0;
@@ -757,8 +777,38 @@
     background: transparent;
     pointer-events: none;
   }
+  .table-shell {
+    position: relative;
+    min-width: 0;
+  }
+  .header-scroll-controls {
+    position: absolute;
+    top: 1px;
+    right: 0;
+    z-index: 6;
+  }
+  .floating-scroll-controls {
+    position: fixed;
+    z-index: 91;
+  }
   .scroll-helpers {
-    margin-inline-start: auto;
+    display: flex;
+    align-items: center;
+    width: 56px;
+    height: 32px;
+    background: #f7f7f7;
+    border-start-end-radius: 10px;
+  }
+  .scroll-helpers :global(.woopify-button) {
+    width: 28px;
+    height: 28px;
+    padding: 4px;
+  }
+  .scroll-helpers :global(.woopify-button .icon svg) {
+    width: 16px;
+    height: 16px;
+    inline-size: 16px;
+    block-size: 16px;
   }
   .pagination {
     pointer-events: auto;
