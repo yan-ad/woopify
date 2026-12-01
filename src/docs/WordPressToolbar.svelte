@@ -19,17 +19,17 @@
         >
       </li>
       <li id="wp-admin-bar-wp-logo">
-        <a class="ab-item" href="#compatibility"
+        <a class="ab-item" href="#getting-started"
           ><span class="ab-icon" aria-hidden="true"></span><span class="screen-reader-text"
             >About this WordPress simulation</span
           ></a
         >
       </li>
       <li id="wp-admin-bar-site-name">
-        <a class="ab-item" href="#overview">Woopify Playground</a>
+        <a class="ab-item" href="#getting-started">Woopify Playground</a>
       </li>
       <li id="wp-admin-bar-updates">
-        <a class="ab-item" href="#compatibility"
+        <a class="ab-item" href="#getting-started"
           ><span class="ab-icon" aria-hidden="true"></span><span class="ab-label">3</span><span
             class="screen-reader-text"
           >
@@ -45,7 +45,9 @@
     </ul>
     <ul id="wp-admin-bar-top-secondary" class="ab-top-secondary ab-top-menu">
       <li id="wp-admin-bar-my-account">
-        <a class="ab-item" href="#overview">Howdy, <span class="display-name">Developer</span></a>
+        <a class="ab-item" href="#getting-started"
+          >Howdy, <span class="display-name">Developer</span></a
+        >
       </li>
     </ul>
   </nav>

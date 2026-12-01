@@ -3,7 +3,10 @@
   import Icon from '../lib/components/content/Icon.svelte';
   import { highlight } from './highlight';
   import type { ThemedToken } from 'shiki';
-  let { code, language = 'svelte' }: { code: string; language?: 'svelte' | 'bash' } = $props();
+  let {
+    code,
+    language = 'svelte',
+  }: { code: string; language?: 'svelte' | 'bash' | 'typescript' | 'php' } = $props();
   let tokens = $state<ThemedToken[][] | undefined>();
   let copied = $state(false);
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -37,7 +40,15 @@
 
 <div class="code-panel">
   <div class="bar">
-    <span>{language === 'svelte' ? 'Svelte' : 'Shell'}</span><button
+    <span
+      >{language === 'svelte'
+        ? 'Svelte'
+        : language === 'php'
+          ? 'PHP'
+          : language === 'typescript'
+            ? 'TypeScript'
+            : 'Shell'}</span
+    ><button
       type="button"
       aria-label={copied ? 'Copied' : 'Copy code'}
       title={copied ? 'Copied' : 'Copy code'}
@@ -45,7 +56,9 @@
     >
   </div>
   <!-- svelte-ignore a11y_no_noninteractive_tabindex (Scrollable source code must be keyboard accessible.) -->
-  <pre tabindex="0" aria-label={`${language === 'svelte' ? 'Svelte' : 'Shell'} source code`}><code
+  <pre
+    tabindex="0"
+    aria-label={`${language === 'svelte' ? 'Svelte' : language === 'php' ? 'PHP' : language === 'typescript' ? 'TypeScript' : 'Shell'} source code`}><code
       >{#each lines as line, index}<span class="code-line"
           ><span class="line-number" aria-hidden="true">{index + 1}</span><span class="line-content"
             >{#if tokens?.[index]}{#each tokens[index] as token}<span style:color={token.color}

@@ -1,21 +1,16 @@
 <script lang="ts">
   import { installWordPressSimulation } from './docs/wordpress-admin';
-  import Grid from './lib/components/layout/Grid.svelte';
   import Page from './lib/components/layout/Page.svelte';
   import AppRoot from './lib/components/layout/AppRoot.svelte';
   import Button from './lib/components/actions/Button.svelte';
-  import Banner from './lib/components/feedback/Banner.svelte';
-  import Badge from './lib/components/feedback/Badge.svelte';
   import { onMount } from 'svelte';
   import catalog from './docs/catalog.json';
   import Playground from './docs/Playground.svelte';
-  import ComponentCatalogCard from './docs/ComponentCatalogCard.svelte';
   import ComponentExamples from './docs/ComponentExamples.svelte';
   import WordPressSidebar from './docs/WordPressSidebar.svelte';
   import WordPressToolbar from './docs/WordPressToolbar.svelte';
   import ReferenceContent from './docs/ReferenceContent.svelte';
-  import OverviewDemo from './docs/OverviewDemo.svelte';
-  import CodePanel from './docs/CodePanel.svelte';
+  import GettingStarted from './docs/GettingStarted.svelte';
   import SaveBarDemo from './docs/SaveBarDemo.svelte';
   import AppRootDocs from './docs/AppRootDocs.svelte';
   import DataTableDemo from './docs/DataTableDemo.svelte';
@@ -28,7 +23,7 @@
   $effect(() => {
     document.body.classList.toggle('folded', wpCollapsed);
   });
-  let route = $state('overview'),
+  let route = $state('getting-started'),
     search = $state(''),
     mobile = $state(false),
     menu = $state(false),
@@ -37,20 +32,16 @@
     apiFilter = $state('');
   const current = $derived(catalog.find((x) => x.slug === route));
   const groups = $derived([...new Set(catalog.map((x) => x.category))]);
-  const visible = $derived(
-    catalog.filter((c) =>
-      (c.name + ' ' + c.description + ' ' + c.category)
-        .toLowerCase()
-        .includes(search.toLowerCase()),
-    ),
-  );
   const filteredProps = $derived(
     current?.props.filter((p) =>
       (p.name + ' ' + p.description).toLowerCase().includes(apiFilter),
     ) ?? [],
   );
   function readRoute() {
-    route = location.hash.slice(1) || 'overview';
+    const requested = location.hash.slice(1) || 'getting-started';
+    route = ['overview', 'compatibility'].includes(requested) ? 'getting-started' : requested;
+    if (['overview', 'compatibility'].includes(requested))
+      history.replaceState(history.state, '', '#getting-started');
     menu = false;
     mobile = false;
     apiFilter = '';
@@ -76,43 +67,6 @@
     if (typeof document !== 'undefined')
       document.title = `${current?.name ?? (route === 'app-root' ? 'AppRoot' : route === 'data-table' ? 'DataTable' : route === 'overview' ? 'Overview' : route === 'getting-started' ? 'Getting started' : route === 'save-bar' ? 'Save bar' : route === 'toast' ? 'Toast' : 'Compatibility')} · Woopify`;
   });
-
-  // oxlint-disable-next-line no-useless-escape -- Escape the closing script tag inside Svelte source.
-  const quickstart = `<script lang="ts">\n  import { Page, Section, TextField, Button } from '@yan-ad/woopify';\n  let title = $state('Everyday tote');\n<\/script>\n\n<Page heading="Add product">\n  {#snippet primaryAction()}\n    <Button variant="primary" onclick={() => console.log(title)}>Save product</Button>\n  {/snippet}\n  <Section heading="Product details">\n    <TextField label="Product title" bind:value={title} />\n  </Section>\n</Page>`;
-  const limitations = [
-    [
-      'API compatibility',
-      'The current component-parity scope is complete for this milestone: 50 reference components plus Woopify Combobox, AppRoot, and app utilities. APIs use Svelte props, bindings, and snippets rather than web-component attributes. Scope completion is not an all-state pixel-equivalence score.',
-    ],
-    [
-      'Styling isolation',
-      'Tailwind utilities compile into Svelte-scoped component CSS. There is no global reset, class merging, style prop, or arbitrary DOM attribute passthrough. This is scoped CSS, not a Shadow DOM security boundary: host global CSS can still target underlying HTML.',
-    ],
-    [
-      'App Bridge',
-      'AppRoot, SaveBar, and useToast provide local app-shell and feedback workflows without Shopify App Bridge. Shopify authentication, resource services, and host-only APIs are outside the component-parity scope.',
-    ],
-    [
-      'Currency and dates',
-      'MoneyField uses a numeric-string value and a localized currency marker, without localized grouping or decimal parsing. DateField uses a custom DatePicker popover with editable ISO dates and human-readable display.',
-    ],
-    [
-      'Responsive expressions',
-      'Layouts support CSS track strings and one container width comparison with a fallback. Multiple branches and named container expressions are not yet supported.',
-    ],
-    [
-      'Icons',
-      'Built-in icon defaults use Lucide under ISC, with compatibility aliases for existing names. Icon props accept any SVG-based Svelte component, and graphic snippets can use custom SVGs. No Shopify Polaris icon assets are bundled.',
-    ],
-    [
-      'Migration',
-      'Use PascalCase Svelte imports instead of s-* tags, snippet props instead of named slots, and onclick/onchange callbacks. bind:value and bind:checked are supported for native Svelte state.',
-    ],
-    [
-      'Verification',
-      'Automated checks cover types, SSR, forms, commands, overlays, basic accessibility, packaging, and all reference routes. Pixel-perfect visual parity and complete screen-reader/browser-matrix certification have not been established.',
-    ],
-  ];
 </script>
 
 <svelte:head><meta name="theme-color" content="#ffffff" /></svelte:head>
@@ -153,7 +107,7 @@
                       : route === 'getting-started'
                         ? 'Getting started'
                         : 'Compatibility')}
-            breadcrumbs={current ? [{ label: current.category, href: '#overview' }] : []}
+            breadcrumbs={current ? [{ label: current.category, href: '#getting-started' }] : []}
           >
             {#snippet moreActions()}
               <Button
@@ -167,7 +121,7 @@
                       : 'Woopify documentation',
                   )}>{copied ? 'Copied' : 'Copy MD'}</Button
               >
-              <Button href="#compatibility">Compatibility</Button>
+              <Button href="#getting-started">Setup and compatibility</Button>
             {/snippet}
             <Page
               inlineSize="large"
@@ -213,8 +167,8 @@
                 {#key current.name}<ComponentExamples name={current.name} />{/key}
                 <ReferenceContent name={current.name} section="guidance" />
                 <footer class="page-footer">
-                  <span>Woopify · Independent Svelte implementation</span><a href="#compatibility"
-                    >Compatibility and limitations ↗</a
+                  <span>Woopify · Independent Svelte implementation</span><a href="#getting-started"
+                    >Setup and compatibility ↗</a
                   >
                 </footer>
               {:else if route === 'app-root'}
@@ -226,137 +180,9 @@
               {:else if route === 'save-bar'}
                 <SaveBarDemo />
               {:else if route === 'getting-started'}
-                <h1 id="main-content" tabindex="-1">
-                  A familiar system.<br />A native Svelte API.
-                </h1>
-                <p class="lead">
-                  Build Shopify-style interfaces with Svelte 5 components. No React runtime, no CDN
-                  dependency, no style overrides.
-                </p>
-                <section class="prose">
-                  <h2>Run this workspace</h2>
-                  <CodePanel code={'npm install\nnpm run dev'} language="bash" />
-                  <p>
-                    The documentation is a Vite application. The component source is in <code
-                      >src/lib</code
-                    >
-                    and the public entry point is <code>src/lib/index.ts</code>.
-                  </p>
-                  <h2>Build the library</h2>
-                  <CodePanel code={'npm run package\nnpm pack'} language="bash" />
-                  <p>
-                    This package is not published to npm. Install the generated tarball in your
-                    Svelte project, or link this workspace. The package command compiles Tailwind
-                    out of the scoped styles before creating a consumer-ready Svelte package.
-                  </p>
-                  <h2>Compose your first page</h2>
-                  <CodePanel code={quickstart} />
-                  <h2>Styling is part of the contract</h2>
-                  <p>
-                    Components accept explicit semantic props such as <code>variant</code>,
-                    <code>tone</code>, and <code>padding</code>. They do not accept
-                    <code>class</code>,
-                    <code>style</code>, or arbitrary HTML attribute forwarding. Tailwind is a
-                    build-time implementation detail, not a consumer requirement.
-                  </p>
-                  <h2>SvelteKit and SSR</h2>
-                  <p>
-                    Import the same components in SvelteKit. Basic layout styles render on the
-                    server; browser features, native dialogs, file inputs, and responsive container
-                    expressions initialize on the client.
-                  </p>
-                  <h2>Bring your own application logic</h2>
-                  <p>
-                    Components do not call Shopify APIs or store merchant data. Supply your own
-                    event callbacks and keep App Bridge for authenticated admin integrations.
-                  </p>
-                  <a class="text-link" href="#button">Explore the Button component ↗</a>
-                </section>
-              {:else if route === 'compatibility'}
-                <h1 id="main-content" tabindex="-1">Coverage, without the guesswork.</h1>
-                <p class="lead">
-                  The current component-parity scope is complete for this milestone. These notes
-                  describe the Svelte and WordPress integration boundaries and verification scope.
-                </p>
-                <Banner tone="info">
-                  This is an independent implementation targeting the App Home v2.0 UI reference,
-                  not an official Shopify package or a certified drop-in replacement.
-                </Banner>
-                <section class="prose">
-                  {#each limitations as [title, body]}<h2>{title}</h2>
-                    <p>{body}</p>{/each}
-                  <h2>Child components</h2>
-                  <p>
-                    Choice, Option, OptionGroup, GridItem, ListItem, TableBody, TableCell,
-                    TableHeader, TableHeaderCell, TableHeaderRow, TableRow, TableHead, and
-                    TableFooter are exported for composing their parent components.
-                  </p>
-                  <h2>License and attribution</h2>
-                  <p>
-                    Original Woopify code is MIT licensed. Lucide icons use the ISC license; see <code
-                      >THIRD_PARTY_NOTICES.md</code
-                    >. Shopify and Polaris are trademarks of Shopify Inc. This project is not
-                    affiliated with or endorsed by Shopify.
-                  </p>
-                </section>
+                <GettingStarted />
               {:else}
-                <div class="overview-heading">
-                  <Badge tone="success">Built for Svelte 5</Badge>
-                  <h1 id="main-content" tabindex="-1">Polaris, in your<br />Svelte vocabulary.</h1>
-                  <p class="lead">
-                    Familiar components. Native reactivity. A considered foundation for your next
-                    Shopify app.
-                  </p>
-                  <div class="overview-actions">
-                    <Button variant="primary" href="#getting-started"
-                      >Start building <Icon type="arrow-right" size="small" /></Button
-                    >
-                    <Button variant="tertiary" href="#compatibility"
-                      >View compatibility notes <Icon type="external" size="small" /></Button
-                    >
-                  </div>
-                </div>
-                <OverviewDemo />
-                <div class="feature-strip">
-                  <div>
-                    <Icon type="apps" /><span
-                      ><strong>50 core components</strong><small
-                        >The complete App Home UI inventory</small
-                      ></span
-                    >
-                  </div>
-                  <div>
-                    <Icon type="lock" /><span
-                      ><strong>Styles that stay put</strong><small
-                        >Scoped CSS. No class overrides.</small
-                      ></span
-                    >
-                  </div>
-                  <div>
-                    <Icon type="code" /><span
-                      ><strong>Svelte all the way down</strong><small
-                        >Runes, snippets, and bindable state</small
-                      ></span
-                    >
-                  </div>
-                </div>
-                <div class="section-heading catalog-heading">
-                  <h2>Explore the components</h2>
-                  <span>{visible.length} components</span>
-                </div>
-                <Grid
-                  accessibilityLabel="Explore components"
-                  gridTemplateColumns="repeat(auto-fit, minmax(min(100%, 260px), 1fr))"
-                  gap="base"
-                  alignItems="stretch"
-                >
-                  {#each visible as c}<ComponentCatalogCard component={c} />{/each}
-                </Grid>
-                <footer class="page-footer">
-                  <span>Built with Svelte 5 and Tailwind CSS</span><a href="#compatibility"
-                    >Independent. Open source. Explicit about parity.</a
-                  >
-                </footer>
+                <GettingStarted />
               {/if}
             </Page>
           </AppRoot>
@@ -646,50 +472,6 @@
     justify-content: space-between;
   }
 
-  .overview-heading {
-    padding-top: 3px;
-  }
-  .overview-heading h1 {
-    font-size: 46px;
-    letter-spacing: -1.9px;
-    line-height: 1.12;
-  }
-  .overview-heading .lead {
-    max-width: 440px;
-    font-size: 14px;
-  }
-  .overview-actions {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 34px;
-  }
-
-  .feature-strip {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-    padding: 27px 0;
-    border-bottom: 1px solid #e8e8e8;
-  }
-  .feature-strip > div {
-    display: flex;
-    gap: 9px;
-    align-items: flex-start;
-  }
-  .feature-strip strong {
-    display: block;
-    font-size: 10px;
-    font-weight: 600;
-  }
-  .feature-strip small {
-    display: block;
-    font-size: 9px;
-    color: #8a8a8a;
-    line-height: 1.7;
-    margin-top: 3px;
-  }
   .catalog-heading {
     margin-top: 32px;
   }
@@ -773,17 +555,6 @@
       height: 100dvh;
     }
 
-    .overview-heading h1 {
-      font-size: 38px;
-    }
-
-    .feature-strip {
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-    .feature-strip small {
-      margin-top: 0;
-    }
     main {
       padding: 28px 24px;
     }
@@ -819,9 +590,6 @@
     }
     h1 {
       font-size: 30px;
-    }
-    .overview-heading h1 {
-      font-size: 39px;
     }
     .lead {
       font-size: 13px;

@@ -37,15 +37,13 @@ The current component-parity scope is **100% complete for this milestone**: all 
 
 ## Quick start
 
-Requires **Svelte 5.20+** and a Svelte-capable build tool. Until the package is available in your registry, build and install a local tarball:
+Requires **Svelte 5.20+** and a Svelte-capable build tool.
 
 ```sh
-npm ci
-npm run package
-npm pack
+npm install @yan-ad/woopify
 ```
 
-Install the generated `.tgz` in your app. If available in your registry, use `npm install @yan-ad/woopify` instead.
+For local library development, run `npm run package` and `npm pack` in this repository, then install the generated `.tgz` in your app.
 
 ```svelte
 <script lang="ts">

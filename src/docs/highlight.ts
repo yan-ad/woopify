@@ -2,7 +2,7 @@ import type { ThemedToken } from 'shiki';
 let shared: Promise<import('shiki').HighlighterCore> | undefined;
 export async function highlight(
   code: string,
-  language: 'svelte' | 'bash' = 'svelte',
+  language: 'svelte' | 'bash' | 'typescript' | 'php' = 'svelte',
 ): Promise<ThemedToken[][]> {
   shared ??= (async () => {
     const [{ createHighlighterCore }, { createJavaScriptRegexEngine }] = await Promise.all([
@@ -11,7 +11,12 @@ export async function highlight(
     ]);
     return createHighlighterCore({
       themes: [import('shiki/themes/github-dark.mjs')],
-      langs: [import('shiki/langs/svelte.mjs'), import('shiki/langs/bash.mjs')],
+      langs: [
+        import('shiki/langs/svelte.mjs'),
+        import('shiki/langs/bash.mjs'),
+        import('shiki/langs/typescript.mjs'),
+        import('shiki/langs/php.mjs'),
+      ],
       engine: createJavaScriptRegexEngine(),
     });
   })();

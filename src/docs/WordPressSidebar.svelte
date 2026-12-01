@@ -2,9 +2,7 @@
   import catalog from './catalog.json';
   let { route, collapsed = $bindable(false) }: { route: string; collapsed?: boolean } = $props();
   const pages = [
-    { slug: 'overview', name: 'Overview', icon: 'layout' },
     { slug: 'getting-started', name: 'Getting started', icon: 'welcome-learn-more' },
-    { slug: 'compatibility', name: 'Compatibility', icon: 'admin-tools' },
 
     { slug: 'toast', name: 'Toast', icon: 'format-status' },
   ];
