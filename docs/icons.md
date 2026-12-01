@@ -15,11 +15,11 @@ Icon supports any SVG-based Svelte icon component through its default snippet. C
 
 Install your provider separately (for example `npm install @lucide/svelte`). Raw SVG snippets work too. Base icons retain the 20px wrapper and 16px SVG; small icons use a 16px wrapper and 12px SVG. Parent components can apply their existing contextual icon sizes. `tone`, `color`, accessible labeling, and tooltip connections work as before. External icons should use `currentColor` to inherit semantic colors; explicit provider colors are not overwritten. SVG stroke/fill attributes and viewBox are preserved, so stroke-based icons are not converted into filled glyphs. Avoid passing inline width/height styles when you want the library to control sizing.
 
-Bundled Polaris icons remain available through `type`. External providers have their own licenses; wrapping an external icon does not change its license or remove the separate restrictions on bundled Polaris assets.
+Built-in Lucide aliases remain available through `type`, under ISC. Other providers retain their own licenses. No Polaris icon assets are shipped.
 
 ## Icon props and icon-only buttons
 
-The `IconSource` type accepts either a bundled icon name or an SVG-based Svelte component. Button, Badge, field `icon` props, Select, and AppRoot menu-item icons accept this type.
+The `IconSource` type accepts either a built-in Lucide alias or an SVG-based Svelte component. Button, Badge, field `icon` props, Select, and AppRoot menu-item icons accept this type.
 
 ```svelte
 <script lang="ts">

@@ -91,7 +91,7 @@ Read more: [AppRoot](docs/app-root.md) · [Save bar](docs/save-bar.md) · [Toast
 
 Original Woopify code is licensed under **[MIT](LICENSE)**.
 
-**Third-party assets have separate licenses.** Bundled Polaris icons use the **Shopify Design System License**, not MIT; review its restrictions before using them in WordPress or other non-Shopify integrations. Fonts use SIL OFL, and the documentation's WordPress fixture is GPL-2.0-or-later. See [Third-party notices](THIRD_PARTY_NOTICES.md) for details.
+**Third-party assets have separate licenses.** Built-in icons use **Lucide (ISC)**, fonts use SIL OFL, and the documentation's WordPress fixture is GPL-2.0-or-later. No Shopify Polaris icon assets are bundled. See [Third-party notices](THIRD_PARTY_NOTICES.md) for details.
 
 Woopify is an independent implementation—not an official Shopify or WordPress package, a certified drop-in Polaris replacement, or a ready-to-install WordPress plugin. Shopify and Polaris are trademarks of Shopify Inc.; no affiliation or endorsement is claimed.
 

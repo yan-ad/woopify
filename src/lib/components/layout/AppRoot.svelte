@@ -311,15 +311,12 @@
     box-shadow: 0 2px 8px #00000008;
   }
   .app-content {
-    padding: 24px 28px;
+    padding: 1rem;
     min-width: 0;
   }
   @media (max-width: 600px) {
     .app-header {
       padding: 12px 16px;
-    }
-    .app-content {
-      padding: 20px 16px;
     }
     .header-actions {
       margin-inline-start: auto;

@@ -2,9 +2,9 @@
 
 Woopify is an independent implementation. It is not affiliated with or endorsed by Shopify. Shopify and Polaris are trademarks of Shopify Inc. No official compatibility or visual-parity certification is claimed.
 
-## Polaris icons
+## Lucide icons
 
-The bundled SVG icons originate from `@shopify/polaris-icons` 9.3.1, copyright Shopify Inc., under the Shopify Design System License. This license is separate from the MIT license covering original Woopify code. Its complete terms are included at `components/content/POLARIS-ICONS-LICENSE.md` in the package (source: `src/lib/components/content/POLARIS-ICONS-LICENSE.md`). Review those terms before using or redistributing the icons, particularly outside Shopify-related integrations.
+Built-in icon defaults use `@lucide/svelte` 1.85.0, licensed under ISC, copyright Lucide Icons and Contributors. The full license is included at `components/content/LUCIDE-LICENSE.txt` in the component package. Compatibility string aliases map to Lucide components; no Shopify Polaris icon SVGs or dependency are shipped. Developers may use other SVG-based Svelte icon providers under their own licenses.
 
 ## Reference documentation
 
@@ -26,3 +26,7 @@ JetBrains Mono is self-hosted from `@fontsource-variable/jetbrains-mono` 5.3.0 u
 ## WordPress admin CSS simulation (documentation only)
 
 The always-on documentation compatibility environment includes unmodified WordPress 7.1.5 admin CSS, core screen dependencies, fonts, and referenced image assets, licensed GPL-2.0-or-later. See `src/docs/wordpress-admin/README.md` for source URLs and transformations, and `public/WordPress-license.txt` for the license. This CSS is not distributed in the Woopify component package.
+
+## TanStack Table
+
+DataTable uses `@tanstack/table-core` 8.21.3 under the MIT License. Source and license: https://github.com/TanStack/table/tree/v8.21.3. TanStack Query is not bundled; applications can connect their query layer through controlled server-mode props.

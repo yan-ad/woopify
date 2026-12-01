@@ -12,7 +12,7 @@ it('nests available section links under the current component', async () => {
   expect(onsection).toHaveBeenCalledWith('docs-best-practices');
   expect(sections).toHaveTextContent('Limitations');
 });
-it('uses bundled Polaris icons for all sidebar controls and filters consistently', async () => {
+it('uses available Lucide icons for all sidebar controls and filters consistently', async () => {
   const { container, getByRole, queryByRole } = render(Sidebar, {
     route: 'icon',
     onsection: vi.fn(),

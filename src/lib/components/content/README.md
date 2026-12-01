@@ -1,11 +1,9 @@
 # Content components
 
-Import each `.svelte` file directly. No component forwards arbitrary DOM props, `class`, or `style`.
+Components accept semantic props, not arbitrary class/style overrides.
 
-## Icon assets and license
+## Icons
 
-`icon-data.ts` contains all 534 SVG assets shipped by the installed `@shopify/polaris-icons@9.3.1`, keyed by kebab-case names (for example `arrow-down`, `check-circle`). It is generated from the package's `dist/svg/*.svg` files, not from hand-drawn replacements. Only these trusted package strings are ever rendered as SVG; arbitrary user SVG is not accepted. Unknown names render an empty decorative icon box.
+`icon-data.ts` maps built-in string aliases to tree-shakeable Lucide Svelte components under ISC. The full license is in `LUCIDE-LICENSE.txt`. No Shopify icon SVGs are bundled. Existing names such as `view`, `delete`, and `catalog-product` remain compatibility aliases. Unknown names render an empty decorative box.
 
-The SVGs are © Shopify Inc. and remain subject to the separate **Shopify Design System License** in `node_modules/@shopify/polaris-icons/LICENSE.md`. They are not relicensed under this library's MIT license. The package's license and attribution must accompany distribution. The full Shopify App Home icon catalog is newer than the installed asset package: names absent from version 9.3.1 are not substituted.
-
-`interestFor` on Text/Icon currently preserves a `data-interest-for` integration hook; it does not itself implement tooltip activation.
+`IconSource` accepts a string alias or any SVG-based Svelte component. Custom snippets take precedence. All providers share the 16px base and 12px small glyph sizing. Stroke/fill attributes, currentColor, accessible labels and tooltip connections are preserved. See `docs/icons.md`.

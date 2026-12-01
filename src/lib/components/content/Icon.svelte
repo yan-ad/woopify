@@ -26,18 +26,7 @@
     tone = 'auto',
     accessibilityLabel,
   }: Props = $props();
-  // These legacy filled glyphs include more internal padding than the current CDN icons.
-  // Normalize their optical canvas, not the shared element dimensions or source assets.
-  const semanticIcons = new Set(['alert-circle', 'check-circle', 'info', 'alert-triangle']);
-  const External = $derived(typeof type === 'function' ? type : undefined);
-  const resolvedType = $derived(
-    typeof type === 'string' ? (type === 'catalog-product' ? 'catalog' : type) : '',
-  );
-  const svg = $derived(
-    semanticIcons.has(resolvedType)
-      ? (icons[resolvedType] ?? '').replace('viewBox="0 0 20 20"', 'viewBox="2 2 16 16"')
-      : (icons[resolvedType] ?? ''),
-  );
+  const External = $derived(typeof type === 'function' ? type : icons[type]);
 </script>
 
 <!-- svelte-ignore a11y_no_noninteractive_tabindex (An informational icon with interestFor must be keyboard focusable to expose its tooltip.) -->
@@ -53,7 +42,7 @@
   class:small={size === 'small'}
   class:external={!!children || !!External}
   style:color={tone !== 'auto' ? iconToneColor[tone] : color === 'subdued' ? '#606060' : 'inherit'}
-  >{#if children}{@render children()}{:else if External}<External />{:else}{@html svg}{/if}</span
+  >{#if children}{@render children()}{:else if External}<External />{/if}</span
 >
 
 <style>
@@ -71,8 +60,7 @@
   span.external {
     fill: none;
   }
-  /* External 24-unit glyphs have less optical padding than bundled Polaris icons.
-     Keep provider attributes and parent context rules from enlarging their artwork. */
+  /* Keep 24-unit SVG glyphs consistent across built-in Lucide and custom providers. */
   span.external :global(svg) {
     width: 16px !important;
     height: 16px !important;
@@ -98,8 +86,5 @@
     display: block;
     inline-size: 16px;
     block-size: 16px;
-  }
-  span:not(.external) :global(svg) {
-    fill: currentColor;
   }
 </style>

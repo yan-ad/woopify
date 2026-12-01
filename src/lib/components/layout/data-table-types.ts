@@ -1,0 +1,63 @@
+import type { Snippet } from 'svelte';
+import type { LockedProps, Tone } from '../../types';
+import type { FilterField, FilterValues } from './filter-bar-types';
+import type { IconSource } from '../content/icon-source';
+export interface DataTableColumn<T> {
+  id: string;
+  header: string;
+  accessor?: keyof T | ((row: T) => unknown);
+  size?: number;
+  sortable?: boolean;
+  hidden?: boolean;
+  align?: 'start' | 'end' | 'center';
+  cell?: Snippet<[{ row: T; value: unknown }]>;
+  format?: (value: unknown, row: T) => string;
+  badge?: (value: unknown, row: T) => { label: string; tone?: Tone; icon?: IconSource };
+}
+export interface DataTableAction<T> {
+  label: string;
+  icon?: IconSource;
+  tone?: 'auto' | 'critical';
+  disabled?: boolean | ((row: T) => boolean);
+  onClick: (row: T) => void;
+}
+export interface DataTableSort {
+  id: string;
+  desc: boolean;
+}
+export interface DataTablePagination {
+  pageIndex: number;
+  pageSize: number;
+}
+export interface DataTableProps<T> extends LockedProps {
+  id?: string;
+  data: T[];
+  columns: DataTableColumn<T>[];
+  getRowId: (row: T) => string;
+  accessibilityLabel?: string;
+  selectable?: boolean;
+  selectedIds?: string[];
+  onselectionchange?: (ids: string[], rows: T[]) => void;
+  rowActions?: DataTableAction<T>[];
+  rowActionsLabel?: string;
+  filters?: FilterField[];
+  filterValues?: FilterValues;
+  onfilterchange?: (values: FilterValues) => void;
+  filterRow?: (row: T, values: FilterValues) => boolean;
+  showFilterBar?: boolean;
+  viewOptions?: boolean;
+  sorting?: DataTableSort[];
+  onsortingchange?: (sorting: DataTableSort[]) => void;
+  pagination?: DataTablePagination;
+  onpaginationchange?: (pagination: DataTablePagination) => void;
+  /** Server mode receives already-filtered/sorted/paginated data; connect callbacks to your query. */
+  manual?: boolean;
+  rowCount?: number;
+  loading?: boolean;
+  error?: string;
+  emptyHeading?: string;
+  emptyDescription?: string;
+  rowHref?: (row: T) => string;
+  onrowclick?: (row: T) => void;
+  toolbar?: Snippet;
+}

@@ -33,6 +33,18 @@
       props: [],
       actual: [],
     } as (typeof catalog)[number]);
+  groups
+    .find((group) => group.name === 'Layout')
+    ?.children.push({
+      name: 'DataTable',
+      slug: 'data-table',
+      category: 'Layout',
+      family: 'layout',
+      description: 'TanStack-powered data table',
+      source: '#data-table',
+      props: [],
+      actual: [],
+    } as (typeof catalog)[number]);
   let opened = $state('');
   let previousRoute = '';
   $effect(() => {

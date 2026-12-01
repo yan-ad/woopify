@@ -10,6 +10,7 @@
 </script>
 
 <script lang="ts">
+  import Icon from '../content/Icon.svelte';
   import type { Snippet } from 'svelte';
   import type { BaseProps } from './props';
   let {
@@ -48,15 +49,7 @@
       >{/if}
     <div class="details is-error" aria-live="polite">
       <span class="details-icon" aria-hidden="true">
-        <svg viewBox="0 0 16 16"
-          ><circle cx="8" cy="7.999" r="6.25" /><path d="M8 8.246v-3.496" /><circle
-            cx="8"
-            cy="11"
-            r="1"
-            fill="currentColor"
-            stroke="none"
-          /></svg
-        >
+        <Icon type="alert-circle" size="small" />
       </span>
       <span id={`${id}-error`}
         >{#if typeof error === 'string'}{error}{:else}{@render error()}{/if}</span
@@ -126,13 +119,8 @@
     inline-size: 16px;
     block-size: 18px;
   }
-  .details-icon svg {
-    inline-size: 12px;
-    block-size: 12px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.5;
-    stroke-linecap: round;
+  .details-icon :global(> span) {
+    color: inherit !important;
   }
   .field.disabled .label,
   .field.disabled .details {

@@ -26,17 +26,10 @@
     /** Fired after the banner has been hidden. */
     onafterhide?: () => void;
   }
-
-  const ICONS: Record<'info' | 'success' | 'alert', string> = {
-    info: 'M8 1a7 7 0 1 1 0 14 7 7 0 0 1 0-14m-1.25 6a.75.75 0 0 0 0 1.5h.752v2.747a.75.75 0 0 0 1.5 0v-3.497a.75.75 0 0 0-.75-.75zm1.25-3a1 1 0 1 0 0 2 1 1 0 0 0 0-2',
-    success:
-      'M8 1a7 7 0 1 1 .001 14.001 7 7 0 0 1-.001-14.001m2.66 4.37a.75.75 0 0 0-1.037.222l-2.249 3.471-1.094-1.093a.75.75 0 1 0-1.06 1.06l1.75 1.75a.75.75 0 0 0 1.16-.122l2.752-4.25a.75.75 0 0 0-.222-1.038',
-    alert:
-      'M8 1a7 7 0 1 1 0 14 7 7 0 0 1 0-14m0 9a1 1 0 1 0 0 2 1 1 0 0 0 0-2m0-6a.75.75 0 0 0-.75.75v3.496a.75.75 0 1 0 1.5 0v-3.496a.75.75 0 0 0-.75-.75',
-  };
 </script>
 
 <script lang="ts">
+  import Icon from '../content/Icon.svelte';
   let {
     children,
     id,
@@ -51,10 +44,10 @@
 
   const icon = $derived(
     tone === 'success'
-      ? ICONS.success
+      ? 'check-circle'
       : tone === 'warning' || tone === 'critical'
-        ? ICONS.alert
-        : ICONS.info,
+        ? 'alert-circle'
+        : 'info',
   );
 
   function dismiss() {
@@ -78,9 +71,7 @@
       <div class="content">
         <div class="lead">
           <span class="icon" aria-hidden="true">
-            <svg viewBox="0 0 16 16" width="16" height="16"
-              ><path fill="currentColor" fill-rule="evenodd" d={icon} /></svg
-            >
+            <Icon type={icon} />
           </span>
           {#if heading}<h2 class="title">{heading}</h2>{/if}
         </div>
@@ -99,9 +90,7 @@
       {#if dismissible}
         <div class="dismiss">
           <button type="button" aria-label="Dismiss notification" onclick={dismiss}>
-            <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
-              <path d="m4.75 4.75 6.5 6.5" /><path d="m4.75 11.254 6.5-6.504" />
-            </svg>
+            <Icon type="x" size="small" />
           </button>
         </div>
       {/if}
@@ -211,7 +200,6 @@
     line-height: 0;
     color: var(--icon);
     /* fills the glyph cut-outs (the "i", "!" and check) */
-    background-image: radial-gradient(circle at 50% 50%, var(--glyph) 0 43.4%, #0000 43.4%);
   }
   .icon svg {
     display: block;

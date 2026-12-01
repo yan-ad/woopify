@@ -5,11 +5,11 @@ import { catalogIcons } from '../src/docs/catalog-icons';
 import { icons } from '../src/lib/components/content/icon-data';
 import catalog from '../src/docs/catalog.json';
 afterEach(cleanup);
-it('uses available bundled Polaris icons for every catalog family', () => {
+it('uses available Lucide icons for every catalog family', () => {
   for (const family of new Set(catalog.map((item) => item.family))) {
-    expect(icons[catalogIcons[family]], family).toContain('<svg');
+    expect(icons[catalogIcons[family]], family).toBeTypeOf('function');
   }
-  expect(icons.external).toContain('<svg');
+  expect(icons.external).toBeTypeOf('function');
 });
 it('renders a real Clickable link with library content and icons', () => {
   const { getByRole, container } = render(Card, { component: catalog[0] });

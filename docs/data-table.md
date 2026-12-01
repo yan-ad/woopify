@@ -1,0 +1,49 @@
+# DataTable
+
+DataTable combines TanStack Table core v8 with Woopify FilterBar, Checkbox, Badge, Button, Menu, Switch, Banner and EmptyState. It does not depend on React. Selection and the first data column are pinned left; row actions are pinned right. The table scrolls horizontally inside its region rather than overflowing the document.
+
+```svelte
+<script lang="ts">
+  import { DataTable, type DataTableColumn } from '@yan-ad/woopify';
+  type Order = { id: string; customer: string; total: number; status: string };
+  let data = $state<Order[]>([
+    { id: '#2785', customer: 'Jane Smith', total: 105800, status: 'Paid' },
+  ]);
+  let selectedIds = $state<string[]>([]);
+  const columns: DataTableColumn<Order>[] = [
+    { id: 'id', header: 'Order', size: 100 },
+    { id: 'customer', header: 'Customer', size: 200 },
+    { id: 'total', header: 'Total', align: 'end', format: (value) => String(value) },
+    { id: 'status', header: 'Payment status', badge: (value) => ({ label: String(value) }) },
+  ];
+</script>
+
+<DataTable
+  {data}
+  {columns}
+  getRowId={(row) => row.id}
+  bind:selectedIds
+  rowActions={[{ label: 'View order', icon: 'view', onClick: (row) => console.log(row) }]}
+  bulkActions={[{ label: 'Print', onClick: (rows) => console.log(rows) }]}
+/>
+```
+
+## Columns and content
+
+Columns require unique `id` and `header`. `accessor` can be an object key or function; by default the id is used. `size` sets pixels (default 160); `sortable` defaults true. `align`, `hidden`, `format(value,row)`, `badge(value,row)`, and `cell` snippets customize cells. Badge callbacks return label, optional tone and icon; empty labels render nothing. A `cell` snippet receives `{ row, value }`. The first data column is always visible and locked in column options. FilterBar's view panel controls other columns' visibility and order.
+
+`rowActions` accept label, optional icon/tone, disabled boolean or predicate, and `onClick(row)`. Row selection preserves the normal column headers; there is no built-in selected-only toolbar or bulk-action UI in this phase. Use `selectedIds` and `onselectionchange` to connect application-owned actions outside the table. Selection IDs can persist across pages; callbacks only return row objects currently loaded in `data`. `rowHref(row)` and `onrowclick(row)` provide first-column navigation/activation. `getRowId` must return stable unique IDs.
+
+## Filtering, sorting and pagination
+
+`filters`, bindable `filterValues`, and `onfilterchange` connect FilterBar. Local option filters use exact value matches, date filters compare ISO dates, and free-value filters use case-insensitive substring matching (OR within a field, AND across fields). `filterRow(row,values)` overrides that logic. No unrestricted text search is implied: searches target configured FilterBar fields. `sorting` and `pagination` are bindable, with `onsortingchange` and `onpaginationchange`. Default page size is 50. Sorting uses the accessor value, not formatted display text.
+
+## TanStack Query / server data
+
+TanStack Table owns table state; TanStack Query or your fetch layer owns networking. For server mode set `manual`, pass `rowCount`, and provide already filtered, sorted and paginated data. Bind `sorting`, `pagination`, and `filterValues` into your query key; use the corresponding callbacks to trigger query updates. Pass `loading` and `error` from the query. DataTable deliberately does not require a QueryClient or invent an API endpoint. Server-wide select-all is not implemented: the selection checkbox selects the current page only.
+
+Other props: `selectable`, `showFilterBar`, `viewOptions`, `accessibilityLabel`, `rowActionsLabel`, `emptyHeading`, `emptyDescription`, `toolbar`, and `id`. Loading dims rows and disables pagination/selection; errors use Banner. Vertical scrolling belongs to the parent page. Pagination is sticky at the bottom-left, shown whenever the dataset has rows, including the last page with Next disabled. Its transparent, content-sized dock reserves footer whitespace without covering the last rows with a full-width gradient; only the pagination pill accepts pointer events. Sticky headers and pinned cells use opaque backgrounds so horizontally scrolling text does not bleed through. Mobile keeps a horizontally scrollable semantic table, not a separate card rendering.
+
+The Layout sidebar contains a live order-table demo with 125 sample rows, badges, actions and column settings. This is a local Woopify extension inspired by the supplied reference, not a claim of an upstream DataTable API match.
+
+The demo uses the compact reference density: 32px rows, explicit pixel column widths, small status badges, and stable column headers during selection. The selection checkbox and first data column are opaque sticky cells at the left edge; the action column is opaque and sticky at the right edge. Horizontal scrolling is contained inside the table region, so long delivery methods do not overlap actions or the pinned columns.

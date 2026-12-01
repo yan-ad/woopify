@@ -59,7 +59,7 @@ const descriptions = {
   Table: 'Compare structured information with a semantic data table.',
   UnorderedList: 'Present a group of related, unordered items.',
   Avatar: 'Represent a person with a profile image or initials.',
-  Icon: 'Communicate actions and concepts using Polaris icon assets.',
+  Icon: 'Communicate actions and concepts with Lucide or custom icon components.',
   Image: 'Display an image with explicit sizing and presentation.',
   Thumbnail: 'Show a compact product or media preview.',
   Chip: 'Label, categorize, and remove user-supplied keywords.',

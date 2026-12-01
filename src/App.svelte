@@ -17,11 +17,13 @@
   import OverviewDemo from './docs/OverviewDemo.svelte';
   import CodePanel from './docs/CodePanel.svelte';
   import SaveBarDemo from './docs/SaveBarDemo.svelte';
+  import DataTableDemo from './docs/DataTableDemo.svelte';
   import ToastDemo from './docs/ToastDemo.svelte';
   import { usage } from './docs/examples';
   import Icon from './lib/components/content/Icon.svelte';
   onMount(installWordPressSimulation);
   let wpCollapsed = $state(false);
+  let showDataTableDocs = $state(false);
   $effect(() => {
     document.body.classList.toggle('folded', wpCollapsed);
   });
@@ -99,7 +101,7 @@
     ],
     [
       'Icons',
-      '534 icon assets are bundled from @shopify/polaris-icons 9.3.1. Shopify’s current reference includes additional icons; unavailable names do not render a substitute.',
+      'Built-in icon defaults use Lucide under ISC, with compatibility aliases for existing names. Icon props accept any SVG-based Svelte component, and graphic snippets can use custom SVGs. No Shopify Polaris icon assets are bundled.',
     ],
     [
       'Migration',
@@ -168,17 +170,24 @@
             <Page
               inlineSize="large"
               heading={current?.name ??
-                (route === 'overview'
-                  ? 'Dashboard'
-                  : route === 'save-bar'
-                    ? 'Save bar'
-                    : route === 'toast'
-                      ? 'Toast'
-                      : route === 'getting-started'
-                        ? 'Getting started'
-                        : 'Compatibility')}
+                (route === 'data-table'
+                  ? 'DataTable'
+                  : route === 'overview'
+                    ? 'Dashboard'
+                    : route === 'save-bar'
+                      ? 'Save bar'
+                      : route === 'toast'
+                        ? 'Toast'
+                        : route === 'getting-started'
+                          ? 'Getting started'
+                          : 'Compatibility')}
             >
               {#snippet secondaryActions()}
+                {#if route === 'data-table'}<Button
+                    variant="secondary"
+                    onclick={() => (showDataTableDocs = !showDataTableDocs)}
+                    >{showDataTableDocs ? 'Hide Docs' : 'Show Docs'}</Button
+                  >{/if}
                 {#if current}<Button variant="secondary" href={current.source} target="_blank"
                     >Shopify reference <Icon type="external" size="small" /></Button
                   >{/if}
@@ -204,6 +213,8 @@
                     >Compatibility and limitations ↗</a
                   >
                 </footer>
+              {:else if route === 'data-table'}
+                <DataTableDemo showDocs={showDataTableDocs} />
               {:else if route === 'toast'}
                 <ToastDemo />
               {:else if route === 'save-bar'}
@@ -276,10 +287,10 @@
                   </p>
                   <h2>License and attribution</h2>
                   <p>
-                    Original Woopify code is MIT licensed. Polaris icon assets retain the Shopify
-                    Design System License; see <code>THIRD_PARTY_NOTICES.md</code>. Shopify and
-                    Polaris are trademarks of Shopify Inc. This project is not affiliated with or
-                    endorsed by Shopify.
+                    Original Woopify code is MIT licensed. Lucide icons use the ISC license; see <code
+                      >THIRD_PARTY_NOTICES.md</code
+                    >. Shopify and Polaris are trademarks of Shopify Inc. This project is not
+                    affiliated with or endorsed by Shopify.
                   </p>
                 </section>
               {:else}

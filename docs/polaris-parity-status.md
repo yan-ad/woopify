@@ -18,7 +18,7 @@ The 85% Shopify-like experience ambition in the README is a broader product-expe
 ## Deliberate differences and boundaries
 
 - Native Svelte 5 props, snippets, callbacks, and bindings replace the upstream web-component API.
-- Inter replaces ShopifyInter. Bundled Polaris icons can differ from newer reference glyphs; their separate license still applies.
+- Inter replaces ShopifyInter. Lucide replaces Polaris icons; compatibility aliases preserve existing string names, but glyph artwork intentionally differs.
 - Select supports custom single/multiple selection; Combobox supports async options. These are local extensions, not assertions about the upstream API.
 - App utilities are local WordPress/Svelte implementations, not authenticated Shopify host services. Shopify authentication and backend integrations remain outside scope.
 - Layout responsive expressions support the documented single width comparison and fallback, not arbitrary multi-branch expressions.

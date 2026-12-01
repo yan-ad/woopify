@@ -94,3 +94,11 @@ export type {
 export type { FilterColumn, FilterViewToggle } from './components/layout/filter-bar-types';
 
 export type { DateFieldFilter } from './components/layout/filter-bar-types';
+export { default as DataTable } from './components/layout/DataTable.svelte';
+export type {
+  DataTableProps,
+  DataTableColumn,
+  DataTableAction,
+  DataTableSort,
+  DataTablePagination,
+} from './components/layout/data-table-types';

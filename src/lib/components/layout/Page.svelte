@@ -78,6 +78,7 @@
     inline-size: 100%;
   }
   .page.in-app {
+    padding-block-end: 0;
     max-inline-size: none;
   }
   .in-app .columns {
