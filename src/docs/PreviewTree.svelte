@@ -85,6 +85,9 @@
     {...node.children.some((child) => typeof child !== 'string' && child.slot === 'trigger')
       ? { trigger: renderTrigger }
       : {}}
+    {...node.children.some((child) => typeof child !== 'string' && child.slot === 'menuAction')
+      ? { menuAction: renderMenuAction }
+      : {}}
     oninput={changed}
     onchange={node.name === 'FilterBar'
       ? (values: unknown) => onchange?.('values', values)
@@ -126,4 +129,8 @@
 
 {#snippet renderTrigger()}{@render nodes(
     node.children.filter((child) => typeof child !== 'string' && child.slot === 'trigger'),
+  )}{/snippet}
+
+{#snippet renderMenuAction()}{@render nodes(
+    node.children.filter((child) => typeof child !== 'string' && child.slot === 'menuAction'),
   )}{/snippet}

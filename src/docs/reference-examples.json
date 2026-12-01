@@ -498,7 +498,7 @@
         },
         {
           "title": "Add icons to grouped buttons",
-          "description": "Add icons to grouped buttons to help merchants identify each action. This example shows duplicate, archive, and delete buttons with icons.",
+          "description": "Compare the same icon actions with the default gap and gap=\"none\", which joins the buttons into a single group.",
           "html": "<s-button-group>\n  <s-button slot=\"secondary-actions\" icon=\"duplicate\">Duplicate</s-button>\n  <s-button slot=\"secondary-actions\" icon=\"archive\">Archive</s-button>\n  <s-button slot=\"secondary-actions\" icon=\"delete\" tone=\"critical\">\n    Delete\n  </s-button>\n</s-button-group>",
           "source": "https://shopify.dev/docs/api/app-home/latest/web-components/actions/button-group.md",
           "status": "captured",
@@ -506,6 +506,39 @@
             {
               "name": "ButtonGroup",
               "props": {},
+              "children": [
+                {
+                  "name": "Button",
+                  "props": {
+                    "icon": "duplicate"
+                  },
+                  "children": ["Duplicate"],
+                  "slot": "secondaryActions"
+                },
+                {
+                  "name": "Button",
+                  "props": {
+                    "icon": "archive"
+                  },
+                  "children": ["Archive"],
+                  "slot": "secondaryActions"
+                },
+                {
+                  "name": "Button",
+                  "props": {
+                    "icon": "delete",
+                    "tone": "critical"
+                  },
+                  "children": [" Delete "],
+                  "slot": "secondaryActions"
+                }
+              ]
+            },
+            {
+              "name": "ButtonGroup",
+              "props": {
+                "gap": "none"
+              },
               "children": [
                 {
                   "name": "Button",
@@ -606,6 +639,67 @@
             }
           ],
           "warnings": [],
+          "unsupportedTags": [],
+          "unsupportedProps": []
+        },
+        {
+          "title": "Pair primary buttons with a menu",
+          "description": "Both buttons explicitly use the primary variant. The chevron opens a Menu while the main action stays independent.",
+          "nodes": [
+            {
+              "name": "ButtonGroup",
+              "props": {
+                "accessibilityLabel": "Fulfillment actions"
+              },
+              "children": [
+                {
+                  "name": "Button",
+                  "props": {
+                    "variant": "primary"
+                  },
+                  "children": ["Mark as fulfilled"],
+                  "slot": "primaryAction"
+                },
+                {
+                  "name": "Button",
+                  "props": {
+                    "variant": "primary",
+                    "commandFor": "primary-fulfillment-menu",
+                    "accessibilityLabel": "More fulfillment actions"
+                  },
+                  "children": [],
+                  "slot": "menuAction"
+                }
+              ]
+            },
+            {
+              "name": "Menu",
+              "props": {
+                "id": "primary-fulfillment-menu",
+                "accessibilityLabel": "Fulfillment options"
+              },
+              "children": [
+                {
+                  "name": "Button",
+                  "props": {
+                    "icon": "archive"
+                  },
+                  "children": ["Mark as unfulfilled"]
+                },
+                {
+                  "name": "Button",
+                  "props": {
+                    "icon": "view"
+                  },
+                  "children": ["View fulfillment details"]
+                }
+              ]
+            }
+          ],
+          "warnings": [],
+          "source": "#button-group",
+          "status": "local",
+          "html": "",
           "unsupportedTags": [],
           "unsupportedProps": []
         }

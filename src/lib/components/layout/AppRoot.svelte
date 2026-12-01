@@ -210,15 +210,15 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    min-height: 60px;
-    padding: 12px 16px;
+    min-height: 52px;
+    padding: 9px 16px;
     box-sizing: border-box;
     border-bottom: 1px solid transparent;
     border-radius: inherit;
     background: #fff;
   }
   .app-header.scrolled {
-    border-bottom-color: #f2f2f2;
+    border-bottom-color: rgba(0, 0, 0, 0.07);
   }
   .identity {
     display: flex;
@@ -322,7 +322,7 @@
   }
   @media (max-width: 600px) {
     .app-header {
-      padding: 12px 16px;
+      padding: 9px 16px;
     }
     .header-actions {
       margin-inline-start: auto;

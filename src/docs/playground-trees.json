@@ -941,7 +941,14 @@
       "type",
       "variant"
     ],
-    "ButtonGroup": ["accessibilityLabel", "children", "gap", "primaryAction", "secondaryActions"],
+    "ButtonGroup": [
+      "accessibilityLabel",
+      "children",
+      "gap",
+      "primaryAction",
+      "secondaryActions",
+      "menuAction"
+    ],
     "Clickable": [
       "accessibilityLabel",
       "accessibilityRole",

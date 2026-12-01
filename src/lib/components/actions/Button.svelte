@@ -102,7 +102,7 @@
     class="woopify-button"
     data-variant={resolvedVariant}
     data-tone={tone}
-    data-icon-only={!!icon && !children}
+    data-icon-only={(!!icon || isMenu) && !children}
     data-fill={inlineSize === 'fill'}
     aria-label={accessibilityLabel}
     aria-disabled={disabled || loading}
@@ -127,7 +127,7 @@
     class="woopify-button"
     data-variant={resolvedVariant}
     data-tone={tone}
-    data-icon-only={!!icon && !children}
+    data-icon-only={(!!icon || isMenu) && !children}
     data-fill={inlineSize === 'fill'}
     aria-label={accessibilityLabel}
     aria-busy={loading}
@@ -206,6 +206,20 @@
     display: inline-flex;
     margin-inline-start: 4px;
     color: #606060;
+  }
+  .woopify-button[data-command-for][data-menu-trigger='true'][data-icon-only='true'],
+  .woopify-button[data-command-for][data-menu-trigger='true']:has(.label:empty) {
+    inline-size: 28px;
+    min-inline-size: 28px;
+    block-size: 28px;
+    padding: 4px;
+  }
+  .woopify-button[data-icon-only='true'] .menu-chevron,
+  .woopify-button[data-menu-trigger='true']:has(.label:empty) .menu-chevron {
+    margin-inline-start: 0;
+  }
+  .woopify-button[data-variant='primary'] .menu-chevron {
+    color: inherit;
   }
   .menu-chevron :global(svg) {
     width: 16px;
