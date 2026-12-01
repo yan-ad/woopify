@@ -24,10 +24,11 @@
   // These legacy filled glyphs include more internal padding than the current CDN icons.
   // Normalize their optical canvas, not the shared element dimensions or source assets.
   const semanticIcons = new Set(['alert-circle', 'check-circle', 'info', 'alert-triangle']);
+  const resolvedType = $derived(type === 'catalog-product' ? 'catalog' : type);
   const svg = $derived(
-    semanticIcons.has(type)
-      ? (icons[type] ?? '').replace('viewBox="0 0 20 20"', 'viewBox="2 2 16 16"')
-      : (icons[type] ?? ''),
+    semanticIcons.has(resolvedType)
+      ? (icons[resolvedType] ?? '').replace('viewBox="0 0 20 20"', 'viewBox="2 2 16 16"')
+      : (icons[resolvedType] ?? ''),
   );
 </script>
 

@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { ButtonProps } from './Button.svelte';
   import { safeHref, type Spacing, spacing } from '../../types';
+  import { layout, layoutStyles, role, type LayoutRole } from '../layout/layout';
   import { sendCommand, interest } from './commands';
   let {
     children,
@@ -23,13 +24,39 @@
     borderRadius = 'none',
     border = 'none',
     inlineSize = 'auto',
+    blockSize,
+    overflow,
+    maxInlineSize,
+    minBlockSize,
+    minInlineSize,
+    display,
+    maxBlockSize,
+    accessibilityRole,
   }: ButtonProps & {
     padding?: Spacing;
     background?: 'transparent' | 'base' | 'subdued';
     borderRadius?: 'none' | 'base' | 'large';
     border?: 'none' | 'base';
-    inlineSize?: 'auto' | 'fill' | 'fit-content';
+    inlineSize?: string;
+    blockSize?: string;
+    overflow?: 'visible' | 'hidden';
+    maxInlineSize?: string;
+    minBlockSize?: string;
+    minInlineSize?: string;
+    display?: string;
+    maxBlockSize?: string;
+    accessibilityRole?: LayoutRole;
   } = $props();
+  const styles = $derived({
+    blockSize,
+    overflow,
+    maxInlineSize,
+    minBlockSize,
+    minInlineSize,
+    display,
+    maxBlockSize,
+    inlineSize: inlineSize === 'fill' ? '100%' : inlineSize,
+  });
   function click(e: MouseEvent) {
     if (disabled || loading) {
       e.preventDefault();
@@ -57,6 +84,11 @@
     data-radius={borderRadius}
     data-border={border}
     data-fill={inlineSize === 'fill'}
+    role={accessibilityRole
+      ? (role(accessibilityRole) as import('svelte/elements').AriaRole)
+      : undefined}
+    style={layoutStyles(styles)}
+    use:layout={styles}
     style:padding={spacing[padding]}
     onclick={click}
     {onfocus}
@@ -73,6 +105,11 @@
     data-radius={borderRadius}
     data-border={border}
     data-fill={inlineSize === 'fill'}
+    role={accessibilityRole
+      ? (role(accessibilityRole) as import('svelte/elements').AriaRole)
+      : undefined}
+    style={layoutStyles(styles)}
+    use:layout={styles}
     style:padding={spacing[padding]}
     onclick={click}
     onfocus={(e) => {

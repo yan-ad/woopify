@@ -98,6 +98,8 @@ export function getDefinition(name: string): PlaygroundDefinition {
         supported:
           control.property === 'preview-width' ||
           control.property === 'choice-selection' ||
+          control.property === 'trigger-label' ||
+          /^(list-item|table-header)-\d+$/.test(control.property ?? '') ||
           (control.property === 'children' && supported[name]?.includes('children')) ||
           Boolean(control.property && validProp(name, control.property)),
       };
@@ -195,7 +197,26 @@ export function childrenFor(
     definition.controls.some((c) => c.property === 'children' && c.supported)
   )
     return [String(values.children ?? '')];
-  return structuredClone(definition.children);
+  const children = structuredClone(definition.children);
+  for (const [key, value] of Object.entries(values)) {
+    const item = key.match(/^list-item-(\d+)$/);
+    if (item) {
+      const node = children.filter(
+        (child): child is PreviewNode => typeof child !== 'string' && child.name === 'ListItem',
+      )[Number(item[1]) - 1];
+      if (node) node.children = [String(value ?? '')];
+    }
+    const header = key.match(/^table-header-(\d+)$/);
+    if (header) {
+      const row = children.find(
+        (child): child is PreviewNode =>
+          typeof child !== 'string' && child.name === 'TableHeaderRow',
+      );
+      const node = row?.children[Number(header[1]) - 1];
+      if (node && typeof node !== 'string') node.children = [String(value ?? '')];
+    }
+  }
+  return children;
 }
 
 /** Immutable convenience for a single UI edit (width is never passed to a component). */

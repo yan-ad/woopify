@@ -39,7 +39,11 @@
   <Current
     {...node.props}
     {...node.name === 'EmptyState' ? { subheading: renderSubheading } : {}}
-    {...node.name === 'Tooltip' && !node.props.id ? { trigger: tooltipTrigger } : {}}
+    {...node.name === 'Tooltip' &&
+    !node.props.id &&
+    !node.children.some((child) => typeof child !== 'string' && child.slot === 'trigger')
+      ? { trigger: tooltipTrigger }
+      : {}}
     {...node.children.some((child) => typeof child !== 'string' && child.slot === 'graphic')
       ? { graphic: renderGraphic }
       : {}}
@@ -59,6 +63,9 @@
       : {}}
     {...node.children.some((child) => typeof child !== 'string' && child.slot === 'supplemental')
       ? { supplemental: renderSupplemental }
+      : {}}
+    {...node.children.some((child) => typeof child !== 'string' && child.slot === 'trigger')
+      ? { trigger: renderTrigger }
       : {}}
     oninput={changed}
     onchange={changed}
@@ -95,4 +102,8 @@
 
 {#snippet renderSupplemental()}{@render nodes(
     node.children.filter((child) => typeof child !== 'string' && child.slot === 'supplemental'),
+  )}{/snippet}
+
+{#snippet renderTrigger()}{@render nodes(
+    node.children.filter((child) => typeof child !== 'string' && child.slot === 'trigger'),
   )}{/snippet}

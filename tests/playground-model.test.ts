@@ -56,7 +56,7 @@ describe('captured playground model', () => {
     }
     expect(
       getDefinition('Menu').controls.find((c) => c.property === 'trigger-label')?.supported,
-    ).toBe(false);
+    ).toBe(true);
     expect(
       getDefinition('ChoiceList')
         .controls.filter((c) => c.property === 'choice-selection')

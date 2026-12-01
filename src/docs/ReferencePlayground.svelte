@@ -71,20 +71,42 @@
         : child,
     ),
   );
+  const triggerLabel = $derived(
+    String(
+      values['trigger-label'] ??
+        (name === 'Modal'
+          ? 'View product details'
+          : name === 'Popover'
+            ? 'View inventory'
+            : name === 'Tooltip'
+              ? 'Save status'
+              : 'More actions'),
+    ),
+  );
+  const triggerNode = $derived({
+    name: 'Button',
+    props: {},
+    children: [triggerLabel],
+    slot: 'trigger',
+  } satisfies PreviewNode);
   const source = $derived(
     ['Modal', 'Popover'].includes(name)
       ? exampleSource([
           {
             name: 'Button',
             props: { commandFor: 'subject', command: '--show' },
-            children: [name === 'Modal' ? 'View product details' : 'View inventory'],
+            children: [triggerLabel],
           },
           { name, props: { ...previewProps, id: 'subject' }, children: previewChildren },
         ])
       : previewMarkup(
           name,
-          name === 'ChoiceList' ? { ...previewProps, values: selection } : previewProps,
-          previewChildren,
+          name === 'ChoiceList'
+            ? { ...previewProps, values: selection }
+            : name === 'Menu'
+              ? { ...previewProps, label: triggerLabel }
+              : previewProps,
+          name === 'Tooltip' ? [...previewChildren, triggerNode] : previewChildren,
         ),
   );
   $effect(() => {
@@ -117,13 +139,14 @@
 >
   <svelte:boundary>
     {#if name === 'Modal' || name === 'Popover'}<Button commandFor={overlayId} command="--show"
-        >{name === 'Modal' ? 'View product details' : 'View inventory'}</Button
+        >{triggerLabel}</Button
       >{/if}
     <PreviewTree
       node={{
         name,
         props: {
           ...previewProps,
+          ...(name === 'Menu' ? { label: triggerLabel } : {}),
           ...(name === 'ChoiceList'
             ? {
                 values: selection,
@@ -143,7 +166,9 @@
         },
         children: ['Modal', 'Popover'].includes(name)
           ? previewChildren.map(scopeTarget)
-          : previewChildren,
+          : name === 'Tooltip'
+            ? [...previewChildren, triggerNode]
+            : previewChildren,
       }}
       onchange={change}
     />

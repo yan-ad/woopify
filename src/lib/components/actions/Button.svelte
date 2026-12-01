@@ -201,6 +201,15 @@
   .button:has(.label > :global(span:last-child svg)) {
     padding-inline-end: 6px;
   }
+  /* A slotted icon keeps normal pill padding, unlike the compact icon prop. */
+  .button:has(.label > :global(span:only-child svg)):not(:has(.icon)) {
+    padding: 6px 12px;
+  }
+  .button:has(.label > :global(span:only-child svg)):not(:has(.icon)) .label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
   .label:empty {
     display: none;
   }
