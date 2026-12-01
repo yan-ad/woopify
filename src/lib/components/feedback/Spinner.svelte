@@ -24,7 +24,7 @@
     width: 20px;
     height: 20px;
     border: 2px solid #b7b7b7;
-    border-top-color: #303030;
+    border-top-color: var(--woopify-primary, #101010);
     border-radius: 50%;
     animation: spin 0.75s linear infinite;
   }

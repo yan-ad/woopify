@@ -138,7 +138,7 @@ it('avoids a spinner flash on instant discard and freezes async save feedback du
   const { bar } = setup();
   await bar.show();
   await bar.discard();
-  expect(document.querySelector('.save-bar .spinner')).toBeNull();
+  expect(document.querySelector('.save-bar .woopify-button-spinner')).toBeNull();
   let release!: () => void;
   bar.update({
     onSave: () =>
@@ -148,12 +148,14 @@ it('avoids a spinner flash on instant discard and freezes async save feedback du
   });
   await bar.show();
   const saving = bar.save();
-  expect(document.querySelector('.save-bar .spinner')).toBeNull();
-  await waitFor(() => expect(document.querySelector('.save-bar .spinner')).not.toBeNull());
+  expect(document.querySelector('.save-bar .woopify-button-spinner')).toBeNull();
+  await waitFor(() =>
+    expect(document.querySelector('.save-bar .woopify-button-spinner')).not.toBeNull(),
+  );
   release();
   await saving;
   expect(document.querySelector('.positioner')).toHaveAttribute('hidden');
-  expect(document.querySelector('.save-bar .spinner')).not.toBeNull();
+  expect(document.querySelector('.save-bar .woopify-button-spinner')).not.toBeNull();
   await bar.show();
-  expect(document.querySelector('.save-bar .spinner')).toBeNull();
+  expect(document.querySelector('.save-bar .woopify-button-spinner')).toBeNull();
 });

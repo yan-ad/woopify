@@ -36,7 +36,7 @@
     overflow: hidden;
     border-radius: 99px;
     background: #f2f2f2;
-    --progress-fill: #101010;
+    --progress-fill: var(--woopify-primary, #101010);
     --sweep-duration: 1.5s;
   }
   progress {

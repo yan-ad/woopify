@@ -88,7 +88,7 @@
     {#if isMenu && (!icon || children)}<span class="menu-chevron"><Icon type="chevron-down" /></span
       >{/if}
   </span>
-  {#if loading}<span class="spinner" aria-hidden="true"></span><span class="sr-only"
+  {#if loading}<span class="woopify-button-spinner" aria-hidden="true"></span><span class="sr-only"
       >{@render children?.()}</span
     >{/if}
 {/snippet}
@@ -336,7 +336,7 @@
     background: #f7f7f7;
   }
   @media (forced-colors: active) {
-    .spinner {
+    .woopify-button-spinner {
       border-color: GrayText;
       border-top-color: CanvasText;
       border-left-color: CanvasText;
@@ -348,7 +348,7 @@
   .sr-only {
     @apply sr-only;
   }
-  .spinner {
+  .woopify-button-spinner {
     position: absolute;
     inline-size: 14px;
     block-size: 14px;
@@ -371,7 +371,7 @@
     .woopify-button:active:not(:disabled):not([aria-disabled='true']) {
       transform: none;
     }
-    .spinner {
+    .woopify-button-spinner {
       animation-duration: 2s;
     }
   }
