@@ -36,11 +36,7 @@ it.each(['Menu', 'Modal', 'Popover', 'Tooltip'])(
   async (name) => {
     const { getByLabelText, getByRole, container } = render(ReferencePlayground, { name });
     await fireEvent.input(getByLabelText('Trigger label'), { target: { value: 'Custom trigger' } });
-    expect(
-      name === 'Menu'
-        ? getByRole('button', { name: 'Product actions' })
-        : getByRole('button', { name: /Custom trigger/ }),
-    ).toHaveTextContent('Custom trigger');
+    expect(getByRole('button', { name: /Custom trigger/ })).toHaveTextContent('Custom trigger');
     expect(container.querySelector('pre')).toHaveTextContent('Custom trigger');
   },
 );

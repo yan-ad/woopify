@@ -64,7 +64,9 @@
         >App Home documentation ↗</Link
       > or <Link onclick={() => (message = 'Settings opened.')}>open local settings</Link>.
     </p>
-  {:else if component === 'menu'}<Menu label="Product actions"
+  {:else if component === 'menu'}<Button commandFor={`${uid}-menu`}>Product actions</Button><Menu
+      id={`${uid}-menu`}
+      accessibilityLabel="Product actions"
       ><Button variant="tertiary" onclick={() => (message = 'Product duplicated.')}
         >Duplicate product</Button
       ><Button variant="tertiary" onclick={() => (message = 'Product preview opened.')}

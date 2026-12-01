@@ -164,4 +164,36 @@
   .tooltip[data-open='false'] {
     display: none;
   }
+  .tooltip {
+    opacity: 0;
+    translate: 0 4px;
+    transition:
+      opacity 140ms ease-out,
+      translate 140ms ease-out,
+      display 140ms,
+      overlay 140ms;
+    transition-behavior: allow-discrete;
+  }
+  .tooltip[data-open='true'] {
+    opacity: 1;
+    translate: 0;
+  }
+  @starting-style {
+    .tooltip[data-open='true'] {
+      opacity: 0;
+      translate: 0 4px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tooltip,
+    .tooltip[data-open='true'] {
+      translate: none;
+      transition-duration: 80ms;
+    }
+    @starting-style {
+      .tooltip[data-open='true'] {
+        translate: none;
+      }
+    }
+  }
 </style>

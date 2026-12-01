@@ -23,6 +23,7 @@
 </script>
 
 <script lang="ts">
+  import { menuTargets } from './menu-targets';
   import { getContext } from 'svelte';
   import { buttonContext, type ButtonContext } from './button-context';
   import { safeHref } from '../../types';
@@ -53,6 +54,8 @@
   const resolvedVariant = $derived(
     variant === 'auto' ? (context?.variant ?? 'secondary') : variant,
   );
+  const isMenu = $derived(!!commandFor && Object.hasOwn($menuTargets, commandFor));
+  const menuExpanded = $derived(commandFor ? $menuTargets[commandFor] : false);
   function click(event: MouseEvent) {
     if (disabled || loading) {
       event.preventDefault();
@@ -82,6 +85,7 @@
     {#if icon}<span class="icon"><Icon type={icon} size="base" /></span>{/if}<span class="label"
       >{@render children?.()}</span
     >
+    {#if isMenu && !icon}<span class="menu-chevron"><Icon type="chevron-down" /></span>{/if}
   </span>
   {#if loading}<span class="spinner" aria-hidden="true"></span><span class="sr-only"
       >{@render children?.()}</span
@@ -103,6 +107,10 @@
     aria-disabled={disabled || loading}
     aria-busy={loading}
     tabindex={disabled || loading ? -1 : undefined}
+    data-menu-trigger={isMenu || undefined}
+    data-command-for={commandFor}
+    aria-controls={isMenu ? commandFor : undefined}
+    aria-expanded={isMenu ? menuExpanded : undefined}
     aria-describedby={interestFor}
     onclick={click}
     onfocus={focus}
@@ -122,6 +130,10 @@
     data-fill={inlineSize === 'fill'}
     aria-label={accessibilityLabel}
     aria-busy={loading}
+    data-menu-trigger={isMenu || undefined}
+    data-command-for={commandFor}
+    aria-controls={isMenu ? commandFor : undefined}
+    aria-expanded={isMenu ? menuExpanded : undefined}
     aria-describedby={interestFor}
     onclick={click}
     onfocus={focus}
@@ -170,6 +182,33 @@
     justify-content: center;
     gap: 2px;
     min-inline-size: 0;
+  }
+  .woopify-button[data-command-for] {
+    white-space: nowrap;
+    inline-size: max-content;
+    min-inline-size: max-content;
+    flex-shrink: 0;
+  }
+  .woopify-button[data-command-for] .content,
+  .woopify-button[data-command-for] .label {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .woopify-button[data-menu-trigger='true'] {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .woopify-button[data-menu-trigger='true'] .label {
+    white-space: nowrap;
+  }
+  .menu-chevron {
+    display: inline-flex;
+    margin-inline-start: 4px;
+    color: #606060;
+  }
+  .menu-chevron :global(svg) {
+    width: 16px;
+    height: 16px;
   }
   .content.loading {
     visibility: hidden;

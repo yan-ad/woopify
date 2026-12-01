@@ -201,4 +201,36 @@
     inline-size: 20px;
     block-size: 20px;
   }
+  dialog {
+    opacity: 0;
+    translate: 0 12px;
+    transition:
+      opacity 200ms ease-out,
+      translate 200ms ease-out,
+      display 200ms,
+      overlay 200ms;
+    transition-behavior: allow-discrete;
+  }
+  dialog[open] {
+    opacity: 1;
+    translate: 0;
+  }
+  @starting-style {
+    dialog[open] {
+      opacity: 0;
+      translate: 0 12px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    dialog,
+    dialog[open] {
+      translate: none;
+      transition-duration: 80ms;
+    }
+    @starting-style {
+      dialog[open] {
+        translate: none;
+      }
+    }
+  }
 </style>

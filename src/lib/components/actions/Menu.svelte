@@ -1,28 +1,33 @@
 <script lang="ts">
-  import { onMount, setContext, type Snippet } from 'svelte';
+  import { onMount, setContext } from 'svelte';
   import type { ChildrenProps } from '../../types';
+  import { menuTargets } from './menu-targets';
   import { menuContext } from '../layout/menu-context';
-  import Button from './Button.svelte';
   import Popover from '../overlays/Popover.svelte';
-  import Icon from '../content/Icon.svelte';
   /** Uses ordinary buttons and native Tab navigation, deliberately not ARIA menu roles. */
   let {
     children,
     id,
     accessibilityLabel = 'More actions',
-    label,
     align = 'start',
-    trigger,
     open = $bindable(false),
   }: ChildrenProps & {
     accessibilityLabel?: string;
-    label?: string;
     align?: 'start' | 'end';
-    trigger?: Snippet;
     open?: boolean;
   } = $props();
   setContext(menuContext, true);
   let items: HTMLDivElement;
+  $effect(() => {
+    const key = popoverId;
+    menuTargets.update((targets) => ({ ...targets, [key]: open }));
+    return () =>
+      menuTargets.update((targets) => {
+        const next = { ...targets };
+        delete next[key];
+        return next;
+      });
+  });
   onMount(() => {
     const close = (e: MouseEvent) => {
       const item = (e.target as HTMLElement).closest('button,a');
@@ -30,19 +35,14 @@
     };
     const element = items;
     element.addEventListener('click', close);
-    return () => element.removeEventListener('click', close);
+    return () => {
+      element.removeEventListener('click', close);
+    };
   });
   const uid = $props.id();
   const popoverId = $derived(id ?? `menu-${uid}`);
 </script>
 
-<span class="trigger"
-  >{#if trigger}{@render trigger()}{:else}<Button
-      {accessibilityLabel}
-      commandFor={popoverId}
-      command="--toggle">{label ?? accessibilityLabel}<Icon type="chevron-down" /></Button
-    >{/if}</span
->
 <Popover id={popoverId} bind:open {accessibilityLabel} {align}
   ><div class="items" bind:this={items} role="group" aria-label={accessibilityLabel}>
     {@render children?.()}
@@ -51,14 +51,6 @@
 
 <style>
   @reference 'tailwindcss';
-  .trigger {
-    display: inline-flex;
-    inline-size: max-content;
-  }
-  .trigger > :global(.woopify-button) {
-    white-space: nowrap;
-    padding: 4px 6px 4px 12px;
-  }
   .items {
     display: flex;
     flex-direction: column;

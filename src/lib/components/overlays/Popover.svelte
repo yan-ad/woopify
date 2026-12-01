@@ -207,4 +207,40 @@
   div[data-fallback='true'] {
     display: block;
   }
+  div {
+    opacity: 0;
+    translate: 0 4px;
+    transition:
+      opacity 160ms ease-out,
+      translate 160ms ease-out,
+      display 160ms,
+      overlay 160ms;
+    transition-behavior: allow-discrete;
+  }
+  div:popover-open,
+  div[data-fallback='true'] {
+    opacity: 1;
+    translate: 0;
+  }
+  @starting-style {
+    div:popover-open,
+    div[data-fallback='true'] {
+      opacity: 0;
+      translate: 0 4px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    div,
+    div:popover-open,
+    div[data-fallback='true'] {
+      translate: none;
+      transition-duration: 80ms;
+    }
+    @starting-style {
+      div:popover-open,
+      div[data-fallback='true'] {
+        translate: none;
+      }
+    }
+  }
 </style>

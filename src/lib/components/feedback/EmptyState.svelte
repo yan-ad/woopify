@@ -245,8 +245,8 @@
 
   /* primary */
   .primary :global(:is(button, a[href], [role='button'])) {
-    color: #fff;
-    background-color: #101010;
+    color: var(--woopify-primary-foreground, #fff);
+    background-color: var(--woopify-primary, #101010);
     background-image:
       radial-gradient(50% 50% at 50% 0%, rgba(255, 255, 255, 0.2) 0%, rgba(0, 0, 0, 0) 100%),
       radial-gradient(
@@ -259,7 +259,7 @@
       0 1px 2px -0.5px rgba(0, 0, 0, 0.13),
       0 4px 6px -2px rgba(0, 0, 0, 0.13),
       0 2px 3px -1.5px rgba(0, 0, 0, 0.13),
-      inset 0 0 4px 1px #101010,
+      inset 0 0 4px 1px var(--woopify-primary, #101010),
       inset 0 0 4px 2px rgba(255, 255, 255, 0.1),
       inset 0 0 12px -6px rgba(255, 255, 255, 0.75);
   }
@@ -270,7 +270,12 @@
           [aria-disabled='true']
         )
     ) {
-    background-color: #0a0a0a;
+    background-color: var(--woopify-primary-hover, #0a0a0a);
+  }
+
+  .primary
+    :global(:is(button, a[href], [role='button']):active:not(:disabled, [aria-disabled='true'])) {
+    background-color: var(--woopify-primary-pressed, #0a0a0a);
   }
 
   @media (prefers-reduced-motion: reduce) {

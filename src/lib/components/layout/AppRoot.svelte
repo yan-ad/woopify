@@ -161,19 +161,16 @@
       {@render actions?.()}
       {@render $pageHeader?.secondaryActions?.()}
       {@render $pageHeader?.primaryAction?.()}
-      {#if moreActions || menuItems.length}<Menu
-          id={`${uid}-more`}
-          accessibilityLabel={moreActionsLabel}
-          align="end"
-        >
-          {#snippet trigger()}<div class="more">
-              <Button
-                icon="menu-horizontal"
-                accessibilityLabel={moreActionsLabel}
-                commandFor={`${uid}-more`}
-                command="--toggle"
-              />
-            </div>{/snippet}
+      {#if moreActions || menuItems.length}
+        <div class="more">
+          <Button
+            icon="menu-horizontal"
+            accessibilityLabel={moreActionsLabel}
+            commandFor={`${uid}-more`}
+            command="--toggle"
+          />
+        </div>
+        <Menu id={`${uid}-more`} accessibilityLabel={moreActionsLabel} align="end">
           {#if moreActions}{@render moreActions()}{:else}
             {#each menuItems as item}<Button
                 variant="tertiary"

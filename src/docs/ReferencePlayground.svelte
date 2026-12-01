@@ -90,11 +90,14 @@
     slot: 'trigger',
   } satisfies PreviewNode);
   const source = $derived(
-    ['Modal', 'Popover'].includes(name)
+    ['Modal', 'Popover', 'Menu'].includes(name)
       ? exampleSource([
           {
             name: 'Button',
-            props: { commandFor: 'subject', command: '--show' },
+            props:
+              name === 'Menu'
+                ? { commandFor: 'subject' }
+                : { commandFor: 'subject', command: '--show' },
             children: [triggerLabel],
           },
           { name, props: { ...previewProps, id: 'subject' }, children: previewChildren },
@@ -138,15 +141,16 @@
   }}
 >
   <svelte:boundary>
-    {#if name === 'Modal' || name === 'Popover'}<Button commandFor={overlayId} command="--show"
-        >{triggerLabel}</Button
+    {#if name === 'Modal' || name === 'Popover' || name === 'Menu'}<Button
+        commandFor={overlayId}
+        command={name === 'Menu' ? '--auto' : '--show'}>{triggerLabel}</Button
       >{/if}
     <PreviewTree
       node={{
         name,
         props: {
           ...previewProps,
-          ...(name === 'Menu' ? { label: triggerLabel } : {}),
+
           ...(name === 'ChoiceList'
             ? {
                 values: selection,
@@ -160,11 +164,11 @@
                 },
               }
             : {}),
-          ...(['Modal', 'Popover'].includes(name)
+          ...(['Modal', 'Popover', 'Menu'].includes(name)
             ? { id: overlayId, open, onhide: () => (open = false) }
             : {}),
         },
-        children: ['Modal', 'Popover'].includes(name)
+        children: ['Modal', 'Popover', 'Menu'].includes(name)
           ? previewChildren.map(scopeTarget)
           : name === 'Tooltip'
             ? [...previewChildren, triggerNode]
