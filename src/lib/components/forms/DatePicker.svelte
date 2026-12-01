@@ -413,34 +413,43 @@
     background: #f2f2f2;
   }
   button.selected {
-    background: #101010;
-    color: white;
+    background: var(--woopify-primary, #101010);
+    color: var(--woopify-primary-foreground, #fff);
     font-weight: 600;
   }
   button.selected:hover:not(:disabled) {
-    background: #303030;
+    background: var(--woopify-primary-hover, #303030);
+  }
+  button.range-start,
+  button.range-end {
+    position: relative;
+    z-index: 1;
+  }
+  button.range-start {
+    border-start-end-radius: 8px;
+    border-end-end-radius: 8px;
+  }
+  button.range-end {
+    border-start-start-radius: 8px;
+    border-end-start-radius: 8px;
   }
   button.range-start::after,
   button.range-end::before {
     content: '';
     position: absolute;
     top: 0;
-    bottom: 0;
+    height: 32px;
     width: 12px;
     background: inherit;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 36'%3E%3Cpath d='M0 0C3.44 0 6.5 2.2 7.59 5.47L10.92 15.47C11.47 17.11 11.47 18.89 10.92 20.53L7.59 30.53C6.5 33.8 3.44 36 0 36Z' fill='black'/%3E%3C/svg%3E")
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 32'%3E%3Cpath d='M0 0H2C5 0 6 2 7 5L11.5 13Q12.5 16 11.5 19L7 27C6 30 5 32 2 32H0Z' fill='black'/%3E%3C/svg%3E")
       center / 100% 100% no-repeat;
     pointer-events: none;
   }
-  button.range-start,
-  button.range-end {
-    position: relative;
-  }
   button.range-start::after {
-    right: -4px;
+    right: -3px;
   }
   button.range-end::before {
-    left: -4px;
+    left: -3px;
     transform: scaleX(-1);
   }
   button.today:not(.selected) {
