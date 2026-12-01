@@ -1,28 +1,25 @@
-import { mount, onDestroy, onMount, tick, unmount } from 'svelte';
+import { onDestroy, onMount, tick } from 'svelte';
 import { get, writable } from 'svelte/store';
-import { acquireFeedbackPortal, feedbackPhase, setSaveBarVisible } from './feedback-portal';
-import SaveBar from '../components/overlays/SaveBar.svelte';
+import { feedbackPhase, setSaveBarVisible } from './feedback-portal';
 import { registerSaveBarGuard } from './save-bar-navigation';
 import type { SaveBarController, SaveBarOptions, SaveBarState } from './save-bar-types';
 export type { SaveBarController, SaveBarOptions, SaveBarState } from './save-bar-types';
 
 /** Call during Svelte component initialization; mounting and teardown are automatic. */
-export function useSaveBar(options: SaveBarOptions = {}): SaveBarController {
+export function createSaveBarController(options: SaveBarOptions = {}): SaveBarController {
   let value: SaveBarState = { showing: false, pending: null, error: '', jiggle: 0, options };
   const store = writable(value);
   const set = (patch: Partial<SaveBarState>) => {
     value = { ...value, ...patch };
     store.set(value);
-    if (host) setSaveBarVisible(controller, value.showing);
+    if (mounted) setSaveBarVisible(controller, value.showing);
   };
   let disposed = false;
   const waiters = new Set<{ resolve(): void; reject(error: Error): void }>();
   let detach: (() => void) | undefined;
   let unsubscribePhase: (() => void) | undefined;
   const guarded = () => value.showing && get(feedbackPhase) !== 'toast';
-  let host: HTMLDivElement | undefined;
-  let releasePortal: (() => void) | undefined;
-  let component: ReturnType<typeof mount> | undefined;
+  let mounted = false;
   async function perform(action: 'save' | 'discard') {
     if (disposed || value.pending || !value.showing) return false;
     set({ pending: action, error: '' });
@@ -114,24 +111,14 @@ export function useSaveBar(options: SaveBarOptions = {}): SaveBarController {
       set({ showing: false, pending: null });
       waiters.forEach((w) => w.reject(new DOMException('Save bar destroyed', 'AbortError')));
       waiters.clear();
-      if (component) void unmount(component);
       setSaveBarVisible(controller, false);
-      host?.remove();
-      releasePortal?.();
-      releasePortal = undefined;
-      host = undefined;
-      component = undefined;
+      mounted = false;
     },
   };
   onMount(() => {
     if (disposed) return;
-    host = document.createElement('div');
-    host.dataset.woopifySaveBarHost = '';
-    const portal = acquireFeedbackPortal();
-    releasePortal = portal.release;
-    portal.target.append(host);
+    mounted = true;
     setSaveBarVisible(controller, value.showing);
-    component = mount(SaveBar, { target: host, props: { controller } });
     detach = registerSaveBarGuard({
       get showing() {
         return guarded();

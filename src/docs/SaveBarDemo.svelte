@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { useSaveBar, useToast, TextField, Button, Section, Stack, Paragraph } from '../lib';
+  import { SaveBar, useToast, TextField, Button, Section, Stack, Paragraph } from '../lib';
   import CodePanel from './CodePanel.svelte';
   const toast = useToast();
   let title = $state('Snowboard');
@@ -8,61 +8,38 @@
   let message = $state('Unsaved changes');
   let saveLabel = $state('Save');
   let discardLabel = $state('Discard');
-  const bar = useSaveBar({
-    id: 'product-save-bar',
-    onSave: async () => {
-      await new Promise((resolve) => setTimeout(resolve, 400));
-      if (fail) {
-        toast.show('Could not save. Your changes are still here.', {
-          isError: true,
-          action: 'Retry',
-          onAction: () => {
-            toast.hide();
-            void bar.save();
-          },
-        });
-        return false;
-      }
-      saved = title;
-      toast.show('Product changes saved');
-    },
-    onDiscard: () => {
-      title = saved;
-      toast.show('Product changes discarded');
-    },
-  });
+  let open = $state(false);
+  let bar: SaveBar;
+  async function onSave() {
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    if (fail) {
+      toast.show('Could not save. Your changes are still here.', { isError: true });
+      return false;
+    }
+    saved = title;
+    toast.show('Product changes saved');
+  }
+  function onDiscard() {
+    title = saved;
+    toast.show('Product changes discarded');
+  }
   const code =
-    `<script lang="ts">\n  import { useSaveBar, TextField } from '@yan-ad/woopify';\n\n  let title = $state('Snowboard');\n  let saved = $state(title);\n  const saveBar = useSaveBar({\n    message: 'You have unsaved product changes',\n    saveLabel: 'Save product',\n    discardLabel: 'Revert changes',\n    onSave: async () => {\n      // Persist to your backend; throw on failure to keep the bar open.\n      saved = title;\n    },\n    onDiscard: () => { title = saved; },\n  });\n<` +
-    `/script>\n\n<TextField label="Product title" bind:value={title}\n  oninput={() => title === saved ? saveBar.hide() : saveBar.show()} />`;
+    `<script lang="ts">\n  import { SaveBar, TextField } from '@yan-ad/woopify';\n  let open = $state(false);\n  let title = $state('Snowboard');\n  let saved = $state(title);\n<` +
+    `/script>\n\n<SaveBar bind:open message="Unsaved changes" saveLabel="Save" discardLabel="Discard"\n  onSave={() => { saved = title; }} onDiscard={() => { title = saved; }} />\n<TextField label="Product title" bind:value={title} oninput={() => open = title !== saved} />`;
 </script>
 
+<SaveBar bind:this={bar} bind:open {message} {saveLabel} {discardLabel} {onSave} {onDiscard} />
 <h1 id="main-content" tabindex="-1">Save bar</h1>
 <p>
-  Call <code>useSaveBar()</code> during component initialization. Edit the title, then try a sidebar link
-  or Escape. Save or discard to unlock navigation.
+  Render <code>SaveBar</code> and bind its open state. Edit the title, then try a sidebar link or Escape.
+  Save or discard to unlock navigation.
 </p>
 <Section heading="Try it"
   ><Stack gap="base">
-    <TextField
-      label="Product title"
-      bind:value={title}
-      oninput={() => (title === saved ? bar.hide() : bar.show())}
-    />
-    <TextField
-      label="Save bar message"
-      bind:value={message}
-      oninput={() => bar.update({ message })}
-    />
-    <TextField
-      label="Save button label"
-      bind:value={saveLabel}
-      oninput={() => bar.update({ saveLabel })}
-    />
-    <TextField
-      label="Discard button label"
-      bind:value={discardLabel}
-      oninput={() => bar.update({ discardLabel })}
-    />
+    <TextField label="Product title" bind:value={title} oninput={() => (open = title !== saved)} />
+    <TextField label="Save bar message" bind:value={message} />
+    <TextField label="Save button label" bind:value={saveLabel} />
+    <TextField label="Discard button label" bind:value={discardLabel} />
     <Stack direction="inline" gap="small">
       <Button onclick={() => void bar.show()}>Show save bar</Button>
       <Button
@@ -85,12 +62,11 @@
 <h2>API</h2>
 <ul>
   <li>
-    <code>show(), hide(), toggle()</code> return promises. Hiding explicitly releases the guard; hide
-    is ignored during a pending action.
+    <code>show(), hide()</code> return promises. Hiding explicitly releases the guard; hide is ignored
+    during a pending action.
   </li>
   <li>
-    <code>showing</code> and <code>loading</code> are current snapshots. Subscribe to
-    <code>state</code> for reactive state.
+    <code>bind:open</code> controls visibility. Labels and callbacks are reactive component props.
   </li>
   <li>
     <code>save(), discard()</code> await callbacks; a thrown error or <code>false</code> keeps the bar
@@ -104,8 +80,8 @@
     <code>guardNavigation(() =&gt; router.navigate('/path'))</code> blocks state-only routers while shown.
   </li>
   <li>
-    <code>update(options), jiggle(), destroy()</code> update configuration, signal blocked navigation,
-    or dispose explicitly.
+    <code>primaryAction</code> and <code>secondaryActions</code> snippets customize the buttons. Each
+    receives its action callback and pending state.
   </li>
 </ul>
 <p>

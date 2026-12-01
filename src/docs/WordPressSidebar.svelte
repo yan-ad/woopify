@@ -5,7 +5,7 @@
     { slug: 'overview', name: 'Overview', icon: 'layout' },
     { slug: 'getting-started', name: 'Getting started', icon: 'welcome-learn-more' },
     { slug: 'compatibility', name: 'Compatibility', icon: 'admin-tools' },
-    { slug: 'save-bar', name: 'Save bar', icon: 'saved' },
+
     { slug: 'toast', name: 'Toast', icon: 'format-status' },
   ];
   const icons = [
@@ -21,6 +21,18 @@
     icon: icons[index % icons.length],
     children: catalog.filter((c) => c.category === name),
   }));
+  groups
+    .find((group) => group.name === 'Overlays')
+    ?.children.push({
+      name: 'SaveBar',
+      slug: 'save-bar',
+      category: 'Overlays',
+      family: 'overlays',
+      description: 'Unsaved changes',
+      source: '#save-bar',
+      props: [],
+      actual: [],
+    } as (typeof catalog)[number]);
   let opened = $state('');
   let previousRoute = '';
   $effect(() => {

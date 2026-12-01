@@ -57,6 +57,7 @@
     formatValue,
   }: FilterBarProps = $props();
   let scopeOpen = $state(false);
+  let scopeMenu: HTMLDivElement;
   let viewExpanded = $state(false);
   $effect(() => {
     if ((!columns.length || !viewOptions) && viewExpanded) {
@@ -299,13 +300,80 @@
       commit(field.key, (values[field.key] ?? []).slice(0, -1));
     }
   }
+  function scopeItems() {
+    return Array.from(
+      scopeMenu?.querySelectorAll<HTMLButtonElement>('.scope-option:not(:disabled)') ?? [],
+    );
+  }
+  function scopeTrigger() {
+    return document.getElementById(`${id}-scope-trigger`);
+  }
+  async function scopeTriggerKey(event: KeyboardEvent) {
+    if (
+      event.defaultPrevented ||
+      event.isComposing ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey
+    )
+      return;
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      scopeOpen = true;
+      await tick();
+      await tick();
+      const items = scopeItems();
+      (event.key === 'ArrowDown' ? items[0] : items.at(-1))?.focus();
+    } else if (event.key === 'Escape' && scopeOpen) {
+      event.preventDefault();
+      event.stopPropagation();
+      scopeOpen = false;
+    }
+  }
+  function scopeMenuKey(event: KeyboardEvent) {
+    if (
+      event.defaultPrevented ||
+      event.isComposing ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey
+    )
+      return;
+    const items = scopeItems();
+    const index = items.indexOf(document.activeElement as HTMLButtonElement);
+    if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
+      event.preventDefault();
+      const next =
+        event.key === 'Home'
+          ? 0
+          : event.key === 'End'
+            ? items.length - 1
+            : index < 0
+              ? event.key === 'ArrowDown'
+                ? 0
+                : items.length - 1
+              : (index + (event.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+      items[next]?.focus();
+    } else if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      scopeOpen = false;
+      scopeTrigger()?.focus();
+    } else if (event.key === 'Tab') {
+      // Close only when focus actually leaves; keep optional per-view actions tabbable.
+      setTimeout(() => {
+        if (!scopeMenu?.contains(document.activeElement)) scopeOpen = false;
+      }, 0);
+    }
+  }
 </script>
 
 <div {id} class="filter-bar">
   <div class="bar" role="search" aria-label={label}>
     <div class="scope-control">
       {#if leading}{@render leading()}{:else}
-        <span class="scope-button" class:open={scopeOpen}>
+        <!-- svelte-ignore a11y_no_static_element_interactions (Delegates arrow keys from the library Button.) -->
+        <span class="scope-button" class:open={scopeOpen} onkeydown={scopeTriggerKey}>
           <Button
             id={`${id}-scope-trigger`}
             variant="tertiary"
@@ -420,7 +488,15 @@
     inlineSize="188px"
     accessibilityLabel={scopeLabel}
   >
-    <div class="scope-menu" id={`${id}-scopes`} role="group" aria-label={scopeLabel}>
+    <!-- svelte-ignore a11y_no_noninteractive_element_interactions (Keyboard navigation between native view buttons.) -->
+    <div
+      bind:this={scopeMenu}
+      class="scope-menu"
+      id={`${id}-scopes`}
+      role="group"
+      aria-label={scopeLabel}
+      onkeydown={scopeMenuKey}
+    >
       {#each scopeOptions as option}<div class="scope-row" class:selected={scope === option.value}>
           <button
             type="button"

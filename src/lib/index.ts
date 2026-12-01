@@ -65,7 +65,7 @@ export type { LockedProps, ChildrenProps, Tone, Size, Spacing } from './types';
 export type { FieldProps } from './components/forms/props';
 export type { ButtonProps } from './components/actions/Button.svelte';
 
-export { useSaveBar } from './utilities/use-save-bar';
+export { default as SaveBar } from './components/overlays/SaveBar.svelte';
 export type { SaveBarController, SaveBarOptions, SaveBarState } from './utilities/save-bar-types';
 
 export { useToast } from './utilities/use-toast';

@@ -1,10 +1,11 @@
 <script lang="ts">
-  import { onMount, setContext } from 'svelte';
+  import { onMount, setContext, tick } from 'svelte';
   import type { ChildrenProps } from '../../types';
+  import { sendCommand } from './commands';
   import { menuTargets } from './menu-targets';
   import { menuContext } from '../layout/menu-context';
   import Popover from '../overlays/Popover.svelte';
-  /** Uses ordinary buttons and native Tab navigation, deliberately not ARIA menu roles. */
+  /** Ordinary buttons/links retain native Tab and activation, with optional arrow navigation. */
   let {
     children,
     id,
@@ -33,10 +34,79 @@
       const item = (e.target as HTMLElement).closest('button,a');
       if (item && !item.matches(':disabled, [aria-disabled="true"]')) open = false;
     };
+    let source: HTMLElement | undefined;
+    const enabledItems = () =>
+      Array.from(items.querySelectorAll<HTMLElement>('button, a[href]')).filter(
+        (item) =>
+          !item.matches(':disabled, [aria-disabled="true"], [hidden], [tabindex="-1"]') &&
+          !item.closest('[hidden], [inert]') &&
+          getComputedStyle(item).display !== 'none',
+      );
+    const keydown = async (event: KeyboardEvent) => {
+      if (
+        event.defaultPrevented ||
+        event.altKey ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.isComposing
+      )
+        return;
+      const target = event.target;
+      if (!(target instanceof HTMLElement)) return;
+      const trigger = target.closest<HTMLElement>('[data-command-for]');
+      if (
+        trigger?.dataset.commandFor === popoverId &&
+        ['ArrowDown', 'ArrowUp'].includes(event.key)
+      ) {
+        if (trigger.matches(':disabled, [aria-disabled="true"]')) return;
+        event.preventDefault();
+        source = trigger;
+        sendCommand(popoverId, '--show', trigger);
+        await tick();
+        await tick();
+        const list = enabledItems();
+        (event.key === 'ArrowDown' ? list[0] : list.at(-1))?.focus();
+        return;
+      }
+      if (
+        !open ||
+        !items.contains(target) ||
+        target.closest('input, textarea, select, [contenteditable="true"]')
+      )
+        return;
+      const list = enabledItems(),
+        index = list.indexOf(target.closest<HTMLElement>('button, a[href]')!);
+      if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
+        event.preventDefault();
+        const next =
+          event.key === 'Home'
+            ? 0
+            : event.key === 'End'
+              ? list.length - 1
+              : index < 0
+                ? event.key === 'ArrowDown'
+                  ? 0
+                  : list.length - 1
+                : (index + (event.key === 'ArrowDown' ? 1 : -1) + list.length) % list.length;
+        list[next]?.focus();
+      } else if (event.key === 'Escape') {
+        event.preventDefault();
+        open = false;
+        source?.focus();
+      }
+    };
+    const rememberSource = (event: Event) => {
+      source = (event as CustomEvent).detail.source ?? source;
+    };
+    const panel = items.closest('[popover]');
+    panel?.addEventListener('woopify-command', rememberSource);
+    document.addEventListener('keydown', keydown);
     const element = items;
     element.addEventListener('click', close);
     return () => {
       element.removeEventListener('click', close);
+      document.removeEventListener('keydown', keydown);
+      panel?.removeEventListener('woopify-command', rememberSource);
     };
   });
   const uid = $props.id();

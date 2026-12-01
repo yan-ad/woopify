@@ -1,9 +1,58 @@
 <script lang="ts">
   import { feedbackPhase } from '../../utilities/feedback-portal';
   import Button from '../actions/Button.svelte';
-  import type { SaveBarController } from '../../utilities/save-bar-types';
-  let { controller }: { controller: SaveBarController } = $props();
-  const saveState = $derived(controller.state);
+  import { onMount, type Snippet } from 'svelte';
+  import { acquireFeedbackPortal } from '../../utilities/feedback-portal';
+  import { createSaveBarController } from '../../utilities/save-bar-controller';
+  import type { SaveBarOptions } from '../../utilities/save-bar-types';
+  let {
+    open = $bindable(false),
+    id,
+    message = 'Unsaved changes',
+    saveLabel = 'Save',
+    discardLabel = 'Discard',
+    onSave,
+    onDiscard,
+    onError,
+    primaryAction,
+    secondaryActions,
+  }: SaveBarOptions & {
+    open?: boolean;
+    primaryAction?: Snippet<[{ save: () => Promise<boolean>; pending: boolean }]>;
+    secondaryActions?: Snippet<[{ discard: () => Promise<boolean>; pending: boolean }]>;
+  } = $props();
+  export const controller = createSaveBarController();
+  const saveState = controller.state;
+  let host: HTMLDivElement;
+  $effect(() =>
+    controller.update({ id, message, saveLabel, discardLabel, onSave, onDiscard, onError }),
+  );
+  let lastOpen = false;
+  $effect(() => {
+    if (open !== lastOpen) {
+      lastOpen = open;
+      void (open ? controller.show() : controller.hide());
+    }
+  });
+  $effect(() => {
+    open = $saveState.showing;
+    lastOpen = open;
+  });
+  onMount(() => {
+    const portal = acquireFeedbackPortal();
+    portal.target.append(host);
+    return () => {
+      host.remove();
+      portal.release();
+    };
+  });
+  export const show = () => controller.show();
+  export const hide = () => controller.hide();
+  export const save = () => controller.save();
+  export const discard = () => controller.discard();
+  export const leaveConfirmation = () => controller.leaveConfirmation();
+  export const guardNavigation = (navigate: () => void | Promise<void>) =>
+    controller.guardNavigation(navigate);
   let bar = $state<HTMLDivElement>();
   let visiblePending = $state<'save' | 'discard' | null>(null);
   $effect.pre(() => {
@@ -41,38 +90,48 @@
   });
 </script>
 
-<div
-  class="positioner"
-  hidden={!$saveState.showing || $feedbackPhase !== 'save'}
-  inert={!$saveState.showing || $feedbackPhase !== 'save'}
-  aria-hidden={!$saveState.showing || $feedbackPhase !== 'save'}
->
+<div bind:this={host} data-woopify-save-bar-host>
   <div
-    bind:this={bar}
-    class="save-bar"
-    id={controller.id || undefined}
-    role="region"
-    aria-label={$saveState.options.message ?? 'Unsaved changes'}
-    aria-busy={$saveState.pending !== null}
+    class="positioner"
+    hidden={!$saveState.showing || $feedbackPhase !== 'save'}
+    inert={!$saveState.showing || $feedbackPhase !== 'save'}
+    aria-hidden={!$saveState.showing || $feedbackPhase !== 'save'}
   >
-    <span class="message" role="status">{$saveState.options.message ?? 'Unsaved changes'}</span>
-    <div class="actions">
-      <Button
-        variant="secondary"
-        disabled={visiblePending !== null}
-        loading={visiblePending === 'discard'}
-        onclick={() => void controller.discard()}
-        >{$saveState.options.discardLabel ?? 'Discard'}</Button
-      >
-      <Button
-        variant="primary"
-        disabled={visiblePending !== null}
-        loading={visiblePending === 'save'}
-        onclick={() => void controller.save()}>{$saveState.options.saveLabel ?? 'Save'}</Button
-      >
+    <div
+      bind:this={bar}
+      class="save-bar"
+      {id}
+      role="region"
+      aria-label={$saveState.options.message ?? 'Unsaved changes'}
+      aria-busy={$saveState.pending !== null}
+    >
+      <span class="message" role="status">{$saveState.options.message ?? 'Unsaved changes'}</span>
+      <div class="actions">
+        {#if secondaryActions}{@render secondaryActions({
+            discard,
+            pending: $saveState.pending !== null,
+          })}{:else}<Button
+            variant="secondary"
+            disabled={visiblePending !== null}
+            loading={visiblePending === 'discard'}
+            onclick={() => void controller.discard()}
+            >{$saveState.options.discardLabel ?? 'Discard'}</Button
+          >
+        {/if}
+        {#if primaryAction}{@render primaryAction({
+            save,
+            pending: $saveState.pending !== null,
+          })}{:else}<Button
+            variant="primary"
+            disabled={visiblePending !== null}
+            loading={visiblePending === 'save'}
+            onclick={() => void controller.save()}>{$saveState.options.saveLabel ?? 'Save'}</Button
+          >
+        {/if}
+      </div>
     </div>
+    {#if $saveState.error}<p class="error" role="alert">{$saveState.error}</p>{/if}
   </div>
-  {#if $saveState.error}<p class="error" role="alert">{$saveState.error}</p>{/if}
 </div>
 
 <style>

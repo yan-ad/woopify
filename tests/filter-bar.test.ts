@@ -114,3 +114,31 @@ it('enables the view-options button from the playground property toggle', async 
   await fireEvent.click(getByRole('checkbox', { name: 'viewOptions' }));
   expect(queryByRole('button', { name: 'Toggle view options' })).toBeNull();
 });
+it('navigates scope views with arrows and selects with Enter-style activation', async () => {
+  const { waitFor } = await import('@testing-library/svelte');
+  const onscopechange = vi.fn();
+  const { getByRole, container } = render(FilterBar, {
+    fields,
+    scopeOptions: [
+      { value: 'all', label: 'All' },
+      { value: 'disabled', label: 'Disabled view', disabled: true },
+      { value: 'open', label: 'Open' },
+    ],
+    onscopechange,
+  });
+  document.querySelectorAll('[popover]').forEach((panel) => panel.removeAttribute('popover'));
+  const trigger = getByRole('button', { name: 'Filter scope' });
+  trigger.focus();
+  await fireEvent.keyDown(trigger, { key: 'ArrowDown' });
+  const all = getByRole('button', { name: 'All', hidden: true });
+  const open = getByRole('button', { name: 'Open', hidden: true });
+  await waitFor(() => expect(all).toHaveFocus());
+  await fireEvent.keyDown(all, { key: 'ArrowDown' });
+  expect(open).toHaveFocus();
+  await fireEvent.keyDown(open, { key: 'Home' });
+  expect(all).toHaveFocus();
+  await fireEvent.click(open);
+  expect(onscopechange).toHaveBeenCalledWith('open');
+  expect(trigger).toHaveFocus();
+  expect(container.querySelector('.scope-button')).not.toHaveClass('open');
+});

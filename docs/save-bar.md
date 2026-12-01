@@ -1,59 +1,57 @@
-# Save bar
+# SaveBar
 
-`useSaveBar` is a Svelte lifecycle utility; call it while initializing a component. It mounts a floating save bar automatically and removes its UI, listeners, and History wrappers when the owner is destroyed. The utility is SSR-safe (nothing mounts on the server).
+SaveBar is a regular Svelte component under **Overlays**. Render it in your app and bind its visibility; no `useSaveBar()` call or manually mounted host is needed.
 
 ```svelte
 <script lang="ts">
-  import { useSaveBar, TextField } from '@yan-ad/woopify';
+  import { SaveBar, TextField } from '@yan-ad/woopify';
+  let open = $state(false);
   let title = $state('Snowboard');
   let saved = $state(title);
-  const saveBar = useSaveBar({
-    onSave: async () => {
-      // Persist changes; throw on failure or return false for invalid input.
-      saved = title;
-    },
-    onDiscard: () => {
-      title = saved;
-    },
-  });
 </script>
 
-<TextField
-  label="Product title"
-  bind:value={title}
-  oninput={() => (title === saved ? saveBar.hide() : saveBar.show())}
+<SaveBar
+  bind:open
+  message="Unsaved product changes"
+  saveLabel="Save product"
+  discardLabel="Revert changes"
+  onSave={async () => {
+    /* persist changes; throw on failure */ saved = title;
+  }}
+  onDiscard={() => {
+    title = saved;
+  }}
 />
+<TextField label="Product title" bind:value={title} oninput={() => (open = title !== saved)} />
 ```
 
-Methods: `show`, `hide`, `toggle`, `save`, `discard`, `leaveConfirmation`, `guardNavigation`, `update`, `jiggle`, `destroy`. `showing` and `loading` are snapshots; `state` is a readable store. All actions return promises; pending actions cannot be dismissed. `hide` intentionally releases navigation after an application-controlled resolution. A missing action callback resolves immediately. Errors are displayed and retain the unsaved state.
+## Props and custom content
 
-Unlike Shopify's admin-owned confirmation dialog, `leaveConfirmation()` waits until this bar is saved, discarded, or explicitly hidden. It rejects with `AbortError` on destruction. It does not discard automatically. Example: `await saveBar.leaveConfirmation(); navigate('/products');`.
+`open` is bindable. Other props: `id`, `message`, `saveLabel`, `discardLabel`, `onSave`, `onDiscard`, and `onError`. Labels and callbacks update reactively. Successful Save/Discard closes the bar and updates `open`; returning `false` or throwing keeps it open. Pending actions cannot be dismissed through the imperative hide method.
 
-Links and History API URL changes are blocked while shown, and Escape triggers visual feedback instead of dismissing it. Modern browsers with cancellable Navigation API events also block back/forward before the router updates. The hash/popstate fallback restores the URL and suppresses later listeners, but cannot reconstruct the browser history stack or roll back an earlier router listener; use your router's before-navigation hook with `saveBar.guardNavigation(() => navigate(...))` for strict protection. Direct app-state changes cannot be intercepted generically. Cross-document leave/reload protection uses `beforeunload` and the browser's own confirmation (requires user activation). Modified/new-tab links are allowed because the current page remains intact.
+Customize the action slots without duplicating the save/discard lifecycle:
 
-Reference: https://shopify.dev/docs/api/app-home/latest/apis/user-interface-and-interactions/save-bar-api
-
-## Custom labels and motion
-
-All visible text is configurable, including while the bar is open:
-
-```ts
-const saveBar = useSaveBar({
-  message: 'You have unsaved product changes',
-  saveLabel: 'Save product',
-  discardLabel: 'Revert changes',
-  onSave: async () => {
-    /* persist changes */
-  },
-  onDiscard: () => {
-    /* restore saved values */
-  },
-});
-saveBar.update({ message: 'Unsaved settings', saveLabel: 'Apply settings' });
+```svelte
+<SaveBar bind:open {onSave} {onDiscard}>
+  {#snippet primaryAction({ save, pending })}
+    <Button variant="primary" loading={pending} onclick={() => void save()}>Publish</Button>
+  {/snippet}
+  {#snippet secondaryActions({ discard, pending })}
+    <Button disabled={pending} onclick={() => void discard()}>Reset edits</Button>
+  {/snippet}
+</SaveBar>
 ```
 
-Entry and exit use a short fade and vertical slide. Reduced-motion users receive only a brief fade. Hidden bars are inert; their entry/exit wrapper is separate from the jiggle animation. Browsers without discrete display transitions hide immediately on exit.
+Import Button from `@yan-ad/woopify` for the custom-action example. Snippet helpers retain async handling, errors, and navigation protection. The snippets receive an action callback and a boolean pending state. Public class/style overrides remain unsupported.
 
-Toast and Save Bar share one feedback portal. Save Bar takes priority; toasts called before or during it wait until changes are resolved, then morph into the same top-center pill. Toast timers are paused during this handoff. You can call `toast.show('Saved')` directly inside `onSave`.
+## Behavior and routing
 
-Navigation protection follows the visible feedback: toast mode allows navigation (including explicit router guards and leave confirmation), even if unsaved changes remain. Returning to Save Bar mode restores protection. Navigating away while an error toast is displayed can therefore abandon unsaved changes.
+The existing behavior is preserved: floating pill geometry, entry/exit animation, blocked-navigation jiggle, delayed loading feedback, and shared Toast morphs. Internally the component participates in the shared top-layer feedback portal so WordPress and other clipping ancestors cannot hide it; it remains a normal declaratively owned component and cleans up on unmount. No browser DOM work runs during SSR.
+
+Use `bind:this={saveBar}` for optional `show()`, `hide()`, `save()`, `discard()`, `leaveConfirmation()`, and `guardNavigation(callback)` methods. `leaveConfirmation()` waits until resolution and rejects with AbortError on teardown. Links and History API changes are guarded while the SaveBar is visible. State-only routers should call `guardNavigation`; legacy back/forward URL restoration remains best effort. Reload/closing uses the browser's native prompt, subject to user-activation policies.
+
+SaveBar takes priority over ordinary confirmation toasts; error toasts can replace it temporarily. Navigation unlocks while Toast is displayed and reactivates when SaveBar returns. Leaving during an error toast may abandon unsaved changes. Reduced-motion users receive a brief fade instead of movement.
+
+## Migration
+
+Replace `const bar = useSaveBar(options)` with `<SaveBar bind:open {...options} />`. Replace `bar.update({ message })` with reactive props. Component lifetime replaces manual destroy calls. `useToast()` remains a utility. Reference API: https://shopify.dev/docs/api/app-home/latest/apis/user-interface-and-interactions/save-bar-api

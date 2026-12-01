@@ -87,7 +87,7 @@
     ],
     [
       'App Bridge',
-      'AppRoot, useSaveBar, and useToast provide local app-shell and feedback workflows without Shopify App Bridge. Shopify authentication, resource services, and host-only APIs are outside the component-parity scope.',
+      'AppRoot, SaveBar, and useToast provide local app-shell and feedback workflows without Shopify App Bridge. Shopify authentication, resource services, and host-only APIs are outside the component-parity scope.',
     ],
     [
       'Currency and dates',

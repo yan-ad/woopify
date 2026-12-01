@@ -31,7 +31,7 @@ The current component-parity scope is **100% complete for this milestone**: all 
 - **52 documented components** for forms, layouts, actions, feedback, media, and overlays.
 - **AppRoot + Page** for sticky headers, breadcrumbs, actions, and WordPress content integration.
 - **Automatic primary colors** derived from the active WordPress admin menu.
-- **`useSaveBar` and `useToast`** for unsaved changes, navigation protection, and notifications.
+- **`SaveBar` and `useToast`** for unsaved changes, navigation protection, and notifications.
 - Searchable Combobox with async loading, custom single/multiple Select, and more.
 - Live playgrounds, copyable Svelte examples, and an always-on WordPress core CSS environment for compatibility checks.
 

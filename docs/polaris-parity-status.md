@@ -11,7 +11,7 @@ As of December 1, 2026, the project considers its **current component-parity sco
 - Live simulators, editable properties, named examples, complete Svelte snippets, and syntax highlighting.
 - Custom form controls, menus, overlays, tables, layout primitives, media, and feedback components.
 - WordPress core CSS compatibility work, with the admin environment always enabled in documentation.
-- AppRoot + Page integration, active-admin-menu theme detection, useSaveBar, and useToast.
+- AppRoot + Page integration, active-admin-menu theme detection, SaveBar, and useToast.
 
 The 85% Shopify-like experience ambition in the README is a broader product-experience goal for WordPress. It is separate from completion of this finite component scope.
 
