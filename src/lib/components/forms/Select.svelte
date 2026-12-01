@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { IconSource } from '../content/icon-source';
   export interface SelectOption {
     value: string;
     label: string;
@@ -44,7 +45,7 @@
     values?: string[];
     defaultValues?: string[];
     placeholder?: string;
-    icon?: string;
+    icon?: IconSource;
     children?: Snippet;
     options?: SelectOption[];
     onchange?: (event: Event) => void;

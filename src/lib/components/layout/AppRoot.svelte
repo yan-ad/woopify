@@ -1,7 +1,8 @@
 <script module lang="ts">
+  import type { IconSource } from '../content/icon-source';
   export interface AppRootMenuItem {
     label: string;
-    icon?: string;
+    icon?: IconSource;
     href?: string;
     disabled?: boolean;
     tone?: 'auto' | 'critical';

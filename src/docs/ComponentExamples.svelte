@@ -1,4 +1,5 @@
 <script lang="ts">
+  import LucideIconExample from './LucideIconExample.svelte';
   import reference from './reference-examples.json';
   import ComboboxFetchExample from './ComboboxFetchExample.svelte';
   import ExampleCard from './ExampleCard.svelte';
@@ -16,6 +17,9 @@
   {#each entry?.examples ?? [] as example, index}
     <ExampleCard {example} {index} />
   {/each}
+  {#if ['Icon', 'Button', 'ButtonGroup', 'Badge', 'Chip', 'ClickableChip', 'Select', 'EmptyState', 'Section', 'Menu', 'Tooltip', 'Clickable', 'TextField', 'EmailField', 'PasswordField', 'NumberField', 'MoneyField'].includes(name)}<LucideIconExample
+      {name}
+    />{/if}
   {#if name === 'Combobox'}<ComboboxFetchExample />{/if}
 </section>
 

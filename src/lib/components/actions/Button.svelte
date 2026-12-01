@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import type { IconSource } from '../content/icon-source';
   import type { ChildrenProps } from '../../types';
   import type { Command } from './commands';
   export interface ButtonProps extends ChildrenProps {
@@ -8,7 +9,7 @@
     disabled?: boolean;
     download?: string;
     href?: string;
-    icon?: string;
+    icon?: IconSource;
     inlineSize?: 'auto' | 'fill' | 'fit-content';
     interestFor?: string;
     loading?: boolean;
@@ -82,10 +83,10 @@
 
 {#snippet content()}
   <span class="content" class:loading aria-hidden={loading ? true : undefined}>
-    {#if icon}<span class="icon"><Icon type={icon} size="base" /></span>{/if}<span class="label"
-      >{@render children?.()}</span
-    >
-    {#if isMenu && !icon}<span class="menu-chevron"><Icon type="chevron-down" /></span>{/if}
+    {#if icon && !(isMenu && children)}<span class="icon"><Icon type={icon} size="base" /></span
+      >{/if}<span class="label">{@render children?.()}</span>
+    {#if isMenu && (!icon || children)}<span class="menu-chevron"><Icon type="chevron-down" /></span
+      >{/if}
   </span>
   {#if loading}<span class="spinner" aria-hidden="true"></span><span class="sr-only"
       >{@render children?.()}</span
@@ -223,6 +224,10 @@
   .icon :global(svg) {
     inline-size: 20px;
     block-size: 20px;
+  }
+  .icon :global(span.external > svg) {
+    inline-size: 16px;
+    block-size: 16px;
   }
   .woopify-button:has(.icon) {
     padding-block: 4px;

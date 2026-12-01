@@ -51,7 +51,9 @@
         node={child}
       />{/if}{/each}
 {/snippet}
-{#if Current}
+{#if node.name === 'Icon' && !node.children.length}
+  <library.Icon {...node.props} />
+{:else if Current}
   <Current
     {...node.props}
     {...node.name === 'EmptyState' ? { subheading: renderSubheading } : {}}

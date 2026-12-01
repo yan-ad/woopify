@@ -1,11 +1,15 @@
 <script lang="ts">
+  import type { IconSource } from './icon-source';
+  import type { Snippet } from 'svelte';
   import { interestTarget } from './interest';
   import type { LockedProps, Tone } from '../../types';
   import { icons } from './icon-data';
   import { iconToneColor } from './content';
   interface Props extends LockedProps {
     id?: string;
-    type?: string;
+    /** Custom SVG/icon component; takes precedence over the bundled type. */
+    children?: Snippet;
+    type?: IconSource;
     color?: 'base' | 'subdued';
     interestFor?: string;
     size?: 'small' | 'base';
@@ -14,6 +18,7 @@
   }
   let {
     id,
+    children,
     type = '',
     color = 'base',
     interestFor,
@@ -24,7 +29,10 @@
   // These legacy filled glyphs include more internal padding than the current CDN icons.
   // Normalize their optical canvas, not the shared element dimensions or source assets.
   const semanticIcons = new Set(['alert-circle', 'check-circle', 'info', 'alert-triangle']);
-  const resolvedType = $derived(type === 'catalog-product' ? 'catalog' : type);
+  const External = $derived(typeof type === 'function' ? type : undefined);
+  const resolvedType = $derived(
+    typeof type === 'string' ? (type === 'catalog-product' ? 'catalog' : type) : '',
+  );
   const svg = $derived(
     semanticIcons.has(resolvedType)
       ? (icons[resolvedType] ?? '').replace('viewBox="0 0 20 20"', 'viewBox="2 2 16 16"')
@@ -43,8 +51,9 @@
   aria-describedby={interestFor}
   tabindex={interestFor ? 0 : undefined}
   class:small={size === 'small'}
+  class:external={!!children || !!External}
   style:color={tone !== 'auto' ? iconToneColor[tone] : color === 'subdued' ? '#606060' : 'inherit'}
-  >{@html svg}</span
+  >{#if children}{@render children()}{:else if External}<External />{:else}{@html svg}{/if}</span
 >
 
 <style>
@@ -59,6 +68,24 @@
     line-height: 13px;
     fill: currentColor;
   }
+  span.external {
+    fill: none;
+  }
+  /* External 24-unit glyphs have less optical padding than bundled Polaris icons.
+     Keep provider attributes and parent context rules from enlarging their artwork. */
+  span.external :global(svg) {
+    width: 16px !important;
+    height: 16px !important;
+    inline-size: 16px !important;
+    block-size: 16px !important;
+    flex: none;
+  }
+  span.external.small :global(svg) {
+    width: 12px !important;
+    height: 12px !important;
+    inline-size: 12px !important;
+    block-size: 12px !important;
+  }
   .small :global(svg) {
     inline-size: 12px;
     block-size: 12px;
@@ -71,6 +98,8 @@
     display: block;
     inline-size: 16px;
     block-size: 16px;
+  }
+  span:not(.external) :global(svg) {
     fill: currentColor;
   }
 </style>

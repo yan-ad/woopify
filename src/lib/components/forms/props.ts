@@ -1,3 +1,4 @@
+import type { IconSource } from '../content/icon-source';
 import type { Snippet } from 'svelte';
 import type { LockedProps } from '../../types';
 export type Content = string | Snippet;
@@ -22,7 +23,7 @@ export interface FieldProps extends BaseProps {
   minLength?: number;
   prefix?: string;
   suffix?: string;
-  icon?: string;
+  icon?: IconSource;
   accessory?: Snippet;
   min?: number | string;
   max?: number | string;

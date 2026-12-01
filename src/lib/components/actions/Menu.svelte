@@ -83,6 +83,19 @@
   .items :global(.woopify-button:not(:has(.icon))) {
     padding-inline: 8px;
   }
+  .items :global(.menu-section > .body:has(.icon) > .woopify-button:not(:has(.icon))) {
+    padding-inline-start: 32px;
+  }
+  .items > :global(.menu-section + .woopify-button) {
+    margin-block-start: 16px;
+  }
+  .items > :global(.menu-section + .woopify-button)::before {
+    content: '';
+    position: absolute;
+    inset-inline: 8px;
+    inset-block-start: -9px;
+    border-block-start: 1px solid #f2f2f2;
+  }
   .items :global(.woopify-button:disabled),
   .items :global(.woopify-button[aria-disabled='true']) {
     color: #a6a6a6;

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { IconSource } from '../content/icon-source';
   import type { ChildrenProps, Tone } from '../../types';
   import Icon from '../content/Icon.svelte';
   let {
@@ -12,7 +13,7 @@
     tone?: Tone;
     color?: 'base' | 'strong';
     size?: 'base' | 'large' | 'large-100';
-    icon?: string;
+    icon?: IconSource;
   } = $props();
 </script>
 

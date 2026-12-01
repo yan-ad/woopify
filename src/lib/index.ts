@@ -77,3 +77,5 @@ export { default as Combobox } from './components/forms/Combobox.svelte';
 export type { ComboboxOption } from './components/forms/Combobox.svelte';
 
 export type { SelectOption } from './components/forms/Select.svelte';
+
+export type { IconSource } from './components/content/icon-source';
