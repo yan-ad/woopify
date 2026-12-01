@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { docsHref } from './router';
   import { tick, untrack } from 'svelte';
   import catalog from './catalog.json';
   import reference from './reference-pages.json';
@@ -100,7 +101,9 @@
 
 <div class="sidebar-card">
   <div class="product-header">
-    <a class="back" href="#overview"><Icon type="arrow-left" size="small" /><span>Woopify</span></a>
+    <a class="back" href={docsHref('getting-started')}
+      ><Icon type="arrow-left" size="small" /><span>Woopify</span></a
+    >
     <strong>Component reference</strong>
     <div class="version"><span>@yan-ad/woopify</span><span class="version-badge">0.1</span></div>
     <label class="filter"
@@ -115,7 +118,7 @@
   <nav aria-label="Documentation">
     <div class="intro">
       {#each [['overview', 'Overview'], ['getting-started', 'Getting started'], ['compatibility', 'Compatibility'], ['save-bar', 'Save bar'], ['toast', 'Toast']] as [slug, label]}<a
-          href={`#${slug}`}
+          href={docsHref(slug)}
           aria-current={route === slug ? 'page' : undefined}>{label}</a
         >{/each}
     </div>
@@ -141,7 +144,7 @@
             <a
               class="component"
               class:current={route === component.slug}
-              href={`#${component.slug}`}
+              href={docsHref(component.slug)}
               aria-current={route === component.slug ? 'page' : undefined}
               >{title(component.name)}</a
             >

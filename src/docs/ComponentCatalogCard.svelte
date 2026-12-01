@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { docsHref } from './router';
   import { Clickable, Icon, Heading, Paragraph, Stack } from '../lib';
   import { catalogIcons } from './catalog-icons';
   let {
@@ -7,7 +8,7 @@
 </script>
 
 <Clickable
-  href={`#${component.slug}`}
+  href={docsHref(component.slug)}
   accessibilityLabel={component.name}
   padding="base"
   border="base"

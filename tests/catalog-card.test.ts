@@ -13,7 +13,7 @@ it('uses available Lucide icons for every catalog family', () => {
 });
 it('renders a real Clickable link with library content and icons', () => {
   const { getByRole, container } = render(Card, { component: catalog[0] });
-  expect(getByRole('link', { name: catalog[0].name })).toHaveAttribute('href', '#button');
+  expect(getByRole('link', { name: catalog[0].name })).toHaveAttribute('href', '/button');
   expect(container.querySelectorAll('svg')).toHaveLength(2);
   expect(getByRole('heading', { name: 'Button' })).toBeInTheDocument();
 });

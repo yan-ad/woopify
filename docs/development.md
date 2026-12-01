@@ -46,3 +46,7 @@ A few inline lint exceptions preserve intentional behavior: Svelte dependency tr
 The documentation app always loads the pinned, unmodified WordPress 7.1.5 core admin bundle and common screen dependencies, including Dashicons and referenced assets, across the **whole document**. It adds the real WordPress body classes and keeps the `#wpcontent > #wpbody > #wpbody-content` hierarchy. Properties, portals, and code panels are intentionally exposed to selector conflicts too. There is no simulation toggle; the environment remains active across every documentation route. Loading errors are reported to the console. It does not require CSS `@scope`.
 
 This broad stylesheet union is not identical to any one WordPress screen. Plugin styles, admin JavaScript, alternate color schemes, and block-editor iframe styles are not included. See `src/docs/wordpress-admin/README.md` and the public fixture manifest for exact coverage and a reproducible build command.
+
+## Documentation URLs
+
+Docs use pathname routes such as `/button`, `/combobox`, and `/getting-started`, with client-side navigation and browser Back/Forward support. Legacy `/#button` links redirect to `/button`; section anchors remain hashes. Vite serves direct routes during development. Production hosting must serve `index.html` for unknown application paths while preserving real assets (for example, nginx `try_files $uri $uri/ /index.html`). The build includes a `_redirects` SPA fallback for compatible hosts. This routing belongs to the documentation app, not consuming WordPress plugins.

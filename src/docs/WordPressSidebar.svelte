@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { docsHref } from './router';
   import catalog from './catalog.json';
   let { route, collapsed = $bindable(false) }: { route: string; collapsed?: boolean } = $props();
   const pages = [
@@ -75,7 +76,7 @@
         <a
           class="menu-top"
           class:current={route === page.slug}
-          href={`#${page.slug}`}
+          href={docsHref(page.slug)}
           aria-current={route === page.slug ? 'page' : undefined}
           aria-label={page.name}
           title={collapsed ? page.name : undefined}
@@ -97,7 +98,7 @@
         class:expanded={opened === group.name}
       >
         <a
-          href={`#${group.children[0].slug}`}
+          href={docsHref(group.children[0].slug)}
           class="menu-top wp-has-submenu"
           class:wp-has-current-submenu={active}
           aria-label={group.name}
@@ -123,7 +124,7 @@
           <li class="wp-submenu-head" aria-hidden="true">{group.name}</li>
           {#each group.children as child}<li class:current={route === child.slug}>
               <a
-                href={`#${child.slug}`}
+                href={docsHref(child.slug)}
                 class:current={route === child.slug}
                 aria-current={route === child.slug ? 'page' : undefined}
                 >{child.name.replace(/([a-z])([A-Z])/g, '$1 $2')}</a

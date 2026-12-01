@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { docsHref } from './router';
   import { Banner, Badge } from '../lib';
   import CodePanel from './CodePanel.svelte';
   const create =
@@ -101,9 +102,11 @@
 
   <h2>Go further</h2>
   <p>
-    <a href="#app-root">AppRoot and page headers</a> · <a href="#save-bar">Unsaved changes</a> ·
-    <a href="#toast">Toast notifications</a>
-    · <a href="#data-table">DataTable</a>
+    <a href={docsHref('app-root')}>AppRoot and page headers</a> ·
+    <a href={docsHref('save-bar')}>Unsaved changes</a>
+    ·
+    <a href={docsHref('toast')}>Toast notifications</a>
+    · <a href={docsHref('data-table')}>DataTable</a>
   </p>
   <p>
     Find individual components in the sidebar. Each includes a live playground and copyable Svelte

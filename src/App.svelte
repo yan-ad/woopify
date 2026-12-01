@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { docsHref, installDocsRouter } from './docs/router';
   import { installWordPressSimulation } from './docs/wordpress-admin';
   import Page from './lib/components/layout/Page.svelte';
   import AppRoot from './lib/components/layout/AppRoot.svelte';
@@ -37,15 +38,6 @@
       (p.name + ' ' + p.description).toLowerCase().includes(apiFilter),
     ) ?? [],
   );
-  function readRoute() {
-    const requested = location.hash.slice(1) || 'getting-started';
-    route = ['overview', 'compatibility'].includes(requested) ? 'getting-started' : requested;
-    if (['overview', 'compatibility'].includes(requested))
-      history.replaceState(history.state, '', '#getting-started');
-    menu = false;
-    mobile = false;
-    apiFilter = '';
-  }
   async function copy(text: string) {
     try {
       await navigator.clipboard.writeText(text);
@@ -55,11 +47,15 @@
       copied = false;
     }
   }
-  onMount(() => {
-    readRoute();
-    window.addEventListener('hashchange', readRoute);
-    return () => window.removeEventListener('hashchange', readRoute);
-  });
+  onMount(() =>
+    installDocsRouter((next) => {
+      route = next;
+      menu = false;
+      mobile = false;
+      apiFilter = '';
+    }),
+  );
+
   $effect(() => {
     if (current) {
       code = usage(current.name);
@@ -107,7 +103,9 @@
                       : route === 'getting-started'
                         ? 'Getting started'
                         : 'Compatibility')}
-            breadcrumbs={current ? [{ label: current.category, href: '#getting-started' }] : []}
+            breadcrumbs={current
+              ? [{ label: current.category, href: docsHref('getting-started') }]
+              : []}
           >
             {#snippet moreActions()}
               <Button
@@ -121,7 +119,7 @@
                       : 'Woopify documentation',
                   )}>{copied ? 'Copied' : 'Copy MD'}</Button
               >
-              <Button href="#getting-started">Setup and compatibility</Button>
+              <Button href={docsHref('getting-started')}>Setup and compatibility</Button>
             {/snippet}
             <Page
               inlineSize="large"
@@ -167,8 +165,8 @@
                 {#key current.name}<ComponentExamples name={current.name} />{/key}
                 <ReferenceContent name={current.name} section="guidance" />
                 <footer class="page-footer">
-                  <span>Woopify · Independent Svelte implementation</span><a href="#getting-started"
-                    >Setup and compatibility ↗</a
+                  <span>Woopify · Independent Svelte implementation</span><a
+                    href={docsHref('getting-started')}>Setup and compatibility ↗</a
                   >
                 </footer>
               {:else if route === 'app-root'}

@@ -50,7 +50,8 @@
       <Button
         onclick={() =>
           void bar.guardNavigation(() => {
-            location.hash = 'overview';
+            history.pushState(null, '', '/getting-started');
+            window.dispatchEvent(new PopStateEvent('popstate'));
           })}>Try guarded navigation</Button
       >
     </Stack>

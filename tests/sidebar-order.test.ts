@@ -11,7 +11,7 @@ it('orders category children alphabetically, including local component pages', (
     expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)));
   }
   expect(getByRole('link', { name: 'App Root' })).toHaveAttribute('aria-current', 'page');
-  expect(getByRole('link', { name: 'Combobox' })).toHaveAttribute('href', '#combobox');
-  expect(getByRole('link', { name: 'Data Table' })).toHaveAttribute('href', '#data-table');
-  expect(getByRole('link', { name: 'Filter Bar' })).toHaveAttribute('href', '#filter-bar');
+  expect(getByRole('link', { name: 'Combobox' })).toHaveAttribute('href', '/combobox');
+  expect(getByRole('link', { name: 'Data Table' })).toHaveAttribute('href', '/data-table');
+  expect(getByRole('link', { name: 'Filter Bar' })).toHaveAttribute('href', '/filter-bar');
 });
