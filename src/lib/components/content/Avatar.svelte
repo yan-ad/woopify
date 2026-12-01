@@ -1,6 +1,7 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import type { LockedProps } from '../../types';
-  import { type MediaSize, mediaSizes } from './content';
+  import type { MediaSize } from './content';
   import Icon from './Icon.svelte';
   interface Props extends LockedProps {
     id?: string;
@@ -22,6 +23,27 @@
     onload,
     onerror,
   }: Props = $props();
+  const avatarSizes: Record<MediaSize, string> = {
+    'small-200': '20px',
+    'small-100': '20px',
+    small: '24px',
+    base: '28px',
+    large: '32px',
+    'large-100': '36px',
+    'large-200': '40px',
+  };
+  const palette = [
+    ['#ffd600', '#3d3100'],
+    ['#652cff', '#ffffff'],
+    ['#c923a4', '#ffffff'],
+    ['#007f70', '#ffffff'],
+    ['#005bd3', '#ffffff'],
+    ['#b54b00', '#ffffff'],
+  ];
+  let colors = $state(palette[1]);
+  onMount(() => {
+    colors = palette[Math.floor(Math.random() * palette.length)];
+  });
   let failed = $state(false);
   $effect(() => {
     // Track source changes so a replacement image can retry after an error.
@@ -34,7 +56,9 @@
 <span
   {id}
   class="frame"
-  style:--size={mediaSizes[size]}
+  style:--size={avatarSizes[size]}
+  style:--avatar-background={colors[0]}
+  style:--avatar-foreground={colors[1]}
   role={!src || failed ? (alt ? 'img' : undefined) : undefined}
   aria-label={!src || failed ? alt || undefined : undefined}
   aria-hidden={(!src || failed) && !alt ? true : undefined}
@@ -56,7 +80,9 @@
 <style>
   @reference 'tailwindcss';
   .frame {
-    @apply inline-flex shrink-0 items-center justify-center bg-[#5ecb10] text-white;
+    @apply inline-flex shrink-0 items-center justify-center;
+    background: var(--avatar-background);
+    color: var(--avatar-foreground);
     inline-size: var(--size);
     block-size: var(--size);
     border-radius: clamp(6px, 30%, 12px);
