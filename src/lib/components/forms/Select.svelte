@@ -181,7 +181,13 @@
 </script>
 
 <FieldShell {id} {label} {labelAccessibilityVisibility} {details} {error} {disabled} {required}>
-  <div class="control" class:readonly={readOnly} class:disabled class:invalid={!!error}>
+  <div
+    class="control"
+    class:with-icon={!!icon}
+    class:readonly={readOnly}
+    class:disabled
+    class:invalid={!!error}
+  >
     <button
       bind:this={trigger}
       {id}
@@ -363,6 +369,10 @@
   .control.readonly button,
   .control.disabled button {
     cursor: default;
+  }
+  .control.with-icon button.woopify-select-trigger {
+    padding-inline-start: 8px;
+    gap: 4px;
   }
   .selected-text {
     flex: 1;
