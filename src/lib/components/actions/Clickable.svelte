@@ -127,6 +127,9 @@
   a,
   button {
     @apply inline-block cursor-pointer text-left;
+    box-sizing: border-box;
+    min-inline-size: 0;
+    max-inline-size: 100%;
     font: inherit;
     color: inherit;
     text-decoration: none;

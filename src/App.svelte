@@ -1,5 +1,6 @@
 <script lang="ts">
   import { installWordPressSimulation } from './docs/wordpress-admin';
+  import Grid from './lib/components/layout/Grid.svelte';
   import Page from './lib/components/layout/Page.svelte';
   import AppRoot from './lib/components/layout/AppRoot.svelte';
   import Button from './lib/components/actions/Button.svelte';
@@ -326,9 +327,14 @@
                   <h2>Explore the components</h2>
                   <span>{visible.length} components</span>
                 </div>
-                <div class="component-grid">
+                <Grid
+                  accessibilityLabel="Explore components"
+                  gridTemplateColumns="repeat(auto-fit, minmax(min(100%, 260px), 1fr))"
+                  gap="base"
+                  alignItems="stretch"
+                >
                   {#each visible as c}<ComponentCatalogCard component={c} />{/each}
-                </div>
+                </Grid>
                 <footer class="page-footer">
                   <span>Built with Svelte 5 and Tailwind CSS</span><a href="#compatibility"
                     >Independent. Open source. Explicit about parity.</a
@@ -674,11 +680,6 @@
     font-size: 10px;
     color: #8a8a8a;
   }
-  .component-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-  }
   .component-card:hover {
     border-color: #9ab3a1;
     background: #fbfdfb;
@@ -745,9 +746,6 @@
     main {
       padding: 32px;
     }
-    .component-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
   }
   @media (max-width: 800px) {
     .shell {
@@ -758,9 +756,6 @@
       height: 100dvh;
     }
 
-    .component-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
     .overview-heading h1 {
       font-size: 38px;
     }
@@ -813,9 +808,6 @@
     }
     .lead {
       font-size: 13px;
-    }
-    .component-grid {
-      gap: 10px;
     }
 
     .preview-footer > span:last-child {
