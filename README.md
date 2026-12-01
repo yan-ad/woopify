@@ -24,11 +24,11 @@ We want Shopify-like UX without Shopify admin authentication, App Bridge depende
 
 ## Component parity milestone
 
-The current component-parity scope is **100% complete for this milestone**: all 50 reference components are implemented, alongside Woopify's Combobox and WordPress app utilities. This is the project's scope-completion declaration, not a measured all-state pixel-equivalence score or official Shopify certification. See [parity status](docs/polaris-parity-status.md) for the scope and verification boundaries.
+The current component-parity scope is **100% complete for this milestone**: all 50 reference components are implemented, alongside Woopify's Combobox, FilterBar, and WordPress app utilities. This is the project's scope-completion declaration, not a measured all-state pixel-equivalence score or official Shopify certification. See [parity status](docs/polaris-parity-status.md) for the scope and verification boundaries.
 
 ## What's included
 
-- **51 documented components** for forms, layouts, actions, feedback, media, and overlays.
+- **52 documented components** for forms, layouts, actions, feedback, media, and overlays.
 - **AppRoot + Page** for sticky headers, breadcrumbs, actions, and WordPress content integration.
 - **Automatic primary colors** derived from the active WordPress admin menu.
 - **`useSaveBar` and `useToast`** for unsaved changes, navigation protection, and notifications.

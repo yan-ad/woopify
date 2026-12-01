@@ -52,7 +52,7 @@
     oninput?: (event: Event) => void;
   } = $props();
   // svelte-ignore state_referenced_locally
-  const initial = value,
+  let initial = value,
     initialValues = [...values];
   let native: HTMLSelectElement;
   let trigger: HTMLButtonElement;
@@ -74,6 +74,14 @@
       label: option.label,
       disabled: option.disabled,
     }));
+    if (!multiple && !value && !placeholder) {
+      value =
+        Array.from(native.options).find((option) => option.defaultSelected && !option.disabled)
+          ?.value ??
+        items.find((option) => !option.disabled)?.value ??
+        '';
+      initial = value;
+    }
   });
   $effect(() => {
     if (disabled || readOnly) open = false;
@@ -175,7 +183,7 @@
     >
       {#if icon}<span class="icon"><Icon type={icon} /></span>{/if}<span class="selected-text"
         >{text || placeholder || 'Select an option'}</span
-      ><span class="indicator"><Icon type="chevron-down" /></span>
+      ><span class="indicator"><Icon type="select" /></span>
     </button>
   </div>
   <select
@@ -322,6 +330,11 @@
   .indicator {
     display: flex;
     flex: none;
+    color: #707070;
+  }
+  .icon :global(> span),
+  .indicator :global(> span) {
+    color: inherit !important;
   }
   select.woopify-select-data[hidden] {
     display: none !important;

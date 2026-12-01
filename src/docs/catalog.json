@@ -5607,5 +5607,113 @@
       }
     ],
     "actual": []
+  },
+  {
+    "name": "FilterBar",
+    "slug": "filter-bar",
+    "category": "Layout",
+    "family": "layout",
+    "description": "Compose searchable option, text-value, and date-range filters in one keyboard-friendly bar.",
+    "source": "#filter-bar",
+    "props": [
+      {
+        "name": "fields",
+        "type": "FilterField[]",
+        "description": "Field definitions: options, values, or dateRange.",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "values",
+        "type": "FilterValues",
+        "description": "Bindable field key to selected values; date ranges use [start, end].",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Accessible search name.",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "description": "Placeholder with no active filters.",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "placeholderMore",
+        "type": "string",
+        "description": "Placeholder when filters exist.",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "shortcut",
+        "type": "boolean",
+        "description": "Enable slash shortcut outside editable controls.",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "clearable",
+        "type": "boolean",
+        "description": "Show clear-all action.",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "leading",
+        "type": "Snippet",
+        "description": "Content before the search icon.",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "actions",
+        "type": "Snippet",
+        "description": "Trailing controls.",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "formatValue",
+        "type": "(field: FilterField, values: string[]) => string",
+        "description": "Custom chip summary.",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "onchange",
+        "type": "(values: FilterValues, changedKey: string | null) => void",
+        "description": "Emits committed changes; null for Clear.",
+        "defaultValue": "",
+        "supported": true
+      },
+      {
+        "name": "onclear",
+        "type": "() => void",
+        "description": "Called after values are cleared.",
+        "defaultValue": "",
+        "supported": true
+      }
+    ],
+    "actual": [
+      "fields",
+      "values",
+      "label",
+      "placeholder",
+      "placeholderMore",
+      "shortcut",
+      "clearable",
+      "leading",
+      "actions",
+      "formatValue",
+      "onchange",
+      "onclear"
+    ]
   }
 ]

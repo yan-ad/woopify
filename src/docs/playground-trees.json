@@ -816,6 +816,50 @@
         "placeholder": "Search delivery services"
       },
       "children": []
+    },
+    "FilterBar": {
+      "name": "FilterBar",
+      "props": {
+        "fields": [
+          {
+            "key": "status",
+            "label": "Status",
+            "type": "options",
+            "options": [
+              {
+                "value": "delivered",
+                "label": "Delivered"
+              },
+              {
+                "value": "pending",
+                "label": "Pending"
+              },
+              {
+                "value": "cancelled",
+                "label": "Cancelled"
+              }
+            ]
+          },
+          {
+            "key": "awb",
+            "label": "Tracking number",
+            "type": "values"
+          },
+          {
+            "key": "customer",
+            "label": "Customer",
+            "type": "values",
+            "spaced": true
+          },
+          {
+            "key": "period",
+            "label": "Period",
+            "type": "dateRange"
+          }
+        ],
+        "values": {}
+      },
+      "children": []
     }
   },
   "supported": {
@@ -1671,6 +1715,21 @@
       "loadErrorMessage",
       "requiredMessage",
       "optionsAccessibilityLabel"
+    ],
+    "FilterBar": [
+      "fields",
+      "values",
+      "label",
+      "placeholder",
+      "placeholderMore",
+      "shortcut",
+      "clearable",
+      "leading",
+      "actions",
+      "formatValue",
+      "onchange",
+      "onclear",
+      "id"
     ]
   }
 }

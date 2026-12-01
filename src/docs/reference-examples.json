@@ -12971,6 +12971,189 @@
           "unsupportedProps": []
         }
       ]
+    },
+    {
+      "name": "FilterBar",
+      "slug": "filter-bar",
+      "source": "#filter-bar",
+      "status": "local",
+      "warnings": [],
+      "examples": [
+        {
+          "title": "Combine options, values, and dates",
+          "description": "Choose a field to open its editor. Slash focuses the bar, arrows move through filters, and Escape closes editors.",
+          "nodes": [
+            {
+              "name": "FilterBar",
+              "props": {
+                "fields": [
+                  {
+                    "key": "status",
+                    "label": "Status",
+                    "type": "options",
+                    "options": [
+                      {
+                        "value": "delivered",
+                        "label": "Delivered"
+                      },
+                      {
+                        "value": "pending",
+                        "label": "Pending"
+                      },
+                      {
+                        "value": "cancelled",
+                        "label": "Cancelled"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "awb",
+                    "label": "Tracking number",
+                    "type": "values"
+                  },
+                  {
+                    "key": "customer",
+                    "label": "Customer",
+                    "type": "values",
+                    "spaced": true
+                  },
+                  {
+                    "key": "period",
+                    "label": "Period",
+                    "type": "dateRange"
+                  }
+                ],
+                "values": {}
+              },
+              "children": []
+            }
+          ],
+          "warnings": [],
+          "source": "#filter-bar",
+          "status": "local",
+          "html": "",
+          "unsupportedTags": [],
+          "unsupportedProps": []
+        },
+        {
+          "title": "Edit applied filters",
+          "description": "Edit existing selections, remove chips, or clear all. Date ranges retain ISO start/end values.",
+          "nodes": [
+            {
+              "name": "FilterBar",
+              "props": {
+                "fields": [
+                  {
+                    "key": "status",
+                    "label": "Status",
+                    "type": "options",
+                    "options": [
+                      {
+                        "value": "delivered",
+                        "label": "Delivered"
+                      },
+                      {
+                        "value": "pending",
+                        "label": "Pending"
+                      },
+                      {
+                        "value": "cancelled",
+                        "label": "Cancelled"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "awb",
+                    "label": "Tracking number",
+                    "type": "values"
+                  },
+                  {
+                    "key": "customer",
+                    "label": "Customer",
+                    "type": "values",
+                    "spaced": true
+                  },
+                  {
+                    "key": "period",
+                    "label": "Period",
+                    "type": "dateRange"
+                  }
+                ],
+                "values": {
+                  "status": ["delivered"],
+                  "awb": ["C1KQ123", "JT00123"],
+                  "period": ["2025-01-01", "2025-01-31"]
+                }
+              },
+              "children": []
+            }
+          ],
+          "warnings": [],
+          "source": "#filter-bar",
+          "status": "local",
+          "html": "",
+          "unsupportedTags": [],
+          "unsupportedProps": []
+        },
+        {
+          "title": "Keep spaces in customer names",
+          "description": "Values fields with spaced=true preserve names when splitting pasted text.",
+          "nodes": [
+            {
+              "name": "FilterBar",
+              "props": {
+                "fields": [
+                  {
+                    "key": "status",
+                    "label": "Status",
+                    "type": "options",
+                    "options": [
+                      {
+                        "value": "delivered",
+                        "label": "Delivered"
+                      },
+                      {
+                        "value": "pending",
+                        "label": "Pending"
+                      },
+                      {
+                        "value": "cancelled",
+                        "label": "Cancelled"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "awb",
+                    "label": "Tracking number",
+                    "type": "values"
+                  },
+                  {
+                    "key": "customer",
+                    "label": "Customer",
+                    "type": "values",
+                    "spaced": true
+                  },
+                  {
+                    "key": "period",
+                    "label": "Period",
+                    "type": "dateRange"
+                  }
+                ],
+                "values": {
+                  "customer": ["Jane Smith", "John Doe"]
+                }
+              },
+              "children": []
+            }
+          ],
+          "warnings": [],
+          "source": "#filter-bar",
+          "status": "local",
+          "html": "",
+          "unsupportedTags": [],
+          "unsupportedProps": []
+        }
+      ]
     }
   ]
 }

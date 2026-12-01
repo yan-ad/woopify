@@ -58,3 +58,16 @@ it('submits repeated values and restores the initial multiple selection on form 
   await tick();
   expect(new FormData(form).getAll('service')).toEqual(['a']);
 });
+it('defaults to the first enabled option when no placeholder or value is supplied', () => {
+  const { getByRole, container } = render(Select, {
+    label: 'Filter orders by',
+    icon: 'sort',
+    options: [
+      { value: 'date', label: 'Order date' },
+      { value: 'total', label: 'Order total' },
+    ],
+  });
+  expect(getByRole('combobox')).toHaveTextContent('Order date');
+  expect(container.querySelector('select')).toHaveValue('date');
+  expect(container.querySelector('.indicator svg')).not.toBeNull();
+});

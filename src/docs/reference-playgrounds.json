@@ -32610,6 +32610,93 @@
           "boundingWidth": 360
         }
       }
+    },
+    {
+      "name": "FilterBar",
+      "slug": "filter-bar",
+      "status": "local",
+      "playground": {
+        "controls": [
+          {
+            "order": 0,
+            "tag": "input",
+            "options": [],
+            "value": "Search and filter",
+            "checked": null,
+            "min": null,
+            "max": null,
+            "step": null,
+            "disabled": false,
+            "supported": true,
+            "property": "label",
+            "label": "label",
+            "kind": "text"
+          },
+          {
+            "order": 0,
+            "tag": "input",
+            "options": [],
+            "value": "Search and filter",
+            "checked": null,
+            "min": null,
+            "max": null,
+            "step": null,
+            "disabled": false,
+            "supported": true,
+            "property": "placeholder",
+            "label": "placeholder",
+            "kind": "text"
+          },
+          {
+            "order": 0,
+            "tag": "input",
+            "options": [],
+            "value": "Add filter\u2026",
+            "checked": null,
+            "min": null,
+            "max": null,
+            "step": null,
+            "disabled": false,
+            "supported": true,
+            "property": "placeholderMore",
+            "label": "placeholderMore",
+            "kind": "text"
+          },
+          {
+            "order": 0,
+            "tag": "input",
+            "options": [],
+            "value": "",
+            "checked": true,
+            "min": null,
+            "max": null,
+            "step": null,
+            "disabled": false,
+            "supported": true,
+            "property": "shortcut",
+            "label": "shortcut",
+            "kind": "checkbox"
+          },
+          {
+            "order": 0,
+            "tag": "input",
+            "options": [],
+            "value": "",
+            "checked": true,
+            "min": null,
+            "max": null,
+            "step": null,
+            "disabled": false,
+            "supported": true,
+            "property": "clearable",
+            "label": "clearable",
+            "kind": "checkbox"
+          }
+        ],
+        "container": {
+          "boundingWidth": 700
+        }
+      }
     }
   ]
 }

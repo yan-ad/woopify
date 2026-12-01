@@ -18288,6 +18288,185 @@
         "status": "locally-authored",
         "source": "Woopify"
       }
+    },
+    "FilterBar": {
+      "name": "FilterBar",
+      "slug": "filter-bar",
+      "title": "FilterBar",
+      "intro": [
+        {
+          "kind": "paragraph",
+          "text": "Compose searchable option, text-value, and date-range filters in one keyboard-friendly bar."
+        }
+      ],
+      "useCases": [
+        "Transactions: Filter delivery status, tracking numbers and periods.",
+        "Customers: Combine multi-option fields and free-text names."
+      ],
+      "propertiesTitle": "Properties",
+      "content": [],
+      "properties": [
+        {
+          "name": "fields",
+          "type": "FilterField[]",
+          "defaultValue": null,
+          "description": [
+            {
+              "kind": "paragraph",
+              "text": "Field definitions: options, values, or dateRange."
+            }
+          ],
+          "paragraphs": ["Field definitions: options, values, or dateRange."]
+        },
+        {
+          "name": "values",
+          "type": "FilterValues",
+          "defaultValue": null,
+          "description": [
+            {
+              "kind": "paragraph",
+              "text": "Bindable field key to selected values; date ranges use [start, end]."
+            }
+          ],
+          "paragraphs": ["Bindable field key to selected values; date ranges use [start, end]."]
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "defaultValue": null,
+          "description": [
+            {
+              "kind": "paragraph",
+              "text": "Accessible search name."
+            }
+          ],
+          "paragraphs": ["Accessible search name."]
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "defaultValue": null,
+          "description": [
+            {
+              "kind": "paragraph",
+              "text": "Placeholder with no active filters."
+            }
+          ],
+          "paragraphs": ["Placeholder with no active filters."]
+        },
+        {
+          "name": "placeholderMore",
+          "type": "string",
+          "defaultValue": null,
+          "description": [
+            {
+              "kind": "paragraph",
+              "text": "Placeholder when filters exist."
+            }
+          ],
+          "paragraphs": ["Placeholder when filters exist."]
+        },
+        {
+          "name": "shortcut",
+          "type": "boolean",
+          "defaultValue": null,
+          "description": [
+            {
+              "kind": "paragraph",
+              "text": "Enable slash shortcut outside editable controls."
+            }
+          ],
+          "paragraphs": ["Enable slash shortcut outside editable controls."]
+        },
+        {
+          "name": "clearable",
+          "type": "boolean",
+          "defaultValue": null,
+          "description": [
+            {
+              "kind": "paragraph",
+              "text": "Show clear-all action."
+            }
+          ],
+          "paragraphs": ["Show clear-all action."]
+        },
+        {
+          "name": "leading",
+          "type": "Snippet",
+          "defaultValue": null,
+          "description": [
+            {
+              "kind": "paragraph",
+              "text": "Content before the search icon."
+            }
+          ],
+          "paragraphs": ["Content before the search icon."]
+        },
+        {
+          "name": "actions",
+          "type": "Snippet",
+          "defaultValue": null,
+          "description": [
+            {
+              "kind": "paragraph",
+              "text": "Trailing controls."
+            }
+          ],
+          "paragraphs": ["Trailing controls."]
+        },
+        {
+          "name": "formatValue",
+          "type": "(field: FilterField, values: string[]) => string",
+          "defaultValue": null,
+          "description": [
+            {
+              "kind": "paragraph",
+              "text": "Custom chip summary."
+            }
+          ],
+          "paragraphs": ["Custom chip summary."]
+        },
+        {
+          "name": "onchange",
+          "type": "(values: FilterValues, changedKey: string | null) => void",
+          "defaultValue": null,
+          "description": [
+            {
+              "kind": "paragraph",
+              "text": "Emits committed changes; null for Clear."
+            }
+          ],
+          "paragraphs": ["Emits committed changes; null for Clear."]
+        },
+        {
+          "name": "onclear",
+          "type": "() => void",
+          "defaultValue": null,
+          "description": [
+            {
+              "kind": "paragraph",
+              "text": "Called after values are cleared."
+            }
+          ],
+          "paragraphs": ["Called after values are cleared."]
+        }
+      ],
+      "subsections": [],
+      "guidance": [
+        {
+          "title": "Keyboard interaction",
+          "content": [
+            {
+              "kind": "paragraph",
+              "text": "Slash focuses the search bar outside editable controls. Arrows and Enter select fields; typing provides Search by value fields. Tab accepts a typed suggestion. Backspace on an empty bar focuses the last chip. Chip arrows/Home/End navigate; Enter/Down edit; Delete/Backspace remove. Escape closes the picker, then clears text, then blurs. Editors use real Checkbox, TextField, Chip and DatePicker components."
+            }
+          ]
+        }
+      ],
+      "provenance": {
+        "status": "locally-authored",
+        "source": "Woopify"
+      }
     }
   }
 }

@@ -81,7 +81,12 @@
   }}
 >
   {#snippet preview()}
-    <Stack direction="inline" gap="base" alignItems="center">
+    <Stack
+      direction="inline"
+      gap="base"
+      alignItems="center"
+      inlineSize={name === 'Section' ? '100%' : undefined}
+    >
       {#if name === 'Icon'}<Icon type={Search} accessibilityLabel="Search" /><Icon size="small"
           ><Tag /></Icon
         >

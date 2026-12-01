@@ -86,7 +86,9 @@
       ? { trigger: renderTrigger }
       : {}}
     oninput={changed}
-    onchange={changed}
+    onchange={node.name === 'FilterBar'
+      ? (values: unknown) => onchange?.('values', values)
+      : changed}
   >
     {@render nodes(node.children.filter((child) => typeof child === 'string' || !child.slot))}
   </Current>

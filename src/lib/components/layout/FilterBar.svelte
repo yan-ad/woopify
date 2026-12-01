@@ -1,0 +1,770 @@
+<script module lang="ts">
+  export { splitValues } from './filter-bar-types';
+  export type {
+    FilterOption,
+    OptionsField,
+    ValuesField,
+    DateRangeField,
+    FilterField,
+    FilterValues,
+    FilterBarProps,
+  } from './filter-bar-types';
+</script>
+
+<script lang="ts">
+  import { tick } from 'svelte';
+  import type { FilterBarProps, FilterField, FilterValues, ValuesField } from './filter-bar-types';
+  import { splitValues } from './filter-bar-types';
+  import Popover from '../overlays/Popover.svelte';
+  import Button from '../actions/Button.svelte';
+  import Select from '../forms/Select.svelte';
+  import Checkbox from '../forms/Checkbox.svelte';
+  import TextField from '../forms/TextField.svelte';
+  import DatePicker from '../forms/DatePicker.svelte';
+  import Chip from '../content/Chip.svelte';
+  import Icon from '../content/Icon.svelte';
+  const uid = $props.id();
+  let {
+    id = uid,
+    fields,
+    values = $bindable({}),
+    onchange,
+    onclear,
+    label = 'Search and filter',
+    placeholder = 'Search and filter',
+    placeholderMore = 'Add filter…',
+    shortcut = true,
+    clearable = true,
+    scopeOptions = [{ value: 'all', label: 'All' }],
+    scope = $bindable('all'),
+    scopeLabel = 'Filter scope',
+    onscopechange,
+    viewLabel = 'Toggle view options',
+    onviewchange,
+    leading,
+    actions,
+    formatValue,
+  }: FilterBarProps = $props();
+  let viewExpanded = $state(false);
+  let input: HTMLInputElement;
+  let chipContainer: HTMLDivElement;
+  let editor: HTMLDivElement;
+  let text = $state(''),
+    pickerOpen = $state(false),
+    highlighted = $state(0);
+  let editing = $state<string | null>(null),
+    pending = $state<string | null>(null);
+  let editorQuery = $state(''),
+    draft = $state(''),
+    period = $state('');
+  // svelte-ignore state_referenced_locally
+  let editorAnchor = $state(`${id}-input`);
+  const fieldOf = (key: string) => fields.find((f) => f.key === key);
+  const summarize = (list: string[]) =>
+    list.length > 2 ? `${list[0]} +${list.length - 1}` : list.join(', ');
+  function summary(field: FilterField, list: string[]) {
+    if (formatValue) return formatValue(field, list);
+    if (field.type === 'options')
+      return summarize(list.map((v) => field.options.find((o) => o.value === v)?.label ?? v));
+    if (field.type === 'dateRange')
+      return list
+        .map((iso) => {
+          const date = new Date(`${iso}T12:00:00`);
+          return Number.isNaN(+date)
+            ? iso
+            : date.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+        })
+        .join(' – ');
+    return summarize(list);
+  }
+  const applied = $derived(
+    Object.entries(values)
+      .filter(([key, list]) => list?.length && fieldOf(key))
+      .map(([key, list]) => ({ key, text: summary(fieldOf(key)!, list) })),
+  );
+  const chips = $derived(
+    pending && !applied.some((c) => c.key === pending)
+      ? [...applied, { key: pending, text: '' }]
+      : applied,
+  );
+  const editingField = $derived(editing ? fieldOf(editing) : undefined);
+  const optionItems = $derived(
+    editingField?.type === 'options'
+      ? editingField.options.filter((o) =>
+          [o.label, o.value, ...(o.keywords ?? [])].some((s) =>
+            s.toLocaleLowerCase().includes(editorQuery.toLocaleLowerCase()),
+          ),
+        )
+      : [],
+  );
+  const pickerItems = $derived.by(() => {
+    const raw = text.trim(),
+      query = raw.toLocaleLowerCase();
+    const list = fields
+      .filter((f) => !query || f.label.toLocaleLowerCase().includes(query))
+      .map((f) => ({ key: f.key, label: f.label, search: false, list: [] as string[] }));
+    if (!raw) return list;
+    const search = fields
+      .filter((f): f is ValuesField => f.type === 'values')
+      .sort((a, b) => Number(!!b.match?.(raw)) - Number(!!a.match?.(raw)))
+      .map((f) => ({
+        key: f.key,
+        label: `${f.label}: ${raw}`,
+        search: true,
+        list: splitValues(raw, f.spaced),
+      }));
+    return [...list, ...search];
+  });
+  $effect(() => {
+    void pickerItems;
+    highlighted = 0;
+  });
+  $effect(() => {
+    if (editing && !fieldOf(editing)) closeEditor();
+  });
+  $effect(() => {
+    if (pending && values[pending]?.length) pending = null;
+  });
+  $effect(() => {
+    if (!shortcut) return;
+    const key = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement;
+      if (
+        event.defaultPrevented ||
+        event.key !== '/' ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.altKey ||
+        (target instanceof Element &&
+          target.closest(
+            'input,textarea,select,[contenteditable]:not([contenteditable="false"]),dialog[open]',
+          ))
+      )
+        return;
+      event.preventDefault();
+      input.focus();
+    };
+    window.addEventListener('keydown', key);
+    return () => window.removeEventListener('keydown', key);
+  });
+  function commit(key: string, list: string[]) {
+    const next: FilterValues = {};
+    let placed = false;
+    for (const [k, v] of Object.entries(values)) {
+      if (k === key) {
+        placed = true;
+        if (list.length) next[k] = list;
+      } else if (v?.length) next[k] = v;
+    }
+    if (!placed && list.length) next[key] = list;
+    values = next;
+    onchange?.(values, key);
+  }
+  function add(key: string, list: string[]) {
+    const merged = [...(values[key] ?? [])];
+    for (const v of list)
+      if (!merged.some((m) => m.toLocaleLowerCase() === v.toLocaleLowerCase())) merged.push(v);
+    if (merged.length !== (values[key]?.length ?? 0)) commit(key, merged);
+  }
+  function remove(key: string) {
+    if (values[key]?.length) commit(key, []);
+    if (editing === key) closeEditor();
+  }
+  function focusChip(index: number) {
+    const buttons = chipContainer?.querySelectorAll<HTMLButtonElement>('[data-filter-chip]');
+    if (!buttons?.length || index >= buttons.length) input.focus();
+    else buttons[Math.max(0, index)].focus();
+  }
+  async function closeEditor(refocus = false) {
+    editing = null;
+    pending = null;
+    await tick();
+    if (refocus) input.focus();
+  }
+  async function openEditor(key: string) {
+    pickerOpen = false;
+    editorQuery = '';
+    draft = '';
+    period = (values[key] ?? []).join('--');
+    if (!values[key]?.length) pending = key;
+    editing = key;
+    await tick();
+    editorAnchor = `${id}-chip-${fields.findIndex((f) => f.key === key)}`;
+    await tick();
+    editor?.querySelector<HTMLElement>('input:not([type=hidden]),button:not(:disabled)')?.focus();
+  }
+  function pick(index: number) {
+    const item = pickerItems[index];
+    if (!item) return;
+    text = '';
+    if (item.search) {
+      add(item.key, item.list);
+      pickerOpen = false;
+      input.focus();
+    } else void openEditor(item.key);
+  }
+  function inputKey(event: KeyboardEvent) {
+    if (event.isComposing) return;
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      if (!pickerOpen) pickerOpen = true;
+      else if (pickerItems.length)
+        highlighted =
+          (highlighted + (event.key === 'ArrowDown' ? 1 : -1) + pickerItems.length) %
+          pickerItems.length;
+    } else if (event.key === 'Enter') {
+      event.preventDefault();
+      if (pickerOpen) pick(highlighted);
+      else pickerOpen = true;
+    } else if (event.key === 'Tab') {
+      if (pickerOpen && text.trim() && !event.shiftKey) {
+        event.preventDefault();
+        pick(highlighted);
+      } else pickerOpen = false;
+    } else if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      if (pickerOpen) pickerOpen = false;
+      else if (text) text = '';
+      else input.blur();
+    } else if (
+      (event.key === 'Backspace' && !text) ||
+      (event.key === 'ArrowLeft' && input.selectionStart === 0 && input.selectionEnd === 0)
+    ) {
+      if (chips.length) {
+        event.preventDefault();
+        pickerOpen = false;
+        focusChip(chips.length - 1);
+      }
+    }
+  }
+  function chipKey(event: KeyboardEvent, index: number, key: string) {
+    if (
+      [
+        'ArrowLeft',
+        'ArrowRight',
+        'Home',
+        'End',
+        'Escape',
+        'ArrowDown',
+        'Enter',
+        'Backspace',
+        'Delete',
+      ].includes(event.key)
+    )
+      event.preventDefault();
+    if (event.key === 'ArrowLeft') focusChip(index - 1);
+    else if (event.key === 'ArrowRight') focusChip(index + 1);
+    else if (event.key === 'Home') focusChip(0);
+    else if (event.key === 'End') focusChip(chips.length - 1);
+    else if (event.key === 'Escape') input.focus();
+    else if (event.key === 'ArrowDown' || event.key === 'Enter') void openEditor(key);
+    else if (event.key === 'Backspace' || event.key === 'Delete') {
+      remove(key);
+      void tick().then(() => focusChip(event.key === 'Backspace' ? index - 1 : index));
+    }
+  }
+  function valuesKey(event: KeyboardEvent, field: ValuesField) {
+    if (event.isComposing) return;
+    if (
+      (event.key === 'Enter' || event.key === ',' || (!field.spaced && event.key === ' ')) &&
+      draft.trim()
+    ) {
+      event.preventDefault();
+      add(field.key, splitValues(draft, field.spaced));
+      draft = '';
+    } else if (event.key === 'Enter') {
+      event.preventDefault();
+      void closeEditor(true);
+    } else if (event.key === 'Backspace' && !draft) {
+      event.preventDefault();
+      commit(field.key, (values[field.key] ?? []).slice(0, -1));
+    }
+  }
+</script>
+
+<div {id} class="filter-bar">
+  <div class="bar" role="search" aria-label={label}>
+    <div class="scope-control">
+      {#if leading}{@render leading()}{:else}<Select
+          accessibilityLabel={scopeLabel}
+          options={scopeOptions}
+          bind:value={scope}
+          onchange={() => onscopechange?.(scope)}
+        />{/if}
+    </div>
+    <Icon type="search" color="subdued" />
+    <div class="chips" bind:this={chipContainer} role="group" aria-label="Active filters">
+      {#each chips as chip, index (chip.key)}
+        <span class="filter-chip" class:editing={editing === chip.key}>
+          <button
+            id={`${id}-chip-${fields.findIndex((f) => f.key === chip.key)}`}
+            type="button"
+            class="chip-edit"
+            data-filter-chip
+            aria-haspopup="dialog"
+            aria-expanded={editing === chip.key}
+            aria-label={`${fieldOf(chip.key)?.label}: ${chip.text || 'not set'}`}
+            onclick={() => (editing === chip.key ? closeEditor(true) : openEditor(chip.key))}
+            onkeydown={(e) => chipKey(e, index, chip.key)}
+            ><span class="chip-label">{fieldOf(chip.key)?.label}</span><span class="chip-value"
+              >{chip.text || '…'}</span
+            ></button
+          >
+          <Button
+            variant="tertiary"
+            icon="x"
+            accessibilityLabel={`Remove ${fieldOf(chip.key)?.label} filter`}
+            onclick={() => {
+              remove(chip.key);
+              input.focus();
+            }}
+          />
+        </span>
+      {/each}
+      <input
+        bind:this={input}
+        id={`${id}-input`}
+        class="woopify-filter-input"
+        type="text"
+        role="combobox"
+        aria-label={label}
+        aria-autocomplete="list"
+        aria-keyshortcuts={shortcut ? '/' : undefined}
+        aria-controls={`${id}-picker`}
+        aria-expanded={pickerOpen}
+        aria-activedescendant={pickerOpen && pickerItems[highlighted]
+          ? `${id}-pick-${highlighted}`
+          : undefined}
+        autocomplete="off"
+        placeholder={chips.length ? placeholderMore : placeholder}
+        bind:value={text}
+        oninput={() => {
+          pickerOpen = true;
+          editing = null;
+          pending = null;
+        }}
+        onclick={() => {
+          pickerOpen = true;
+          editing = null;
+          pending = null;
+        }}
+        onkeydown={inputKey}
+      />
+    </div>
+    <div class="actions">
+      {#if editing}<Button
+          variant="tertiary"
+          icon="plus-circle"
+          accessibilityLabel="Add another filter"
+          onclick={() => {
+            editing = null;
+            pending = null;
+            pickerOpen = true;
+            input.focus();
+          }}
+        />{/if}{#if clearable && (applied.length || text)}<Button
+          variant="tertiary"
+          icon="x-circle"
+          accessibilityLabel="Clear all filters"
+          onclick={() => {
+            values = {};
+            text = '';
+            editing = null;
+            pending = null;
+            pickerOpen = false;
+            onchange?.(values, null);
+            onclear?.();
+            input.focus();
+          }}
+        />{/if}{#if actions}{@render actions()}{:else}<Button
+          variant="tertiary"
+          icon="layout-columns3"
+          accessibilityLabel={viewLabel}
+          onclick={() => {
+            viewExpanded = !viewExpanded;
+            onviewchange?.(viewExpanded);
+          }}
+        />{/if}
+    </div>
+  </div>
+  <Popover
+    anchor={`${id}-input`}
+    open={pickerOpen}
+    onhide={() => (pickerOpen = false)}
+    inlineSize="288px"
+  >
+    <div class="picker-list" id={`${id}-picker`} role="listbox" aria-label="Filters">
+      {#each pickerItems as item, index}
+        {#if index === 0 || pickerItems[index - 1].search !== item.search}<p
+            class="group-label"
+            role="presentation"
+          >
+            {item.search ? 'Search by' : 'Filters'}
+          </p>{/if}
+        <!-- svelte-ignore a11y_click_events_have_key_events (Active descendant keyboard handling belongs to the bar input.) -->
+        <div
+          id={`${id}-pick-${index}`}
+          role="option"
+          tabindex="-1"
+          aria-selected={highlighted === index}
+          class:active={highlighted === index}
+          onpointerdown={(e) => e.preventDefault()}
+          onpointermove={() => (highlighted = index)}
+          onclick={() => pick(index)}
+        >
+          {item.label}{#if !item.search && values[item.key]?.length}<span class="in-use"
+              >in use</span
+            >{/if}
+        </div>
+      {:else}<p class="empty">No filters found.</p>{/each}
+    </div>
+    <p class="hints" aria-hidden="true">↑↓ move · Enter select · Esc close</p>
+  </Popover>
+  <Popover
+    anchor={editorAnchor}
+    open={!!editingField}
+    onhide={() => {
+      editing = null;
+      pending = null;
+    }}
+    inlineSize={editingField?.type === 'dateRange' ? '344px' : '288px'}
+  >
+    <!-- svelte-ignore a11y_no_noninteractive_element_interactions (Escape and arrow keys support editor controls.) -->
+    <div
+      bind:this={editor}
+      class="editor"
+      role="dialog"
+      tabindex="-1"
+      aria-label={`${editingField?.label ?? ''} filter`}
+      onkeydown={(event) => {
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          event.stopPropagation();
+          void closeEditor(true);
+        }
+      }}
+    >
+      {#if editingField?.type === 'options'}
+        {@const field = editingField}
+        {#if field.searchable ?? field.options.length > 6}<TextField
+            accessibilityLabel={`Search ${field.label}`}
+            placeholder={`Search ${field.label}`}
+            bind:value={editorQuery}
+          />{/if}
+        <div
+          class="checkboxes"
+          role="group"
+          aria-label={field.label}
+          onkeydown={(event) => {
+            if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+              const inputs = Array.from(
+                editor.querySelectorAll<HTMLInputElement>('input[type=checkbox]'),
+              );
+              const index = inputs.indexOf(document.activeElement as HTMLInputElement);
+              event.preventDefault();
+              inputs[
+                (index + (event.key === 'ArrowDown' ? 1 : -1) + inputs.length) % inputs.length
+              ]?.focus();
+            } else if (
+              event.key === 'Enter' &&
+              event.target instanceof HTMLInputElement &&
+              event.target.type === 'checkbox'
+            ) {
+              event.preventDefault();
+              event.target.click();
+            }
+          }}
+        >
+          {#each optionItems as option}<Checkbox
+              label={option.label}
+              checked={(values[field.key] ?? []).includes(option.value)}
+              onchange={() => {
+                const list = values[field.key] ?? [];
+                commit(
+                  field.key,
+                  list.includes(option.value)
+                    ? list.filter((v) => v !== option.value)
+                    : [...list, option.value],
+                );
+              }}
+            />{:else}<p class="empty">No match.</p>{/each}
+        </div>
+        <Button variant="tertiary" onclick={() => closeEditor(true)}>Done</Button>
+      {:else if editingField?.type === 'values'}
+        {@const field = editingField}
+        <div class="value-pills">
+          {#each values[field.key] ?? [] as value}<Chip
+              removable
+              accessibilityLabel={value}
+              onremove={() =>
+                commit(
+                  field.key,
+                  (values[field.key] ?? []).filter((v) => v !== value),
+                )}>{value}</Chip
+            >{/each}
+        </div>
+        <div
+          role="group"
+          aria-label={`${field.label} values`}
+          onkeydown={(e) => valuesKey(e, field)}
+          onpaste={(event) => {
+            const raw = event.clipboardData?.getData('text') ?? '';
+            if (splitValues(raw, field.spaced).length > 1) {
+              event.preventDefault();
+              add(field.key, splitValues(`${draft}\n${raw}`, field.spaced));
+              draft = '';
+            }
+          }}
+        >
+          <TextField
+            accessibilityLabel={`Add ${field.label}`}
+            placeholder={`Enter ${field.label}`}
+            bind:value={draft}
+          />
+        </div>
+        <p class="hints">
+          {field.spaced ? 'Enter or comma' : 'Enter, space or comma'} to add. Paste a list to add many.
+        </p>
+        <Button
+          variant="tertiary"
+          onclick={() => {
+            if (draft.trim()) add(field.key, splitValues(draft, field.spaced));
+            void closeEditor(true);
+          }}>Done</Button
+        >
+      {:else if editingField?.type === 'dateRange'}
+        {@const field = editingField}
+        <DatePicker
+          type="range"
+          accessibilityLabel={`${field.label} date range`}
+          bind:value={period}
+          allow={field.allow ?? ''}
+          onchange={() => {
+            const [start, end] = period.split('--');
+            if (start && end) {
+              commit(field.key, [start, end]);
+              void closeEditor(true);
+            }
+          }}
+        />
+      {/if}
+    </div>
+  </Popover>
+</div>
+
+<style>
+  .filter-bar {
+    width: 100%;
+    min-width: 0;
+    color: #303030;
+    font:
+      13px/20px Inter,
+      system-ui,
+      sans-serif;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 4px 8px;
+    box-sizing: border-box;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow:
+      0 1px 0 #1a1a1a12,
+      0 0 0 1px #1a1a1a12;
+  }
+  .bar:focus-within {
+    box-shadow:
+      0 0 0 1px #5083f0,
+      0 0 0 3px #3573f60f;
+  }
+  .scope-control {
+    flex: none;
+    min-width: 0;
+  }
+  .scope-control :global(.field) {
+    gap: 0;
+  }
+  .scope-control :global(.control) {
+    box-shadow: none;
+    background: transparent;
+  }
+  .scope-control :global(button.woopify-select-trigger) {
+    min-height: 28px;
+    padding: 4px 2px 4px 4px;
+    gap: 4px;
+  }
+  .scope-control :global(.selected-text) {
+    flex: none;
+  }
+  .scope-control :global(.indicator) {
+    color: #303030;
+  }
+  .actions :global(.woopify-button) {
+    color: #616161;
+  }
+  .actions :global(.woopify-button svg) {
+    width: 16px;
+    height: 16px;
+  }
+  .chips {
+    display: flex;
+    flex: 1 1 0%;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .bar input.woopify-filter-input[type='text'],
+  .bar input.woopify-filter-input[type='text']:focus {
+    appearance: none;
+    flex: 1 1 96px;
+    width: 96px;
+    min-width: min(96px, 100%);
+    min-height: 0;
+    height: 28px;
+    margin: 0;
+    padding: 0 4px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    box-shadow: none;
+    outline: none;
+    font: inherit;
+  }
+  .filter-chip {
+    display: inline-flex;
+    align-items: center;
+    height: 24px;
+    min-width: 0;
+    max-width: min(360px, 100%);
+    border-radius: 6px;
+    background: #cce6fb;
+  }
+  .filter-chip.editing,
+  .filter-chip:focus-within {
+    outline: 2px solid #005bd3;
+    outline-offset: 1px;
+  }
+  .chip-edit {
+    appearance: none;
+    display: flex;
+    align-items: stretch;
+    min-width: 0;
+    height: 24px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    font:
+      12px/24px Inter,
+      system-ui,
+      sans-serif;
+    cursor: pointer;
+  }
+  .chip-label {
+    padding: 0 6px;
+    border-radius: 6px 0 0 6px;
+    background: #f1f1f1;
+    color: #303030;
+    white-space: nowrap;
+  }
+  .chip-value {
+    padding: 0 6px;
+    color: #00406b;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .filter-chip :global(.woopify-button[data-icon-only]) {
+    width: 22px;
+    height: 24px;
+    min-width: 22px !important;
+    min-height: 24px;
+    padding: 3px;
+    color: #00406b;
+    background: transparent;
+  }
+  .filter-chip :global(.woopify-button svg) {
+    width: 12px;
+    height: 12px;
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex: none;
+  }
+  .picker-list {
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 6px;
+    font:
+      13px/20px Inter,
+      system-ui,
+      sans-serif;
+  }
+  .picker-list [role='option'] {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    color: #303030;
+  }
+  .picker-list .active {
+    background: #f1f1f1;
+  }
+  .group-label {
+    margin: 0;
+    padding: 6px 8px 2px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #616161;
+  }
+  .in-use {
+    margin-inline-start: auto;
+    font-size: 11px;
+    color: #8a8a8a;
+  }
+  .hints {
+    margin: 0;
+    padding: 8px;
+    font:
+      11px/17px Inter,
+      system-ui,
+      sans-serif;
+    color: #616161;
+  }
+  .empty {
+    padding: 8px;
+    color: #8a8a8a;
+  }
+  .editor {
+    display: grid;
+    gap: 8px;
+    padding: 12px;
+    min-width: 0;
+    outline: none;
+  }
+  .checkboxes {
+    max-height: 260px;
+    overflow-y: auto;
+  }
+  .value-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  @media (max-width: 400px) {
+    .bar {
+      flex-wrap: wrap;
+    }
+  }
+</style>

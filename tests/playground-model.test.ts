@@ -17,9 +17,9 @@ const nodes = (children: (PreviewNode | string)[]): PreviewNode[] =>
 
 describe('captured playground model', () => {
   it('defines all 50 catalog entries, with 49 generated roots and URLField defaults', () => {
-    expect(playgroundNames).toHaveLength(51);
-    expect(Object.keys(generated.trees)).toHaveLength(50);
-    expect(playgroundNames.map(getDefinition).filter((d) => d.captured)).toHaveLength(50);
+    expect(playgroundNames).toHaveLength(52);
+    expect(Object.keys(generated.trees)).toHaveLength(51);
+    expect(playgroundNames.map(getDefinition).filter((d) => d.captured)).toHaveLength(51);
     expect(getDefinition('URLField')).toMatchObject({
       captured: false,
       props: { label: 'Store website', placeholder: 'https://example.com' },

@@ -97,6 +97,10 @@
     line-height: 20px;
     letter-spacing: -0.01em;
     min-inline-size: 0;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    box-sizing: border-box;
+    flex: 1 1 auto;
     align-self: stretch;
   }
   header {
@@ -171,6 +175,10 @@
     padding: 0;
     background: transparent;
     overflow: visible;
+  }
+  .menu-section {
+    inline-size: auto;
+    flex: none;
   }
   .menu-section > header {
     padding: 6px 8px 2px;
