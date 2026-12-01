@@ -85,6 +85,7 @@
     {details}
     error={error || rejection}
     {required}
+    {disabled}
   >
     <div
       class="zone"
@@ -164,13 +165,13 @@
     @apply relative flex flex-col items-center justify-center gap-2 text-center;
     box-sizing: border-box;
     padding: 32px;
-    border: 1px dashed #8c8c8c;
+    border: 1px dashed #b5b5b5;
     border-radius: 12px;
     background: #fff;
     color: #101010;
   }
   .zone:focus-within {
-    @apply outline-2 outline-offset-2 outline-blue-600;
+    outline: none;
   }
   .zone:hover:not(.disabled),
   .zone.dragging:not(.disabled) {
@@ -189,7 +190,17 @@
     line-height: 20px;
     pointer-events: none;
   }
-  input {
+  .zone input[type='file']:focus {
+    outline: none;
+    box-shadow: none;
+  }
+  .zone input[type='file'] {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+    min-height: 0;
+    box-sizing: border-box;
     @apply absolute inset-0 w-full h-full opacity-0 cursor-pointer;
     z-index: 1;
   }
