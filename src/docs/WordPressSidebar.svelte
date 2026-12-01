@@ -145,6 +145,12 @@
     inset: auto;
     width: auto;
     box-shadow: none;
+    border: 0;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  :global(body:not(.folded)) #adminmenu .expanded > .wp-submenu > li > a {
+    padding: 5px 12px;
   }
   :global(body:not(.folded)) #adminmenu li:not(.expanded) > .wp-submenu {
     display: none;
