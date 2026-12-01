@@ -54,6 +54,7 @@
   // svelte-ignore state_referenced_locally
   let initial = value,
     initialValues = [...values];
+  let popup: HTMLDivElement;
   let native: HTMLSelectElement;
   let trigger: HTMLButtonElement;
   let open = $state(false),
@@ -135,6 +136,48 @@
     await tick();
     document.getElementById(`${id}-option-${active}`)?.scrollIntoView?.({ block: 'nearest' });
   }
+  async function focusMultiple(last = false) {
+    show();
+    await tick();
+    await tick();
+    const controls = popup.querySelectorAll<HTMLInputElement>(
+      'input[type="checkbox"]:not(:disabled)',
+    );
+    (last ? controls[controls.length - 1] : controls[0])?.focus();
+  }
+  function popupKey(event: KeyboardEvent) {
+    if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      open = false;
+      trigger.focus();
+      return;
+    }
+    if (!multiple) return;
+    const controls = Array.from(
+      popup.querySelectorAll<HTMLInputElement>('input[type="checkbox"]:not(:disabled)'),
+    );
+    const index = controls.indexOf(document.activeElement as HTMLInputElement);
+    if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
+      event.preventDefault();
+      const next =
+        event.key === 'Home'
+          ? 0
+          : event.key === 'End'
+            ? controls.length - 1
+            : index < 0
+              ? event.key === 'ArrowDown'
+                ? 0
+                : controls.length - 1
+              : (index + (event.key === 'ArrowDown' ? 1 : -1) + controls.length) % controls.length;
+      controls[next]?.focus();
+      controls[next]?.scrollIntoView?.({ block: 'nearest' });
+    } else if (event.key === 'Enter' && index >= 0) {
+      event.preventDefault();
+      controls[index].click();
+    }
+  }
 </script>
 
 <FieldShell {id} {label} {labelAccessibilityVisibility} {details} {error} {disabled} {required}>
@@ -168,7 +211,14 @@
         else show();
       }}
       onkeydown={(event) => {
-        if (disabled || readOnly || multiple) return;
+        if (disabled || readOnly) return;
+        if (multiple) {
+          if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+            event.preventDefault();
+            void focusMultiple(event.key === 'ArrowUp');
+          }
+          return;
+        }
         if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
           event.preventDefault();
           void move(event.key === 'ArrowDown' ? 1 : -1);
@@ -214,17 +264,12 @@
   accessibilityLabel={multiple ? 'Select options' : undefined}
 >
   <div
+    bind:this={popup}
     class="select-options"
     id={`${id}-options`}
     role={multiple ? 'dialog' : 'listbox'}
     aria-label={`${typeof label === 'string' ? label : (accessibilityLabel ?? 'Select')} options`}
-    onkeydown={(event) => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        open = false;
-        trigger.focus();
-      }
-    }}
+    onkeydown={popupKey}
   >
     {#each items as option, index}
       {#if option.group && (index === 0 || option.group !== items[index - 1].group)}<p
@@ -359,7 +404,8 @@
   }
   .select-options [role='option']:hover,
   .select-options .active,
-  .checkbox-option:hover {
+  .checkbox-option:hover,
+  .checkbox-option:focus-within {
     background: #f2f2f2;
   }
   .select-options [aria-disabled='true'] {
@@ -369,6 +415,16 @@
   .checkbox-option {
     border-radius: 8px;
     padding: 0 8px;
+  }
+  .checkbox-option :global(.root) {
+    width: 100%;
+  }
+  .checkbox-option :global(label) {
+    display: flex;
+    width: 100%;
+    max-inline-size: none;
+    min-height: 32px;
+    box-sizing: border-box;
   }
   .group-label,
   .empty {

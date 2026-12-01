@@ -71,3 +71,20 @@ it('defaults to the first enabled option when no placeholder or value is supplie
   expect(container.querySelector('select')).toHaveValue('date');
   expect(container.querySelector('.indicator svg')).not.toBeNull();
 });
+it('navigates multiple selections with arrows, skips disabled options, and toggles with Enter', async () => {
+  const { getByRole, container } = render(Select, { label: 'Services', options, multiple: true });
+  document.querySelectorAll('[popover]').forEach((panel) => panel.removeAttribute('popover'));
+  const trigger = getByRole('button', { name: 'Services' });
+  await fireEvent.keyDown(trigger, { key: 'ArrowDown' });
+  const { waitFor } = await import('@testing-library/svelte');
+  const alpha = getByRole('checkbox', { name: 'Alpha', hidden: true });
+  const charlie = getByRole('checkbox', { name: 'Charlie', hidden: true });
+  await waitFor(() => expect(alpha).toHaveFocus());
+  await fireEvent.keyDown(alpha, { key: 'ArrowDown' });
+  expect(charlie).toHaveFocus();
+  await fireEvent.keyDown(charlie, { key: 'Enter' });
+  expect(container.querySelector('select')).toHaveValue(['c']);
+  await fireEvent.keyDown(charlie, { key: 'Escape' });
+  expect(trigger).toHaveFocus();
+  expect(trigger).toHaveAttribute('aria-expanded', 'false');
+});
