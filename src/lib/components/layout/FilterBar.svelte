@@ -293,7 +293,7 @@
           onchange={() => onscopechange?.(scope)}
         />{/if}
     </div>
-    <Icon type="search" color="subdued" />
+    <span class="filter-search-icon"><Icon type="search" color="subdued" /></span>
     <div class="chips" bind:this={chipContainer} role="group" aria-label="Active filters">
       {#each chips as chip, index (chip.key)}
         <span class="filter-chip" class:editing={editing === chip.key}>
@@ -606,9 +606,23 @@
   .actions :global(.woopify-button) {
     color: #616161;
   }
-  .actions :global(.woopify-button svg) {
+  .filter-search-icon {
+    display: inline-flex;
+    flex: none;
+    inline-size: 16px;
+    block-size: 16px;
+  }
+  .filter-search-icon :global(> span),
+  .scope-control :global(.indicator > span) {
+    inline-size: 16px;
+    block-size: 16px;
+  }
+  .actions :global(.woopify-button .icon svg),
+  .filter-search-icon :global(svg) {
     width: 16px;
     height: 16px;
+    inline-size: 16px;
+    block-size: 16px;
   }
   .chips {
     display: flex;
