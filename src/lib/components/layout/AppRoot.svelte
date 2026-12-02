@@ -315,6 +315,18 @@
     min-inline-size: 32px;
     padding: 5px;
   }
+  /* Joined actions own one outer edge; ButtonGroup supplies the inset dividers. */
+  .header-actions :global([role='group'][data-gap='none']:not(.items [role='group'])) {
+    box-shadow:
+      0 0 0 1px var(--app-action-border),
+      var(--app-action-shadow);
+  }
+  .header-actions
+    :global([role='group'][data-gap='none'] .woopify-button:not(.items .woopify-button)) {
+    border: 0;
+    padding-block: 6px;
+    box-shadow: none;
+  }
   .header-actions
     :global(
       .woopify-button:not([data-variant='primary']):not(.items .woopify-button):is(
