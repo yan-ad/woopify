@@ -298,6 +298,11 @@
       0 1px 2px rgba(0, 0, 0, 0.025), 0 4px 12px rgba(0, 0, 0, 0.035),
       0 8px 24px rgba(0, 0, 0, 0.025);
   }
+  .header-actions > :global(.woopify-button),
+  .header-actions > :global([role='group'] > .woopify-button) {
+    min-block-size: 32px;
+    padding-block: 6px;
+  }
   .header-actions
     > :global(.woopify-button:not([data-variant='primary'], [data-variant='tertiary'])),
   .header-actions
@@ -305,7 +310,7 @@
       [role='group'] > .woopify-button:not([data-variant='primary'], [data-variant='tertiary'])
     ) {
     min-height: 32px;
-    padding: 6px 12px;
+    padding: 5px 12px;
     background: #fff;
     border: 1px solid var(--app-action-border, #e3e3e3);
     box-shadow: var(
