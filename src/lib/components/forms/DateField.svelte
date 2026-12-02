@@ -224,6 +224,7 @@
   open={open && !disabled && !readOnly}
   onhide={() => (open = false)}
   accessibilityLabel="Choose date"
+  inlineSize="248px"
 >
   <div class="calendar-panel">
     <DatePicker
@@ -241,8 +242,10 @@
 
 <style>
   .calendar-panel {
-    width: 320px;
+    box-sizing: border-box;
+    width: 100%;
     max-width: calc(100vw - 32px);
+    padding-block: 8px 12px;
   }
   .date-control {
     outline: 0;

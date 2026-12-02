@@ -112,3 +112,13 @@ it('defaults to the ISO date placeholder and allows a custom placeholder', async
   await rerender({ placeholder: 'Choose a date' });
   expect(getByLabelText('Date')).toHaveAttribute('placeholder', 'Choose a date');
 });
+it('keeps the calendar popup compact instead of stretching to the field width', async () => {
+  const { getByLabelText, container } = render(DateField, {
+    label: 'Delivery date',
+    value: '2026-09-15',
+  });
+  await fireEvent.focus(getByLabelText('Delivery date'));
+  const panel = container.querySelector('[popover]')!;
+  expect(panel).toHaveAttribute('style', expect.stringContaining('inline-size: 248px'));
+  expect(panel.querySelector('.calendar-panel .calendar')).not.toBeNull();
+});
