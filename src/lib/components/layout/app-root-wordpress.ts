@@ -1,12 +1,61 @@
 const owners = new WeakMap<HTMLElement, { count: number; cleanup: () => void }>();
+const wrappers = new WeakMap<HTMLElement, { count: number; restore: () => void }>();
+function resetWrapper(root: HTMLElement) {
+  const wrapper = root.closest<HTMLElement>('.wrap');
+  if (!wrapper) return () => {};
+  const existing = wrappers.get(wrapper);
+  if (existing) existing.count++;
+  else {
+    const margins = Array.from(wrapper.style)
+      .filter((property) => property === 'margin' || property.startsWith('margin-'))
+      .map((property) => [
+        property,
+        wrapper.style.getPropertyValue(property),
+        wrapper.style.getPropertyPriority(property),
+      ]);
+    const removeMargins = () => {
+      for (const property of Array.from(wrapper.style))
+        if (property === 'margin' || property.startsWith('margin-'))
+          wrapper.style.removeProperty(property);
+    };
+    removeMargins();
+    wrapper.style.setProperty('margin', '0', 'important');
+    wrappers.set(wrapper, {
+      count: 1,
+      restore: () => {
+        removeMargins();
+        for (const [property, value, priority] of margins)
+          wrapper.style.setProperty(property, value, priority);
+      },
+    });
+  }
+  let released = false;
+  return () => {
+    if (released) return;
+    released = true;
+    const entry = wrappers.get(wrapper);
+    if (entry && --entry.count === 0) {
+      entry.restore();
+      wrappers.delete(wrapper);
+    }
+  };
+}
 /** A removable stylesheet beats later WordPress CSS without overwriting existing inline styles. */
 export function integrateWordPress(root: HTMLElement) {
+  const restoreWrapper = resetWrapper(root);
+  let released = false;
+  const cleanup = (content?: HTMLElement) => () => {
+    if (released) return;
+    released = true;
+    restoreWrapper();
+    if (content) release(content);
+  };
   const content = root.closest<HTMLElement>('#wpcontent');
-  if (!content) return () => {};
+  if (!content) return cleanup();
   const existing = owners.get(content);
   if (existing) {
     existing.count++;
-    return () => release(content);
+    return cleanup(content);
   }
   const already = content.hasAttribute('data-woopify-app-content');
   content.setAttribute('data-woopify-app-content', '');
@@ -23,7 +72,7 @@ export function integrateWordPress(root: HTMLElement) {
       if (!already) content.removeAttribute('data-woopify-app-content');
     },
   });
-  return () => release(content);
+  return cleanup(content);
 }
 function release(content: HTMLElement) {
   const entry = owners.get(content);

@@ -183,3 +183,33 @@ it('clears automatic loading when navigation fails', async () => {
   expect(report).toHaveBeenCalledWith('Woopify navigation failed:', failure);
   report.mockRestore();
 });
+it('resets only the nearest wrapper and restores its inline margins after the last owner releases', () => {
+  const outer = document.createElement('div');
+  outer.className = 'wrap';
+  outer.style.margin = '30px';
+  const wrapper = document.createElement('div');
+  wrapper.className = 'wrap kj-wrap kiriof-workspace-shell';
+  wrapper.style.setProperty('margin', '12px 20px', 'important');
+  wrapper.style.padding = '8px';
+  const original = wrapper.style.cssText;
+  const a = document.createElement('div'),
+    b = document.createElement('div');
+  wrapper.append(a, b);
+  outer.append(wrapper);
+  document.body.append(outer);
+  const releaseA = integrateWordPress(a),
+    releaseB = integrateWordPress(b);
+  expect(wrapper.style.margin).toBe('0px');
+  expect(wrapper.style.getPropertyPriority('margin')).toBe('important');
+  expect(wrapper.style.padding).toBe('8px');
+  expect(outer.style.margin).toBe('30px');
+  releaseA();
+  releaseA();
+  expect(wrapper.style.margin).toBe('0px');
+  releaseB();
+  expect(wrapper.style.margin).toBe('12px 20px');
+  expect(wrapper.style.getPropertyPriority('margin')).toBe('important');
+  expect(wrapper.style.padding).toBe('8px');
+  expect(original).toContain('12px 20px');
+  outer.remove();
+});

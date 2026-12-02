@@ -1,5 +1,7 @@
 # AppRoot
 
+With WordPress integration enabled (the default), AppRoot automatically removes margins from its nearest `.wrap` ancestor, including wrappers such as `wrap kj-wrap kiriof-workspace-shell`. No extra class is needed. Original inline margins are restored when the last AppRoot sharing that wrapper unmounts. Padding and unrelated WordPress wrappers are unchanged; `wordpress={false}` opts out.
+
 Use one AppRoot around a plugin's page content. It renders a compact white app header with branding, optional back navigation, breadcrumb navigation, actions, and an overflow menu, using Woopify controls.
 
 ```svelte
