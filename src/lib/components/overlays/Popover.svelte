@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte';
+  import { isAnchorVisible, observeAnchor } from './anchor-visibility';
   import type { ChildrenProps } from '../../types';
   let {
     children,
@@ -54,9 +55,12 @@
     open = !open;
   }
   function position() {
-    if (!panel) return;
+    if (!panel || !open) return;
     const trigger = anchor ? document.getElementById(anchor) : source;
-    if (!trigger) return;
+    if (!trigger || !isAnchorVisible(trigger)) {
+      hideOverlay();
+      return;
+    }
     const rect = trigger.getBoundingClientRect();
     const box = panel.getBoundingClientRect();
     left = Math.max(
@@ -75,6 +79,11 @@
       ),
     );
   }
+  $effect(() => {
+    if (!mounted || !open) return;
+    const trigger = anchor ? document.getElementById(anchor) : source;
+    if (trigger) return observeAnchor(trigger, position);
+  });
   function toggled(event: Event) {
     const visible = (event as ToggleEvent).newState === 'open';
     open = visible;

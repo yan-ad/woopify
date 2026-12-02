@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount, tick, type Snippet } from 'svelte';
+  import { isAnchorVisible, observeAnchor } from './anchor-visibility';
   import type { ChildrenProps } from '../../types';
   /** Pass a focusable control as `trigger`, or connect a Button using interestFor={id}. */
   let {
@@ -32,12 +33,24 @@
     }, 120);
   }
   function position() {
+    if (!open) return;
     const trigger = source ?? wrapper;
+    if (!isAnchorVisible(trigger)) {
+      clearTimeout(timer);
+      hovering = false;
+      focused = false;
+      open = false;
+      return;
+    }
     const r = trigger.getBoundingClientRect();
     const p = panel.getBoundingClientRect();
     x = Math.max(8, Math.min(r.left + r.width / 2 - p.width / 2, window.innerWidth - p.width - 8));
     y = Math.max(8, r.top - p.height - 8 < 8 ? r.bottom + 8 : r.top - p.height - 8);
   }
+  $effect(() => {
+    if (!mounted || !open) return;
+    return observeAnchor(source ?? wrapper, position);
+  });
   function focusIn(e: FocusEvent) {
     source = e.target as HTMLElement;
     focused = true;
