@@ -101,6 +101,7 @@ export const icons: Readonly<Record<string, Exclude<IconSource, string>>> = {
   export: Download,
   download: Download,
   view: Eye,
+  eye: Eye,
   hide: EyeOff,
   'drag-handle': GripVertical,
   home: House,

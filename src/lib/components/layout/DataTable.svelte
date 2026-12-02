@@ -68,10 +68,13 @@
     getRowId,
     accessibilityLabel = 'Data table',
     selectable = true,
+    rowSelectionDisabled = false,
     selectedIds = $bindable([]),
     onselectionchange,
     rowActions = [],
     rowActionsLabel = 'Row actions',
+    rowActionsCell,
+    rowActionsSize,
     filters = [],
     filterValues = $bindable({}),
     onfilterchange,
@@ -225,6 +228,14 @@
       });
     }),
   );
+  const hasRowActions = $derived(!!rowActionsCell || rowActions.length > 0);
+  const actionSize = $derived(
+    rowActionsSize !== undefined && Number.isFinite(rowActionsSize)
+      ? Math.max(44, rowActionsSize)
+      : rowActionsCell
+        ? 160
+        : 44,
+  );
   const definitions = $derived.by<ColumnDef<typeof features, T>[]>(() => [
     ...(selectable
       ? [{ id: '__select', size: 40, enableSorting: false, enableHiding: false }]
@@ -236,8 +247,8 @@
       size: c.size ?? 160,
       enableSorting: c.sortable !== false,
     })),
-    ...(rowActions.length
-      ? [{ id: '__actions', size: 44, enableSorting: false, enableHiding: false }]
+    ...(hasRowActions
+      ? [{ id: '__actions', size: actionSize, enableSorting: false, enableHiding: false }]
       : []),
   ]);
   function setPage(next: typeof pagination) {
@@ -261,11 +272,11 @@
         columnOrder: [
           ...(selectable ? ['__select'] : []),
           ...configuredColumns.map((c) => c.key),
-          ...(rowActions.length ? ['__actions'] : []),
+          ...(hasRowActions ? ['__actions'] : []),
         ],
         columnPinning: {
           start: [...(selectable ? ['__select'] : []), ...(columns[0] ? [columns[0].id] : [])],
-          end: rowActions.length ? ['__actions'] : [],
+          end: hasRowActions ? ['__actions'] : [],
         },
       },
       renderFallbackValue: '',
@@ -289,7 +300,11 @@
       manualSorting: manual,
       manualPagination: manual,
       rowCount: manual ? (rowCount ?? data.length) : undefined,
-      enableRowSelection: selectable,
+      enableRowSelection: (row) =>
+        selectable &&
+        !(typeof rowSelectionDisabled === 'function'
+          ? rowSelectionDisabled(row.original)
+          : rowSelectionDisabled),
       autoResetPageIndex: false,
     }),
   );
@@ -389,7 +404,7 @@
             accessibilityLabel="Select all rows on this page"
             checked={table.getIsAllPageRowsSelected()}
             indeterminate={table.getIsSomePageRowsSelected() && !table.getIsAllPageRowsSelected()}
-            disabled={!rows.length || loading}
+            disabled={!rows.some((row) => row.getCanSelect()) || loading}
             onchange={(event) =>
               table.toggleAllPageRowsSelected((event.target as HTMLInputElement).checked)}
           />
@@ -476,29 +491,33 @@
                   {#if cell.column.id === '__select'}<Checkbox
                       accessibilityLabel={`Select row ${row.id}`}
                       checked={row.getIsSelected()}
-                      disabled={loading}
+                      disabled={loading || !row.getCanSelect()}
                       onchange={(event) =>
                         row.toggleSelected((event.target as HTMLInputElement).checked)}
                     />
-                  {:else if cell.column.id === '__actions'}<Button
-                      icon="menu-horizontal"
-                      variant="tertiary"
-                      accessibilityLabel={`${rowActionsLabel}: ${row.id}`}
-                      commandFor={`${id}-row-${encodeURIComponent(row.id)}`}
-                    /><Menu
-                      id={`${id}-row-${encodeURIComponent(row.id)}`}
-                      align="end"
-                      accessibilityLabel={`${rowActionsLabel}: ${row.id}`}
-                      >{#each rowActions as action}<Button
-                          icon={action.icon}
-                          tone={action.tone ?? 'auto'}
-                          disabled={typeof action.disabled === 'function'
-                            ? action.disabled(row.original)
-                            : action.disabled}
-                          onclick={() => action.onClick(row.original)}>{action.label}</Button
-                        >{/each}</Menu
-                    >
-                  {:else if column}
+                  {:else if cell.column.id === '__actions'}{#if rowActionsCell}<div
+                        class="inline-row-actions"
+                      >
+                        {@render rowActionsCell({ row: row.original })}
+                      </div>{:else}<Button
+                        icon="menu-horizontal"
+                        variant="tertiary"
+                        accessibilityLabel={`${rowActionsLabel}: ${row.id}`}
+                        commandFor={`${id}-row-${encodeURIComponent(row.id)}`}
+                      /><Menu
+                        id={`${id}-row-${encodeURIComponent(row.id)}`}
+                        align="end"
+                        accessibilityLabel={`${rowActionsLabel}: ${row.id}`}
+                        >{#each rowActions as action}<Button
+                            icon={action.icon}
+                            tone={action.tone ?? 'auto'}
+                            disabled={typeof action.disabled === 'function'
+                              ? action.disabled(row.original)
+                              : action.disabled}
+                            onclick={() => action.onClick(row.original)}>{action.label}</Button
+                          >{/each}</Menu
+                      >
+                    {/if}{:else if column}
                     {@const value = cell.getValue()}
                     {#if column.cell}{@render column.cell({ row: row.original, value })}
                     {:else if column.badge}{@const badge = column.badge(value, row.original)}<Badge
@@ -747,6 +766,40 @@
   .fade-right::after {
     left: -18px;
     background: linear-gradient(to left, var(--pinned-fade-color), transparent);
+  }
+  .inline-row-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-inline-size: 0;
+  }
+  :dir(rtl) .fade-left::after {
+    right: auto;
+    left: -18px;
+    background: linear-gradient(to left, var(--pinned-fade-color), transparent);
+  }
+  :dir(rtl) .fade-right::after {
+    left: auto;
+    right: -18px;
+    background: linear-gradient(to right, var(--pinned-fade-color), transparent);
+  }
+  :dir(rtl) th.pinned:first-child,
+  :dir(rtl) td.pinned:first-child {
+    background-image:
+      radial-gradient(circle at 0% 100%, transparent 9.5px, #fff 10px),
+      radial-gradient(circle at 0% 0%, transparent 9.5px, #fff 10px);
+    background-position:
+      right top,
+      right bottom;
+  }
+  :dir(rtl) th.pinned:last-child,
+  :dir(rtl) td.pinned:last-child {
+    background-image:
+      radial-gradient(circle at 100% 100%, transparent 9.5px, #fff 10px),
+      radial-gradient(circle at 100% 0%, transparent 9.5px, #fff 10px);
+    background-position:
+      left top,
+      left bottom;
   }
   .sort-heading {
     display: inline-flex;

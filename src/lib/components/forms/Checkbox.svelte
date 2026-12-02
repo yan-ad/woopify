@@ -237,6 +237,12 @@
       inset 0 1.5px 2px -1px rgba(255, 255, 255, 0.42);
   }
 
+  :is(.checked, .indeterminate).disabled + .box {
+    inline-size: 16px;
+    block-size: 16px;
+    margin: 0;
+    border-radius: 5px;
+  }
   /* disabled (any state) */
   .disabled + .box {
     background-color: rgba(0, 0, 0, 0.08);

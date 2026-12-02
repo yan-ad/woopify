@@ -24,7 +24,6 @@ DataTable combines TanStack Table core v9 with Woopify FilterBar, Checkbox, Badg
   getRowId={(row) => row.id}
   bind:selectedIds
   rowActions={[{ label: 'View order', icon: 'view', onClick: (row) => console.log(row) }]}
-  bulkActions={[{ label: 'Print', onClick: (rows) => console.log(rows) }]}
 />
 ```
 
@@ -61,3 +60,56 @@ Empty results use Woopify `EmptyState` with a `Clear search and filters` action.
 When there are no visible rows, column headers and floating header/scroll controls are hidden. A search icon appears above the heading; supply `emptyIcon` to use another app-registered icon name or icon component.
 
 Customize the copy with `emptyHeading`, `emptyDescription`, and `emptyActionLabel`. The orders example uses `emptyHeading="No orders found"` and `emptyDescription="Try changing the filters or search terms for this view"`.
+
+## End-pinned inline row actions
+
+Use `rowActionsCell` to render inline native Woopify controls in the generated action column:
+
+```svelte
+<DataTable
+  {data}
+  {columns}
+  getRowId={(row) => String(row.id)}
+  rowActionsLabel="Actions"
+  rowActionsSize={160}
+>
+  {#snippet rowActionsCell({ row })}
+    <ButtonGroup gap="none">
+      {#snippet secondaryActions()}
+        <Button icon={Eye} accessibilityLabel="View" onclick={() => view(row)} />
+        <Button
+          icon={Printer}
+          accessibilityLabel="Print"
+          disabled={!row.canPrint}
+          onclick={() => print(row)}
+        />
+      {/snippet}
+    </ButtonGroup>
+  {/snippet}
+</DataTable>
+```
+
+Import `Button` and `ButtonGroup` from Woopify and supply icons from your application's icon library. The snippet receives the original data object as `{ row }`. When both APIs are supplied, `rowActionsCell` takes precedence and the overflow menu is not rendered. Without a snippet, `rowActions` keeps its existing behavior.
+
+`rowActionsSize` is a pixel width, defaulting to 160 for inline actions and 44 for the menu (minimum 44). Choose enough width for your controls plus 16px cell padding; controls retain their default sizes. The generated action column is pinned at logical inline-end (right in LTR, left in RTL), uses the existing pinned backgrounds, stacking and edge fades/cutouts, and stays pinned in the synchronized floating header. It is excluded from column visibility/reordering. Nested buttons/links do not activate row navigation. The action heading uses `rowActionsLabel` as its accessible label.
+
+## Disabled row selection
+
+Use `rowSelectionDisabled` to retain the native checkbox layout while disabling selection:
+
+```svelte
+<DataTable
+  {data}
+  {columns}
+  getRowId={(row) => String(row.id)}
+  rowSelectionDisabled={(row) => !row.canSelect}
+/>
+```
+
+- Accepts a boolean (all rows) or predicate `(row) => boolean`.
+- Disabled checkboxes remain rendered and accessible as disabled; cells do not disappear or shift.
+- Select-all skips disabled rows and is disabled when no visible row can be selected.
+- This disables selection only. Navigation and inline actions retain their own behavior; use each Button's `disabled` prop to disable an action.
+- Controlled `selectedIds` remain application-owned: remove IDs yourself if changing eligibility should clear existing selections.
+
+The playground includes inline-action mode, configurable action width, and a switch to disable selection for fulfilled orders.

@@ -215,3 +215,77 @@ it('uses the shared empty state and clears search, filters and pagination', asyn
   expect(container.querySelectorAll('tbody tr')).toHaveLength(3);
   expect(container.querySelector('thead')).not.toBeNull();
 });
+it('pins a configurable inline action snippet, prioritizes it over menus and isolates action clicks', async () => {
+  const { default: Harness } = await import('./fixtures/DataTableInlineActionsHarness.svelte');
+  const view = vi.fn(),
+    print = vi.fn(),
+    navigate = vi.fn();
+  const { container, getByRole, rerender } = render(Harness, { view, print, navigate });
+  const cell = getByRole('button', { name: 'View' }).closest('td')!;
+  expect(getByRole('button', { name: 'View' }).querySelector('svg')).not.toBeNull();
+  expect(getByRole('button', { name: 'Print' }).querySelector('svg')).not.toBeNull();
+  const header = getByRole('columnheader', { name: 'Actions' });
+  for (const element of [cell, header]) {
+    expect(element).toHaveClass('pinned');
+    expect(element.style.position).toBe('sticky');
+    expect(element.style.insetInlineEnd).toBe('0px');
+    expect(element.style.width).toBe('160px');
+  }
+  expect(container.querySelectorAll('col')).toHaveLength(4);
+  expect(getByRole('button', { name: 'Print' })).toBeDisabled();
+  expect(container.querySelector('[aria-label="Actions: 42"]')).toBeNull();
+  await fireEvent.click(getByRole('button', { name: 'View' }));
+  expect(view).toHaveBeenCalledWith({ id: '42', canPrint: false });
+  expect(navigate).not.toHaveBeenCalled();
+  expect(print).not.toHaveBeenCalled();
+  await fireEvent.click(getByRole('button', { name: 'Toggle view options' }));
+  expect(container.querySelector('[aria-label="Hide Actions"]')).toBeNull();
+  expect(container.querySelector('[aria-label="Move Actions"]')).toBeNull();
+  await rerender({ size: 200 });
+  expect(getByRole('button', { name: 'View' }).closest('td')!.style.width).toBe('200px');
+});
+it('keeps the inline action column pinned in the synchronized floating header', async () => {
+  const { default: Harness } = await import('./fixtures/DataTableInlineActionsHarness.svelte');
+  const { container } = render(Harness, { view: vi.fn(), print: vi.fn(), navigate: vi.fn() });
+  const region = container.querySelector('.table-scroll') as HTMLElement;
+  const head = region.querySelector('thead')!;
+  vi.spyOn(region, 'getBoundingClientRect').mockReturnValue({
+    top: -50,
+    bottom: 500,
+    left: 0,
+    right: 800,
+    width: 800,
+    height: 550,
+  } as DOMRect);
+  vi.spyOn(head, 'getBoundingClientRect').mockReturnValue({
+    top: -50,
+    bottom: -18,
+    height: 32,
+  } as DOMRect);
+  window.dispatchEvent(new Event('scroll'));
+  const { waitFor } = await import('@testing-library/svelte');
+  await waitFor(() => expect(container.querySelector('.floating-header')).not.toBeNull());
+  const header = container.querySelector('.floating-header th:last-child') as HTMLElement;
+  expect(header).toHaveTextContent('Actions');
+  expect(header.style.insetInlineEnd).toBe('0px');
+  expect(header.style.width).toBe('160px');
+});
+it('keeps disabled row checkboxes rendered and skips them during select-all', async () => {
+  const onselectionchange = vi.fn();
+  const { getByRole, container, rerender } = render(DataTable, {
+    data,
+    columns,
+    getRowId: (row) => row.id,
+    rowSelectionDisabled: (row) => row.id === '2',
+    onselectionchange,
+  });
+  const disabled = getByRole('checkbox', { name: 'Select row 2' });
+  expect(disabled).toBeDisabled();
+  expect(disabled.closest('label')?.querySelector('.box')).not.toBeNull();
+  expect(container.querySelectorAll('tbody input[type="checkbox"]')).toHaveLength(3);
+  await fireEvent.click(getByRole('checkbox', { name: 'Select all rows on this page' }));
+  expect(onselectionchange).toHaveBeenLastCalledWith(['1', '3'], [data[0], data[2]]);
+  expect(disabled).not.toBeChecked();
+  await rerender({ rowSelectionDisabled: true });
+  expect(getByRole('checkbox', { name: 'Select all rows on this page' })).toBeDisabled();
+});

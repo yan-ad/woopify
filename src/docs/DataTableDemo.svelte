@@ -1,6 +1,17 @@
 <script lang="ts">
-  import { DataTable, type DataTableColumn, useToast } from '../lib';
+  import {
+    DataTable,
+    Button,
+    ButtonGroup,
+    Switch,
+    NumberField,
+    type DataTableColumn,
+    useToast,
+  } from '../lib';
   import CodePanel from './CodePanel.svelte';
+  let inlineActions = $state(false);
+  let disableSelection = $state(false);
+  let inlineActionsWidth = $state('160');
   let { showDocs = false }: { showDocs?: boolean } = $props();
   type Order = {
     id: string;
@@ -82,10 +93,31 @@
     { id: 'method', header: 'Delivery method', size: 242 },
     { id: 'tags', header: 'Tags', size: 120 },
   ];
-  const code =
-    `<script lang="ts">\n  import { DataTable, type DataTableColumn } from '@yan-ad/woopify';\n  type Order = { id: string; customer: string; status: string };\n  const data: Order[] = [\n    { id: '#2785', customer: 'Jane Smith', status: 'Paid' },\n  ];\n  const columns: DataTableColumn<Order>[] = [\n    { id: 'id', header: 'Order', size: 110 },\n    { id: 'customer', header: 'Customer', size: 200 },\n    { id: 'status', header: 'Status', badge: value => ({ label: String(value) }) },\n  ];\n<` +
-    `/script>\n\n<DataTable {data} {columns} getRowId={row => row.id}\n  rowActions={[{ label: 'View order', onClick: row => console.log(row) }]} />`;
+  const code = $derived(
+    `<script lang="ts">\n  import { DataTable, Button, ButtonGroup, type DataTableColumn } from '@yan-ad/woopify';\n  type Order = { id: string; customer: string; status: string; fulfillment: string };\n  const data: Order[] = [\n    { id: '#2785', customer: 'Jane Smith', status: 'Paid', fulfillment: 'Fulfilled' },\n  ];\n  const columns: DataTableColumn<Order>[] = [\n    { id: 'id', header: 'Order', size: 110 },\n    { id: 'customer', header: 'Customer', size: 200 },\n    { id: 'status', header: 'Status', badge: value => ({ label: String(value) }) },\n  ];\n<` +
+      `/script>\n\n<DataTable {data} {columns} getRowId={row => row.id}\n  rowSelectionDisabled={${disableSelection ? '(row) => row.fulfillment === "Fulfilled"' : 'false'}}` +
+      (inlineActions
+        ? ` rowActionsSize={${Number(inlineActionsWidth)}}>\n  {#snippet rowActionsCell({ row })}\n    <ButtonGroup gap="none">\n      <Button icon="eye" accessibilityLabel="View" onclick={() => console.log(row)} />\n      <Button icon="print" accessibilityLabel="Print" onclick={() => console.log(row)} />\n    </ButtonGroup>\n  {/snippet}\n</DataTable>`
+        : `\n  rowActions={[{ label: 'View order', onClick: row => console.log(row) }]} />`),
+  );
 </script>
+
+{#snippet inlineActionCell({ row }: { row: Order })}
+  <ButtonGroup gap="none" accessibilityLabel={`Actions for ${row.id}`}>
+    {#snippet secondaryActions()}
+      <Button
+        icon="eye"
+        accessibilityLabel={`View ${row.id}`}
+        onclick={() => toast.show(`Opening ${row.id}`)}
+      />
+      <Button
+        icon="print"
+        accessibilityLabel={`Print ${row.id}`}
+        onclick={() => toast.show(`Printing ${row.id}`)}
+      />
+    {/snippet}
+  </ButtonGroup>
+{/snippet}
 
 {#if showDocs}
   <p>
@@ -94,7 +126,20 @@
     to test them.
   </p>
 {/if}
+<div class="demo-controls">
+  <Switch label="Inline pinned row actions" bind:checked={inlineActions} />
+  <NumberField
+    label="Inline action width"
+    min={44}
+    bind:value={inlineActionsWidth}
+    disabled={!inlineActions}
+  />
+  <Switch label="Disable selection for fulfilled orders" bind:checked={disableSelection} />
+</div>
 <DataTable
+  rowSelectionDisabled={disableSelection ? (row) => row.fulfillment === 'Fulfilled' : false}
+  rowActionsSize={inlineActions ? Number(inlineActionsWidth) : undefined}
+  rowActionsCell={inlineActions ? inlineActionCell : undefined}
   emptyHeading="No orders found"
   emptyDescription="Try changing the filters or search terms for this view"
   {data}
@@ -135,6 +180,13 @@
 {/if}
 
 <style>
+  .demo-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-block-end: 16px;
+  }
   p {
     font-size: 14px;
     line-height: 1.7;
