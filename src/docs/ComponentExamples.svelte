@@ -32,6 +32,16 @@
     warnings: [],
     source: '',
   };
+  const bannerPaletteExample = {
+    ...badgePaletteExample,
+    description:
+      'Use utility tones and custom icons for branded announcements; use semantic tones for success, warnings and errors.',
+    nodes: badgePalette.map((tone): PreviewNode => ({
+      name: 'Banner',
+      props: { tone, heading: tone[0].toUpperCase() + tone.slice(1), icon: 'info' },
+      children: ['A useful announcement for your workspace.'],
+    })),
+  };
   let { name }: { name: string } = $props();
   const entry = $derived(reference.entries.find((entry) => entry.name === name));
 </script>
@@ -49,7 +59,11 @@
   {#if name === 'Badge'}
     <ExampleCard example={badgePaletteExample} index={entry?.examples.length ?? 0} />
   {/if}
-  {#if ['Icon', 'Button', 'ButtonGroup', 'Badge', 'Chip', 'ClickableChip', 'Select', 'EmptyState', 'Section', 'Menu', 'Tooltip', 'Clickable', 'TextField', 'EmailField', 'PasswordField', 'NumberField', 'MoneyField'].includes(name)}<LucideIconExample
+  {#if name === 'Banner'}<ExampleCard
+      example={bannerPaletteExample}
+      index={entry?.examples.length ?? 0}
+    />{/if}
+  {#if ['Icon', 'Banner', 'Button', 'ButtonGroup', 'Badge', 'Chip', 'ClickableChip', 'Select', 'EmptyState', 'Section', 'Menu', 'Tooltip', 'Clickable', 'TextField', 'EmailField', 'PasswordField', 'NumberField', 'MoneyField'].includes(name)}<LucideIconExample
       {name}
     />{/if}
   {#if name === 'Combobox'}<ComboboxFetchExample />{/if}

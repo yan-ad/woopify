@@ -1,5 +1,7 @@
 <script module lang="ts">
   import type { Snippet } from 'svelte';
+  import type { BadgeTone } from './Badge.svelte';
+  import type { IconSource } from '../content/icon-source';
 
   /** Shared props for components that render children. */
   export interface ChildrenProps {
@@ -8,13 +10,16 @@
   }
 
   /** Tones supported by Polaris `s-banner`. `auto` renders like `info`. */
-  export type Tone = 'auto' | 'primary' | 'info' | 'success' | 'warning' | 'critical';
+  export type Tone = BadgeTone;
+  export type BannerTone = Tone;
 
   export interface BannerProps extends ChildrenProps {
     /** Bold text shown before the message, on the same line when it fits. */
     heading?: string;
     /** Sets the color and icon. @default 'auto' */
     tone?: Tone;
+    /** App-registered icon name or SVG component; overrides the tone icon. */
+    icon?: IconSource;
     /** Shows a close button (revealed on hover/focus on desktop). @default false */
     dismissible?: boolean;
     /** Hides the banner. Bindable: set to `true` on dismiss. @default false */
@@ -35,6 +40,7 @@
     id,
     heading = '',
     tone = 'auto',
+    icon,
     dismissible = false,
     hidden = $bindable(false),
     secondaryActions,
@@ -42,12 +48,13 @@
     onafterhide,
   }: BannerProps = $props();
 
-  const icon = $derived(
-    tone === 'success'
-      ? 'check-circle'
-      : tone === 'warning' || tone === 'critical'
-        ? 'alert-circle'
-        : 'info',
+  const resolvedIcon = $derived(
+    icon ??
+      (tone === 'success'
+        ? 'check-circle'
+        : tone === 'warning' || tone === 'critical'
+          ? 'alert-circle'
+          : 'info'),
   );
 
   function dismiss() {
@@ -71,7 +78,7 @@
       <div class="content">
         <div class="lead">
           <span class="icon" aria-hidden="true">
-            <Icon type={icon} />
+            <Icon type={resolvedIcon} />
           </span>
           {#if heading}<h2 class="title">{heading}</h2>{/if}
         </div>
@@ -167,6 +174,136 @@
     --action-active: #ffa09b;
   }
 
+  .banner[data-tone='purple'] {
+    --bg: #f3e8ff;
+    --text: #6b21a8;
+    --text-2: #6b21a8;
+    --icon: #6b21a8;
+    --glyph: #fff;
+    --action: color-mix(in srgb, #6b21a8 10%, #f3e8ff);
+    --action-hover: color-mix(in srgb, #6b21a8 16%, #f3e8ff);
+    --action-active: color-mix(in srgb, #6b21a8 22%, #f3e8ff);
+  }
+  .banner[data-tone='violet'] {
+    --bg: #ede9fe;
+    --text: #5b21b6;
+    --text-2: #5b21b6;
+    --icon: #5b21b6;
+    --glyph: #fff;
+    --action: color-mix(in srgb, #5b21b6 10%, #ede9fe);
+    --action-hover: color-mix(in srgb, #5b21b6 16%, #ede9fe);
+    --action-active: color-mix(in srgb, #5b21b6 22%, #ede9fe);
+  }
+  .banner[data-tone='indigo'] {
+    --bg: #e0e7ff;
+    --text: #3730a3;
+    --text-2: #3730a3;
+    --icon: #3730a3;
+    --glyph: #fff;
+    --action: color-mix(in srgb, #3730a3 10%, #e0e7ff);
+    --action-hover: color-mix(in srgb, #3730a3 16%, #e0e7ff);
+    --action-active: color-mix(in srgb, #3730a3 22%, #e0e7ff);
+  }
+  .banner[data-tone='blue'] {
+    --bg: #dbeafe;
+    --text: #1e40af;
+    --text-2: #1e40af;
+    --icon: #1e40af;
+    --glyph: #fff;
+    --action: color-mix(in srgb, #1e40af 10%, #dbeafe);
+    --action-hover: color-mix(in srgb, #1e40af 16%, #dbeafe);
+    --action-active: color-mix(in srgb, #1e40af 22%, #dbeafe);
+  }
+  .banner[data-tone='cyan'] {
+    --bg: #cffafe;
+    --text: #155e75;
+    --text-2: #155e75;
+    --icon: #155e75;
+    --glyph: #fff;
+    --action: color-mix(in srgb, #155e75 10%, #cffafe);
+    --action-hover: color-mix(in srgb, #155e75 16%, #cffafe);
+    --action-active: color-mix(in srgb, #155e75 22%, #cffafe);
+  }
+  .banner[data-tone='teal'] {
+    --bg: #ccfbf1;
+    --text: #115e59;
+    --text-2: #115e59;
+    --icon: #115e59;
+    --glyph: #fff;
+    --action: color-mix(in srgb, #115e59 10%, #ccfbf1);
+    --action-hover: color-mix(in srgb, #115e59 16%, #ccfbf1);
+    --action-active: color-mix(in srgb, #115e59 22%, #ccfbf1);
+  }
+  .banner[data-tone='green'] {
+    --bg: #dcfce7;
+    --text: #166534;
+    --text-2: #166534;
+    --icon: #166534;
+    --glyph: #fff;
+    --action: color-mix(in srgb, #166534 10%, #dcfce7);
+    --action-hover: color-mix(in srgb, #166534 16%, #dcfce7);
+    --action-active: color-mix(in srgb, #166534 22%, #dcfce7);
+  }
+  .banner[data-tone='lime'] {
+    --bg: #ecfccb;
+    --text: #3f6212;
+    --text-2: #3f6212;
+    --icon: #3f6212;
+    --glyph: #fff;
+    --action: color-mix(in srgb, #3f6212 10%, #ecfccb);
+    --action-hover: color-mix(in srgb, #3f6212 16%, #ecfccb);
+    --action-active: color-mix(in srgb, #3f6212 22%, #ecfccb);
+  }
+  .banner[data-tone='yellow'] {
+    --bg: #fef9c3;
+    --text: #854d0e;
+    --text-2: #854d0e;
+    --icon: #854d0e;
+    --glyph: #fff;
+    --action: color-mix(in srgb, #854d0e 10%, #fef9c3);
+    --action-hover: color-mix(in srgb, #854d0e 16%, #fef9c3);
+    --action-active: color-mix(in srgb, #854d0e 22%, #fef9c3);
+  }
+  .banner[data-tone='orange'] {
+    --bg: #ffedd5;
+    --text: #9a3412;
+    --text-2: #9a3412;
+    --icon: #9a3412;
+    --glyph: #fff;
+    --action: color-mix(in srgb, #9a3412 10%, #ffedd5);
+    --action-hover: color-mix(in srgb, #9a3412 16%, #ffedd5);
+    --action-active: color-mix(in srgb, #9a3412 22%, #ffedd5);
+  }
+  .banner[data-tone='red'] {
+    --bg: #fee2e2;
+    --text: #991b1b;
+    --text-2: #991b1b;
+    --icon: #991b1b;
+    --glyph: #fff;
+    --action: color-mix(in srgb, #991b1b 10%, #fee2e2);
+    --action-hover: color-mix(in srgb, #991b1b 16%, #fee2e2);
+    --action-active: color-mix(in srgb, #991b1b 22%, #fee2e2);
+  }
+  .banner[data-tone='pink'] {
+    --bg: #fce7f3;
+    --text: #9d174d;
+    --text-2: #9d174d;
+    --icon: #9d174d;
+    --glyph: #fff;
+    --action: color-mix(in srgb, #9d174d 10%, #fce7f3);
+    --action-hover: color-mix(in srgb, #9d174d 16%, #fce7f3);
+    --action-active: color-mix(in srgb, #9d174d 22%, #fce7f3);
+  }
+  .banner[data-tone='gray'] {
+    --bg: #f3f4f6;
+    --text: #374151;
+    --text-2: #374151;
+    --icon: #374151;
+    --glyph: #fff;
+    --action: color-mix(in srgb, #374151 10%, #f3f4f6);
+    --action-hover: color-mix(in srgb, #374151 16%, #f3f4f6);
+    --action-active: color-mix(in srgb, #374151 22%, #f3f4f6);
+  }
   .body {
     display: flex;
     flex-wrap: wrap;

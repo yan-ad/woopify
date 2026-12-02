@@ -36,7 +36,10 @@ export interface PlaygroundDefinition {
 }
 
 const trees = generated.trees as Record<string, PreviewNode>;
-const supported = generated.supported as Record<string, string[]>;
+const supported = {
+  ...generated.supported,
+  Banner: [...(generated.supported.Banner ?? []), 'icon'],
+} as Record<string, string[]>;
 const forbidden = /^(?:id|slot|class|style|__proto__|constructor|prototype|on.*)$/i;
 const numeric = new Set([
   'min',
@@ -142,27 +145,46 @@ export function getDefinition(name: string): PlaygroundDefinition {
       supported: true,
     }));
   }
+  if (name === 'Banner' && !definition.controls.some((control) => control.property === 'icon')) {
+    definition.controls.push({
+      order: definition.controls.length,
+      property: 'icon',
+      label: 'icon',
+      tag: 'select',
+      kind: 'select',
+      options: ['', 'info', 'check-circle', 'alert-circle', 'package', 'search'].map((value) => ({
+        value,
+        label: value || '(default)',
+        selected: false,
+        disabled: false,
+      })),
+      value: '',
+      checked: false,
+      min: null,
+      max: null,
+      step: null,
+      disabled: false,
+      supported: true,
+    });
+  }
   if (name === 'Badge' || name === 'Banner') {
     const tone = definition.controls.find((control) => control.property === 'tone');
-    const extra =
-      name === 'Badge'
-        ? [
-            'primary',
-            'purple',
-            'violet',
-            'indigo',
-            'blue',
-            'cyan',
-            'teal',
-            'green',
-            'lime',
-            'yellow',
-            'orange',
-            'red',
-            'pink',
-            'gray',
-          ]
-        : ['primary'];
+    const extra = [
+      'primary',
+      'purple',
+      'violet',
+      'indigo',
+      'blue',
+      'cyan',
+      'teal',
+      'green',
+      'lime',
+      'yellow',
+      'orange',
+      'red',
+      'pink',
+      'gray',
+    ];
     for (const value of extra)
       if (tone && !tone.options.some((option) => option.value === value))
         tone.options.push({ value, label: value, disabled: false, selected: false });

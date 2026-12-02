@@ -2,6 +2,8 @@ import { afterEach, expect, it } from 'vitest';
 import { cleanup, render } from '@testing-library/svelte';
 import Badge from '../src/lib/components/feedback/Badge.svelte';
 import Banner from '../src/lib/components/feedback/Banner.svelte';
+import ComponentExamples from '../src/docs/ComponentExamples.svelte';
+import { Package } from '@lucide/svelte';
 import { getDefinition } from '../src/docs/playground-model';
 afterEach(cleanup);
 it('supports a primary badge without changing semantic tones', () => {
@@ -47,10 +49,9 @@ it.each([
     getDefinition('Banner')
       .controls.find((control) => control.property === 'tone')
       ?.options.some((option) => option.value === tone),
-  ).toBe(false);
+  ).toBe(true);
 });
 it('shows the complete utility palette with matching code in Badge examples', async () => {
-  const { default: ComponentExamples } = await import('../src/docs/ComponentExamples.svelte');
   const { getByRole } = render(ComponentExamples, { name: 'Badge' });
   const heading = getByRole('heading', { name: 'Primary and utility colors' });
   const example = heading.closest('article')!;
@@ -73,4 +74,40 @@ it('shows the complete utility palette with matching code in Badge examples', as
     expect(example.querySelector(`.badge[data-tone="${tone}"]`)).not.toBeNull();
     expect(example.querySelector('.code-panel')).toHaveTextContent(`tone={"${tone}"}`);
   }
+});
+
+it('uses a custom Banner icon component instead of its default tone icon', async () => {
+  const { container, getByRole } = render(Banner, {
+    tone: 'purple',
+    icon: Package,
+    heading: 'Delivery',
+  });
+  expect(getByRole('status')).toHaveAttribute('data-tone', 'purple');
+  expect(container.querySelector('.icon svg')).toHaveClass('lucide-package');
+  expect(container.querySelectorAll('.icon svg')).toHaveLength(1);
+});
+
+it('renders every Banner utility tone in examples and exposes icon selection', async () => {
+  const { getByRole } = render(ComponentExamples, { name: 'Banner' });
+  const article = getByRole('heading', { name: 'Primary and utility colors' }).closest('article')!;
+  for (const tone of [
+    'primary',
+    'purple',
+    'violet',
+    'indigo',
+    'blue',
+    'cyan',
+    'teal',
+    'green',
+    'lime',
+    'yellow',
+    'orange',
+    'red',
+    'pink',
+    'gray',
+  ])
+    expect(article.querySelector(`.banner[data-tone="${tone}"]`)).not.toBeNull();
+  expect(
+    getDefinition('Banner').controls.find((control) => control.property === 'icon')?.supported,
+  ).toBe(true);
 });

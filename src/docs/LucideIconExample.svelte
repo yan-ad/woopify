@@ -4,6 +4,7 @@
     Icon,
     Button,
     Badge,
+    Banner,
     Chip,
     ClickableChip,
     TextField,
@@ -28,6 +29,8 @@
     Icon: '<Icon accessibilityLabel="Search" type={Search} />\n<Icon size="small"><Tag /></Icon>',
     Button:
       '<Button icon={Search}>Search</Button>\n<Button icon={Search} accessibilityLabel="Search products" />',
+    Banner:
+      '<Banner tone="purple" icon={Package} heading="Delivery update">Your package is ready.</Banner>',
     Badge: '<Badge icon={Tag}>Featured</Badge>',
     Chip: '<Chip>{#snippet graphic()}<Icon><Tag /></Icon>{/snippet}Electronics</Chip>',
     ClickableChip:
@@ -92,7 +95,9 @@
         >
       {:else if name === 'Button' || name === 'ButtonGroup'}<Button icon={Search}>Search</Button
         ><Button icon={Search} accessibilityLabel="Search products" />
-      {:else if name === 'Badge'}<Badge icon={Tag}>Featured</Badge>
+      {:else if name === 'Banner'}<Banner tone="purple" icon={Package} heading="Delivery update"
+          >Your package is ready.</Banner
+        >{:else if name === 'Badge'}<Badge icon={Tag}>Featured</Badge>
       {:else if name === 'Chip'}<Chip
           >{#snippet graphic()}<Icon><Tag /></Icon>{/snippet}Electronics</Chip
         >
