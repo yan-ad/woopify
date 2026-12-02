@@ -174,7 +174,10 @@
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
     transition:
-      background-color 150ms ease,
+      background-color 180ms ease,
+      color 180ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease,
       transform 150ms ease;
   }
   .content {
