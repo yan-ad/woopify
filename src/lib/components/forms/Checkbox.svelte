@@ -190,13 +190,21 @@
   }
 
   /* ---------- checkbox ---------- */
-  input:not([role='switch']) {
+  .root input[type='checkbox']:not([role='switch']) {
+    appearance: none;
     position: absolute;
     inline-size: 14px;
     block-size: 14px;
     margin: 0;
     opacity: 0;
+    border: 0;
+    box-shadow: none;
     cursor: inherit;
+  }
+  .root input[type='checkbox']:not([role='switch'])::before,
+  .root input[type='checkbox']:not([role='switch'])::after {
+    display: none;
+    content: none;
   }
 
   .box {
