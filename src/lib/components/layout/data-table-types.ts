@@ -50,6 +50,8 @@ export interface DataTableProps<T> extends LockedProps {
   filterRow?: (row: T, values: FilterValues) => boolean;
   showFilterBar?: boolean;
   viewOptions?: boolean;
+  /** Keep the first data column fixed, exclude it from column options and disable its sorting. */
+  lockFirstColumn?: boolean;
   /** Opt-in rows-per-page choices in column options (maximum five). */
   rowsPerPageOptions?: number[];
   rowsPerPageLabel?: string;

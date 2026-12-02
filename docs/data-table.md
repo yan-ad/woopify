@@ -113,3 +113,13 @@ The playground includes inline-action mode, automatic action sizing, and a switc
 Pass `rowsPerPageOptions={[25, 50, 100, 200]}` to opt into the segmented rows-per-page selector above Columns. It is hidden by default. At most five unique positive integer sizes are shown; invalid entries are ignored. `rowsPerPageLabel` customizes the label. Requires the built-in FilterBar/view-options panel to be enabled.
 
 The selected value follows `pagination.pageSize`. Choosing a size resets `pageIndex` to 0 and calls `onpaginationchange`, including in manual/server mode. No request is made automatically.
+
+## Locked first column
+
+Opt in with `lockFirstColumn` to keep the first data column (for example, Order) visible and pinned, remove it from column options, and disable its sorting. The selection checkbox is not counted as a data column. Other columns remain sortable and configurable. Defaults to `false`.
+
+```svelte
+<DataTable {data} {columns} getRowId={(row) => String(row.id)} lockFirstColumn />
+```
+
+Existing controlled sorting entries for the locked column are ignored while the option is enabled; the application-owned sorting array is not rewritten. Turning it off restores the original sorting/configuration behavior.

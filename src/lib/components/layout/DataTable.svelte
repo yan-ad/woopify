@@ -81,6 +81,7 @@
     filterRow,
     showFilterBar = true,
     viewOptions = true,
+    lockFirstColumn = false,
     rowsPerPageOptions = [],
     rowsPerPageLabel = 'Rows per page',
     sorting = $bindable([]),
@@ -221,6 +222,21 @@
     }
     configuredColumns = next;
   });
+  const configurableColumns = $derived(
+    lockFirstColumn
+      ? configuredColumns.filter((column) => column.key !== columns[0]?.id)
+      : configuredColumns,
+  );
+  function changeColumns(next: FilterColumn[]) {
+    const first = configuredColumns.find((column) => column.key === columns[0]?.id);
+    configuredColumns =
+      lockFirstColumn && first
+        ? [first, ...next.filter((column) => column.key !== first.key)]
+        : next;
+  }
+  const activeSorting = $derived(
+    lockFirstColumn ? sorting.filter((sort) => sort.id !== columns[0]?.id) : sorting,
+  );
   const getValue = (row: T, column: (typeof columns)[number]) =>
     typeof column.accessor === 'function'
       ? column.accessor(row)
@@ -271,7 +287,7 @@
       header: c.header,
       accessorFn: (row: T) => getValue(row, c),
       size: c.size ?? 160,
-      enableSorting: c.sortable !== false,
+      enableSorting: c.sortable !== false && !(lockFirstColumn && c.id === columns[0]?.id),
     })),
     ...(hasRowActions
       ? [{ id: '__actions', size: actionSize, enableSorting: false, enableHiding: false }]
@@ -289,7 +305,7 @@
       getRowId,
       state: {
         columnSizing: {},
-        sorting,
+        sorting: activeSorting,
         pagination,
         rowSelection: Object.fromEntries(selectedIds.map((id) => [id, true])),
         columnVisibility: Object.fromEntries(
@@ -460,8 +476,8 @@
       fields={filters}
       values={filterValues}
       onchange={changeFilters}
-      columns={configuredColumns}
-      oncolumnschange={(next) => (configuredColumns = next)}
+      columns={configurableColumns}
+      oncolumnschange={changeColumns}
       {viewOptions}
       {rowsPerPageOptions}
       {rowsPerPageLabel}

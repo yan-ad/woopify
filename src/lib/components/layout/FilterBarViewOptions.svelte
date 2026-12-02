@@ -42,6 +42,27 @@
   const uid = $props.id();
   let dragging = $state<string | null>(null);
   let announcement = $state('');
+  let canScrollUp = $state(false);
+  let canScrollDown = $state(false);
+  function columnScroll(node: HTMLOListElement) {
+    const update = () => {
+      canScrollUp = node.scrollTop > 1;
+      canScrollDown = node.scrollTop + node.clientHeight < node.scrollHeight - 1;
+    };
+    node.addEventListener('scroll', update, { passive: true });
+    const resize = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(update);
+    resize?.observe(node);
+    const mutation = new MutationObserver(update);
+    mutation.observe(node, { childList: true, subtree: true, characterData: true });
+    update();
+    return {
+      destroy() {
+        node.removeEventListener('scroll', update);
+        resize?.disconnect();
+        mutation.disconnect();
+      },
+    };
+  }
   function reorder(from: number, to: number) {
     if (
       from === to ||
@@ -93,7 +114,14 @@
     </div>{/each}
   {#if columns.length}<section class="columns" aria-label={columnsLabel}>
       <h3>{columnsLabel}</h3>
-      <ol>
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex (Scrollable column list must be keyboard scrollable.) -->
+      <ol
+        use:columnScroll
+        class:fade-top={canScrollUp}
+        class:fade-bottom={canScrollDown}
+        tabindex="0"
+        aria-label={`${columnsLabel} list`}
+      >
         {#each columns as column, index (column.key)}
           <!-- svelte-ignore a11y_no_noninteractive_element_interactions (Drag-and-drop has keyboard equivalents on the handle.) -->
           <li
@@ -170,9 +198,26 @@
 <style>
   .view-options {
     min-width: 0;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    max-block-size: min(480px, calc(100dvh - 32px));
     padding: 8px;
     color: #101010;
     font: 13px/20px var(--woopify-font-family, ui-sans-serif, system-ui, sans-serif);
+  }
+  .setting-row,
+  .page-size-section {
+    flex-shrink: 0;
+  }
+  .columns {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    min-block-size: 0;
+  }
+  .columns > h3 {
+    flex-shrink: 0;
   }
   .setting-row {
     display: flex;
@@ -211,6 +256,30 @@
     margin: 0;
     padding: 0;
     list-style: none;
+    min-block-size: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    padding-inline: 2px;
+    --fade-start: 0px;
+    --fade-end: 0px;
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      black var(--fade-start),
+      black calc(100% - var(--fade-end)),
+      transparent
+    );
+  }
+  ol.fade-top {
+    --fade-start: 20px;
+  }
+  ol.fade-bottom {
+    --fade-end: 20px;
+  }
+  ol:focus-visible {
+    outline: 2px solid var(--woopify-primary, #101010);
+    outline-offset: -2px;
   }
   li {
     display: flex;

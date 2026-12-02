@@ -321,3 +321,25 @@ it('keeps non-sortable column headings present instead of treating their labels 
   expect(heading).toBeDisabled();
   expect(heading.closest('th')).toHaveTextContent('Customer');
 });
+it('optionally hides the first data column from options and disables sorting without hiding its cells', async () => {
+  const onsortingchange = vi.fn();
+  const { getByRole, container, rerender } = render(DataTable, {
+    data,
+    columns,
+    getRowId: (row) => row.id,
+    lockFirstColumn: true,
+    sorting: [{ id: 'name', desc: false }],
+    onsortingchange,
+  });
+  expect(getByRole('button', { name: 'Customer' })).toBeDisabled();
+  expect(getByRole('button', { name: 'Status' })).not.toBeDisabled();
+  expect(container.querySelector('tbody tr')).toHaveTextContent('Charlie');
+  expect(container.querySelector('tbody td:nth-child(2)')).toHaveClass('pinned');
+  await fireEvent.click(getByRole('button', { name: 'Toggle view options' }));
+  expect(container.querySelector('[aria-label="Reorder Customer"]')).toBeNull();
+  expect(container.querySelector('[aria-label="Reorder Status"]')).not.toBeNull();
+  await rerender({ lockFirstColumn: false });
+  expect(getByRole('button', { name: 'Customer' })).not.toBeDisabled();
+  expect(container.querySelector('[aria-label="Reorder Customer"]')).not.toBeNull();
+  expect(onsortingchange).not.toHaveBeenCalled();
+});

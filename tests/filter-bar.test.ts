@@ -248,3 +248,33 @@ it('uses the shared menu command target and preserves scope actions', async () =
   expect(onscopeaction).toHaveBeenCalledWith('all');
   expect(trigger).toHaveAttribute('aria-expanded', 'false');
 });
+it('updates column-list edge fades without putting settings in the scrolling list', async () => {
+  const { container } = render(FilterBarViewOptions, {
+    columns: Array.from({ length: 30 }, (_, index) => ({
+      key: `c${index}`,
+      label: `Column ${index}`,
+    })),
+    rowsPerPageOptions: [25, 50, 100],
+    sortOptions: [],
+    sortBy: '',
+    toggles: [],
+    columnsLabel: 'Columns',
+    sortLabel: 'Sort by',
+    oncolumnschange: vi.fn(),
+    onsortchange: vi.fn(),
+    ontogglechange: vi.fn(),
+  });
+  const list = container.querySelector('ol')!;
+  Object.defineProperties(list, { clientHeight: { value: 200 }, scrollHeight: { value: 800 } });
+  await fireEvent.scroll(list);
+  expect(list).not.toHaveClass('fade-top');
+  expect(list).toHaveClass('fade-bottom');
+  list.scrollTop = 100;
+  await fireEvent.scroll(list);
+  expect(list).toHaveClass('fade-top', 'fade-bottom');
+  list.scrollTop = 600;
+  await fireEvent.scroll(list);
+  expect(list).toHaveClass('fade-top');
+  expect(list).not.toHaveClass('fade-bottom');
+  expect(list.contains(container.querySelector('.page-sizes'))).toBe(false);
+});
