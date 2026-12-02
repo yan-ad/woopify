@@ -298,60 +298,50 @@
       0 1px 2px rgba(0, 0, 0, 0.025), 0 4px 12px rgba(0, 0, 0, 0.035),
       0 8px 24px rgba(0, 0, 0, 0.025);
   }
-  .header-actions > :global(.woopify-button),
-  .header-actions > :global([role='group'] > .woopify-button) {
+  /* Action snippets can contain wrappers and nested ButtonGroups. Never style menu items. */
+  .header-actions :global(.woopify-button:not(.items .woopify-button)) {
     min-block-size: 32px;
     padding-block: 6px;
   }
   .header-actions
-    > :global(.woopify-button:not([data-variant='primary'], [data-variant='tertiary'])),
-  .header-actions
-    > :global(
-      [role='group'] > .woopify-button:not([data-variant='primary'], [data-variant='tertiary'])
-    ) {
-    min-height: 32px;
+    :global(.woopify-button:not([data-variant='primary']):not(.items .woopify-button)) {
     padding: 5px 12px;
     background: #fff;
     border: 1px solid var(--app-action-border, #e3e3e3);
-    box-shadow: var(
-      --app-action-shadow,
-      0 1px 2px #00000006,
-      0 4px 12px #00000009,
-      0 8px 24px #00000006
-    );
+    box-shadow: var(--app-action-shadow);
+  }
+  .header-actions :global(.woopify-button[data-icon-only='true']:not(.items .woopify-button)) {
+    inline-size: 32px;
+    min-inline-size: 32px;
+    padding: 5px;
   }
   .header-actions
-    > :global(
-      .woopify-button:not([data-variant='primary'], [data-variant='tertiary']):hover:not(
-          :disabled
-        ):not([aria-disabled='true']):not([aria-busy='true'])
-    ),
+    :global(
+      .woopify-button:not([data-variant='primary']):not(.items .woopify-button):is(
+          :disabled,
+          [aria-disabled='true']
+        )
+    ) {
+    color: #a6a6a6;
+    background: #f7f7f7;
+    box-shadow: none;
+  }
   .header-actions
-    > :global(
-      [role='group']
-        > .woopify-button:not([data-variant='primary'], [data-variant='tertiary']):hover:not(
+    :global(
+      .woopify-button:not([data-variant='primary']):not(.items .woopify-button):hover:not(
           :disabled
         ):not([aria-disabled='true']):not([aria-busy='true'])
     ),
-  .back :global(.woopify-button:hover:not(:disabled):not([aria-disabled='true'])),
-  .more :global(.woopify-button:hover:not(:disabled):not([aria-disabled='true'])) {
+  .back :global(.woopify-button:hover:not(:disabled):not([aria-disabled='true'])) {
     background: #f7f7f7;
   }
   .header-actions
-    > :global(
-      .woopify-button:not([data-variant='primary'], [data-variant='tertiary']):active:not(
+    :global(
+      .woopify-button:not([data-variant='primary']):not(.items .woopify-button):active:not(
           :disabled
         ):not([aria-disabled='true']):not([aria-busy='true'])
     ),
-  .header-actions
-    > :global(
-      [role='group']
-        > .woopify-button:not([data-variant='primary'], [data-variant='tertiary']):active:not(
-          :disabled
-        ):not([aria-disabled='true']):not([aria-busy='true'])
-    ),
-  .back :global(.woopify-button:active:not(:disabled):not([aria-disabled='true'])),
-  .more :global(.woopify-button:active:not(:disabled):not([aria-disabled='true'])) {
+  .back :global(.woopify-button:active:not(:disabled):not([aria-disabled='true'])) {
     background: #ebebeb;
   }
   .back :global(.woopify-button),
