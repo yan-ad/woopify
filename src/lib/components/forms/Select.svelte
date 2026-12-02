@@ -351,6 +351,7 @@
     align-items: center;
     gap: 8px;
     width: 100%;
+    inline-size: 100%;
     min-height: 32px;
     margin: 0;
     padding: 6px 8px 6px 12px;
@@ -374,9 +375,10 @@
     padding-inline-start: 8px;
     gap: 4px;
   }
-  .selected-text {
-    flex: 1;
+  .control .woopify-select-trigger > .selected-text {
+    flex: 1 1 0%;
     min-width: 0;
+    text-align: start;
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
@@ -386,6 +388,12 @@
     display: flex;
     flex: none;
     color: #707070;
+  }
+  .control .woopify-select-trigger > .indicator {
+    margin-inline-start: auto;
+    flex: 0 0 20px;
+    inline-size: 20px;
+    justify-content: center;
   }
   .icon :global(> span),
   .indicator :global(> span) {
