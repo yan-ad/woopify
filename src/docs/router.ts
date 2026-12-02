@@ -7,6 +7,7 @@ const routes = new Set([
   'app-root',
   'data-table',
   'save-bar',
+  'loading',
   'toast',
 ]);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');

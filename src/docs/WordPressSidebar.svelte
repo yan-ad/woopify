@@ -23,6 +23,18 @@
   groups
     .find((group) => group.name === 'Overlays')
     ?.children.push({
+      name: 'Loading',
+      slug: 'loading',
+      category: 'Overlays',
+      family: 'overlays',
+      description: 'Global loading state',
+      source: '#loading',
+      props: [],
+      actual: [],
+    } as (typeof catalog)[number]);
+  groups
+    .find((group) => group.name === 'Overlays')
+    ?.children.push({
       name: 'SaveBar',
       slug: 'save-bar',
       category: 'Overlays',

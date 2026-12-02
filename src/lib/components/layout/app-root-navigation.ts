@@ -1,3 +1,6 @@
+import { tick } from 'svelte';
+import { beginNavigationLoading } from '../../utilities/woopify';
+
 /** Bare WordPress page identifiers become real admin links, including open-in-new-tab. */
 export function wordpressPageHref(href: string): string {
   return /^[a-z0-9][a-z0-9_-]*$/i.test(href) ? `admin.php?page=${encodeURIComponent(href)}` : href;
@@ -10,6 +13,7 @@ export interface AppRootNavigationOptions {
 
 /** Delegation also covers the WordPress sidebar outside the Svelte mount point. */
 export function installAppRootNavigation(options: () => AppRootNavigationOptions | undefined) {
+  const pending = new Set<() => void>();
   const click = (event: MouseEvent) => {
     if (
       event.defaultPrevented ||
@@ -48,8 +52,24 @@ export function installAppRootNavigation(options: () => AppRootNavigationOptions
     event.preventDefault();
     // The router owns route state and the URL, e.g. goto(url.pathname + url.search).
     // Do not mutate history here: doing so alone cannot render another Svelte route.
-    void config.navigate(page, url);
+    const finish = beginNavigationLoading();
+    pending.add(finish);
+    void (async () => {
+      try {
+        await config.navigate(page, url);
+        await tick();
+      } catch (error) {
+        console.error('Woopify navigation failed:', error);
+      } finally {
+        pending.delete(finish);
+        finish();
+      }
+    })();
   };
   document.addEventListener('click', click);
-  return () => document.removeEventListener('click', click);
+  return () => {
+    document.removeEventListener('click', click);
+    for (const finish of pending) finish();
+    pending.clear();
+  };
 }

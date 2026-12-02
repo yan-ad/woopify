@@ -140,3 +140,46 @@ it('derives primary tokens from the active WordPress menu without altering the m
   unmount();
   menu.remove();
 });
+it('automatically shows navigation loading until the router promise settles', async () => {
+  const { fireEvent, waitFor } = await import('@testing-library/svelte');
+  let complete!: () => void;
+  const navigation = new Promise<void>((resolve) => (complete = resolve));
+  const { getByRole } = render(AppRoot, {
+    backHref: 'orders',
+    navigationPages: ['orders'],
+    onnavigate: () => navigation,
+  });
+  await fireEvent.click(getByRole('link', { name: 'Back' }));
+  expect(document.querySelector('[data-woopify-loading-host]')).not.toBeNull();
+  complete();
+  await waitFor(() => expect(document.querySelector('[data-woopify-loading-host]')).toBeNull());
+});
+it('cleans navigation loading on AppRoot teardown even if navigation is pending', async () => {
+  const { fireEvent } = await import('@testing-library/svelte');
+  const { getByRole, unmount } = render(AppRoot, {
+    backHref: 'orders',
+    navigationPages: ['orders'],
+    onnavigate: () => new Promise<void>(() => {}),
+  });
+  await fireEvent.click(getByRole('link', { name: 'Back' }));
+  expect(document.querySelector('[data-woopify-loading-host]')).not.toBeNull();
+  await unmount();
+  expect(document.querySelector('[data-woopify-loading-host]')).toBeNull();
+});
+it('clears automatic loading when navigation fails', async () => {
+  const { fireEvent, waitFor } = await import('@testing-library/svelte');
+  const { vi } = await import('vitest');
+  const report = vi.spyOn(console, 'error').mockImplementation(() => {});
+  const failure = new Error('Route request failed');
+  const { getByRole } = render(AppRoot, {
+    backHref: 'orders',
+    navigationPages: ['orders'],
+    onnavigate: async () => {
+      throw failure;
+    },
+  });
+  await fireEvent.click(getByRole('link', { name: 'Back' }));
+  await waitFor(() => expect(document.querySelector('[data-woopify-loading-host]')).toBeNull());
+  expect(report).toHaveBeenCalledWith('Woopify navigation failed:', failure);
+  report.mockRestore();
+});

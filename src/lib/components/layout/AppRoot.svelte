@@ -64,7 +64,7 @@
     primaryColor?: string;
     /** Same-origin admin.php page IDs owned by this Svelte application. */
     navigationPages?: string[];
-    /** Delegate to your router; it owns both route rendering and URL updates. */
+    /** Delegate to your router; return its Promise to keep automatic loading active until completion. */
     onnavigate?: (page: string, url: URL) => void | Promise<void>;
   } = $props();
   const pageHeader = writable<PageHeader | undefined>();
