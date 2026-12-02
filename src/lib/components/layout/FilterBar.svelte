@@ -20,6 +20,7 @@
   import { splitValues } from './filter-bar-types';
   import Popover from '../overlays/Popover.svelte';
   import Button from '../actions/Button.svelte';
+  import Menu from '../actions/Menu.svelte';
   import FilterBarViewOptions from './FilterBarViewOptions.svelte';
   import Checkbox from '../forms/Checkbox.svelte';
   import TextField from '../forms/TextField.svelte';
@@ -60,7 +61,6 @@
     formatValue,
   }: FilterBarProps = $props();
   let scopeOpen = $state(false);
-  let scopeMenu: HTMLDivElement;
   let viewExpanded = $state(false);
   $effect(() => {
     if ((!columns.length || !viewOptions) && viewExpanded) {
@@ -327,88 +327,19 @@
       commit(field.key, (values[field.key] ?? []).slice(0, -1));
     }
   }
-  function scopeItems() {
-    return Array.from(
-      scopeMenu?.querySelectorAll<HTMLButtonElement>('.scope-option:not(:disabled)') ?? [],
-    );
-  }
-  function scopeTrigger() {
-    return document.getElementById(`${id}-scope-trigger`);
-  }
-  async function scopeTriggerKey(event: KeyboardEvent) {
-    if (
-      event.defaultPrevented ||
-      event.isComposing ||
-      event.altKey ||
-      event.ctrlKey ||
-      event.metaKey
-    )
-      return;
-    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-      event.preventDefault();
-      scopeOpen = true;
-      await tick();
-      await tick();
-      const items = scopeItems();
-      (event.key === 'ArrowDown' ? items[0] : items.at(-1))?.focus();
-    } else if (event.key === 'Escape' && scopeOpen) {
-      event.preventDefault();
-      event.stopPropagation();
-      scopeOpen = false;
-    }
-  }
-  function scopeMenuKey(event: KeyboardEvent) {
-    if (
-      event.defaultPrevented ||
-      event.isComposing ||
-      event.altKey ||
-      event.ctrlKey ||
-      event.metaKey
-    )
-      return;
-    const items = scopeItems();
-    const index = items.indexOf(document.activeElement as HTMLButtonElement);
-    if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
-      event.preventDefault();
-      const next =
-        event.key === 'Home'
-          ? 0
-          : event.key === 'End'
-            ? items.length - 1
-            : index < 0
-              ? event.key === 'ArrowDown'
-                ? 0
-                : items.length - 1
-              : (index + (event.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
-      items[next]?.focus();
-    } else if (event.key === 'Escape') {
-      event.preventDefault();
-      event.stopPropagation();
-      scopeOpen = false;
-      scopeTrigger()?.focus();
-    } else if (event.key === 'Tab') {
-      // Close only when focus actually leaves; keep optional per-view actions tabbable.
-      setTimeout(() => {
-        if (!scopeMenu?.contains(document.activeElement)) scopeOpen = false;
-      }, 0);
-    }
-  }
 </script>
 
 <div {id} class="filter-bar">
   <div class="bar" role="search" aria-label={label}>
     <div class="scope-control">
       {#if leading}{@render leading()}{:else}
-        <!-- svelte-ignore a11y_no_static_element_interactions (Delegates arrow keys from the library Button.) -->
-        <span class="scope-button" class:open={scopeOpen} onkeydown={scopeTriggerKey}>
+        <span class="scope-button" class:open={scopeOpen}>
           <Button
             id={`${id}-scope-trigger`}
             variant="tertiary"
             accessibilityLabel={scopeLabel}
-            onclick={() => (scopeOpen = !scopeOpen)}
-            >{scopeOptions.find((option) => option.value === scope)?.label ?? scope}<Icon
-              type="select"
-            /></Button
+            commandFor={`${id}-scopes`}
+            >{scopeOptions.find((option) => option.value === scope)?.label ?? scope}</Button
           >
         </span>
       {/if}
@@ -510,46 +441,29 @@
         />{/if}
     </div>
   </div>
-  <Popover
-    anchor={`${id}-scope-trigger`}
-    bind:open={scopeOpen}
-    inlineSize="188px"
-    accessibilityLabel={scopeLabel}
-  >
-    <!-- svelte-ignore a11y_no_noninteractive_element_interactions (Keyboard navigation between native view buttons.) -->
-    <div
-      bind:this={scopeMenu}
-      class="scope-menu"
-      id={`${id}-scopes`}
-      role="group"
-      aria-label={scopeLabel}
-      onkeydown={scopeMenuKey}
-    >
-      {#each scopeOptions as option}<div class="scope-row" class:selected={scope === option.value}>
-          <button
-            type="button"
-            class="scope-option"
-            disabled={option.disabled}
-            aria-pressed={scope === option.value}
-            onclick={() => {
-              scope = option.value;
-              onscopechange?.(scope);
-              scopeOpen = false;
-              document.getElementById(`${id}-scope-trigger`)?.focus();
-            }}
-            ><span class="scope-check"
-              >{#if scope === option.value}<Icon type="check" />{/if}</span
-            ><span>{option.label}</span></button
-          >
-          {#if onscopeaction && scope === option.value}<Button
-              variant="tertiary"
-              icon="menu-horizontal"
-              accessibilityLabel={`Actions for ${option.label}`}
-              onclick={() => onscopeaction?.(option.value)}
-            />{/if}
-        </div>{/each}
-    </div>
-  </Popover>
+  <Menu id={`${id}-scopes`} bind:open={scopeOpen} accessibilityLabel={scopeLabel}>
+    {#each scopeOptions as option}
+      <div class="scope-row">
+        <Button
+          disabled={option.disabled}
+          onclick={() => {
+            scope = option.value;
+            onscopechange?.(scope);
+            document.getElementById(`${id}-scope-trigger`)?.focus();
+          }}
+          ><span class="scope-check"
+            >{#if scope === option.value}<Icon type="check" />{/if}</span
+          >{option.label}</Button
+        >
+        {#if onscopeaction && scope === option.value}<Button
+            variant="tertiary"
+            icon="menu-horizontal"
+            accessibilityLabel={`Actions for ${option.label}`}
+            onclick={() => onscopeaction?.(option.value)}
+          />{/if}
+      </div>
+    {/each}
+  </Menu>
   <Popover
     anchor={`${id}-view-trigger`}
     open={viewOptions && columns.length > 0 && viewExpanded}
@@ -792,9 +706,7 @@
   .scope-button {
     display: inline-flex;
   }
-  .scope-control
-    .scope-button
-    :global(.woopify-button[data-variant='tertiary']:has(.label > span:only-child svg)) {
+  .scope-control .scope-button :global(.woopify-button[data-variant='tertiary']) {
     min-height: 28px;
     padding: 4px 8px;
     border: 0;
@@ -805,57 +717,17 @@
     color: #101010;
     white-space: nowrap;
   }
-  .scope-button :global(.woopify-button .label > span) {
-    inline-size: 16px;
-    block-size: 16px;
-  }
-  .scope-button :global(.woopify-button .label) {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-  }
   .scope-button:hover,
   .scope-button:focus-within,
   .scope-button.open {
     --filter-scope-background: #dedede;
   }
-  .scope-option:focus-visible {
-    outline: 2px solid var(--filter-focus);
-    outline-offset: -2px;
-  }
-  .scope-menu {
-    padding: 4px;
-    font: 13px/20px var(--woopify-font-family, ui-sans-serif, system-ui, sans-serif);
-  }
   .scope-row {
     display: flex;
     align-items: center;
-    border-radius: 10px;
   }
-  .scope-row:hover {
-    background: #ebebeb;
-  }
-  .scope-option {
-    display: flex;
+  .scope-row :global(.woopify-button:first-child) {
     flex: 1;
-    align-items: center;
-    gap: 8px;
-    min-width: 0;
-    min-height: 28px;
-    padding: 4px;
-    border: 0;
-    background: transparent;
-    color: #101010;
-    font: inherit;
-    text-align: start;
-    cursor: pointer;
-  }
-  .scope-option:disabled {
-    color: #a6a6a6;
-    cursor: default;
-  }
-  .scope-row.selected .scope-option {
-    font-weight: 600;
   }
   .scope-check {
     display: flex;

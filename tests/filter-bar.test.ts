@@ -236,3 +236,15 @@ it('focuses the search input when its icon button is clicked', async () => {
   await fireEvent.click(searchButton);
   expect(getByRole('combobox', { name: 'Find orders' })).toHaveFocus();
 });
+it('uses the shared menu command target and preserves scope actions', async () => {
+  const onscopeaction = vi.fn();
+  const { getByRole } = render(FilterBar, { fields, onscopeaction });
+  document.querySelectorAll('[popover]').forEach((panel) => panel.removeAttribute('popover'));
+  const trigger = getByRole('button', { name: 'Filter scope' });
+  expect(trigger).toHaveAttribute('data-command-for');
+  await fireEvent.click(trigger);
+  expect(trigger).toHaveAttribute('aria-expanded', 'true');
+  await fireEvent.click(getByRole('button', { name: 'Actions for All', hidden: true }));
+  expect(onscopeaction).toHaveBeenCalledWith('all');
+  expect(trigger).toHaveAttribute('aria-expanded', 'false');
+});
