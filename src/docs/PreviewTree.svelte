@@ -53,6 +53,8 @@
 {/snippet}
 {#if node.name === 'Icon' && !node.children.length}
   <library.Icon {...node.props} />
+{:else if node.name === 'Button' && !node.children.length}
+  <Button {...node.props} />
 {:else if Current}
   <Current
     {...node.props}
