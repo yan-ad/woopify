@@ -219,11 +219,11 @@
     border-start-end-radius: 20px;
     font-family: var(--woopify-font-family, ui-sans-serif, system-ui, sans-serif);
   }
-  .woopify-app-root :global(a[href]:not(.woopify-button)) {
+  .woopify-app-root :global(a[href]:not(.woopify-button, .woopify-clickable)) {
     text-decoration: none;
     text-underline-offset: 2px;
   }
-  .woopify-app-root :global(a[href]:not(.woopify-button):hover) {
+  .woopify-app-root :global(a[href]:not(.woopify-button, .woopify-clickable):hover) {
     text-decoration: underline;
   }
   .app-header {

@@ -72,6 +72,7 @@
 
 {#snippet body()}{@render children?.()}{/snippet}
 {#if safeHref(href) && !commandFor}<a
+    class="woopify-clickable"
     {id}
     href={disabled || loading ? undefined : safeHref(href)}
     {download}
@@ -96,6 +97,7 @@
     onmouseenter={(e) => interest(interestFor, true, e.currentTarget)}
     onmouseleave={(e) => interest(interestFor, false, e.currentTarget)}>{@render body()}</a
   >{:else}<button
+    class="woopify-clickable"
     {id}
     type={commandFor ? 'button' : type}
     disabled={disabled || loading}
@@ -150,6 +152,12 @@
   button:active:not(:disabled) {
     background-color: #e5e5e5;
     color: inherit;
+  }
+  .woopify-clickable:hover:not(:focus-visible),
+  .woopify-clickable:focus:not(:focus-visible) {
+    outline: none;
+    box-shadow: none;
+    text-decoration: none;
   }
   a:focus-visible,
   button:focus-visible {
