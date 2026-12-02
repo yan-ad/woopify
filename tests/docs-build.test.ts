@@ -40,3 +40,12 @@ it('keeps the default component build separate from the docs build', async () =>
   const packaging = await readFile('scripts/package.mjs', 'utf8');
   expect(packaging).toContain("fs.cp('src/lib', staging");
 });
+it('keeps Vercel building docs with direct-route SPA support', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const config = JSON.parse(await readFile('vercel.json', 'utf8'));
+  expect(config.framework).toBe('vite');
+  expect(config.buildCommand).toBe('npm run build:docs');
+  expect(config.outputDirectory).toBe('build');
+  expect(config.installCommand).toBe('npm ci');
+  expect(config.rewrites).toContainEqual({ source: '/(.*)', destination: '/index.html' });
+});

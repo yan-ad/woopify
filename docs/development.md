@@ -63,6 +63,8 @@ Docs use pathname routes such as `/button`, `/combobox`, and `/getting-started`,
 4. Choose a current Node.js LTS version compatible with the project's Vite dependencies (Node 22.12+ or newer supported LTS). No environment variables or WordPress server are required for the docs.
 5. Deploy. Verify `/getting-started`, `/button`, and `/data-table` by opening each directly and refreshing it. Check that WordPress admin CSS, Dashicons, and code-highlight chunks load without 404 errors.
 
+The component-only default `npm run build` does not change Vercel deployment: `vercel.json` explicitly runs `npm run build:docs`. If an existing project's dashboard overrides its Build Command or Output Directory, remove those overrides or set them to `npm run build:docs` and `build`. Do not deploy `dist/`, which contains the npm component library rather than a website.
+
 The Vercel SPA rewrite sends documentation routes to index.html; Vercel serves matching static assets normally. `public/` is copied into the build, including the pinned WordPress compatibility fixture. Vercel does not use the Netlify-style public/_redirects file; vercel.json supplies its fallback.
 
 To verify locally: `npm run build:docs`, then `npx vite preview --outDir build`. `npm run package` produces the npm library in dist and is not the documentation deployment command. Deploying the docs does not publish the npm package. Deploy at the domain root with the default Vite base; subpath hosting requires a matching Vite base and rewrite configuration.
