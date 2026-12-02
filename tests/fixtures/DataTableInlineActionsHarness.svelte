@@ -3,12 +3,12 @@
   import Button from '../../src/lib/components/actions/Button.svelte';
   import ButtonGroup from '../../src/lib/components/actions/ButtonGroup.svelte';
   let {
-    size = 160,
+    showPrint = true,
     view,
     print,
     navigate,
   }: {
-    size?: number;
+    showPrint?: boolean;
     view: (row: { id: string; canPrint: boolean }) => void;
     print: () => void;
     navigate: () => void;
@@ -24,7 +24,6 @@
   ]}
   getRowId={(row) => row.id}
   rowActionsLabel="Actions"
-  rowActionsSize={size}
   onrowclick={navigate}
   rowActions={[{ label: 'Legacy action', onClick: print }]}
 >
@@ -32,7 +31,12 @@
     <ButtonGroup gap="none">
       {#snippet secondaryActions()}
         <Button icon="eye" accessibilityLabel="View" onclick={() => view(row)} />
-        <Button icon="print" accessibilityLabel="Print" disabled={!row.canPrint} onclick={print} />
+        {#if showPrint}<Button
+            icon="print"
+            accessibilityLabel="Print"
+            disabled={!row.canPrint}
+            onclick={print}
+          />{/if}
       {/snippet}
     </ButtonGroup>
   {/snippet}

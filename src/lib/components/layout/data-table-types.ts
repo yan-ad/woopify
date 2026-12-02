@@ -44,8 +44,6 @@ export interface DataTableProps<T> extends LockedProps {
   rowActionsLabel?: string;
   /** Inline content in the generated end-pinned action column; takes precedence over rowActions. */
   rowActionsCell?: Snippet<[{ row: T }]>;
-  /** Action-column width in pixels; defaults to 160 for inline content, 44 for the menu. */
-  rowActionsSize?: number;
   filters?: FilterField[];
   filterValues?: FilterValues;
   onfilterchange?: (values: FilterValues) => void;

@@ -75,7 +75,6 @@
     rowActions = [],
     rowActionsLabel = 'Row actions',
     rowActionsCell,
-    rowActionsSize,
     filters = [],
     filterValues = $bindable({}),
     onfilterchange,
@@ -244,13 +243,25 @@
     }),
   );
   const hasRowActions = $derived(!!rowActionsCell || rowActions.length > 0);
-  const actionSize = $derived(
-    rowActionsSize !== undefined && Number.isFinite(rowActionsSize)
-      ? Math.max(44, rowActionsSize)
-      : rowActionsCell
-        ? 160
-        : 44,
-  );
+  let measuredActionSize = $state(44);
+  const actionWidths = new Map<HTMLElement, number>();
+  function measureActions(node: HTMLElement) {
+    const update = () => {
+      actionWidths.set(node, Math.ceil(node.getBoundingClientRect().width) + 16);
+      measuredActionSize = Math.max(44, ...actionWidths.values());
+    };
+    const observer = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(update);
+    observer?.observe(node);
+    update();
+    return {
+      destroy() {
+        observer?.disconnect();
+        actionWidths.delete(node);
+        measuredActionSize = Math.max(44, ...actionWidths.values());
+      },
+    };
+  }
+  const actionSize = $derived(rowActionsCell ? measuredActionSize : 44);
   const definitions = $derived.by<ColumnDef<typeof features, T>[]>(() => [
     ...(selectable
       ? [{ id: '__select', size: 40, enableSorting: false, enableHiding: false }]
@@ -517,6 +528,7 @@
                     />
                   {:else if cell.column.id === '__actions'}{#if rowActionsCell}<div
                         class="inline-row-actions"
+                        use:measureActions
                       >
                         {@render rowActionsCell({ row: row.original })}
                       </div>{:else}<Button
@@ -796,7 +808,9 @@
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    min-inline-size: 0;
+    inline-size: max-content;
+    max-inline-size: none;
+    margin-inline-start: auto;
   }
   :dir(rtl) .fade-left::after {
     right: auto;

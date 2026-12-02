@@ -66,13 +66,7 @@ Customize the copy with `emptyHeading`, `emptyDescription`, and `emptyActionLabe
 Use `rowActionsCell` to render inline native Woopify controls in the generated action column:
 
 ```svelte
-<DataTable
-  {data}
-  {columns}
-  getRowId={(row) => String(row.id)}
-  rowActionsLabel="Actions"
-  rowActionsSize={160}
->
+<DataTable {data} {columns} getRowId={(row) => String(row.id)} rowActionsLabel="Actions">
   {#snippet rowActionsCell({ row })}
     <ButtonGroup gap="none">
       {#snippet secondaryActions()}
@@ -91,7 +85,7 @@ Use `rowActionsCell` to render inline native Woopify controls in the generated a
 
 Import `Button` and `ButtonGroup` from Woopify and supply icons from your application's icon library. The snippet receives the original data object as `{ row }`. When both APIs are supplied, `rowActionsCell` takes precedence and the overflow menu is not rendered. Without a snippet, `rowActions` keeps its existing behavior.
 
-`rowActionsSize` is a pixel width, defaulting to 160 for inline actions and 44 for the menu (minimum 44). Choose enough width for your controls plus 16px cell padding; controls retain their default sizes. The generated action column is pinned at logical inline-end (right in LTR, left in RTL), uses the existing pinned backgrounds, stacking and edge fades/cutouts, and stays pinned in the synchronized floating header. It is excluded from column visibility/reordering. Nested buttons/links do not activate row navigation. The action heading uses `rowActionsLabel` as its accessible label.
+The action column automatically fits the widest rendered action group plus cell padding and updates when content changes. No width prop or consumer CSS is required. The generated action column is pinned at logical inline-end (right in LTR, left in RTL), uses the existing pinned backgrounds, stacking and edge fades/cutouts, and stays pinned in the synchronized floating header. It is excluded from column visibility/reordering. Nested buttons/links do not activate row navigation. The action heading uses `rowActionsLabel` as its accessible label.
 
 ## Disabled row selection
 
@@ -112,7 +106,7 @@ Use `rowSelectionDisabled` to retain the native checkbox layout while disabling 
 - This disables selection only. Navigation and inline actions retain their own behavior; use each Button's `disabled` prop to disable an action.
 - Controlled `selectedIds` remain application-owned: remove IDs yourself if changing eligibility should clear existing selections.
 
-The playground includes inline-action mode, configurable action width, and a switch to disable selection for fulfilled orders.
+The playground includes inline-action mode, automatic action sizing, and a switch to disable selection for fulfilled orders.
 
 ## Rows per page in column options
 

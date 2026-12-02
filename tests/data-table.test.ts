@@ -215,7 +215,7 @@ it('uses the shared empty state and clears search, filters and pagination', asyn
   expect(container.querySelectorAll('tbody tr')).toHaveLength(3);
   expect(container.querySelector('thead')).not.toBeNull();
 });
-it('pins a configurable inline action snippet, prioritizes it over menus and isolates action clicks', async () => {
+it('auto-fits an inline action snippet, prioritizes it over menus and isolates action clicks', async () => {
   const { default: Harness } = await import('./fixtures/DataTableInlineActionsHarness.svelte');
   const view = vi.fn(),
     print = vi.fn(),
@@ -229,7 +229,7 @@ it('pins a configurable inline action snippet, prioritizes it over menus and iso
     expect(element).toHaveClass('pinned');
     expect(element.style.position).toBe('sticky');
     expect(element.style.insetInlineEnd).toBe('0px');
-    expect(element.style.width).toBe('160px');
+    expect(element.style.width).toBe('44px');
   }
   expect(container.querySelectorAll('col')).toHaveLength(4);
   expect(getByRole('button', { name: 'Print' })).toBeDisabled();
@@ -241,8 +241,8 @@ it('pins a configurable inline action snippet, prioritizes it over menus and iso
   await fireEvent.click(getByRole('button', { name: 'Toggle view options' }));
   expect(container.querySelector('[aria-label="Hide Actions"]')).toBeNull();
   expect(container.querySelector('[aria-label="Move Actions"]')).toBeNull();
-  await rerender({ size: 200 });
-  expect(getByRole('button', { name: 'View' }).closest('td')!.style.width).toBe('200px');
+  await rerender({ showPrint: false });
+  expect(container.querySelector('[aria-label="Print"]')).toBeNull();
 });
 it('keeps the inline action column pinned in the synchronized floating header', async () => {
   const { default: Harness } = await import('./fixtures/DataTableInlineActionsHarness.svelte');
@@ -268,7 +268,7 @@ it('keeps the inline action column pinned in the synchronized floating header', 
   const header = container.querySelector('.floating-header th:last-child') as HTMLElement;
   expect(header).toHaveTextContent('Actions');
   expect(header.style.insetInlineEnd).toBe('0px');
-  expect(header.style.width).toBe('160px');
+  expect(header.style.width).toBe('44px');
 });
 it('keeps disabled row checkboxes rendered and skips them during select-all', async () => {
   const onselectionchange = vi.fn();
