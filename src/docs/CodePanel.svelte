@@ -38,8 +38,8 @@
   onDestroy(() => clearTimeout(timer));
 </script>
 
-<div class="code-panel">
-  <div class="bar">
+<div class="code-panel docs-code-theme">
+  <div class="bar docs-panel-toolbar">
     <span
       >{language === 'svelte'
         ? 'Svelte'
@@ -84,7 +84,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    min-height: 32px;
+    height: 36px;
+    box-sizing: border-box;
     margin: 3px;
     padding-inline-start: 8px;
     border-radius: 4px;
@@ -94,8 +95,8 @@
   button {
     display: grid;
     place-items: center;
-    width: 32px;
-    height: 32px;
+    width: 36px;
+    height: 36px;
     border: 0;
     border-inline-start: 3px solid var(--woopify-code-background, #2e4a4d);
     border-radius: 0 4px 4px 0;
@@ -134,7 +135,7 @@
     min-width: 3ch;
     margin-inline-end: 16px;
     color: var(--woopify-code-foreground, #8bb8bd);
-    opacity: 0.65;
+
     text-align: end;
     user-select: none;
   }

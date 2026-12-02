@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import CodePanel from './CodePanel.svelte';
+  import PreviewFrame from './PreviewFrame.svelte';
   import Button from '../lib/components/actions/Button.svelte';
 
   interface Props {
@@ -38,20 +39,22 @@
 
 <div class="playground">
   <div class="example">
-    <div class="canvas">
-      <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions (Delegated default prevention keeps preview links and forms on this page without changing control behavior.) -->
-      <div
-        class="preview"
-        data-wordpress-admin="true"
-        class:compact
-        class:centered
-        style:inline-size={previewWidth}
-        onclick={preventNavigation}
-        onsubmit={(event) => event.preventDefault()}
-      >
-        {@render children()}
+    <PreviewFrame
+      ><div class="canvas">
+        <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions (Delegated default prevention keeps preview links and forms on this page without changing control behavior.) -->
+        <div
+          class="preview"
+          data-wordpress-admin="true"
+          class:compact
+          class:centered
+          style:inline-size={previewWidth}
+          onclick={preventNavigation}
+          onsubmit={(event) => event.preventDefault()}
+        >
+          {@render children()}
+        </div>
       </div>
-    </div>
+    </PreviewFrame>
     <CodePanel code={copyCode ?? code} />
   </div>
   <aside aria-label={title}>
@@ -101,11 +104,7 @@
     box-sizing: border-box;
     overflow: auto;
     background: white;
-    border: 1px solid #e2e2e5;
-    border-radius: 8px;
-    box-shadow:
-      0 1px 3px #00000008,
-      0 8px 24px #00000004;
+    flex: 1;
   }
 
   .preview {

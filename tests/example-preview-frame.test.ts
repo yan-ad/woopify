@@ -1,8 +1,26 @@
-import { afterEach, expect, it } from 'vitest';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/svelte';
 import ExampleCard from '../src/docs/ExampleCard.svelte';
-afterEach(cleanup);
-it('adds a themed preview header and expands/restores the existing preview', async () => {
+beforeEach(() => {
+  Object.defineProperty(HTMLDialogElement.prototype, 'showModal', {
+    configurable: true,
+    value: function (this: HTMLDialogElement) {
+      this.open = true;
+    },
+  });
+  Object.defineProperty(HTMLDialogElement.prototype, 'close', {
+    configurable: true,
+    value: function (this: HTMLDialogElement) {
+      this.open = false;
+      this.dispatchEvent(new Event('close'));
+    },
+  });
+});
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+});
+it('expands the existing preview into a large dialog without a title or footer', async () => {
   const { getByRole, getByText, container } = render(ExampleCard, {
     index: 0,
     example: {
@@ -15,11 +33,24 @@ it('adds a themed preview header and expands/restores the existing preview', asy
   });
   expect(getByText('Preview')).toBeInTheDocument();
   const save = getByRole('button', { name: 'Save' });
+  save.dataset.preserved = 'yes';
+  const expand = getByRole('button', { name: 'Expand preview' });
+  await fireEvent.click(expand);
+  const dialog = getByRole('dialog', { name: 'Expanded component preview' });
+  expect(dialog.querySelector('header, footer, h1, .code-panel')).toBeNull();
+  expect(dialog.contains(save)).toBe(true);
+  expect(expand).toHaveAttribute('aria-expanded', 'true');
+  await fireEvent.click(getByRole('button', { name: 'Close preview' }));
+  expect(container.querySelector('.preview-home')?.contains(save)).toBe(true);
+  expect(save.dataset.preserved).toBe('yes');
+  expect(expand).toHaveAttribute('aria-expanded', 'false');
+});
+it('restores the preview when the browser closes the dialog', async () => {
+  const { getByRole, container } = render(ExampleCard, {
+    index: 1,
+    example: { title: 'Text', description: '', nodes: ['Hello'], warnings: [], source: '' },
+  });
   await fireEvent.click(getByRole('button', { name: 'Expand preview' }));
-  expect(container.querySelector('.example-columns')).toHaveClass('expanded');
-  expect(getByRole('button', { name: 'Restore preview' })).toHaveAttribute('aria-expanded', 'true');
-  expect(getByRole('button', { name: 'Save' })).toBe(save);
-  await fireEvent.keyDown(window, { key: 'Escape' });
-  expect(container.querySelector('.example-columns')).not.toHaveClass('expanded');
-  expect(getByRole('button', { name: 'Expand preview' })).toHaveAttribute('aria-expanded', 'false');
+  container.querySelector('dialog')!.close();
+  expect(container.querySelector('.preview-home')).toHaveTextContent('Hello');
 });

@@ -3,7 +3,7 @@
   import PreviewTree from './PreviewTree.svelte';
   import type { PreviewNode } from './playground-model';
   import { exampleSource } from './example-source';
-  import Icon from '../lib/components/content/Icon.svelte';
+  import PreviewFrame from './PreviewFrame.svelte';
   import CodePanel from './CodePanel.svelte';
   let {
     example,
@@ -23,7 +23,6 @@
     sourceCode?: string;
   } = $props();
   const uid = $props.id();
-  let expanded = $state(false);
   function namespace(node: PreviewNode | string): PreviewNode | string {
     if (typeof node === 'string') return node;
     const props = { ...node.props };
@@ -35,30 +34,11 @@
   const source = $derived(sourceCode ?? exampleSource(example.nodes));
 </script>
 
-<svelte:window
-  onkeydown={(event) => {
-    if (event.key === 'Escape') expanded = false;
-  }}
-/>
-
 <article aria-labelledby={`${uid}-heading`}>
   <h3 id={`${uid}-heading`}>{example.title}</h3>
   <p>{example.description}</p>
-  <div class="example-columns" class:expanded>
-    <div class="preview-panel">
-      <div class="preview-toolbar">
-        <span class="preview-title"><Icon type="code" />Preview</span>
-        <button
-          type="button"
-          class="expand-preview"
-          aria-label={expanded ? 'Restore preview' : 'Expand preview'}
-          aria-expanded={expanded}
-          aria-controls={`${uid}-preview`}
-          onclick={() => (expanded = !expanded)}
-        >
-          <Icon type={expanded ? 'contract' : 'arrow-diagonal'} />
-        </button>
-      </div>
+  <div class="example-columns">
+    <PreviewFrame>
       <div id={`${uid}-preview`} class="example-preview" data-example-index={index}>
         <!-- svelte-ignore a11y_no_static_element_interactions, a11y_click_events_have_key_events (Prevent example navigation without changing native control activation.) -->
         <div
@@ -90,7 +70,7 @@
           </svelte:boundary>
         </div>
       </div>
-    </div>
+    </PreviewFrame>
     <div class="snippet-panel"><CodePanel code={source} /></div>
   </div>
   {#if example.warnings.length}<details>
@@ -127,62 +107,6 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 12px;
   }
-  .preview-panel {
-    min-width: 0;
-    padding: 3px;
-    border: 1px solid var(--woopify-code-border, #b7d4d7);
-    border-radius: 8px;
-    background: var(--woopify-code-background, #2e4a4d);
-    color: var(--woopify-code-foreground, #c8e6df);
-    align-self: stretch;
-    display: flex;
-    flex-direction: column;
-  }
-  .preview-toolbar {
-    display: flex;
-    gap: 4px;
-    margin-bottom: 3px;
-  }
-  .preview-title {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex: 1;
-    min-width: 0;
-    padding: 8px;
-    border-radius: 4px;
-    background: var(--woopify-code-header, #233c3f);
-    font:
-      14px/20px ui-monospace,
-      monospace;
-  }
-  .preview-toolbar :global(svg) {
-    width: 16px;
-    height: 16px;
-  }
-  .preview-toolbar :global(span[aria-hidden]) {
-    color: inherit !important;
-  }
-  .expand-preview {
-    display: grid;
-    place-items: center;
-    width: 36px;
-    padding: 8px;
-    border-radius: 4px;
-    background: var(--woopify-code-header, #233c3f);
-  }
-  .expand-preview:hover {
-    filter: brightness(1.2);
-  }
-  .example-columns.expanded .preview-panel {
-    grid-column: 1 / -1;
-  }
-  .example-columns.expanded .example-preview {
-    min-height: min(70vh, 720px);
-  }
-  .example-columns.expanded .snippet-panel {
-    grid-column: 1 / -1;
-  }
   .snippet-panel {
     min-width: 0;
   }
@@ -210,6 +134,7 @@
     display: grid;
     place-items: center;
     min-height: 240px;
+    width: 100%;
     box-sizing: border-box;
     flex: 1;
     color: #101010;

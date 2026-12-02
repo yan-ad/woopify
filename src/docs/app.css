@@ -4,3 +4,11 @@
 :root {
   --woopify-font-family: Inter, ui-sans-serif, system-ui, sans-serif;
 }
+
+/* Keep syntax highlighting on a predictably dark, primary-tinted surface. */
+.docs-code-theme {
+  --woopify-code-background: color-mix(in oklab, var(--woopify-primary, #101010) 10%, #182026);
+  --woopify-code-header: color-mix(in oklab, var(--woopify-primary, #101010) 14%, #10161c);
+  --woopify-code-border: color-mix(in oklab, var(--woopify-primary, #101010) 24%, #727e89);
+  --woopify-code-foreground: #e6edf3;
+}
