@@ -702,6 +702,13 @@
     background: #fff;
     background-clip: padding-box;
   }
+  tbody tr + tr > td {
+    border-block-start: 1px solid #f2f2f2;
+  }
+  tbody tr.selected > td,
+  tbody tr.selected + tr > td {
+    border-block-start-color: transparent;
+  }
   th:first-child,
   td:first-child {
     padding-inline: 8px;
