@@ -54,6 +54,8 @@
   @reference 'tailwindcss';
   .badge {
     @apply inline-flex items-center gap-1 rounded-lg text-[12px] font-medium;
+    white-space: nowrap;
+    flex-shrink: 0;
     padding: 1px 6px;
     line-height: 18px;
     letter-spacing: -0.12px;

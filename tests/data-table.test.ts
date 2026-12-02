@@ -343,3 +343,49 @@ it('optionally hides the first data column from options and disables sorting wit
   expect(container.querySelector('[aria-label="Reorder Customer"]')).not.toBeNull();
   expect(onsortingchange).not.toHaveBeenCalled();
 });
+it('grows columns to fit measured badge content instead of wrapping it', async () => {
+  const bounds = vi
+    .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
+    .mockImplementation(function (this: HTMLElement) {
+      const width = this.classList.contains('cell-content') ? 260 : 0;
+      return {
+        width,
+        height: 20,
+        top: 0,
+        left: 0,
+        right: width,
+        bottom: 20,
+        x: 0,
+        y: 0,
+        toJSON() {},
+      } as DOMRect;
+    });
+  try {
+    const { container } = render(DataTable, {
+      data: [{ id: '1', status: 'Waiting for Shipment' }],
+      columns: [
+        {
+          id: 'status',
+          header: 'Shipment status',
+          size: 100,
+          badge: (value) => ({ label: String(value), tone: 'info' }),
+        },
+      ],
+      getRowId: (row) => row.id,
+    });
+    const { waitFor } = await import('@testing-library/svelte');
+    await waitFor(() =>
+      expect((container.querySelector('tbody td:nth-child(2)') as HTMLElement).style.width).toBe(
+        '276px',
+      ),
+    );
+    expect((container.querySelector('thead th:nth-child(2)') as HTMLElement).style.width).toBe(
+      '276px',
+    );
+    expect(container.querySelector('.cell-content .badge')).toHaveTextContent(
+      'Waiting for Shipment',
+    );
+  } finally {
+    bounds.mockRestore();
+  }
+});

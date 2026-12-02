@@ -258,6 +258,40 @@
       });
     }),
   );
+  let measuredColumns = $state<Record<string, number>>({});
+  const contentWidths = new Map<HTMLElement, { id: string; width: number }>();
+  function measureContent(node: HTMLElement, columnId: string) {
+    function update() {
+      const width = Math.ceil(node.getBoundingClientRect().width) + 16;
+      if (contentWidths.get(node)?.width === width) return;
+      contentWidths.set(node, { id: columnId, width });
+      const widest = Math.max(
+        0,
+        ...[...contentWidths.values()]
+          .filter((item) => item.id === columnId)
+          .map((item) => item.width),
+      );
+      if (measuredColumns[columnId] !== widest)
+        measuredColumns = { ...measuredColumns, [columnId]: widest };
+    }
+    update();
+    const observer = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(update);
+    observer?.observe(node);
+    return {
+      destroy() {
+        observer?.disconnect();
+        contentWidths.delete(node);
+        const widest = Math.max(
+          0,
+          ...[...contentWidths.values()]
+            .filter((item) => item.id === columnId)
+            .map((item) => item.width),
+        );
+        if (measuredColumns[columnId] !== widest)
+          measuredColumns = { ...measuredColumns, [columnId]: widest };
+      },
+    };
+  }
   const hasRowActions = $derived(!!rowActionsCell || rowActions.length > 0);
   let measuredActionSize = $state(44);
   const actionWidths = new Map<HTMLElement, number>();
@@ -286,7 +320,7 @@
       id: c.id,
       header: c.header,
       accessorFn: (row: T) => getValue(row, c),
-      size: c.size ?? 160,
+      size: Math.max(c.size ?? 160, measuredColumns[c.id] ?? 0),
       enableSorting: c.sortable !== false && !(lockFirstColumn && c.id === columns[0]?.id),
     })),
     ...(hasRowActions
@@ -453,6 +487,7 @@
         {:else if column.id === '__actions'}<span class="sr-only">{rowActionsLabel}</span>
         {:else}<button
             class="sort-heading"
+            use:measureContent={column.id}
             type="button"
             disabled={!column.getCanSort()}
             onclick={column.getToggleSortingHandler()}
@@ -567,25 +602,27 @@
                       >
                     {/if}{:else if column}
                     {@const value = cell.getValue()}
-                    {#if column.cell}{@render column.cell({ row: row.original, value })}
-                    {:else if column.badge}{@const badge = column.badge(value, row.original)}<Badge
-                        tone={badge.tone ?? 'auto'}
-                        icon={badge.icon}>{badge.label}</Badge
-                      >
-                    {:else if column.id === columns[0]?.id && (rowHref || onrowclick)}<a
-                        id={`${id}-link-${encodeURIComponent(row.id)}`}
-                        class="row-link"
-                        href={safeHref(rowHref?.(row.original) ?? '#')}
-                        onclick={(event) => {
-                          if (!rowHref) event.preventDefault();
-                          onrowclick?.(row.original);
-                        }}>{column.format?.(value, row.original) ?? String(value ?? '')}</a
-                      >
-                    {:else}<span
-                        class="cell-text"
-                        title={column.format?.(value, row.original) ?? String(value ?? '')}
-                        >{column.format?.(value, row.original) ?? String(value ?? '')}</span
-                      >{/if}
+                    <div class="cell-content" use:measureContent={column.id}>
+                      {#if column.cell}{@render column.cell({ row: row.original, value })}
+                      {:else if column.badge}{@const badge = column.badge(
+                          value,
+                          row.original,
+                        )}<Badge tone={badge.tone ?? 'auto'} icon={badge.icon}>{badge.label}</Badge>
+                      {:else if column.id === columns[0]?.id && (rowHref || onrowclick)}<a
+                          id={`${id}-link-${encodeURIComponent(row.id)}`}
+                          class="row-link"
+                          href={safeHref(rowHref?.(row.original) ?? '#')}
+                          onclick={(event) => {
+                            if (!rowHref) event.preventDefault();
+                            onrowclick?.(row.original);
+                          }}>{column.format?.(value, row.original) ?? String(value ?? '')}</a
+                        >
+                      {:else}<span
+                          class="cell-text"
+                          title={column.format?.(value, row.original) ?? String(value ?? '')}
+                          >{column.format?.(value, row.original) ?? String(value ?? '')}</span
+                        >{/if}
+                    </div>
                   {/if}
                 </td>
               {/each}
@@ -881,6 +918,17 @@
   .sort-heading:focus-visible {
     outline: 2px solid #5083f0;
     border-radius: 4px;
+  }
+  .cell-content {
+    inline-size: max-content;
+    max-inline-size: none;
+    white-space: nowrap;
+  }
+  td[style*='text-align:end'] .cell-content {
+    margin-inline-start: auto;
+  }
+  td[style*='text-align:center'] .cell-content {
+    margin-inline: auto;
   }
   .cell-text {
     display: block;

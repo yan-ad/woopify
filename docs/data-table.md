@@ -123,3 +123,7 @@ Opt in with `lockFirstColumn` to keep the first data column (for example, Order)
 ```
 
 Existing controlled sorting entries for the locked column are ignored while the option is enabled; the application-owned sorting array is not rewritten. Turning it off restores the original sorting/configuration behavior.
+
+## Content-fitting columns
+
+Data columns automatically grow to fit their rendered header and current-page content, including badges and custom cells. `DataTableColumn.size` is a minimum width, not a forced clipping width. Status badges remain on one line; wider content increases horizontal table scrolling rather than wrapping rows. Pinned offsets and the floating header use the same measured widths. Measurements update when rendered content resizes.

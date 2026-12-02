@@ -6,6 +6,7 @@ export interface DataTableColumn<T> {
   id: string;
   header: string;
   accessor?: keyof T | ((row: T) => unknown);
+  /** Minimum column width in pixels; grows to fit rendered header and cell content. */
   size?: number;
   sortable?: boolean;
   hidden?: boolean;
