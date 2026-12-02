@@ -135,14 +135,25 @@
     text-decoration: none;
     background: transparent;
     border: 0;
+    transition: background-color 150ms ease;
   }
-  a:hover,
-  button:hover {
-    filter: brightness(0.97);
+  a:hover:not([aria-disabled='true']),
+  button:hover:not(:disabled) {
+    background-color: #f7f7f7;
+    color: inherit;
+    text-decoration: none;
+  }
+  [data-background='subdued']:hover:not(:disabled):not([aria-disabled='true']) {
+    background-color: #ebebeb;
+  }
+  a:active:not([aria-disabled='true']),
+  button:active:not(:disabled) {
+    background-color: #e5e5e5;
+    color: inherit;
   }
   a:focus-visible,
   button:focus-visible {
-    outline: 2px solid #005bd3;
+    outline: 2px solid var(--woopify-primary, #101010);
     outline-offset: 3px;
   }
   [data-background='base'] {
@@ -167,5 +178,11 @@
   [aria-disabled='true'] {
     opacity: 0.5;
     cursor: not-allowed;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    a,
+    button {
+      transition: none;
+    }
   }
 </style>
