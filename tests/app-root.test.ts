@@ -238,3 +238,22 @@ it('extends the WordPress background through the footer and restores footer clea
   expect(document.querySelector('[data-woopify-app-root-styles]')).toBeNull();
   shell.remove();
 });
+it('links the logo to home and adds a slash without an automatic back control', async () => {
+  const { getByRole, queryByRole, container, rerender } = render(AppRoot, {
+    logo: '/brand.svg',
+    homeHref: 'plugin-home',
+    homeLabel: 'Plugin home',
+    title: 'Transactions',
+  });
+  expect(getByRole('link', { name: 'Plugin home' })).toHaveAttribute(
+    'href',
+    'admin.php?page=plugin-home',
+  );
+  expect(container.querySelector('.brand-separator')).toHaveTextContent('/');
+  expect(container.querySelector('.brand-separator')).toHaveAttribute('aria-hidden', 'true');
+  expect(queryByRole('link', { name: 'Back' })).toBeNull();
+  await rerender({ homeHref: undefined, homeLabel: 'Home' });
+  expect(getByRole('link', { name: 'Home' })).toHaveAttribute('href', 'index.php');
+  await rerender({ wordpress: false });
+  expect(getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
+});

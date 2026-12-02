@@ -33,6 +33,8 @@
     titleHref,
     logo,
     brand,
+    homeHref,
+    homeLabel = 'Home',
     breadcrumbs = [],
     backHref,
     backLabel = 'Back',
@@ -51,6 +53,9 @@
     /** Optional image; brand snippet takes precedence. */
     logo?: string;
     brand?: Snippet;
+    /** Logo destination; defaults to WordPress Dashboard or / outside WordPress. */
+    homeHref?: string;
+    homeLabel?: string;
     breadcrumbs?: AppRootBreadcrumb[];
     backHref?: string;
     backLabel?: string;
@@ -133,11 +138,15 @@
             accessibilityLabel={backLabel}
           />
         </div>{/if}
-      <span class="brand" aria-hidden="true"
+      <a
+        class="brand"
+        href={safeHref(wordpressPageHref(homeHref ?? (wordpress ? 'index.php' : '/')))}
+        aria-label={homeLabel}
         >{#if brand}{@render brand()}{:else if logo}<img src={logo} alt="" />{:else}<Icon
             type="apps"
-          />{/if}</span
+          />{/if}</a
       >
+      <span class="brand-separator" aria-hidden="true">/</span>
       {#if $pageHeader?.breadcrumbActions}<nav
           class="page-breadcrumb-actions"
           aria-label="Page navigation"
@@ -241,6 +250,19 @@
     justify-content: center;
     width: 20px;
     height: 20px;
+    color: inherit;
+    text-decoration: none;
+    border-radius: 5px;
+  }
+  .brand:focus-visible {
+    outline: 2px solid var(--woopify-primary, #101010);
+    outline-offset: 3px;
+  }
+  .brand-separator {
+    color: #c3c3c3;
+    flex: none;
+    font-size: 13px;
+    line-height: 20px;
   }
   .brand img {
     display: block;

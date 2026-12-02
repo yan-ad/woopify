@@ -94,6 +94,7 @@
       <div id="wpbody">
         <div id="wpbody-content">
           <AppRoot
+            homeHref={docsHref('getting-started')}
             title={current?.name ??
               (route === 'app-root'
                 ? 'AppRoot'

@@ -95,3 +95,20 @@ Place `Page` inside AppRoot. Its `heading`, `breadcrumbActions`, `secondaryActio
 ```
 
 Use camelCase snippet names in Svelte (`breadcrumbActions`, `primaryAction`, `secondaryActions`), equivalent to the named web-component slots. Under AppRoot, Page avoids duplicating header actions and retains a visually hidden semantic h1 for its heading.
+
+## Clickable home logo
+
+The brand/logo is a real home link followed by a decorative `/` separator. `homeHref` sets its destination (bare WordPress page slugs are normalized to `admin.php?page=…`); `homeLabel` defaults to `Home`. The default destination is `index.php` in WordPress mode and `/` with `wordpress={false}`.
+
+```svelte
+<AppRoot
+  logo="/assets/logo.svg"
+  homeHref="my-plugin-dashboard"
+  homeLabel="Plugin home"
+  title="Transactions"
+>
+  <!-- content -->
+</AppRoot>
+```
+
+No back chevron is added automatically. Existing explicit `backHref`/`onback` props remain opt-in. Keep a custom `brand` snippet decorative (do not nest another interactive link inside the home link).
