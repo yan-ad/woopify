@@ -82,6 +82,8 @@
     filterRow,
     showFilterBar = true,
     viewOptions = true,
+    rowsPerPageOptions = [],
+    rowsPerPageLabel = 'Rows per page',
     sorting = $bindable([]),
     onsortingchange,
     pagination = $bindable({ pageIndex: 0, pageSize: 50 }),
@@ -450,6 +452,10 @@
       columns={configuredColumns}
       oncolumnschange={(next) => (configuredColumns = next)}
       {viewOptions}
+      {rowsPerPageOptions}
+      {rowsPerPageLabel}
+      rowsPerPage={pagination.pageSize}
+      onrowsperpagechange={(pageSize) => setPage({ pageIndex: 0, pageSize })}
     />{/if}
   {@render toolbar?.()}
   {#if error}<Banner tone="critical">{error}</Banner>{/if}
@@ -826,8 +832,14 @@
     white-space: nowrap;
     cursor: pointer;
   }
-  .sort-heading:disabled {
+  .woopify-data-table th .sort-heading:disabled,
+  .floating-header th .sort-heading:disabled {
     cursor: default;
+    color: #4a4a4a;
+    -webkit-text-fill-color: #4a4a4a;
+    opacity: 1;
+    background: transparent;
+    box-shadow: none;
   }
   .sort-heading:focus-visible {
     outline: 2px solid #5083f0;

@@ -201,6 +201,13 @@
     border-start-end-radius: 20px;
     font-family: var(--woopify-font-family, ui-sans-serif, system-ui, sans-serif);
   }
+  .woopify-app-root :global(a[href]:not(.woopify-button)) {
+    text-decoration: none;
+    text-underline-offset: 2px;
+  }
+  .woopify-app-root :global(a[href]:not(.woopify-button):hover) {
+    text-decoration: underline;
+  }
   .app-header {
     position: sticky;
     top: var(--app-toolbar-offset, 0px);

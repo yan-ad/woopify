@@ -289,3 +289,35 @@ it('keeps disabled row checkboxes rendered and skips them during select-all', as
   await rerender({ rowSelectionDisabled: true });
   expect(getByRole('checkbox', { name: 'Select all rows on this page' })).toBeDisabled();
 });
+it('opts into at most five page sizes and resets pagination when changing size', async () => {
+  const onpaginationchange = vi.fn();
+  const { getByRole, container, rerender, queryByRole } = render(DataTable, {
+    data,
+    columns,
+    getRowId: (row) => row.id,
+    manual: true,
+    rowCount: 500,
+    pagination: { pageIndex: 2, pageSize: 50 },
+    onpaginationchange,
+  });
+  await fireEvent.click(getByRole('button', { name: 'Toggle view options' }));
+  expect(queryByRole('group', { name: 'Rows per page', hidden: true })).toBeNull();
+  await rerender({ rowsPerPageOptions: [25, 50, 100, 200, 250, 500, -1, 50] });
+  const sizes = container.querySelector('.page-sizes')!;
+  expect(sizes.querySelectorAll('button')).toHaveLength(5);
+  expect(sizes.querySelector('[aria-pressed="true"]')).toHaveTextContent('50');
+  await fireEvent.click(
+    [...sizes.querySelectorAll('button')].find((button) => button.textContent === '25')!,
+  );
+  expect(onpaginationchange).toHaveBeenLastCalledWith({ pageIndex: 0, pageSize: 25 });
+});
+it('keeps non-sortable column headings present instead of treating their labels as unavailable', () => {
+  const { getByRole } = render(DataTable, {
+    data,
+    columns: columns.map((column) => ({ ...column, sortable: false })),
+    getRowId: (row) => row.id,
+  });
+  const heading = getByRole('button', { name: 'Customer' });
+  expect(heading).toBeDisabled();
+  expect(heading.closest('th')).toHaveTextContent('Customer');
+});

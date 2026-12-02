@@ -52,6 +52,9 @@ export interface DataTableProps<T> extends LockedProps {
   filterRow?: (row: T, values: FilterValues) => boolean;
   showFilterBar?: boolean;
   viewOptions?: boolean;
+  /** Opt-in rows-per-page choices in column options (maximum five). */
+  rowsPerPageOptions?: number[];
+  rowsPerPageLabel?: string;
   sorting?: DataTableSort[];
   onsortingchange?: (sorting: DataTableSort[]) => void;
   pagination?: DataTablePagination;

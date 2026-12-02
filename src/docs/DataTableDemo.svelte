@@ -9,6 +9,7 @@
     useToast,
   } from '../lib';
   import CodePanel from './CodePanel.svelte';
+  let pageSizeChoices = $state(false);
   let inlineActions = $state(false);
   let disableSelection = $state(false);
   let inlineActionsWidth = $state('160');
@@ -95,7 +96,7 @@
   ];
   const code = $derived(
     `<script lang="ts">\n  import { DataTable, Button, ButtonGroup, type DataTableColumn } from '@yan-ad/woopify';\n  type Order = { id: string; customer: string; status: string; fulfillment: string };\n  const data: Order[] = [\n    { id: '#2785', customer: 'Jane Smith', status: 'Paid', fulfillment: 'Fulfilled' },\n  ];\n  const columns: DataTableColumn<Order>[] = [\n    { id: 'id', header: 'Order', size: 110 },\n    { id: 'customer', header: 'Customer', size: 200 },\n    { id: 'status', header: 'Status', badge: value => ({ label: String(value) }) },\n  ];\n<` +
-      `/script>\n\n<DataTable {data} {columns} getRowId={row => row.id}\n  rowSelectionDisabled={${disableSelection ? '(row) => row.fulfillment === "Fulfilled"' : 'false'}}` +
+      `/script>\n\n<DataTable {data} {columns} getRowId={row => row.id}\n  rowsPerPageOptions={${pageSizeChoices ? '[25, 50, 100, 200]' : '[]'}}\n  rowSelectionDisabled={${disableSelection ? '(row) => row.fulfillment === "Fulfilled"' : 'false'}}` +
       (inlineActions
         ? ` rowActionsSize={${Number(inlineActionsWidth)}}>\n  {#snippet rowActionsCell({ row })}\n    <ButtonGroup gap="none">\n      <Button icon="eye" accessibilityLabel="View" onclick={() => console.log(row)} />\n      <Button icon="print" accessibilityLabel="Print" onclick={() => console.log(row)} />\n    </ButtonGroup>\n  {/snippet}\n</DataTable>`
         : `\n  rowActions={[{ label: 'View order', onClick: row => console.log(row) }]} />`),
@@ -127,6 +128,7 @@
   </p>
 {/if}
 <div class="demo-controls">
+  <Switch label="Rows per page options" bind:checked={pageSizeChoices} />
   <Switch label="Inline pinned row actions" bind:checked={inlineActions} />
   <NumberField
     label="Inline action width"
@@ -137,6 +139,7 @@
   <Switch label="Disable selection for fulfilled orders" bind:checked={disableSelection} />
 </div>
 <DataTable
+  rowsPerPageOptions={pageSizeChoices ? [25, 50, 100, 200] : []}
   rowSelectionDisabled={disableSelection ? (row) => row.fulfillment === 'Fulfilled' : false}
   rowActionsSize={inlineActions ? Number(inlineActionsWidth) : undefined}
   rowActionsCell={inlineActions ? inlineActionCell : undefined}

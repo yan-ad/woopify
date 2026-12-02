@@ -6,6 +6,10 @@
   import type { FilterColumn, FilterViewToggle } from './filter-bar-types';
   let {
     columns,
+    rowsPerPageOptions = [],
+    rowsPerPage = 50,
+    rowsPerPageLabel = 'Rows per page',
+    onrowsperpagechange,
     sortOptions,
     sortBy,
     toggles,
@@ -16,6 +20,10 @@
     ontogglechange,
   }: {
     columns: FilterColumn[];
+    rowsPerPageOptions?: number[];
+    rowsPerPage?: number;
+    rowsPerPageLabel?: string;
+    onrowsperpagechange?: (size: number) => void;
     sortOptions: { value: string; label: string }[];
     sortBy: string;
     toggles: FilterViewToggle[];
@@ -25,6 +33,12 @@
     onsortchange: (value: string) => void;
     ontogglechange: (key: string, checked: boolean) => void;
   } = $props();
+  const pageSizes = $derived(
+    [...new Set(rowsPerPageOptions.filter((size) => Number.isSafeInteger(size) && size > 0))].slice(
+      0,
+      5,
+    ),
+  );
   const uid = $props.id();
   let dragging = $state<string | null>(null);
   let announcement = $state('');
@@ -47,6 +61,17 @@
 </script>
 
 <div class="view-options" role="group" aria-label="View options">
+  {#if pageSizes.length}<section class="page-size-section" aria-label={rowsPerPageLabel}>
+      <h3>{rowsPerPageLabel}</h3>
+      <div class="page-sizes" role="group" aria-label={rowsPerPageLabel}>
+        {#each pageSizes as size}<button
+            type="button"
+            class="page-size"
+            aria-pressed={rowsPerPage === size}
+            onclick={() => onrowsperpagechange?.(size)}>{size}</button
+          >{/each}
+      </div>
+    </section>{/if}
   {#if sortOptions.length}<div class="setting-row">
       <Icon type="sort" /><span>{sortLabel}</span>
       <div class="sort-select">
@@ -169,7 +194,7 @@
     padding: 4px;
     min-height: 28px;
   }
-  .view-options:has(> .setting-row) > .columns {
+  .view-options:has(> .setting-row, > .page-size-section) > .columns {
     border-top: 1px solid #f2f2f2;
     margin-top: 8px;
     padding-top: 8px;
@@ -206,6 +231,42 @@
   }
   .hidden-column {
     color: #616161;
+  }
+  .page-size-section {
+    margin-block-end: 8px;
+  }
+  .page-size-section h3 {
+    color: #616161;
+  }
+  .page-sizes {
+    display: flex;
+    padding: 2px;
+    border-radius: 12px;
+    background: #f1f1f1;
+  }
+  .page-size {
+    flex: 1;
+    min-inline-size: 0;
+    min-block-size: 28px;
+    padding: 2px 8px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: #616161;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .page-size[aria-pressed='true'] {
+    background: #fff;
+    color: #303030;
+    box-shadow:
+      0 0 0 1px #00000014,
+      0 1px 3px #00000021;
+  }
+  .page-size:focus-visible {
+    outline: 2px solid var(--woopify-primary, #101010);
+    outline-offset: -2px;
   }
   .dragging {
     opacity: 0.5;

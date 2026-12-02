@@ -1,6 +1,7 @@
 <script lang="ts">
   import { tick } from 'svelte';
   import FieldShell from './FieldShell.svelte';
+  import Button from '../actions/Button.svelte';
   import { resetControl, dateAllowed, type BaseProps } from './props';
   const generatedId = $props.id();
   /** Current month in the user's local time zone (YYYY-MM), per the docs' defaultView default. */
@@ -225,12 +226,20 @@
     >
     <input type="hidden" {name} {value} {disabled} />
     <div class="navigation">
-      <button type="button" aria-label="Previous month" {disabled} onclick={() => move(-1)}
-        ><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5" /></svg></button
-      >
-      <button type="button" aria-label="Next month" {disabled} onclick={() => move(1)}
-        ><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5" /></svg></button
-      >
+      <Button
+        variant="secondary"
+        icon="chevron-left"
+        accessibilityLabel="Previous month"
+        {disabled}
+        onclick={() => move(-1)}
+      />
+      <Button
+        variant="secondary"
+        icon="chevron-right"
+        accessibilityLabel="Next month"
+        {disabled}
+        onclick={() => move(1)}
+      />
     </div>
     <div class="months" style:--months={monthCount}>
       {#each Array.from({ length: monthCount }) as _, offset}
@@ -333,45 +342,38 @@
     height: 28px;
     z-index: 2;
   }
-  button {
+  .calendar .day-cell > button[type='button'] {
+    appearance: none;
     box-sizing: border-box;
     min-width: 0;
+    min-inline-size: 0;
+    max-inline-size: none;
+    min-block-size: 0;
+    margin: 0;
     border: 0;
     padding: 0;
     border-radius: 10px;
     background: transparent;
     color: inherit;
     font: inherit;
+    text-align: center;
+    text-indent: 0;
+    box-shadow: none;
     cursor: pointer;
   }
-  .navigation button {
-    display: grid;
-    place-items: center;
-    width: 28px;
-    height: 28px;
-    border-radius: 9999px;
-    color: #606060;
+  .navigation :global(.woopify-button) {
     pointer-events: auto;
   }
-  .navigation svg {
-    width: 20px;
-    height: 20px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  button:hover:not(:disabled) {
+  .day-cell button:hover:not(:disabled) {
     background-color: #f7f7f7;
   }
-  button:focus-visible {
+  .day-cell button:focus-visible {
     outline: 2px solid #5083f0;
     outline-offset: -2px;
     position: relative;
     z-index: 3;
   }
-  button:disabled {
+  .day-cell button:disabled {
     color: #a6a6a6;
     cursor: default;
   }
@@ -393,9 +395,13 @@
     min-width: 0;
     height: 32px;
   }
-  .day-cell button {
+  .calendar .day-cell > button[type='button'] {
+    display: grid;
+    place-items: center;
     width: 100%;
     height: 32px;
+    inline-size: 100%;
+    block-size: 32px;
   }
   .day-cell.in-range {
     background: #f2f2f2;

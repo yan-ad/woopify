@@ -372,6 +372,9 @@
   }
   .message :global(:is(a, button)[data-tone='auto']) {
     color: inherit;
+    text-decoration: none;
+  }
+  .message :global(:is(a, button)[data-tone='auto']:hover) {
     text-decoration: underline;
   }
 

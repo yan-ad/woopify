@@ -46,6 +46,10 @@
     onscopeaction,
     viewLabel = 'Toggle view options',
     viewOptions = false,
+    rowsPerPageOptions = [],
+    rowsPerPage = $bindable(50),
+    rowsPerPageLabel = 'Rows per page',
+    onrowsperpagechange,
     columns = $bindable([]),
     oncolumnschange,
     sortOptions = [],
@@ -477,6 +481,13 @@
   >
     <FilterBarViewOptions
       {columns}
+      {rowsPerPageOptions}
+      {rowsPerPage}
+      {rowsPerPageLabel}
+      onrowsperpagechange={(size) => {
+        rowsPerPage = size;
+        onrowsperpagechange?.(size);
+      }}
       {sortOptions}
       {sortBy}
       toggles={viewToggles}

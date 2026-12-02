@@ -113,3 +113,9 @@ Use `rowSelectionDisabled` to retain the native checkbox layout while disabling 
 - Controlled `selectedIds` remain application-owned: remove IDs yourself if changing eligibility should clear existing selections.
 
 The playground includes inline-action mode, configurable action width, and a switch to disable selection for fulfilled orders.
+
+## Rows per page in column options
+
+Pass `rowsPerPageOptions={[25, 50, 100, 200]}` to opt into the segmented rows-per-page selector above Columns. It is hidden by default. At most five unique positive integer sizes are shown; invalid entries are ignored. `rowsPerPageLabel` customizes the label. Requires the built-in FilterBar/view-options panel to be enabled.
+
+The selected value follows `pagination.pageSize`. Choosing a size resets `pageIndex` to 0 and calls `onpaginationchange`, including in manual/server mode. No request is made automatically.

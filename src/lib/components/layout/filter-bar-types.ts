@@ -60,6 +60,11 @@ export interface FilterBarProps extends LockedProps {
   onscopeaction?: (value: string) => void;
   onscopechange?: (value: string) => void;
   viewOptions?: boolean;
+  /** Opt-in positive integer sizes; at most five unique options are displayed. */
+  rowsPerPageOptions?: number[];
+  rowsPerPage?: number;
+  rowsPerPageLabel?: string;
+  onrowsperpagechange?: (size: number) => void;
   columns?: FilterColumn[];
   oncolumnschange?: (columns: FilterColumn[]) => void;
   sortOptions?: { value: string; label: string }[];

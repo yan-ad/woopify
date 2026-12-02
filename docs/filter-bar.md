@@ -81,3 +81,7 @@ Typing matches option labels, values, and `keywords`, so `JNE` suggests `Courier
 Date filters recognize explicit year-first numeric dates (`2025-01-31`, `2025/01/31`, `2025 01 31`), day/month numeric dates, and English month names (`31 January 2025`, `Jan 31, 2025`). Two complete dates form a range, separated by spaces, punctuation, or `to`/`until`/`through`. Dates must be real calendar dates; malformed or incomplete input is not suggested. Four-digit years are required. Numeric ambiguity uses `dateOrder: 'DMY'` by default; set `'MDY'` for month-first input. No browser-dependent Date.parse guessing occurs.
 
 A single date in `type: 'dateRange'` becomes `[date, date]`; a range replaces the current endpoints in chronological order. Use `type: 'date'` for a single-date field stored as `[date]`. The existing `allow` rule applies to suggested endpoints. For other languages or date formats, provide `parseDates(raw)` returning one or two ISO dates (or undefined); those results are still validated. Arbitrary natural-language input is not guaranteed to parse.
+
+### Rows per page
+
+`rowsPerPageOptions={[25, 50, 100, 200]}` adds an optional segmented selector above Columns. Omitted/empty options keep it hidden. At most five unique positive integers are displayed. Bind `rowsPerPage` and/or use `onrowsperpagechange(size)` to apply it to your own table; `rowsPerPageLabel` defaults to “Rows per page”. DataTable wires these settings to its pagination automatically.

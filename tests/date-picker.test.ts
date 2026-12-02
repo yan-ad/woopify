@@ -14,7 +14,7 @@ describe('DatePicker keyboard navigation', () => {
       error: 'Date required',
     });
     const group = getByRole('group', { name: 'Launch date' });
-    expect(container.querySelector('label, .label')).toBeNull();
+    expect(container.querySelector('label, .field > .label')).toBeNull();
     expect(group).not.toHaveAttribute('aria-labelledby');
     expect(group.getAttribute('aria-describedby')?.split(' ')).toContain(
       getByText('Choose a weekday').id,
@@ -136,4 +136,13 @@ describe('DatePicker keyboard navigation', () => {
     expect(onchange).toHaveBeenCalledOnce();
     expect(oninput).toHaveBeenCalledOnce();
   });
+});
+it('uses secondary Woopify buttons for both month navigation controls', () => {
+  const { getByRole } = render(DatePicker, { view: '2026-12' });
+  for (const name of ['Previous month', 'Next month']) {
+    const button = getByRole('button', { name });
+    expect(button).toHaveClass('woopify-button');
+    expect(button).toHaveAttribute('data-variant', 'secondary');
+    expect(button.querySelector('svg')).not.toBeNull();
+  }
 });
