@@ -21,6 +21,18 @@
     children: catalog.filter((c) => c.category === name),
   }));
   groups
+    .find((group) => group.name === 'Forms')
+    ?.children.push({
+      name: 'PinInput',
+      slug: 'pin-input',
+      category: 'Forms',
+      family: 'forms',
+      description: 'PIN and OTP input',
+      source: '#pin-input',
+      props: [],
+      actual: [],
+    } as (typeof catalog)[number]);
+  groups
     .find((group) => group.name === 'Overlays')
     ?.children.push({
       name: 'Loading',

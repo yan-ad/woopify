@@ -108,3 +108,6 @@ export type { IconRegistry } from './components/content/icon-registry';
 export { default as IconProvider } from './components/content/IconProvider.svelte';
 
 export { woopify } from './utilities/woopify';
+
+export { default as PinInput } from './components/forms/PinInput.svelte';
+export type { PinInputProps } from './components/forms/PinInput.svelte';
