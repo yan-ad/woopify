@@ -42,6 +42,41 @@
       children: ['A useful announcement for your workspace.'],
     })),
   };
+  const joinedIconExample = {
+    title: 'Joined icon-only actions',
+    description:
+      'Use gap="none" to join icon-only secondary and primary actions into one group. Keep an accessible label on every button.',
+    nodes: [
+      {
+        name: 'ButtonGroup',
+        props: { gap: 'none', accessibilityLabel: 'Order actions' },
+        children: [
+          {
+            name: 'Button',
+            props: { icon: 'eye', accessibilityLabel: 'View order' },
+            children: [],
+          },
+          {
+            name: 'Button',
+            props: { icon: 'print', accessibilityLabel: 'Print order' },
+            children: [],
+          },
+          {
+            name: 'Button',
+            props: {
+              icon: 'delete',
+              accessibilityLabel: 'Delete order',
+              variant: 'primary',
+              tone: 'critical',
+            },
+            children: [],
+          },
+        ],
+      },
+    ] as PreviewNode[],
+    warnings: [],
+    source: '',
+  };
   let { name }: { name: string } = $props();
   const entry = $derived(reference.entries.find((entry) => entry.name === name));
 </script>
@@ -56,6 +91,10 @@
   {#each entry?.examples ?? [] as example, index}
     <ExampleCard {example} {index} />
   {/each}
+  {#if name === 'ButtonGroup'}<ExampleCard
+      example={joinedIconExample}
+      index={entry?.examples.length ?? 0}
+    />{/if}
   {#if name === 'Badge'}
     <ExampleCard example={badgePaletteExample} index={entry?.examples.length ?? 0} />
   {/if}
