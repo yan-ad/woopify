@@ -46,6 +46,7 @@
     type RowSelectionState,
     type Updater,
   } from '@tanstack/table-core';
+  import { delegateTableRow, installTableShortcuts } from './table-interactions';
   import type { DataTableProps } from './data-table-types';
   import type { FilterColumn } from './filter-bar-types';
   import Tooltip from '../overlays/Tooltip.svelte';
@@ -318,37 +319,7 @@
           (rowHref || onrowclick ? `${id}-link-${encodeURIComponent(rowId)}` : undefined));
   }
   function delegateRow(event: MouseEvent, targetId: string | undefined) {
-    if (
-      !targetId ||
-      loading ||
-      event.defaultPrevented ||
-      event.button !== 0 ||
-      event.metaKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey
-    )
-      return;
-    if (
-      !(event.target instanceof Element) ||
-      event.target.closest(
-        'a,button,input,select,textarea,label,[role="button"],[contenteditable="true"]',
-      )
-    )
-      return;
-    if (window.getSelection()?.toString()) return;
-    const row = event.currentTarget as HTMLTableRowElement;
-    const control = Array.from(row.querySelectorAll<HTMLElement>('[id]')).find(
-      (element) => element.id === targetId,
-    );
-    if (
-      !control ||
-      !control.matches('a[href],button,input,[role="button"]') ||
-      control.matches(':disabled,[aria-disabled="true"],[hidden]') ||
-      control.closest('[inert]')
-    )
-      return;
-    control.click();
+    delegateTableRow(event, targetId, loading);
   }
   let filterBar = $state<FilterBar>();
   function clearSearchAndFilters() {
@@ -360,44 +331,17 @@
     setPage({ ...pagination, pageIndex: 0 });
     onfilterchange?.(next);
   }
-  onMount(() => {
-    const keydown = (event: KeyboardEvent) => {
-      if (
-        event.defaultPrevented ||
-        event.isComposing ||
-        event.ctrlKey ||
-        event.metaKey ||
-        event.altKey ||
-        event.shiftKey ||
-        loading
-      )
-        return;
-      const target = event.target;
-      if (
-        target instanceof Element &&
-        target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')
-      )
-        return;
-      if (
-        document.querySelector(
-          'dialog[open], [popover]:popover-open:not([data-woopify-feedback-portal])',
-        )
-      )
-        return;
-      const tables = Array.from(document.querySelectorAll<HTMLElement>('.woopify-data-table'));
-      const focused = target instanceof Element ? target.closest('.woopify-data-table') : null;
-      if (focused ? focused.id !== id : tables[0]?.id !== id) return;
-      if (event.key.toLowerCase() === 'k' && table.getCanNextPage()) {
-        event.preventDefault();
-        table.nextPage();
-      } else if (event.key.toLowerCase() === 'j' && table.getCanPreviousPage()) {
-        event.preventDefault();
-        table.previousPage();
-      }
-    };
-    document.addEventListener('keydown', keydown);
-    return () => document.removeEventListener('keydown', keydown);
-  });
+  let paginationRoot: HTMLDivElement;
+  onMount(() =>
+    installTableShortcuts(paginationRoot, () => ({
+      enabled: total > 0,
+      loading,
+      next: table.getCanNextPage(),
+      previous: table.getCanPreviousPage(),
+      onnext: () => table.nextPage(),
+      onprevious: () => table.previousPage(),
+    })),
+  );
 </script>
 
 {#snippet scrollControls()}
@@ -464,7 +408,12 @@
   >
 {/snippet}
 
-<div {id} class="woopify-data-table">
+<div
+  {id}
+  bind:this={paginationRoot}
+  class="woopify-data-table"
+  data-woopify-pagination={total > 0 || undefined}
+>
   {#if showFilterBar}<FilterBar
       bind:this={filterBar}
       fields={filters}

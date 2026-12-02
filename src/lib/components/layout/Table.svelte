@@ -1,9 +1,16 @@
 <script lang="ts">
-  import type { Snippet } from 'svelte';
+  import { onMount, setContext, type Snippet } from 'svelte';
+  import PageRange from './PageRange.svelte';
+  import Tooltip from '../overlays/Tooltip.svelte';
+  import { tableInteractionContext } from './table-context';
+  import { installTableShortcuts } from './table-interactions';
   import Button from '../actions/Button.svelte';
   import type { ChildrenProps } from '../../types';
   interface Props extends ChildrenProps {
     caption?: string;
+    /** Optional inclusive range for the currently rendered page. */
+    start?: number;
+    end?: number;
     accessibilityLabel?: string;
     hasNextPage?: boolean;
     hasPreviousPage?: boolean;
@@ -18,6 +25,8 @@
     children,
     id,
     caption,
+    start,
+    end,
     accessibilityLabel,
     hasNextPage = false,
     hasPreviousPage = false,
@@ -29,6 +38,18 @@
     onpreviouspage,
   }: Props = $props();
   const uid = $props.id();
+  let root: HTMLDivElement;
+  setContext(tableInteractionContext, { loading: () => loading });
+  onMount(() =>
+    installTableShortcuts(root, () => ({
+      enabled: paginate,
+      loading,
+      next: hasNextPage,
+      previous: hasPreviousPage,
+      onnext: () => onnextpage?.(),
+      onprevious: () => onpreviouspage?.(),
+    })),
+  );
   function enhance(table: HTMLTableElement) {
     function update() {
       const headers = Array.from(table.querySelectorAll('thead th'));
@@ -59,7 +80,13 @@
 
 <!-- Keyboard focus enables scrolling the overflow region. -->
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-<div {id} class="table-component" data-variant={variant}>
+<div
+  {id}
+  bind:this={root}
+  class="table-component"
+  data-variant={variant}
+  data-woopify-pagination={paginate || undefined}
+>
   {#if filters}<div class="filters">{@render filters()}</div>{/if}
   <div
     class="scroll"
@@ -82,17 +109,22 @@
         variant="tertiary"
         accessibilityLabel="Previous"
         icon="chevron-left"
+        interestFor={`${uid}-previous-tip`}
         disabled={!hasPreviousPage || loading}
         onclick={onpreviouspage}
       />
+      {#if start !== undefined && end !== undefined}<PageRange {start} {end} />{/if}
       <Button
         variant="tertiary"
         accessibilityLabel="Next"
         icon="chevron-right"
+        interestFor={`${uid}-next-tip`}
         disabled={!hasNextPage || loading}
         onclick={onnextpage}
       />
-    </nav>{/if}
+    </nav>
+    <Tooltip id={`${uid}-previous-tip`}>Previous page · J</Tooltip>
+    <Tooltip id={`${uid}-next-tip`}>Next page · K</Tooltip>{/if}
 </div>
 
 <style>
@@ -111,10 +143,11 @@
   .scroll {
     overflow: auto;
     max-inline-size: 100%;
-    overscroll-behavior: contain;
+    overscroll-behavior-x: contain;
+    overscroll-behavior-y: auto;
   }
   .scroll:focus-visible {
-    outline: 2px solid #005bd3;
+    outline: 2px solid var(--woopify-primary, #101010);
     outline-offset: -2px;
   }
   table {
@@ -173,7 +206,7 @@
     text-align: end;
     font-variant-numeric: tabular-nums;
   }
-  table :global(tbody tr:hover) {
+  table :global(tbody tr[data-clickable='true']:hover) {
     background: #fafafa;
   }
   table:has(> :global(tbody > .empty-state-row:only-child)) > :global(thead) {
@@ -202,10 +235,11 @@
   nav {
     @apply flex justify-start;
     gap: 4px;
+    align-items: center;
     position: relative;
     background: white;
     padding: 8px;
-    border-block-start: 1px solid #dedede;
+    border-block-start: 0;
   }
   :global([dir='rtl']) nav :global(svg) {
     transform: scaleX(-1);
@@ -237,9 +271,9 @@
     padding: 12px 16px;
   }
   [data-variant='list'] table :global(tbody tr + tr) {
-    border-block-start: 1px solid #dedede;
+    border-block-start: 0;
   }
-  [data-variant='list'] table :global(tbody tr:hover) {
+  [data-variant='list'] table :global(tbody tr[data-clickable='true']:hover) {
     background: transparent;
   }
   [data-variant='list'] table :global(tbody tr > *) {
