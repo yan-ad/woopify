@@ -183,8 +183,7 @@
   div {
     @apply fixed overflow-auto rounded-2xl p-0 text-[13px] leading-5;
     box-sizing: border-box;
-    font-family:
-      Inter, 'Noto Sans Arabic', 'Noto Sans Hebrew', ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--woopify-font-family, ui-sans-serif, system-ui, sans-serif);
     font-weight: 400;
     letter-spacing: -0.13px;
     margin: 0;

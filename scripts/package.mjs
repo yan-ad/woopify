@@ -22,12 +22,14 @@ async function walk(dir) {
   }
 }
 try {
+  await fs.rm('dist', { recursive: true, force: true });
   await walk(staging);
   const result = spawnSync('npx', ['svelte-package', '-i', staging, '-o', 'dist'], {
     stdio: 'inherit',
   });
   if (result.status !== 0) throw Error('Package build failed');
   await verifyEsm('dist');
+  await verifyProviderAgnostic('dist');
   await fs.copyFile('THIRD_PARTY_NOTICES.md', 'dist/THIRD_PARTY_NOTICES.md');
   await fs.copyFile('LICENSE', 'dist/LICENSE');
   console.log('Packaged scoped CSS, fixed Tailwind tokens, Svelte sources, and declarations.');
@@ -53,5 +55,26 @@ async function verifyEsm(directory) {
       encoding: 'utf8',
     });
     if (result.status !== 0) throw new Error(`Invalid ESM output: ${file}\n${result.stderr}`);
+  }
+}
+
+async function verifyProviderAgnostic(directory) {
+  for (const item of await fs.readdir(directory, { withFileTypes: true })) {
+    const file = path.join(directory, item.name);
+    if (item.isDirectory()) {
+      await verifyProviderAgnostic(file);
+      continue;
+    }
+    if (/\.(?:woff2?|ttf|otf|eot)$/i.test(file))
+      throw new Error(`Font asset in component package: ${file}`);
+    if (!/\.(?:svelte|js|mjs|ts|css)$/.test(file)) continue;
+    const source = await fs.readFile(file, 'utf8');
+    if (
+      /(?:from\s*|import\s*\()['"](?:@lucide|lucide|@tabler|@shopify\/polaris-icons|@fontsource)/.test(
+        source,
+      ) ||
+      /@font-face/.test(source)
+    )
+      throw new Error(`Font/icon provider bundled in component package: ${file}`);
   }
 }

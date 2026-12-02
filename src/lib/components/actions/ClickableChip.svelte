@@ -113,8 +113,7 @@
     border-radius: 8px;
     background-color: var(--chip-bg);
     color: #4a4a4a;
-    font-family:
-      Inter, 'Noto Sans Arabic', 'Noto Sans Hebrew', ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--woopify-font-family, ui-sans-serif, system-ui, sans-serif);
     font-size: 12px;
     line-height: 18px;
     letter-spacing: -0.06px;

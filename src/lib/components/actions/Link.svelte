@@ -74,8 +74,7 @@
     background: none;
     border: 0;
     padding: 0;
-    font-family:
-      Inter, 'Noto Sans Arabic', 'Noto Sans Hebrew', ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--woopify-font-family, ui-sans-serif, system-ui, sans-serif);
     font-size: 13px;
     font-weight: 400;
     line-height: 20px;

@@ -346,10 +346,7 @@
     padding: 4px;
     max-height: 240px;
     overflow-y: auto;
-    font:
-      13px/20px Inter,
-      system-ui,
-      sans-serif;
+    font: 13px/20px var(--woopify-font-family, ui-sans-serif, system-ui, sans-serif);
   }
   .combobox-options [role='option'] {
     display: flex;

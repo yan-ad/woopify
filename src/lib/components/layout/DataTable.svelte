@@ -621,10 +621,7 @@
     position: relative;
     background: #fff;
     color: #101010;
-    font:
-      13px/20px Inter,
-      system-ui,
-      sans-serif;
+    font: 13px/20px var(--woopify-font-family, ui-sans-serif, system-ui, sans-serif);
   }
   .table-scroll {
     overflow-x: auto;

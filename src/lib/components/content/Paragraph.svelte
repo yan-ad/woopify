@@ -47,8 +47,7 @@
   @reference 'tailwindcss';
   p {
     color: #101010;
-    font-family:
-      Inter, 'Noto Sans Arabic', 'Noto Sans Hebrew', ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--woopify-font-family, ui-sans-serif, system-ui, sans-serif);
     overflow-wrap: anywhere;
   }
   p {

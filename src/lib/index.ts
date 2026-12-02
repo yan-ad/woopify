@@ -102,3 +102,7 @@ export type {
   DataTableSort,
   DataTablePagination,
 } from './components/layout/data-table-types';
+
+export { configureIcons } from './components/content/icon-registry';
+export type { IconRegistry } from './components/content/icon-registry';
+export { default as IconProvider } from './components/content/IconProvider.svelte';

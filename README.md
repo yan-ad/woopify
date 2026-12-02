@@ -89,7 +89,7 @@ Read more: [AppRoot](docs/app-root.md) · [Save bar](docs/save-bar.md) · [Toast
 
 Original Woopify code is licensed under **[MIT](LICENSE)**.
 
-**Third-party assets have separate licenses.** Built-in icons use **Lucide (ISC)**, fonts use SIL OFL, and the documentation's WordPress fixture is GPL-2.0-or-later. No Shopify Polaris icon assets are bundled. See [Third-party notices](THIRD_PARTY_NOTICES.md) for details.
+**Third-party assets have separate licenses.** The documentation uses **Lucide (ISC)** and SIL OFL fonts; the component package bundles neither icon-provider assets nor fonts, and the documentation's WordPress fixture is GPL-2.0-or-later. No Shopify Polaris icon assets are bundled. See [Third-party notices](THIRD_PARTY_NOTICES.md) for details.
 
 Woopify is an independent implementation—not an official Shopify or WordPress package, a certified drop-in Polaris replacement, or a ready-to-install WordPress plugin. Shopify and Polaris are trademarks of Shopify Inc.; no affiliation or endorsement is claimed.
 
@@ -98,3 +98,22 @@ Icons can also wrap Lucide or other SVG-based Svelte icon components while retai
 ### Deploy the docs
 
 Import this repository into Vercel. Use **Vite**, build command **`npm run build:docs`**, and output directory **`build`**. The included `vercel.json` handles direct documentation URLs such as `/button`. No environment variables are required. See [deployment instructions](docs/development.md#deploy-documentation-to-vercel).
+
+### Bring your own icons and fonts
+
+Woopify ships no icon set or fonts. Pass icon components directly, or register names once for internal controls:
+
+```ts
+import { configureIcons } from '@yan-ad/woopify';
+import { ChevronDown, ChevronLeft, ChevronRight, X, Check, CircleAlert } from '@lucide/svelte';
+configureIcons({
+  'chevron-down': ChevronDown,
+  'chevron-left': ChevronLeft,
+  'chevron-right': ChevronRight,
+  x: X,
+  check: Check,
+  'alert-circle': CircleAlert,
+});
+```
+
+Install your chosen provider separately; add the names used by your components. For SSR-scoped registries use `IconProvider`. Configure fonts with `--woopify-font-family`; system fonts are used otherwise. See [provider setup](docs/icons.md).

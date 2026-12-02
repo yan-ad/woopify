@@ -4,8 +4,9 @@
   import CodePanel from './CodePanel.svelte';
   const create =
     'npm create vite@latest woopify-admin -- --template svelte-ts\ncd woopify-admin\nnpm install';
-  const install = 'npm install @yan-ad/woopify';
-  const entry = `import { mount } from 'svelte';\nimport '@yan-ad/woopify/woopify.css';\nimport App from './App.svelte';\n\nconst target = document.getElementById('woopify-admin');\nif (target) mount(App, { target });`;
+  const install =
+    'npm install @yan-ad/woopify\n# Optional icon provider used by the examples:\nnpm install @lucide/svelte';
+  const entry = `import { mount } from 'svelte';\nimport { configureIcons } from '@yan-ad/woopify';\nimport { X, CircleAlert } from '@lucide/svelte';\nconfigureIcons({ x: X, 'alert-circle': CircleAlert });\nimport '@yan-ad/woopify/woopify.css';\nimport App from './App.svelte';\n\nconst target = document.getElementById('woopify-admin');\nif (target) mount(App, { target });`;
   const app =
     `<script lang="ts">\n  import { AppRoot, Page, Section, TextField, SaveBar, useToast } from '@yan-ad/woopify';\n  let title = $state('My account');\n  let saved = $state(title);\n  let open = $state(false);\n  const toast = useToast();\n<` +
     `/script>\n\n<AppRoot>\n  <Page heading="Shipping settings" inlineSize="large">\n    <Section heading="Account">\n      <TextField label="Account name" bind:value={title}\n        oninput={() => open = title !== saved} />\n    </Section>\n  </Page>\n  <SaveBar bind:open\n    onSave={() => {\n      // Replace with your authenticated WordPress REST request.\n      saved = title;\n      toast.show('Settings saved');\n    }}\n    onDiscard={() => { title = saved; }} />\n</AppRoot>`;
@@ -54,7 +55,9 @@
   <CodePanel code={app} />
   <p>
     Import <code>@yan-ad/woopify/woopify.css</code> once in your app entry. No Tailwind setup is required.
-    This example saves local state only—connect your backend before marking changes saved.
+    Fonts and icons are application-owned; register your chosen icons before mounting (see the mount-entry
+    example) and set --woopify-font-family for a custom font. This example saves local state only—connect
+    your backend before marking changes saved.
   </p>
 
   <h2>3. Mount in WordPress</h2>

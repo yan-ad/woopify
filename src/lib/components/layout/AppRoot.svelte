@@ -199,7 +199,7 @@
     min-block-size: 100%;
     border-start-start-radius: 20px;
     border-start-end-radius: 20px;
-    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--woopify-font-family, ui-sans-serif, system-ui, sans-serif);
   }
   .app-header {
     position: sticky;

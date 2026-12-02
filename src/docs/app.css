@@ -1,2 +1,6 @@
 @import 'tailwindcss';
 @import '../lib/woopify.css';
+
+:root {
+  --woopify-font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}

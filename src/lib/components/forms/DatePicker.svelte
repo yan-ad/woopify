@@ -300,7 +300,7 @@
     min-inline-size: 0;
     box-sizing: border-box;
     color: #101010;
-    font-family: Inter, system-ui, sans-serif;
+    font-family: var(--woopify-font-family, ui-sans-serif, system-ui, sans-serif);
     font-size: 13px;
     line-height: 20px;
     letter-spacing: -0.13px;

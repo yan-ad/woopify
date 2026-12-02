@@ -165,7 +165,7 @@
     align-items: center;
     flex-direction: column;
     pointer-events: none;
-    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--woopify-font-family, ui-sans-serif, system-ui, sans-serif);
   }
   @starting-style {
     .positioner {

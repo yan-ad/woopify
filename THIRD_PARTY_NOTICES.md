@@ -2,9 +2,9 @@
 
 Woopify is an independent implementation. It is not affiliated with or endorsed by Shopify. Shopify and Polaris are trademarks of Shopify Inc. No official compatibility or visual-parity certification is claimed.
 
-## Lucide icons
+## Lucide icons (documentation app only)
 
-Built-in icon defaults use `@lucide/svelte` 1.85.0, licensed under ISC, copyright Lucide Icons and Contributors. The full license is included at `components/content/LUCIDE-LICENSE.txt` in the component package. Compatibility string aliases map to Lucide components; no Shopify Polaris icon SVGs or dependency are shipped. Developers may use other SVG-based Svelte icon providers under their own licenses.
+The documentation app supplies its own icon map from `@lucide/svelte` 1.85.0 under ISC, copyright Lucide Icons and Contributors. The component package has no Lucide/Tabler/Polaris dependency, icon inventory, or provider artwork. Applications choose their provider and are responsible for its license. The docs' Lucide license is available at `public/fonts/Lucide-ISC.txt`.
 
 ## Reference documentation
 
@@ -16,7 +16,7 @@ Component styles are compiled with Tailwind CSS, MIT license, copyright Tailwind
 
 ## Inter font (documentation app)
 
-The documentation app self-hosts Inter from `@fontsource-variable/inter` 5.3.0, copyright 2016 The Inter Project Authors (https://github.com/rsms/inter), under the SIL Open Font License 1.1. Its full license is included in `public/fonts/Inter-OFL.txt` and copied into built documentation assets. The component package uses Inter-first fallback stacks but does not automatically load or bundle font files. ShopifyInter is not loaded by the app or included in the distributable components. Historical reference/audit records may still mention fonts observed on Shopify's website.
+The documentation app self-hosts Inter from `@fontsource-variable/inter` 5.3.0, copyright 2016 The Inter Project Authors (https://github.com/rsms/inter), under the SIL Open Font License 1.1. Its full license is included in `public/fonts/Inter-OFL.txt` and copied into built documentation assets. The component package uses configurable font tokens with system-font defaults and contains no font files or font-provider imports. ShopifyInter is not loaded by the app or included in the distributable components. Historical reference/audit records may still mention fonts observed on Shopify's website.
 
 ## Documentation syntax highlighting and code font
 

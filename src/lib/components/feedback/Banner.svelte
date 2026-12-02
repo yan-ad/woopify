@@ -115,8 +115,7 @@
     border-radius: 20px;
     background: var(--bg);
     color: var(--text);
-    font-family:
-      Inter, 'Noto Sans Arabic', 'Noto Sans Hebrew', ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--woopify-font-family, ui-sans-serif, system-ui, sans-serif);
     font-size: 13px;
     line-height: 20px;
     font-weight: 400;

@@ -3,7 +3,8 @@
   import type { Snippet } from 'svelte';
   import { interestTarget } from './interest';
   import type { LockedProps, Tone } from '../../types';
-  import { icons } from './icon-data';
+  import { getContext } from 'svelte';
+  import { configuredIcons, iconRegistryContext, type IconRegistryStore } from './icon-registry';
   import { iconToneColor } from './content';
   interface Props extends LockedProps {
     id?: string;
@@ -26,7 +27,9 @@
     tone = 'auto',
     accessibilityLabel,
   }: Props = $props();
-  const External = $derived(typeof type === 'function' ? type : icons[type]);
+  const registry =
+    getContext<IconRegistryStore | undefined>(iconRegistryContext) ?? configuredIcons;
+  const External = $derived(typeof type === 'function' ? type : $registry[type]);
 </script>
 
 <!-- svelte-ignore a11y_no_noninteractive_tabindex (An informational icon with interestFor must be keyboard focusable to expose its tooltip.) -->

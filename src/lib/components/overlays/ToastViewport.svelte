@@ -51,7 +51,7 @@
     overflow: visible;
     z-index: 10001;
     pointer-events: none;
-    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--woopify-font-family, ui-sans-serif, system-ui, sans-serif);
   }
   .toast-viewport:not([popover]) {
     display: flex;

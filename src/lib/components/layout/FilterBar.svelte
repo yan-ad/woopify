@@ -742,10 +742,7 @@
     width: 100%;
     min-width: 0;
     color: #303030;
-    font:
-      13px/20px Inter,
-      system-ui,
-      sans-serif;
+    font: 13px/20px var(--woopify-font-family, ui-sans-serif, system-ui, sans-serif);
   }
   .bar {
     display: flex;
@@ -805,10 +802,7 @@
   }
   .scope-menu {
     padding: 4px;
-    font:
-      13px/20px Inter,
-      system-ui,
-      sans-serif;
+    font: 13px/20px var(--woopify-font-family, ui-sans-serif, system-ui, sans-serif);
   }
   .scope-row {
     display: flex;
@@ -922,10 +916,7 @@
     border: 0;
     border-radius: 6px;
     background: transparent;
-    font:
-      12px/24px Inter,
-      system-ui,
-      sans-serif;
+    font: 12px/24px var(--woopify-font-family, ui-sans-serif, system-ui, sans-serif);
     cursor: pointer;
   }
   .chip-label {
@@ -965,10 +956,7 @@
     max-height: 300px;
     overflow-y: auto;
     padding: 6px;
-    font:
-      13px/20px Inter,
-      system-ui,
-      sans-serif;
+    font: 13px/20px var(--woopify-font-family, ui-sans-serif, system-ui, sans-serif);
   }
   .picker-list [role='option'] {
     display: flex;
@@ -992,10 +980,7 @@
   .hints {
     margin: 0;
     padding: 8px;
-    font:
-      11px/17px Inter,
-      system-ui,
-      sans-serif;
+    font: 11px/17px var(--woopify-font-family, ui-sans-serif, system-ui, sans-serif);
     color: #616161;
   }
   .empty {

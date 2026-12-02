@@ -52,7 +52,7 @@
     line-height: 18px;
     font-weight: 500;
     letter-spacing: -0.06px;
-    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--woopify-font-family, ui-sans-serif, system-ui, sans-serif);
     box-sizing: border-box;
   }
   .chip[data-color='subdued'] {

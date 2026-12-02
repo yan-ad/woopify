@@ -57,8 +57,7 @@
   @reference 'tailwindcss';
   :is(h1, h2, h3, h4, h5, h6, div) {
     color: #101010;
-    font-family:
-      Inter, 'Noto Sans Arabic', 'Noto Sans Hebrew', ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--woopify-font-family, ui-sans-serif, system-ui, sans-serif);
     margin: 0;
     font-weight: 500;
     overflow-wrap: anywhere;

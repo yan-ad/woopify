@@ -2,7 +2,7 @@ import { afterEach, expect, it } from 'vitest';
 import { cleanup, render } from '@testing-library/svelte';
 import Card from '../src/docs/ComponentCatalogCard.svelte';
 import { catalogIcons } from '../src/docs/catalog-icons';
-import { icons } from '../src/lib/components/content/icon-data';
+import { icons } from '../src/docs/lucide-icons';
 import catalog from '../src/docs/catalog.json';
 afterEach(cleanup);
 it('uses available Lucide icons for every catalog family', () => {

@@ -163,8 +163,7 @@
     border-radius: 9999px;
     background: var(--button-fill);
     color: #101010;
-    font-family:
-      Inter, 'Noto Sans Arabic', 'Noto Sans Hebrew', ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--woopify-font-family, ui-sans-serif, system-ui, sans-serif);
     font-size: 12px;
     font-weight: 500;
     letter-spacing: -0.12px;
