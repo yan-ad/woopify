@@ -21,6 +21,18 @@
     children: catalog.filter((c) => c.category === name),
   }));
   groups
+    .find((group) => group.name === 'Feedback')
+    ?.children.push({
+      name: 'Stepper',
+      slug: 'stepper',
+      category: 'Feedback',
+      family: 'feedback',
+      description: 'Workflow milestones',
+      source: '#stepper',
+      props: [],
+      actual: [],
+    } as (typeof catalog)[number]);
+  groups
     .find((group) => group.name === 'Forms')
     ?.children.push({
       name: 'PinInput',

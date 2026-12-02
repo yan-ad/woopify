@@ -9,6 +9,7 @@ const routes = new Set([
   'save-bar',
   'loading',
   'pin-input',
+  'stepper',
   'toast',
 ]);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');

@@ -15,6 +15,7 @@
   import SaveBarDemo from './docs/SaveBarDemo.svelte';
   import AppRootDocs from './docs/AppRootDocs.svelte';
   import DataTableDemo from './docs/DataTableDemo.svelte';
+  import StepperDemo from './docs/StepperDemo.svelte';
   import PinInputDemo from './docs/PinInputDemo.svelte';
   import LoadingDemo from './docs/LoadingDemo.svelte';
   import ToastDemo from './docs/ToastDemo.svelte';
@@ -63,7 +64,7 @@
       code = usage(current.name);
     }
     if (typeof document !== 'undefined')
-      document.title = `${current?.name ?? (route === 'app-root' ? 'AppRoot' : route === 'data-table' ? 'DataTable' : route === 'overview' ? 'Overview' : route === 'getting-started' ? 'Getting started' : route === 'pin-input' ? 'PinInput' : route === 'loading' ? 'Loading' : route === 'save-bar' ? 'Save bar' : route === 'toast' ? 'Toast' : 'Compatibility')} · Woopify`;
+      document.title = `${current?.name ?? (route === 'app-root' ? 'AppRoot' : route === 'data-table' ? 'DataTable' : route === 'overview' ? 'Overview' : route === 'getting-started' ? 'Getting started' : route === 'stepper' ? 'Stepper' : route === 'pin-input' ? 'PinInput' : route === 'loading' ? 'Loading' : route === 'save-bar' ? 'Save bar' : route === 'toast' ? 'Toast' : 'Compatibility')} · Woopify`;
   });
 </script>
 
@@ -100,15 +101,17 @@
                   ? 'Dashboard'
                   : route === 'save-bar'
                     ? 'Save bar'
-                    : route === 'pin-input'
-                      ? 'PinInput'
-                      : route === 'loading'
-                        ? 'Loading'
-                        : route === 'toast'
-                          ? 'Toast'
-                          : route === 'getting-started'
-                            ? 'Getting started'
-                            : 'Compatibility')}
+                    : route === 'stepper'
+                      ? 'Stepper'
+                      : route === 'pin-input'
+                        ? 'PinInput'
+                        : route === 'loading'
+                          ? 'Loading'
+                          : route === 'toast'
+                            ? 'Toast'
+                            : route === 'getting-started'
+                              ? 'Getting started'
+                              : 'Compatibility')}
             breadcrumbs={current
               ? [{ label: current.category, href: docsHref('getting-started') }]
               : []}
@@ -138,15 +141,17 @@
                       ? 'Dashboard'
                       : route === 'save-bar'
                         ? 'Save bar'
-                        : route === 'pin-input'
-                          ? 'PinInput'
-                          : route === 'loading'
-                            ? 'Loading'
-                            : route === 'toast'
-                              ? 'Toast'
-                              : route === 'getting-started'
-                                ? 'Getting started'
-                                : 'Compatibility')}
+                        : route === 'stepper'
+                          ? 'Stepper'
+                          : route === 'pin-input'
+                            ? 'PinInput'
+                            : route === 'loading'
+                              ? 'Loading'
+                              : route === 'toast'
+                                ? 'Toast'
+                                : route === 'getting-started'
+                                  ? 'Getting started'
+                                  : 'Compatibility')}
             >
               {#snippet secondaryActions()}
                 {#if route === 'data-table'}<Button
@@ -183,6 +188,8 @@
                 <AppRootDocs />
               {:else if route === 'data-table'}
                 <DataTableDemo showDocs={showDataTableDocs} />
+              {:else if route === 'stepper'}
+                <StepperDemo />
               {:else if route === 'pin-input'}
                 <PinInputDemo />
               {:else if route === 'loading'}

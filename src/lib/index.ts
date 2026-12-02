@@ -115,3 +115,6 @@ export type { PinInputProps } from './components/forms/PinInput.svelte';
 export type { BadgeTone } from './components/feedback/Badge.svelte';
 
 export type { BannerProps, BannerTone } from './components/feedback/Banner.svelte';
+
+export { default as Stepper } from './components/feedback/Stepper.svelte';
+export type { StepperProps, StepperStep } from './components/feedback/Stepper.svelte';
