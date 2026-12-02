@@ -4,16 +4,13 @@ import AppRoot from '../src/lib/components/layout/AppRoot.svelte';
 import { integrateWordPress } from '../src/lib/components/layout/app-root-wordpress';
 afterEach(cleanup);
 it('renders breadcrumbs and back navigation using Woopify buttons', () => {
-  const { getByRole } = render(AppRoot, {
+  const { getByRole, container } = render(AppRoot, {
     title: 'Account Configuration',
     backHref: '#settings',
     breadcrumbs: [{ label: 'Settings', href: '#settings' }],
   });
   expect(getByRole('navigation', { name: 'Breadcrumbs' })).toBeInTheDocument();
-  expect(getByRole('link', { name: 'Account Configuration' })).toHaveAttribute(
-    'aria-current',
-    'page',
-  );
+  expect(container.querySelector('[aria-current="page"]')).toHaveAttribute('aria-current', 'page');
   expect(getByRole('link', { name: 'Back' })).toHaveClass('woopify-button');
 });
 it('integrates WordPress once per content root and restores existing styles after final cleanup', () => {
@@ -256,4 +253,18 @@ it('links the logo to home and adds a slash without an automatic back control', 
   expect(getByRole('link', { name: 'Home' })).toHaveAttribute('href', 'index.php');
   await rerender({ wordpress: false });
   expect(getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
+});
+it('keeps the current page non-clickable and updates swapping breadcrumb labels and separators', async () => {
+  const { container, queryByRole, getByRole, rerender } = render(AppRoot, {
+    title: 'Order #128',
+    titleHref: '/orders/128',
+    breadcrumbs: [{ label: 'Orders', href: '/orders' }],
+  });
+  expect(queryByRole('link', { name: 'Order #128' })).toBeNull();
+  expect(getByRole('link', { name: 'Orders' })).toHaveAttribute('href', '/orders');
+  expect(container.querySelector('[aria-current="page"]')).toHaveTextContent('Order #128');
+  expect(container.querySelectorAll('.brand-separator .glyph')).toHaveLength(2);
+  await rerender({ title: 'Order #129' });
+  expect(container.querySelector('[aria-current="page"]')).toHaveTextContent('Order #129');
+  expect(container.querySelector('[aria-current="page"] .swap')).not.toBeNull();
 });

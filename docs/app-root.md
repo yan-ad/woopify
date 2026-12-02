@@ -112,3 +112,5 @@ The brand/logo is a real home link followed by a decorative `/` separator. `home
 ```
 
 No back chevron is added automatically. Existing explicit `backHref`/`onback` props remain opt-in. Keep a custom `brand` snippet decorative (do not nest another interactive link inside the home link).
+
+Breadcrumb links have no hover underline. The active page is non-clickable text with `aria-current="page"` (the legacy `titleHref` prop no longer turns the active label into a link). Ancestor breadcrumb links remain navigable. Page-title changes swap the whole label: the old label exits upward and the new label enters from below. New nested `/` separators enter from the left; existing separators remain still. Initial rendering and reduced-motion preferences disable movement.

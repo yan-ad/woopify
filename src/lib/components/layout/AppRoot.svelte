@@ -21,6 +21,7 @@
   import type { ChildrenProps } from '../../types';
   import { safeHref } from '../../types';
   import Button from '../actions/Button.svelte';
+  import BreadcrumbText from './BreadcrumbText.svelte';
   import Menu from '../actions/Menu.svelte';
   import Icon from '../content/Icon.svelte';
   import { installAppRootNavigation, wordpressPageHref } from './app-root-navigation';
@@ -30,7 +31,7 @@
     children,
     id,
     title = 'Dashboard',
-    titleHref,
+
     logo,
     brand,
     homeHref,
@@ -78,12 +79,14 @@
   const uid = $props.id();
   let root: HTMLDivElement;
   let scrolled = $state(false);
+  let breadcrumbMotion = $state(false);
   let appTheme: ReturnType<typeof installAppRootTheme> | undefined;
   $effect(() => {
     void primaryColor;
     appTheme?.update();
   });
   onMount(() => {
+    breadcrumbMotion = true;
     appTheme = installAppRootTheme(root, () =>
       primaryColor === 'auto' && !wordpress ? undefined : primaryColor,
     );
@@ -146,7 +149,9 @@
             type="apps"
           />{/if}</a
       >
-      <span class="brand-separator" aria-hidden="true">/</span>
+      <span class="brand-separator" aria-hidden="true"
+        ><BreadcrumbText text="/" separator animate={breadcrumbMotion} /></span
+      >
       {#if $pageHeader?.breadcrumbActions}<nav
           class="page-breadcrumb-actions"
           aria-label="Page navigation"
@@ -155,16 +160,20 @@
         </nav>{/if}
       <nav class="app-breadcrumbs" aria-label="Breadcrumbs">
         <ol>
-          {#each breadcrumbs as crumb}<li>
-              <a href={safeHref(wordpressPageHref(crumb.href))}>{crumb.label}</a>
+          {#each breadcrumbs as crumb, index}<li>
+              {#if index > 0}<span class="brand-separator" aria-hidden="true"
+                  ><BreadcrumbText text="/" separator animate={breadcrumbMotion} /></span
+                >{/if}
+              <a href={safeHref(wordpressPageHref(crumb.href))}
+                ><BreadcrumbText text={crumb.label} animate={breadcrumbMotion} /></a
+              >
             </li>{/each}
           <li>
-            <a
-              href={safeHref(wordpressPageHref(titleHref ?? '#'))}
-              aria-current="page"
-              onclick={(event) => {
-                if (!titleHref) event.preventDefault();
-              }}>{headerTitle}</a
+            {#if breadcrumbs.length}<span class="brand-separator" aria-hidden="true"
+                ><BreadcrumbText text="/" separator animate={breadcrumbMotion} /></span
+              >{/if}
+            <span class="current-page" aria-current="page"
+              ><BreadcrumbText text={headerTitle} animate={breadcrumbMotion} /></span
             >
           </li>
         </ol>
@@ -296,21 +305,18 @@
     font-size: 13px;
     line-height: 20px;
   }
-  .app-breadcrumbs li + li::before {
-    content: '/' / '';
-    color: #c3c3c3;
-  }
   .app-breadcrumbs a {
     color: #616161;
     text-decoration: none;
     overflow-wrap: anywhere;
   }
-  .app-breadcrumbs a[aria-current] {
+  .app-breadcrumbs .current-page {
     color: #101010;
     font-weight: 600;
   }
-  .app-breadcrumbs a:hover {
-    text-decoration: underline;
+  .woopify-app-root .app-breadcrumbs a:hover,
+  .woopify-app-root .page-breadcrumb-actions :global(a:hover) {
+    text-decoration: none;
   }
   .app-breadcrumbs a:focus-visible {
     outline: 2px solid #005bd3;
