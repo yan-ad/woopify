@@ -229,3 +229,10 @@ it('places add-filter directly after the last chip before the flexible input', a
     'true',
   );
 });
+it('focuses the search input when its icon button is clicked', async () => {
+  const { getByRole } = render(FilterBar, { fields, label: 'Find orders' });
+  const searchButton = getByRole('button', { name: 'Find orders' });
+  expect(searchButton).toHaveAttribute('type', 'button');
+  await fireEvent.click(searchButton);
+  expect(getByRole('combobox', { name: 'Find orders' })).toHaveFocus();
+});

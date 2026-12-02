@@ -413,7 +413,14 @@
         </span>
       {/if}
     </div>
-    <span class="filter-search-icon"><Icon type="search" color="subdued" /></span>
+    <span class="filter-search-icon">
+      <Button
+        variant="tertiary"
+        icon="search"
+        accessibilityLabel={label}
+        onclick={() => input.focus()}
+      />
+    </span>
     <div class="chips" bind:this={chipContainer} role="group" aria-label="Active filters">
       {#each chips as chip, index (chip.key)}
         <span class="filter-chip" class:editing={editing === chip.key}>
@@ -747,7 +754,7 @@
   .filter-bar {
     --filter-chip-tint: color-mix(in oklab, var(--woopify-primary, #101010) 12%, transparent);
     --filter-chip-ink: color-mix(in oklab, var(--woopify-primary, #101010) 45%, black);
-    --filter-focus: color-mix(in oklab, var(--woopify-primary, #101010) 65%, black);
+    --filter-focus: var(--woopify-primary, #101010);
     width: 100%;
     min-width: 0;
     color: #303030;
@@ -863,12 +870,11 @@
   .filter-search-icon {
     display: inline-flex;
     flex: none;
-    inline-size: 20px;
-    block-size: 20px;
+    inline-size: 28px;
+    block-size: 28px;
   }
-  .filter-search-icon :global(> span) {
-    inline-size: 20px;
-    block-size: 20px;
+  .filter-search-icon :global(.woopify-button) {
+    color: #616161;
   }
   .actions :global(.woopify-button .icon svg),
   .add-filter :global(.woopify-button .icon svg),
