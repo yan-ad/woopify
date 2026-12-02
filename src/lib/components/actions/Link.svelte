@@ -70,7 +70,7 @@
   a,
   button {
     @apply cursor-pointer underline-offset-2;
-    color: var(--woopify-inline-link-color, #1650d0);
+    color: var(--woopify-inline-link-color, var(--woopify-primary, #101010));
     background: none;
     border: 0;
     padding: 0;
@@ -94,7 +94,7 @@
   }
   a:focus-visible,
   button:focus-visible {
-    outline: 2px solid #005bd3;
+    outline: 2px solid var(--woopify-primary, #101010);
     outline-offset: 3px;
     border-radius: 4px;
   }
