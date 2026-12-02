@@ -213,3 +213,28 @@ it('resets only the nearest wrapper and restores its inline margins after the la
   expect(original).toContain('12px 20px');
   outer.remove();
 });
+it('extends the WordPress background through the footer and restores footer clearance', () => {
+  const shell = document.createElement('div');
+  shell.id = 'wpwrap';
+  const content = document.createElement('div');
+  content.id = 'wpcontent';
+  const body = document.createElement('div');
+  body.id = 'wpbody-content';
+  const root = document.createElement('div');
+  body.append(root);
+  content.append(body);
+  const footer = document.createElement('div');
+  footer.id = 'wpfooter';
+  footer.textContent = 'Thank you for creating with WordPress.';
+  shell.append(content, footer);
+  document.body.append(shell);
+  const release = integrateWordPress(root);
+  expect(shell).toHaveAttribute('data-woopify-app-shell');
+  expect(getComputedStyle(shell).backgroundColor).toBe('rgb(255, 255, 255)');
+  expect(getComputedStyle(body).paddingBottom).toBe('65px');
+  expect(footer).toHaveTextContent('Thank you for creating with WordPress.');
+  release();
+  expect(shell).not.toHaveAttribute('data-woopify-app-shell');
+  expect(document.querySelector('[data-woopify-app-root-styles]')).toBeNull();
+  shell.remove();
+});

@@ -59,17 +59,24 @@ export function integrateWordPress(root: HTMLElement) {
   }
   const already = content.hasAttribute('data-woopify-app-content');
   content.setAttribute('data-woopify-app-content', '');
+  const shell = content.closest<HTMLElement>('#wpwrap');
+  const shellAlready = shell?.hasAttribute('data-woopify-app-shell');
+  shell?.setAttribute('data-woopify-app-shell', '');
   const style = document.createElement('style');
   style.dataset.woopifyAppRootStyles = '';
   style.textContent = `#wpcontent[data-woopify-app-content] { padding-top: 0 !important; padding-bottom: 0 !important; padding-left: 0 !important; padding-right: 0 !important; background: #fff !important; }
 #wpcontent[data-woopify-app-content] #wpbody, #wpcontent[data-woopify-app-content] #wpbody-content { background: #fff; }
-#wpcontent[data-woopify-app-content] #wpbody-content { padding-top: 0; padding-bottom: 0; }`;
+#wpcontent[data-woopify-app-content] #wpbody-content { padding-top: 0; padding-bottom: 0; }
+#wpwrap[data-woopify-app-shell] { background: #fff !important; }
+#wpwrap[data-woopify-app-shell] #wpfooter { background: #fff; }
+#wpwrap[data-woopify-app-shell]:has(#wpfooter) #wpcontent[data-woopify-app-content] #wpbody-content { padding-bottom: 65px; }`;
   document.head.append(style);
   owners.set(content, {
     count: 1,
     cleanup: () => {
       style.remove();
       if (!already) content.removeAttribute('data-woopify-app-content');
+      if (!shellAlready) shell?.removeAttribute('data-woopify-app-shell');
     },
   });
   return cleanup(content);
