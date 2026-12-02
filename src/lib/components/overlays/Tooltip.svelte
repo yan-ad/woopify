@@ -134,14 +134,6 @@
   data-open={open}
   style:left={`${x}px`}
   style:top={`${y}px`}
-  onmouseenter={() => {
-    hovering = true;
-    show();
-  }}
-  onmouseleave={() => {
-    hovering = false;
-    hide();
-  }}
   >{#if content}{content}{:else}{@render children?.()}{/if}</span
 >
 
@@ -152,6 +144,9 @@
   }
   .tooltip {
     @apply fixed px-2 py-1 text-[13px] leading-5;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
     box-sizing: border-box;
     border-radius: 10px;
     font-family: var(--woopify-font-family, ui-sans-serif, system-ui, sans-serif);
@@ -160,14 +155,11 @@
     max-width: min(260px, calc(100vw - 16px));
     margin: 0;
     border: 0;
-    background: #fff;
-    color: #101010;
+    background: #1a1a1a;
+    color: #f2f2f2;
     box-shadow:
-      0 2px 2px -1px rgb(0 0 0 / 6%),
-      0 3px 4px -2px rgb(0 0 0 / 6%),
-      0 6px 8px -3px rgb(0 0 0 / 6%),
-      0 12px 16px -4px rgb(0 0 0 / 6%),
-      0 0 0 1px rgb(0 0 0 / 8%);
+      0 2px 4px rgb(0 0 0 / 12%),
+      0 8px 16px rgb(0 0 0 / 20%);
     z-index: 1100;
   }
   .tooltip[data-open='true'] {
@@ -194,6 +186,13 @@
     .tooltip[data-open='true'] {
       opacity: 0;
       translate: 0 4px;
+    }
+  }
+  @media (forced-colors: active) {
+    .tooltip {
+      background: Canvas;
+      color: CanvasText;
+      border: 1px solid CanvasText;
     }
   }
   @media (prefers-reduced-motion: reduce) {
