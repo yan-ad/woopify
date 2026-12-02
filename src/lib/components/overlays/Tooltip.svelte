@@ -22,15 +22,18 @@
   let hovering = false;
   let focused = false;
   let native = false;
-  function show() {
+  function show(immediate = false) {
     clearTimeout(timer);
-    open = true;
+    document.dispatchEvent(new CustomEvent('woopify-tooltip-intent', { detail: panel }));
+    if (immediate || open) open = true;
+    else
+      timer = setTimeout(() => {
+        if (mounted && isAnchorVisible(source ?? wrapper)) open = true;
+      }, 300);
   }
   function hide() {
     clearTimeout(timer);
-    timer = setTimeout(() => {
-      if (!hovering && !focused) open = false;
-    }, 120);
+    if (!hovering && !focused) open = false;
   }
   function position() {
     if (!open) return;
@@ -62,7 +65,7 @@
         .filter((v, i, a) => a.indexOf(v) === i)
         .join(' '),
     );
-    show();
+    show(true);
   }
   function focusOut() {
     focused = false;
@@ -75,7 +78,7 @@
       const d = (e as CustomEvent).detail;
       source = d.source;
       focused = source === document.activeElement;
-      if (d.open) show();
+      if (d.open) show(focused);
       else {
         focused = false;
         hide();
@@ -87,6 +90,12 @@
         open = false;
       }
     };
+    const otherTooltip = (event: Event) => {
+      if ((event as CustomEvent).detail === panel) return;
+      clearTimeout(timer);
+      open = false;
+    };
+    document.addEventListener('woopify-tooltip-intent', otherTooltip);
     panel.addEventListener('woopify-interest', interest);
     document.addEventListener('keydown', escape);
     window.addEventListener('resize', position);
@@ -94,6 +103,7 @@
     return () => {
       clearTimeout(timer);
       panel.removeEventListener('woopify-interest', interest);
+      document.removeEventListener('woopify-tooltip-intent', otherTooltip);
       document.removeEventListener('keydown', escape);
       window.removeEventListener('resize', position);
       window.removeEventListener('scroll', position, true);
