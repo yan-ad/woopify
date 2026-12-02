@@ -154,7 +154,6 @@
     translate: 0;
     transition:
       opacity 200ms cubic-bezier(0.2, 0, 0, 1),
-      translate 200ms cubic-bezier(0.2, 0, 0, 1),
       display 200ms;
     transition-behavior: allow-discrete;
     position: fixed;
@@ -170,7 +169,24 @@
   @starting-style {
     .positioner {
       opacity: 0;
-      translate: 0 -8px;
+      translate: 0;
+    }
+  }
+  :global([data-feedback-morphing]) .save-bar {
+    transition: none !important;
+  }
+  .save-bar {
+    scale: 1;
+    clip-path: inset(0 round 999px);
+    transform-origin: center top;
+    transition:
+      scale 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      clip-path 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @starting-style {
+    .positioner:not([hidden]) .save-bar {
+      scale: 0.9 0.7;
+      clip-path: inset(10% calc(50% - 22px) round 999px);
     }
   }
   .save-bar {
@@ -241,6 +257,17 @@
     pointer-events: auto;
   }
   @media (prefers-reduced-motion: reduce) {
+    .save-bar {
+      scale: 1;
+      clip-path: none;
+      transition: none;
+    }
+    @starting-style {
+      .positioner:not([hidden]) .save-bar {
+        scale: 1;
+        clip-path: none;
+      }
+    }
     .positioner,
     .positioner[hidden] {
       translate: none;

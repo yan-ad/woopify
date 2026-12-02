@@ -75,9 +75,13 @@
     line-height: 20px;
     opacity: 1;
     translate: 0;
+    scale: 1;
+    clip-path: inset(0 round 999px);
+    transform-origin: center top;
     transition:
       opacity 180ms ease,
-      translate 220ms ease,
+      scale 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      clip-path 420ms cubic-bezier(0.22, 1, 0.36, 1),
       display 300ms;
     transition-behavior: allow-discrete;
   }
@@ -106,7 +110,9 @@
   @starting-style {
     .toast {
       opacity: 0;
-      translate: 0 -12px;
+      translate: 0;
+      scale: 0.9 0.7;
+      clip-path: inset(10% calc(50% - 22px) round 999px);
     }
   }
   .loading-indicator {
@@ -150,6 +156,8 @@
     .toast,
     .toast[hidden] {
       translate: none;
+      scale: 1;
+      clip-path: none;
       transition:
         opacity 80ms linear,
         display 80ms;
@@ -158,6 +166,8 @@
     @starting-style {
       .toast {
         translate: none;
+        scale: 1;
+        clip-path: none;
       }
     }
   }
