@@ -447,7 +447,7 @@
   </div>
   <Menu id={`${id}-scopes`} bind:open={scopeOpen} accessibilityLabel={scopeLabel}>
     {#each scopeOptions as option}
-      <div class="scope-row">
+      <div class="scope-row" class:selected={scope === option.value}>
         <Button
           disabled={option.disabled}
           onclick={() => {
@@ -739,6 +739,17 @@
   }
   .scope-row :global(.woopify-button:first-child) {
     flex: 1;
+    min-block-size: 28px;
+    padding: 4px 8px;
+  }
+  .scope-row :global(.woopify-button:first-child .label) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    line-height: 20px;
+  }
+  .scope-row.selected :global(.woopify-button:first-child .label) {
+    font-weight: 600;
   }
   .scope-check {
     display: flex;
