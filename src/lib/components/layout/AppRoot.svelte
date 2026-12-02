@@ -321,8 +321,38 @@
     );
   }
   .header-actions
-    > :global(.woopify-button:not([data-variant='primary'], [data-variant='tertiary']):hover) {
+    > :global(
+      .woopify-button:not([data-variant='primary'], [data-variant='tertiary']):hover:not(
+          :disabled
+        ):not([aria-disabled='true']):not([aria-busy='true'])
+    ),
+  .header-actions
+    > :global(
+      [role='group']
+        > .woopify-button:not([data-variant='primary'], [data-variant='tertiary']):hover:not(
+          :disabled
+        ):not([aria-disabled='true']):not([aria-busy='true'])
+    ),
+  .back :global(.woopify-button:hover:not(:disabled):not([aria-disabled='true'])),
+  .more :global(.woopify-button:hover:not(:disabled):not([aria-disabled='true'])) {
     background: #f7f7f7;
+  }
+  .header-actions
+    > :global(
+      .woopify-button:not([data-variant='primary'], [data-variant='tertiary']):active:not(
+          :disabled
+        ):not([aria-disabled='true']):not([aria-busy='true'])
+    ),
+  .header-actions
+    > :global(
+      [role='group']
+        > .woopify-button:not([data-variant='primary'], [data-variant='tertiary']):active:not(
+          :disabled
+        ):not([aria-disabled='true']):not([aria-busy='true'])
+    ),
+  .back :global(.woopify-button:active:not(:disabled):not([aria-disabled='true'])),
+  .more :global(.woopify-button:active:not(:disabled):not([aria-disabled='true'])) {
+    background: #ebebeb;
   }
   .back :global(.woopify-button),
   .more :global(.woopify-button) {
