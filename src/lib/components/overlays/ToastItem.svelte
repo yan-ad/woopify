@@ -1,5 +1,6 @@
 <script lang="ts">
   import Button from '../actions/Button.svelte';
+  import Spinner from '../feedback/Spinner.svelte';
   import type { ToastEntry } from '../../utilities/toast-types';
   let { entry }: { entry: ToastEntry } = $props();
   let card: HTMLDivElement;
@@ -39,6 +40,7 @@
     }
   }}
 >
+  {#if entry.loading}<span class="loading-indicator" aria-hidden="true"><Spinner /></span>{/if}
   <span class="message">{entry.message}</span>
   {#if entry.action}<div class="action">
       <Button variant="tertiary" onclick={entry.activate}>{entry.action}</Button>
@@ -107,19 +109,20 @@
       translate: 0 -12px;
     }
   }
+  .loading-indicator {
+    display: inline-flex;
+    flex: none;
+    --woopify-spinner-color: currentColor;
+  }
   .message {
     overflow-wrap: anywhere;
+    min-inline-size: 0;
+    flex: 1;
   }
   .dismiss {
-    position: absolute;
-    inset-block-start: -6px;
-    inset-inline-start: -6px;
-    opacity: 0;
-    transition: opacity 120ms ease;
-  }
-  .toast:hover .dismiss,
-  .toast:focus-within .dismiss {
-    opacity: 1;
+    display: inline-flex;
+    flex: none;
+    margin-inline-start: auto;
   }
   .dismiss :global(.woopify-button[data-icon-only='true']) {
     background: var(--toast-background);
@@ -142,11 +145,6 @@
   }
   .dismiss :global(.woopify-button:focus-visible) {
     outline-color: #8cc8ff;
-  }
-  @media (hover: none) {
-    .dismiss {
-      opacity: 1;
-    }
   }
   @media (prefers-reduced-motion: reduce) {
     .toast,

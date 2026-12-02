@@ -18,7 +18,7 @@ it('shows the message and replaces it without creating another card', async () =
   await tick();
   expect(document.querySelector('.toast .message')).toHaveTextContent('Saved');
   expect(document.querySelector('[aria-label="Notifications"]')).not.toBeNull();
-  expect(toast.show('Updated')).toBe(id);
+  expect(toast.update(id, 'Updated')).toBe(id);
   await tick();
   expect(document.querySelectorAll('.toast')).toHaveLength(1);
   expect(document.querySelector('.toast .message')).toHaveTextContent('Updated');
@@ -105,4 +105,100 @@ it('supports Shopify action, error and user-dismiss callbacks without calling on
   await tick();
   await fireEvent.click(document.querySelector('.dismiss button')!);
   expect(onDismiss).toHaveBeenCalledOnce();
+});
+it('shows a persistent loading spinner on the left and replaces it on completion', async () => {
+  vi.useFakeTimers();
+  const { toast } = setup();
+  const id = toast.show('Saving…', { loading: true });
+  await tick();
+  const spinner = document.querySelector('.toast .loading-indicator');
+  expect(spinner?.querySelector('canvas')).not.toBeNull();
+  expect(spinner).toHaveAttribute('aria-hidden', 'true');
+  expect(spinner?.nextElementSibling).toHaveClass('message');
+  await vi.advanceTimersByTimeAsync(6000);
+  expect(toast.showing).toBe(true);
+  expect(toast.update(id, 'Saved', { loading: false })).toBe(id);
+  await tick();
+  expect(document.querySelector('.toast .loading-indicator')).toBeNull();
+  expect(document.querySelector('.toast .message')).toHaveTextContent('Saved');
+  await vi.advanceTimersByTimeAsync(5000);
+  expect(toast.showing).toBe(false);
+});
+it('respects an explicit loading toast duration', async () => {
+  vi.useFakeTimers();
+  const { toast } = setup();
+  toast.show('Loading', { loading: true, duration: 100 });
+  await tick();
+  await vi.advanceTimersByTimeAsync(100);
+  expect(toast.showing).toBe(false);
+});
+it('stacks different IDs newest first and updates an existing ID in place', async () => {
+  const { toast } = setup({ duration: 0 });
+  toast.show('First', { id: 'first' });
+  toast.show('Saving', { id: 'second', loading: true });
+  await tick();
+  expect([...document.querySelectorAll('.toast .message')].map((el) => el.textContent)).toEqual([
+    'Saving',
+    'First',
+  ]);
+  expect(toast.show('Saved', { id: 'second' })).toBe('second');
+  await tick();
+  expect(document.querySelectorAll('.toast')).toHaveLength(2);
+  expect(document.querySelector('.loading-indicator')).toBeNull();
+  toast.hide('second');
+  await tick();
+  expect(toast.showing).toBe(true);
+  expect(document.querySelector('.toast:not([hidden]) .message')).toHaveTextContent('First');
+});
+it('expands on hover/focus and pauses all stacked timers until interaction ends', async () => {
+  vi.useFakeTimers();
+  const { toast } = setup({ duration: 1000 });
+  toast.show('First', { id: 'first' });
+  toast.show('Second', { id: 'second' });
+  await tick();
+  const region = document.querySelector('.toast-viewport')!;
+  await vi.advanceTimersByTimeAsync(300);
+  await fireEvent.pointerEnter(region);
+  expect(document.querySelector('.toast-stack')).toHaveAttribute('data-expanded', 'true');
+  await vi.advanceTimersByTimeAsync(2000);
+  expect(toast.showing).toBe(true);
+  await fireEvent.focusIn(region.querySelector('button')!);
+  await fireEvent.pointerLeave(region);
+  expect(document.querySelector('.toast-stack')).toHaveAttribute('data-expanded', 'true');
+  await fireEvent.focusOut(region.querySelector('button')!, { relatedTarget: document.body });
+  expect(document.querySelector('.toast-stack')).toHaveAttribute('data-expanded', 'false');
+  await vi.advanceTimersByTimeAsync(700);
+  expect(toast.showing).toBe(false);
+});
+it('maintains separate lifetimes for each ID', async () => {
+  vi.useFakeTimers();
+  const { toast } = setup();
+  toast.show('Short', { id: 'short', duration: 100 });
+  toast.show('Persistent', { id: 'persistent', duration: 0 });
+  await tick();
+  await vi.advanceTimersByTimeAsync(100);
+  expect(document.querySelector('.toast:not([hidden]) .message')).toHaveTextContent('Persistent');
+  expect(toast.showing).toBe(true);
+  toast.hide('persistent');
+  expect(toast.showing).toBe(false);
+});
+
+it('stacks by default and destroys only the requested toast without disposing the controller', async () => {
+  const { toast } = setup({ duration: 0 });
+  const first = toast.show('First');
+  const second = toast.show('Second');
+  expect(first).not.toBe(second);
+  await tick();
+  expect(document.querySelectorAll('.toast')).toHaveLength(2);
+  expect(document.querySelector('.stack-toggle')).toBeNull();
+  toast.destroy(first);
+  await tick();
+  expect(document.querySelectorAll('.toast')).toHaveLength(1);
+  expect(document.querySelector('.message')).toHaveTextContent('Second');
+  expect(toast.update(first, 'Missing')).toBeUndefined();
+  toast.show('Third');
+  await tick();
+  expect(document.querySelectorAll('.toast')).toHaveLength(2);
+  toast.destroy();
+  expect(document.querySelector('[aria-label="Notifications"]')).toBeNull();
 });

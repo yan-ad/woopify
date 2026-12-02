@@ -57,3 +57,34 @@ const id = toast.show('Could not save. Your changes are still here.', {
 Error toasts temporarily take priority over an unresolved Save Bar. Navigation is unlocked while the toast is displayed; after it exits, the Save Bar returns and navigation protection reactivates. Normal confirmation toasts continue waiting behind unsaved changes. Close dismissal slides the toast upward before it disappears; reduced-motion users receive a short fade.
 
 Navigation protection follows the visible feedback: toast mode allows navigation (including explicit router guards and leave confirmation), even if unsaved changes remain. Returning to Save Bar mode restores protection. Navigating away while an error toast is displayed can therefore abandon unsaved changes.
+
+## Loading
+
+```ts
+const id = toast.show('Saving…', { loading: true });
+try {
+  await saveChanges();
+  toast.update(id, 'Saved successfully', { loading: false });
+} catch {
+  toast.update(id, 'Could not save', { loading: false, isError: true });
+}
+// Alternatively: toast.hide(id);
+```
+
+`loading: true` shows the shared M3 Spinner on the left. It stays visible by default; an explicit `duration` (including useToast defaults) overrides this. Use update(id, message, { loading: false }) to complete a loading toast. Existing actions, dismissal, focus behavior and reduced motion still apply.
+
+## Stacking, updating and destroying
+
+```ts
+const upload = toast.show('Uploading…', { loading: true });
+const order = toast.show('Order created'); // Stacks automatically
+
+toast.update(upload, 'Upload complete', { loading: false });
+toast.hide(order); // Dismiss normally
+toast.destroy(upload); // Remove immediately
+toast.destroy(); // Dispose controller and all its toasts
+```
+
+Each show call generates a new ID by default. Explicit IDs can still be reused to update a card. Hover or keyboard focus expands the stack and pauses all timers; deeper cards have progressively lower opacity while collapsed. There is no toast counter. Each card retains independent duration, callbacks and loading state.
+
+`update(id, message, options?)` preserves unspecified options and restarts the timer. Completing a loading toast with `loading: false` restores normal duration unless explicitly supplied. Unknown IDs are ignored. `destroy(id)` does not dispose the controller; `destroy()` does. `hide()` targets the latest ID. `showing` reflects any visible owned toast; `state` describes the latest shown/updated toast. Use unique explicit IDs across controllers.
