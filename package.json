@@ -43,7 +43,7 @@
     "build:docs": "vite build --outDir build"
   },
   "dependencies": {
-    "@tanstack/table-core": "9.3.1"
+    "@tanstack/table-core": "^9.3.1"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

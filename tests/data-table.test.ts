@@ -38,9 +38,9 @@ it('sorts data, paginates and pins the selection, first and action columns', asy
   await fireEvent.click(getByRole('button', { name: 'Next page' }));
   expect(container.querySelector('tbody tr')).toHaveTextContent('Charlie');
   const cells = container.querySelectorAll('tbody tr:first-child td');
-  expect((cells[0] as HTMLElement).style.left).toBe('0px');
-  expect((cells[1] as HTMLElement).style.left).toBe('40px');
-  expect((cells[3] as HTMLElement).style.right).toBe('0px');
+  expect((cells[0] as HTMLElement).style.insetInlineStart).toBe('0px');
+  expect((cells[1] as HTMLElement).style.insetInlineStart).toBe('40px');
+  expect((cells[3] as HTMLElement).style.insetInlineEnd).toBe('0px');
 });
 it('selects rows without replacing column headers or rendering bulk actions', async () => {
   const onselectionchange = vi.fn();
@@ -167,4 +167,23 @@ it('delegates noninteractive row clicks without hijacking selection or double-ac
 it('does not mark ordinary rows as hover-delegated', () => {
   const { container } = render(DataTable, { data, columns, getRowId: (row) => row.id });
   expect(container.querySelector('tbody tr')).not.toHaveClass('clickable');
+});
+
+it('keeps the page checkbox indeterminate only while some page rows are selected', async () => {
+  const { getByRole } = render(DataTable, {
+    data,
+    columns,
+    getRowId: (row) => row.id,
+  });
+  const all = getByRole('checkbox', { name: 'Select all rows on this page' }) as HTMLInputElement;
+  expect(all.checked).toBe(false);
+  expect(all.indeterminate).toBe(false);
+  await fireEvent.click(getByRole('checkbox', { name: 'Select row 1' }));
+  expect(all.indeterminate).toBe(true);
+  await fireEvent.click(all);
+  expect(all.checked).toBe(true);
+  expect(all.indeterminate).toBe(false);
+  await fireEvent.click(all);
+  expect(all.checked).toBe(false);
+  expect(all.indeterminate).toBe(false);
 });

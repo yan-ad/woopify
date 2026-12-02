@@ -1,11 +1,46 @@
+<script module lang="ts">
+  import {
+    tableFeatures,
+    columnOrderingFeature,
+    columnPinningFeature,
+    columnSizingFeature,
+    columnVisibilityFeature,
+    rowPaginationFeature,
+    rowSelectionFeature,
+    rowSortingFeature,
+    createSortedRowModel,
+    createPaginatedRowModel,
+    sortFn_alphanumeric,
+    sortFn_basic,
+    sortFn_datetime,
+    sortFn_text,
+  } from '@tanstack/table-core';
+  import { storeReactivityBindings } from '@tanstack/table-core/store-reactivity-bindings';
+
+  const features = tableFeatures({
+    coreReactivityFeature: storeReactivityBindings(),
+    columnOrderingFeature,
+    columnPinningFeature,
+    columnSizingFeature,
+    columnVisibilityFeature,
+    rowPaginationFeature,
+    rowSelectionFeature,
+    rowSortingFeature,
+    sortedRowModel: createSortedRowModel(),
+    paginatedRowModel: createPaginatedRowModel(),
+    sortFns: {
+      alphanumeric: sortFn_alphanumeric,
+      basic: sortFn_basic,
+      datetime: sortFn_datetime,
+      text: sortFn_text,
+    },
+  });
+</script>
+
 <script lang="ts" generics="T extends Record<string, any>">
   import { onMount, tick, untrack } from 'svelte';
   import {
-    createTable,
-    getCoreRowModel,
-    getSortedRowModel,
-    getFilteredRowModel,
-    getPaginationRowModel,
+    constructTable,
     type ColumnDef,
     type Column,
     type RowSelectionState,
@@ -69,7 +104,7 @@
     canScrollRight = $state(false);
   const hasHorizontalOverflow = $derived(canScrollLeft || canScrollRight);
   function scrollHorizontally(direction: -1 | 1) {
-    const pinnedWidth = table.getLeftTotalSize() + table.getRightTotalSize();
+    const pinnedWidth = table.getStartTotalSize() + table.getEndTotalSize();
     const distance = Math.max(120, scrollRegion.clientWidth - pinnedWidth - 32);
     scrollRegion.scrollBy({
       left: direction * distance,
@@ -182,7 +217,7 @@
       });
     }),
   );
-  const definitions = $derived.by<ColumnDef<T>[]>(() => [
+  const definitions = $derived.by<ColumnDef<typeof features, T>[]>(() => [
     ...(selectable
       ? [{ id: '__select', size: 40, enableSorting: false, enableHiding: false }]
       : []),
@@ -202,24 +237,13 @@
     onpaginationchange?.(next);
   }
   const table = $derived.by(() =>
-    createTable<T>({
+    constructTable<typeof features, T>({
+      features,
       data: filteredData,
       columns: definitions,
       getRowId,
       state: {
         columnSizing: {},
-        columnSizingInfo: {
-          startOffset: null,
-          startSize: null,
-          deltaOffset: null,
-          deltaPercentage: null,
-          isResizingColumn: false,
-          columnSizingStart: [],
-        },
-        columnFilters: [],
-        globalFilter: undefined,
-        grouping: [],
-        expanded: {},
         sorting,
         pagination,
         rowSelection: Object.fromEntries(selectedIds.map((id) => [id, true])),
@@ -232,11 +256,10 @@
           ...(rowActions.length ? ['__actions'] : []),
         ],
         columnPinning: {
-          left: [...(selectable ? ['__select'] : []), ...(columns[0] ? [columns[0].id] : [])],
-          right: rowActions.length ? ['__actions'] : [],
+          start: [...(selectable ? ['__select'] : []), ...(columns[0] ? [columns[0].id] : [])],
+          end: rowActions.length ? ['__actions'] : [],
         },
       },
-      onStateChange: () => {},
       renderFallbackValue: '',
       onSortingChange: (updater) => {
         sorting = resolve(updater, sorting);
@@ -255,12 +278,7 @@
           data.filter((row) => selectedIds.includes(getRowId(row))),
         );
       },
-      getCoreRowModel: getCoreRowModel(),
-      getSortedRowModel: getSortedRowModel(),
-      getFilteredRowModel: getFilteredRowModel(),
-      getPaginationRowModel: getPaginationRowModel(),
       manualSorting: manual,
-      manualFiltering: manual,
       manualPagination: manual,
       rowCount: manual ? (rowCount ?? data.length) : undefined,
       enableRowSelection: selectable,
@@ -282,9 +300,9 @@
   const start = $derived(total ? pagination.pageIndex * pagination.pageSize + 1 : 0);
   const end = $derived(Math.min(start + rows.length - 1, total));
   const columnOf = (id: string) => columns.find((c) => c.id === id);
-  function pinnedStyle(column: Column<T>) {
+  function pinnedStyle(column: Column<typeof features, T>) {
     const pin = column.getIsPinned();
-    return `width:${column.getSize()}px;min-width:${column.getSize()}px;${pin ? `position:sticky;${pin === 'left' ? 'left' : 'right'}:${pin === 'left' ? column.getStart('left') : column.getAfter('right')}px;z-index:2;` : ''}`;
+    return `width:${column.getSize()}px;min-width:${column.getSize()}px;${pin ? `position:sticky;${pin === 'start' ? 'inset-inline-start' : 'inset-inline-end'}:${pin === 'start' ? column.getStart('start') : column.getAfter('end')}px;z-index:2;` : ''}`;
   }
   function delegateId(row: T, rowId: string) {
     return typeof clickDelegate === 'function'
@@ -399,11 +417,11 @@
         style={pinnedStyle(column)}
         class:pinned={!!column.getIsPinned()}
         class:fade-left={canScrollLeft &&
-          column.getIsPinned() === 'left' &&
-          column.getIsLastColumn('left')}
+          column.getIsPinned() === 'start' &&
+          column.getIsLastColumn('start')}
         class:fade-right={canScrollRight &&
-          column.getIsPinned() === 'right' &&
-          column.getIsFirstColumn('right')}
+          column.getIsPinned() === 'end' &&
+          column.getIsFirstColumn('end')}
         aria-sort={column.getIsSorted()
           ? column.getIsSorted() === 'asc'
             ? 'ascending'
@@ -414,7 +432,7 @@
         {#if column.id === '__select'}<Checkbox
             accessibilityLabel="Select all rows on this page"
             checked={table.getIsAllPageRowsSelected()}
-            indeterminate={table.getIsSomePageRowsSelected()}
+            indeterminate={table.getIsSomePageRowsSelected() && !table.getIsAllPageRowsSelected()}
             disabled={!rows.length || loading}
             onchange={(event) =>
               table.toggleAllPageRowsSelected((event.target as HTMLInputElement).checked)}
@@ -487,11 +505,11 @@
                   style={`${pinnedStyle(cell.column)}text-align:${column?.align ?? 'start'};`}
                   class:pinned={!!cell.column.getIsPinned()}
                   class:fade-left={canScrollLeft &&
-                    cell.column.getIsPinned() === 'left' &&
-                    cell.column.getIsLastColumn('left')}
+                    cell.column.getIsPinned() === 'start' &&
+                    cell.column.getIsLastColumn('start')}
                   class:fade-right={canScrollRight &&
-                    cell.column.getIsPinned() === 'right' &&
-                    cell.column.getIsFirstColumn('right')}
+                    cell.column.getIsPinned() === 'end' &&
+                    cell.column.getIsFirstColumn('end')}
                 >
                   {#if cell.column.id === '__select'}<Checkbox
                       accessibilityLabel={`Select row ${row.id}`}

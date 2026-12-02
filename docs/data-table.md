@@ -1,6 +1,6 @@
 # DataTable
 
-DataTable combines TanStack Table core v8 with Woopify FilterBar, Checkbox, Badge, Button, Menu, Switch, Banner and EmptyState. It does not depend on React. Selection and the first data column are pinned left; row actions are pinned right. The table scrolls horizontally inside its region rather than overflowing the document.
+DataTable combines TanStack Table core v9 with Woopify FilterBar, Checkbox, Badge, Button, Menu, Switch, Banner and EmptyState. It does not depend on React. Selection and the first data column are pinned left; row actions are pinned right. The table scrolls horizontally inside its region rather than overflowing the document.
 
 ```svelte
 <script lang="ts">
