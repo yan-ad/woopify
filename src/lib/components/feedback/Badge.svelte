@@ -1,6 +1,27 @@
+<script module lang="ts">
+  import type { Tone } from '../../types';
+  /** Utility tones label categories; semantic tones convey status. */
+  export type BadgeTone =
+    | Tone
+    | 'primary'
+    | 'purple'
+    | 'violet'
+    | 'indigo'
+    | 'blue'
+    | 'cyan'
+    | 'teal'
+    | 'green'
+    | 'lime'
+    | 'yellow'
+    | 'orange'
+    | 'red'
+    | 'pink'
+    | 'gray';
+</script>
+
 <script lang="ts">
   import type { IconSource } from '../content/icon-source';
-  import type { ChildrenProps, Tone } from '../../types';
+  import type { ChildrenProps } from '../../types';
   import Icon from '../content/Icon.svelte';
   let {
     children,
@@ -10,7 +31,7 @@
     size = 'base',
     icon,
   }: ChildrenProps & {
-    tone?: Tone;
+    tone?: BadgeTone;
     color?: 'base' | 'strong';
     size?: 'base' | 'large' | 'large-100';
     icon?: IconSource;
@@ -76,6 +97,10 @@
     inline-size: 16px;
     block-size: 16px;
   }
+  [data-tone='primary'] {
+    background: color-mix(in oklab, var(--woopify-primary, #101010) 16%, white);
+    color: color-mix(in oklab, var(--woopify-primary, #101010) 45%, black);
+  }
   [data-tone='info'] {
     background: #8ce1f8;
     color: #01596f;
@@ -95,6 +120,58 @@
   [data-tone='critical'] {
     background: #ffd0cc;
     color: #7e100c;
+  }
+  [data-tone='purple'] {
+    background: #f3e8ff;
+    color: #6b21a8;
+  }
+  [data-tone='violet'] {
+    background: #ede9fe;
+    color: #5b21b6;
+  }
+  [data-tone='indigo'] {
+    background: #e0e7ff;
+    color: #3730a3;
+  }
+  [data-tone='blue'] {
+    background: #dbeafe;
+    color: #1e40af;
+  }
+  [data-tone='cyan'] {
+    background: #cffafe;
+    color: #155e75;
+  }
+  [data-tone='teal'] {
+    background: #ccfbf1;
+    color: #115e59;
+  }
+  [data-tone='green'] {
+    background: #dcfce7;
+    color: #166534;
+  }
+  [data-tone='lime'] {
+    background: #ecfccb;
+    color: #3f6212;
+  }
+  [data-tone='yellow'] {
+    background: #fef9c3;
+    color: #854d0e;
+  }
+  [data-tone='orange'] {
+    background: #ffedd5;
+    color: #9a3412;
+  }
+  [data-tone='red'] {
+    background: #fee2e2;
+    color: #991b1b;
+  }
+  [data-tone='pink'] {
+    background: #fce7f3;
+    color: #9d174d;
+  }
+  [data-tone='gray'] {
+    background: #f3f4f6;
+    color: #374151;
   }
   [data-color='strong'] {
     font-weight: 700;

@@ -3,6 +3,35 @@
   import reference from './reference-examples.json';
   import ComboboxFetchExample from './ComboboxFetchExample.svelte';
   import ExampleCard from './ExampleCard.svelte';
+  import type { PreviewNode } from './playground-model';
+  const badgePalette = [
+    'primary',
+    'purple',
+    'violet',
+    'indigo',
+    'blue',
+    'cyan',
+    'teal',
+    'green',
+    'lime',
+    'yellow',
+    'orange',
+    'red',
+    'pink',
+    'gray',
+  ];
+  const badgePaletteExample = {
+    title: 'Primary and utility colors',
+    description:
+      'Use primary for theme-aware emphasis and utility colors for categories. Keep meaningful labels so color is not the only distinction.',
+    nodes: badgePalette.map((tone): PreviewNode => ({
+      name: 'Badge',
+      props: { tone },
+      children: [tone[0].toUpperCase() + tone.slice(1)],
+    })),
+    warnings: [],
+    source: '',
+  };
   let { name }: { name: string } = $props();
   const entry = $derived(reference.entries.find((entry) => entry.name === name));
 </script>
@@ -17,6 +46,9 @@
   {#each entry?.examples ?? [] as example, index}
     <ExampleCard {example} {index} />
   {/each}
+  {#if name === 'Badge'}
+    <ExampleCard example={badgePaletteExample} index={entry?.examples.length ?? 0} />
+  {/if}
   {#if ['Icon', 'Button', 'ButtonGroup', 'Badge', 'Chip', 'ClickableChip', 'Select', 'EmptyState', 'Section', 'Menu', 'Tooltip', 'Clickable', 'TextField', 'EmailField', 'PasswordField', 'NumberField', 'MoneyField'].includes(name)}<LucideIconExample
       {name}
     />{/if}

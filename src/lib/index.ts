@@ -111,3 +111,5 @@ export { woopify } from './utilities/woopify';
 
 export { default as PinInput } from './components/forms/PinInput.svelte';
 export type { PinInputProps } from './components/forms/PinInput.svelte';
+
+export type { BadgeTone } from './components/feedback/Badge.svelte';

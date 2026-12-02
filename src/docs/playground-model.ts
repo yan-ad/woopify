@@ -142,6 +142,31 @@ export function getDefinition(name: string): PlaygroundDefinition {
       supported: true,
     }));
   }
+  if (name === 'Badge' || name === 'Banner') {
+    const tone = definition.controls.find((control) => control.property === 'tone');
+    const extra =
+      name === 'Badge'
+        ? [
+            'primary',
+            'purple',
+            'violet',
+            'indigo',
+            'blue',
+            'cyan',
+            'teal',
+            'green',
+            'lime',
+            'yellow',
+            'orange',
+            'red',
+            'pink',
+            'gray',
+          ]
+        : ['primary'];
+    for (const value of extra)
+      if (tone && !tone.options.some((option) => option.value === value))
+        tone.options.push({ value, label: value, disabled: false, selected: false });
+  }
   definition.props = propsFor(definition);
   // selected Choice children are retained, while the parent value makes SSR selection deterministic.
   if (name === 'ChoiceList') {

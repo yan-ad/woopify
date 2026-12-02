@@ -8,7 +8,7 @@
   }
 
   /** Tones supported by Polaris `s-banner`. `auto` renders like `info`. */
-  export type Tone = 'auto' | 'info' | 'success' | 'warning' | 'critical';
+  export type Tone = 'auto' | 'primary' | 'info' | 'success' | 'warning' | 'critical';
 
   export interface BannerProps extends ChildrenProps {
     /** Bold text shown before the message, on the same line when it fits. */
@@ -127,6 +127,16 @@
   .banner *::before,
   .banner *::after {
     box-sizing: border-box;
+  }
+  .banner[data-tone='primary'] {
+    --bg: color-mix(in oklab, var(--woopify-primary, #101010) 12%, white);
+    --text: color-mix(in oklab, var(--woopify-primary, #101010) 35%, black);
+    --text-2: color-mix(in oklab, var(--woopify-primary, #101010) 45%, black);
+    --icon: color-mix(in oklab, var(--woopify-primary, #101010) 55%, black);
+    --glyph: #fff;
+    --action: color-mix(in oklab, var(--woopify-primary, #101010) 20%, white);
+    --action-hover: color-mix(in oklab, var(--woopify-primary, #101010) 26%, white);
+    --action-active: color-mix(in oklab, var(--woopify-primary, #101010) 32%, white);
   }
   .banner[data-tone='success'] {
     --bg: #e6fdd4;
