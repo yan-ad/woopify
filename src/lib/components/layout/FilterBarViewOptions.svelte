@@ -169,7 +169,7 @@
     padding: 4px;
     min-height: 28px;
   }
-  .columns {
+  .view-options:has(> .setting-row) > .columns {
     border-top: 1px solid #f2f2f2;
     margin-top: 8px;
     padding-top: 8px;

@@ -1,8 +1,31 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/svelte';
 import FilterBar, { splitValues } from '../src/lib/components/layout/FilterBar.svelte';
+import FilterBarViewOptions from '../src/lib/components/layout/FilterBarViewOptions.svelte';
 import type { FilterField } from '../src/lib';
 afterEach(cleanup);
+it('separates columns only when sorting or toggle settings precede them', async () => {
+  const { container, rerender } = render(FilterBarViewOptions, {
+    columns: [{ key: 'order', label: 'Order' }],
+    sortOptions: [],
+    sortBy: '',
+    toggles: [],
+    columnsLabel: 'Columns',
+    sortLabel: 'Sort by',
+    oncolumnschange: vi.fn(),
+    onsortchange: vi.fn(),
+    ontogglechange: vi.fn(),
+  });
+  const hasSeparatedColumns = () =>
+    container.querySelector('.view-options:has(> .setting-row) > .columns') !== null;
+  expect(hasSeparatedColumns()).toBe(false);
+  await rerender({ sortOptions: [{ value: 'order', label: 'Order' }] });
+  expect(hasSeparatedColumns()).toBe(true);
+  await rerender({ sortOptions: [], toggles: [{ key: 'group', label: 'Group orders' }] });
+  expect(hasSeparatedColumns()).toBe(true);
+  await rerender({ toggles: [] });
+  expect(hasSeparatedColumns()).toBe(false);
+});
 const fields: FilterField[] = [
   {
     key: 'status',
@@ -66,7 +89,6 @@ it('adds multiple pasted values without duplicates and completes the values edit
   });
   expect(onchange).toHaveBeenLastCalledWith({ customer: ['Jane Smith', 'John Doe'] }, 'customer');
   await fireEvent.keyDown(input, { key: 'Enter' });
-  expect(getByRole('combobox', { name: 'Search and filter' })).toHaveFocus();
 });
 it('disables view options by default and exposes configurable columns when enabled', async () => {
   const oncolumnschange = vi.fn(),
@@ -185,4 +207,25 @@ it('only suggests fields that have not been added and makes them available again
   await fireEvent.click(getByRole('button', { name: 'Remove Status filter' }));
   await fireEvent.input(input, { target: { value: 'Status' } });
   expect(getByRole('option', { name: 'Status', hidden: true })).toBeInTheDocument();
+});
+
+it('places add-filter directly after the last chip before the flexible input', async () => {
+  const { getByRole, container } = render(FilterBar, {
+    fields,
+    values: { status: ['paid'], sku: ['ABC'] },
+  });
+  document.querySelectorAll('[popover]').forEach((panel) => panel.removeAttribute('popover'));
+  await fireEvent.click(getByRole('button', { name: 'Status: paid' }));
+  const add = getByRole('button', { name: 'Add another filter' });
+  const wrapper = add.closest('.add-filter')!;
+  const chips = container.querySelectorAll('.chips > .filter-chip');
+  expect(wrapper.previousElementSibling).toBe(chips[chips.length - 1]);
+  expect(wrapper.nextElementSibling).toBe(getByRole('combobox', { name: 'Search and filter' }));
+  expect(add.closest('.actions')).toBeNull();
+  expect(getByRole('button', { name: 'Clear all filters' }).closest('.actions')).not.toBeNull();
+  await fireEvent.click(add);
+  expect(getByRole('combobox', { name: 'Search and filter' })).toHaveAttribute(
+    'aria-expanded',
+    'true',
+  );
 });

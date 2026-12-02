@@ -430,6 +430,19 @@
           />
         </span>
       {/each}
+      {#if editing}<span class="add-filter"
+          ><Button
+            variant="tertiary"
+            icon="plus-circle"
+            accessibilityLabel="Add another filter"
+            onclick={() => {
+              editing = null;
+              pending = null;
+              pickerOpen = true;
+              input.focus();
+            }}
+          /></span
+        >{/if}
       <input
         bind:this={input}
         id={`${id}-input`}
@@ -461,17 +474,7 @@
       />
     </div>
     <div class="actions">
-      {#if editing}<Button
-          variant="tertiary"
-          icon="plus-circle"
-          accessibilityLabel="Add another filter"
-          onclick={() => {
-            editing = null;
-            pending = null;
-            pickerOpen = true;
-            input.focus();
-          }}
-        />{/if}{#if clearable && (applied.length || text)}<Button
+      {#if clearable && (applied.length || text)}<Button
           variant="tertiary"
           icon="x-circle"
           accessibilityLabel="Clear all filters"
@@ -739,6 +742,9 @@
 
 <style>
   .filter-bar {
+    --filter-chip-tint: color-mix(in oklab, var(--woopify-primary, #101010) 12%, transparent);
+    --filter-chip-ink: color-mix(in oklab, var(--woopify-primary, #101010) 45%, black);
+    --filter-focus: color-mix(in oklab, var(--woopify-primary, #101010) 65%, black);
     width: 100%;
     min-width: 0;
     color: #303030;
@@ -748,19 +754,26 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    min-height: 40px;
+    min-height: 36px;
     padding: 4px 8px;
     box-sizing: border-box;
     border-radius: 12px;
     background: #fff;
     box-shadow:
-      0 1px 0 #1a1a1a12,
-      0 0 0 1px #1a1a1a12;
+      0 0 2px rgba(0, 0, 0, 0.23),
+      0 3px 24px rgba(0, 0, 0, 0.06);
   }
   .bar:focus-within {
-    box-shadow:
-      0 0 0 1px #5083f0,
-      0 0 0 3px #3573f60f;
+    outline: 1px solid var(--filter-focus);
+    outline-offset: 1px;
+  }
+  @supports (color: oklch(from black l c h / 0.1)) {
+    .filter-bar {
+      /* Dark primaries need less opacity; lighter colors need more visible tint. */
+      --filter-chip-tint: oklch(
+        from var(--woopify-primary, #101010) l c h / clamp(0.08, calc(0.08 + l * 0.18), 0.24)
+      );
+    }
   }
   .scope-control {
     flex: none;
@@ -797,7 +810,7 @@
     --filter-scope-background: #dedede;
   }
   .scope-option:focus-visible {
-    outline: 2px solid #005bd3;
+    outline: 2px solid var(--filter-focus);
     outline-offset: -2px;
   }
   .scope-menu {
@@ -840,7 +853,8 @@
     width: 20px;
     height: 20px;
   }
-  .actions :global(.woopify-button) {
+  .actions :global(.woopify-button),
+  .add-filter :global(.woopify-button) {
     color: #616161;
   }
   .filter-search-icon {
@@ -854,11 +868,16 @@
     block-size: 20px;
   }
   .actions :global(.woopify-button .icon svg),
+  .add-filter :global(.woopify-button .icon svg),
   .filter-search-icon :global(svg) {
     width: 20px;
     height: 20px;
     inline-size: 20px;
     block-size: 20px;
+  }
+  .add-filter {
+    display: inline-flex;
+    flex: none;
   }
   .chips {
     display: flex;
@@ -889,15 +908,15 @@
   .filter-chip {
     display: inline-flex;
     align-items: center;
-    height: 24px;
+    height: 22px;
     min-width: 0;
     max-width: min(360px, 100%);
     border-radius: 6px;
-    background: #cce6fb;
+    background: var(--filter-chip-tint);
   }
   .filter-chip.editing,
   .filter-chip:focus-within {
-    outline: 2px solid #5083f0;
+    outline: 2px solid var(--filter-focus);
     outline-offset: 1px;
   }
   .filter-bar .filter-chip > button.chip-edit:focus,
@@ -910,13 +929,13 @@
     display: flex;
     align-items: stretch;
     min-width: 0;
-    height: 24px;
+    height: 22px;
     padding: 0;
     margin: 0;
     border: 0;
     border-radius: 6px;
     background: transparent;
-    font: 12px/24px var(--woopify-font-family, ui-sans-serif, system-ui, sans-serif);
+    font: 13px/22px var(--woopify-font-family, ui-sans-serif, system-ui, sans-serif);
     cursor: pointer;
   }
   .chip-label {
@@ -928,18 +947,18 @@
   }
   .chip-value {
     padding: 0 6px;
-    color: #00406b;
+    color: var(--filter-chip-ink);
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
   }
   .filter-chip :global(.woopify-button[data-icon-only]) {
     width: 22px;
-    height: 24px;
+    height: 22px;
     min-width: 22px !important;
-    min-height: 24px;
+    min-height: 22px;
     padding: 3px;
-    color: #00406b;
+    color: var(--filter-chip-ink);
     background: transparent;
   }
   .filter-chip :global(.woopify-button svg) {
