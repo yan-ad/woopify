@@ -77,11 +77,12 @@ npm ci
 npm run dev
 ```
 
-| Command            | Purpose                                       |
-| ------------------ | --------------------------------------------- |
-| `npm run validate` | Formatting, lint, types, and client/SSR tests |
-| `npm run build`    | Build the documentation app                   |
-| `npm run package`  | Build the component library and declarations  |
+| Command              | Purpose                                       |
+| -------------------- | --------------------------------------------- |
+| `npm run validate`   | Formatting, lint, types, and client/SSR tests |
+| `npm run build`      | Build only the component library in `dist/`   |
+| `npm run build:docs` | Build the documentation app in `build/`       |
+| `npm run package`    | Build the component library and declarations  |
 
 Read more: [AppRoot](docs/app-root.md) · [Save bar](docs/save-bar.md) · [Toast](docs/toast.md) · [Theming](docs/theming.md) · [Development](docs/development.md) · [Parity status](docs/polaris-parity-status.md)
 

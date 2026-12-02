@@ -25,7 +25,7 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "check": "svelte-check --tsconfig ./tsconfig.json --diagnostic-sources js,svelte",
-    "build": "vite build --outDir build",
+    "build": "npm run package",
     "package": "node scripts/package.mjs",
     "test": "vitest run && vitest run --config vitest.ssr.config.ts",
     "test:e2e": "playwright test",

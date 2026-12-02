@@ -31,3 +31,12 @@ it('excludes capture-only HTML while keeping live playground controls', () => {
 it('does not alter unrelated JSON or original source files', () => {
   expect(docsMetadataPlugin().transform('{}', '/repo/src/docs/catalog.json')).toBeUndefined();
 });
+it('keeps the default component build separate from the docs build', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const pkg = JSON.parse(await readFile('package.json', 'utf8'));
+  expect(pkg.scripts.build).toBe('npm run package');
+  expect(pkg.scripts['build:docs']).toBe('vite build --outDir build');
+  expect(pkg.files).toEqual(['dist']);
+  const packaging = await readFile('scripts/package.mjs', 'utf8');
+  expect(packaging).toContain("fs.cp('src/lib', staging");
+});

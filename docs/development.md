@@ -28,7 +28,7 @@ Use **task: spawn** for the validation, formatting, lint-fix, and docs-server ta
 | `npm run lint:fix`     | Apply safe Oxlint fixes and report remaining diagnostics.                            |
 | `npm run check`        | Run TypeScript and Svelte compiler/accessibility diagnostics.                        |
 | `npm run validate`     | Check formatting, lint, types/Svelte diagnostics, and unit/SSR tests.                |
-| `npm run build`        | Build the documentation application.                                                 |
+| `npm run build`        | Build only the component library in `dist/`.                                         |
 | `npm run package`      | Generate distributable Svelte sources and declarations.                              |
 
 Oxfmt owns whitespace and formatting; Oxlint owns supported correctness rules. `svelte-check` remains necessary for Svelte-specific diagnostics. Type-aware Oxlint rules are not enabled; TypeScript checks remain part of `npm run check`.
@@ -66,3 +66,5 @@ Docs use pathname routes such as `/button`, `/combobox`, and `/getting-started`,
 The Vercel SPA rewrite sends documentation routes to index.html; Vercel serves matching static assets normally. `public/` is copied into the build, including the pinned WordPress compatibility fixture. Vercel does not use the Netlify-style public/_redirects file; vercel.json supplies its fallback.
 
 To verify locally: `npm run build:docs`, then `npx vite preview --outDir build`. `npm run package` produces the npm library in dist and is not the documentation deployment command. Deploying the docs does not publish the npm package. Deploy at the domain root with the default Vite base; subpath hosting requires a matching Vite base and rewrite configuration.
+
+`npm run build:docs` explicitly builds the documentation application into `build/`. The default `npm run build` and `npm run package` copy only `src/lib` into the library distribution. Docs sources, examples, public WordPress fixtures, and docs fonts/icons are excluded from the npm tarball. Svelte components are distributed as preprocessed Svelte sources with compiled scoped CSS and declarations, for the consuming Svelte app to compile.

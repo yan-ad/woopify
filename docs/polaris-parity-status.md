@@ -27,7 +27,7 @@ The 85% Shopify-like experience ambition in the README is a broader product-expe
 
 ## Verification
 
-Use `npm run validate`, `npm run build`, and `npm run package` to verify formatting, lint, types, client/SSR tests, documentation compilation, and distribution packaging. Targeted browser checks cover the interactions and WordPress compatibility fixes recorded during development.
+Use `npm run validate`, `npm run build:docs`, and `npm run build` to verify formatting, lint, types, client/SSR tests, documentation compilation, and distribution packaging. Targeted browser checks cover the interactions and WordPress compatibility fixes recorded during development.
 
 Completion does **not** imply official Shopify endorsement, a certified drop-in replacement, exhaustive browser/assistive-technology certification, or verified 100% pixel equality across every state. Future regressions or upstream changes can require further work without changing the historical milestone.
 
