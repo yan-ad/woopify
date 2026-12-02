@@ -76,14 +76,17 @@ it('emits server query state without sorting server-owned rows locally', async (
   await fireEvent.click(getByRole('button', { name: 'Next page' }));
   expect(onpaginationchange).toHaveBeenLastCalledWith({ pageIndex: 1, pageSize: 2 });
 });
-it('shows an empty state and hides pagination for no rows', () => {
-  const { getByRole, queryByRole } = render(DataTable, {
+it('shows an empty-state icon and hides headers and pagination for no rows', () => {
+  const { getByRole, queryByRole, container } = render(DataTable, {
     data: [],
     columns,
     getRowId: (row) => String(row.id),
   });
   expect(getByRole('heading', { name: 'No results found' })).toBeInTheDocument();
   expect(queryByRole('navigation', { name: 'Table pagination' })).toBeNull();
+  expect(container.querySelector('thead')).toBeNull();
+  expect(container.querySelector('.floating-header')).toBeNull();
+  expect(container.querySelector('.empty-state .graphic svg')).not.toBeNull();
 });
 it('matches option filters exactly instead of matching substrings', () => {
   const { container } = render(DataTable, {
@@ -186,4 +189,29 @@ it('keeps the page checkbox indeterminate only while some page rows are selected
   await fireEvent.click(all);
   expect(all.checked).toBe(false);
   expect(all.indeterminate).toBe(false);
+});
+
+it('uses the shared empty state and clears search, filters and pagination', async () => {
+  const onfilterchange = vi.fn();
+  const onpaginationchange = vi.fn();
+  const { getByRole, getByText, container } = render(DataTable, {
+    data,
+    columns,
+    getRowId: (row) => row.id,
+    filters: [{ key: 'status', label: 'Status', type: 'values' }],
+    filterValues: { status: ['Unknown'] },
+    emptyHeading: 'No orders found',
+    onfilterchange,
+    onpaginationchange,
+  });
+  expect(getByRole('heading', { name: 'No orders found' }).closest('.empty-state')).not.toBeNull();
+  expect(getByText('Try changing the filters or search terms for this view')).toBeInTheDocument();
+  const search = getByRole('combobox', { name: 'Search and filter' });
+  await fireEvent.input(search, { target: { value: 'no match' } });
+  await fireEvent.click(getByRole('button', { name: 'Clear search and filters' }));
+  expect(search).toHaveValue('');
+  expect(onfilterchange).toHaveBeenLastCalledWith({});
+  expect(onpaginationchange).toHaveBeenLastCalledWith({ pageIndex: 0, pageSize: 50 });
+  expect(container.querySelectorAll('tbody tr')).toHaveLength(3);
+  expect(container.querySelector('thead')).not.toBeNull();
 });

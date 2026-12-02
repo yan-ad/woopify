@@ -180,6 +180,18 @@
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
   });
+  export function clear() {
+    values = {};
+    text = '';
+    editing = null;
+    pending = null;
+    pickerOpen = false;
+    editorQuery = '';
+    draft = '';
+    onchange?.(values, null);
+    onclear?.();
+    input?.focus();
+  }
   function commit(key: string, list: string[]) {
     const next: FilterValues = {};
     let placed = false;
@@ -478,16 +490,7 @@
           variant="tertiary"
           icon="x-circle"
           accessibilityLabel="Clear all filters"
-          onclick={() => {
-            values = {};
-            text = '';
-            editing = null;
-            pending = null;
-            pickerOpen = false;
-            onchange?.(values, null);
-            onclear?.();
-            input.focus();
-          }}
+          onclick={clear}
         />{/if}{#if actions}{@render actions()}{:else if viewOptions && columns.length}<Button
           variant="tertiary"
           id={`${id}-view-trigger`}

@@ -53,3 +53,11 @@ The demo uses the compact reference density: 32px rows, explicit pixel column wi
 Set `clickDelegate="control-id"` or `clickDelegate={row => `order-${row.id}`}` to activate an interactive descendant with that ID when the noninteractive part of its row is clicked. Custom cell snippets can supply the target link or button. `rowHref` and `onrowclick` automatically delegate to the generated first-column link. Delegated rows show a pointer cursor and hover fill, including the matching pinned-edge fades. Ordinary rows do not receive a hover fill; selected rows retain their selection fill.
 
 Checkboxes, labels, links, buttons, editable controls, modified clicks, text selection, disabled targets, and loading rows are not hijacked. Keyboard users activate the original link/button; the table row is not added as a redundant tab stop.
+
+## Empty results
+
+Empty results use Woopify `EmptyState` with a `Clear search and filters` action. It clears the FilterBar search text and applied filters, resets the page index, and calls the existing filter/pagination callbacks for server queries.
+
+When there are no visible rows, column headers and floating header/scroll controls are hidden. A search icon appears above the heading; supply `emptyIcon` to use another app-registered icon name or icon component.
+
+Customize the copy with `emptyHeading`, `emptyDescription`, and `emptyActionLabel`. The orders example uses `emptyHeading="No orders found"` and `emptyDescription="Try changing the filters or search terms for this view"`.

@@ -95,6 +95,8 @@
   </p>
 {/if}
 <DataTable
+  emptyHeading="No orders found"
+  emptyDescription="Try changing the filters or search terms for this view"
   {data}
   {columns}
   getRowId={(row) => row.id}

@@ -56,7 +56,11 @@ export interface DataTableProps<T> extends LockedProps {
   loading?: boolean;
   error?: string;
   emptyHeading?: string;
+  /** App-registered icon name or component shown above the empty-state heading. Defaults to search. */
+  emptyIcon?: IconSource;
   emptyDescription?: string;
+  /** Label for the empty-state action that clears search/filters and resets pagination. */
+  emptyActionLabel?: string;
   /** ID of an interactive descendant, or a per-row target ID. */
   clickDelegate?: string | ((row: T) => string | undefined);
   rowHref?: (row: T) => string;

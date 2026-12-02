@@ -86,7 +86,9 @@
     loading = false,
     error,
     emptyHeading = 'No results found',
-    emptyDescription = 'Try changing your search or filters.',
+    emptyIcon = 'search',
+    emptyDescription = 'Try changing the filters or search terms for this view',
+    emptyActionLabel = 'Clear search and filters',
     clickDelegate,
     rowHref,
     onrowclick,
@@ -97,7 +99,7 @@
   let configuredColumns = $state<FilterColumn[]>([]);
   let viewportWidth = $state(800);
   let scrollRegion: HTMLDivElement;
-  let originalHead: HTMLTableSectionElement;
+  let originalHead = $state<HTMLTableSectionElement>();
   let floatingRegion = $state<HTMLDivElement>();
   let floating = $state(false);
   let canScrollLeft = $state(false),
@@ -120,7 +122,12 @@
     let frame = 0;
     const update = () => {
       frame = 0;
-      if (!scrollRegion || !originalHead) return;
+      if (!scrollRegion || !originalHead) {
+        floating = false;
+        canScrollLeft = false;
+        canScrollRight = false;
+        return;
+      }
       canScrollLeft = scrollRegion.scrollLeft > 1;
       canScrollRight =
         scrollRegion.scrollLeft + scrollRegion.clientWidth < scrollRegion.scrollWidth - 1;
@@ -343,6 +350,11 @@
       return;
     control.click();
   }
+  let filterBar = $state<FilterBar>();
+  function clearSearchAndFilters() {
+    if (filterBar) filterBar.clear();
+    else changeFilters({});
+  }
   function changeFilters(next: typeof filterValues) {
     filterValues = next;
     setPage({ ...pagination, pageIndex: 0 });
@@ -454,6 +466,7 @@
 
 <div {id} class="woopify-data-table">
   {#if showFilterBar}<FilterBar
+      bind:this={filterBar}
       fields={filters}
       values={filterValues}
       onchange={changeFilters}
@@ -483,12 +496,12 @@
               style:width={`${column.getSize()}px`}
             />{/each}</colgroup
         >
-        <thead
-          bind:this={originalHead}
-          aria-hidden={floating ? true : undefined}
-          inert={floating}
-          style:visibility={floating ? 'hidden' : undefined}>{@render headerCells()}</thead
-        >
+        {#if rows.length}<thead
+            bind:this={originalHead}
+            aria-hidden={floating ? true : undefined}
+            inert={floating}
+            style:visibility={floating ? 'hidden' : undefined}>{@render headerCells()}</thead
+          >{/if}
 
         <tbody class:loading>
           {#each rows as row (row.id)}
@@ -563,18 +576,24 @@
             </tr>{:else}<tr
               ><td colspan={table.getVisibleLeafColumns().length} class="empty-cell"
                 ><div class="empty-visible" style:width={`${Math.max(0, viewportWidth - 48)}px`}>
-                  <EmptyState heading={emptyHeading}>{emptyDescription}</EmptyState>
+                  <EmptyState heading={emptyHeading} graphicType="icon">
+                    {#snippet graphic()}<Icon type={emptyIcon} color="subdued" />{/snippet}
+                    {#snippet primaryAction()}
+                      <Button onclick={clearSearchAndFilters}>{emptyActionLabel}</Button>
+                    {/snippet}
+                    {emptyDescription}
+                  </EmptyState>
                 </div></td
               ></tr
             >{/each}
         </tbody>
       </table>
     </div>
-    {#if hasHorizontalOverflow && !floating}<div class="header-scroll-controls">
+    {#if rows.length && hasHorizontalOverflow && !floating}<div class="header-scroll-controls">
         {@render scrollControls()}
       </div>{/if}
   </div>
-  {#if floating}
+  {#if rows.length && floating}
     <div
       class="floating-header"
       bind:this={floatingRegion}
@@ -598,7 +617,7 @@
       </table>
     </div>
   {/if}
-  {#if hasHorizontalOverflow && floating}<div
+  {#if rows.length && hasHorizontalOverflow && floating}<div
       class="floating-scroll-controls"
       style:top={`${floatingTop + 5}px`}
       style:left={`${floatingLeft + floatingWidth - 56}px`}
