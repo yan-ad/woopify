@@ -1,5 +1,6 @@
 <script lang="ts">
   import { feedbackPhase } from '../../utilities/feedback-portal';
+  import { feedbackExit } from '../../utilities/feedback-exit';
   import Button from '../actions/Button.svelte';
   import { onMount, type Snippet } from 'svelte';
   import { acquireFeedbackPortal } from '../../utilities/feedback-portal';
@@ -93,6 +94,7 @@
 <div bind:this={host} data-woopify-save-bar-host>
   <div
     class="positioner"
+    use:feedbackExit={$saveState.showing && $feedbackPhase === 'save'}
     hidden={!$saveState.showing || $feedbackPhase !== 'save'}
     inert={!$saveState.showing || $feedbackPhase !== 'save'}
     aria-hidden={!$saveState.showing || $feedbackPhase !== 'save'}

@@ -1,5 +1,6 @@
 <script lang="ts">
   import Button from '../actions/Button.svelte';
+  import { feedbackExit } from '../../utilities/feedback-exit';
   import Spinner from '../feedback/Spinner.svelte';
   import type { ToastEntry } from '../../utilities/toast-types';
   let { entry }: { entry: ToastEntry } = $props();
@@ -21,6 +22,7 @@
 <!-- svelte-ignore a11y_no_static_element_interactions (Non-interactive notification container tracks pointer/focus only to pause its timer.) -->
 <div
   bind:this={card}
+  use:feedbackExit={entry.showing}
   class="toast"
   class:is-error={entry.isError}
   hidden={!entry.showing}

@@ -92,7 +92,7 @@
         data-first={index === 0}
         use:measure={entry.id}
         style:--expanded-offset={`${offsets[entry.id] ?? 0}px`}
-        hidden={!entry.showing || $feedbackPhase !== 'toast'}
+        hidden={$feedbackPhase !== 'toast'}
         style:--stack-index={Math.max(0, index)}
         style:z-index={entries.length - Math.max(0, index)}
       >
