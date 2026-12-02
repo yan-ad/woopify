@@ -30,3 +30,7 @@ The always-on documentation compatibility environment includes unmodified WordPr
 ## TanStack Table
 
 DataTable uses `@tanstack/table-core` 8.21.3 under the MIT License. Source and license: https://github.com/TanStack/table/tree/v8.21.3. TanStack Query is not bundled; applications can connect their query layer through controlled server-mode props.
+
+## Material 3 loading indicator
+
+Spinner uses `@alerix/m3-loading-indicator` 1.0.5 through its Svelte entrypoint, under Apache-2.0. Source: https://github.com/Aler1x/m3-loading-indicator. The dependency includes its LICENSE and NOTICE; it adds no font or icon-provider assets.

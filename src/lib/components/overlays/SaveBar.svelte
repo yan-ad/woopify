@@ -230,16 +230,6 @@
     outline-color: #8cc8ff;
     outline-offset: 1px;
   }
-  .actions :global(.woopify-button-spinner) {
-    border-color: #ffffff40;
-    border-top-color: #fff;
-    border-left-color: #fff;
-  }
-  .actions :global(.woopify-button[data-variant='primary'] .woopify-button-spinner) {
-    border-color: #0002;
-    border-top-color: #101010;
-    border-left-color: #101010;
-  }
   .error {
     margin: 8px 0 0;
     max-inline-size: min(480px, 100%);

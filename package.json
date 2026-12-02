@@ -43,6 +43,7 @@
     "build:docs": "vite build --outDir build"
   },
   "dependencies": {
+    "@alerix/m3-loading-indicator": "1.0.5",
     "@tanstack/table-core": "^9.3.1"
   },
   "devDependencies": {

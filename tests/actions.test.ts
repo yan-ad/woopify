@@ -57,6 +57,8 @@ describe('actions and feedback', () => {
     expect(disabled.disabled).toBe(true);
     expect(loading.disabled).toBe(true);
     expect(loading.getAttribute('aria-busy')).toBe('true');
+    expect(loading.querySelector('.woopify-button-spinner [role="status"] canvas')).not.toBeNull();
+    expect(loading.querySelector('.woopify-button-spinner')).toHaveAttribute('aria-hidden', 'true');
     await fireEvent.click(disabled);
     await fireEvent.click(loading);
     expect(onclick).toHaveBeenCalledTimes(1);

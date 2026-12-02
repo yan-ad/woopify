@@ -30,6 +30,7 @@
   import { safeHref } from '../../types';
   import { sendCommand, interest } from './commands';
   import Icon from '../content/Icon.svelte';
+  import Spinner from '../feedback/Spinner.svelte';
   let {
     children,
     id,
@@ -88,8 +89,8 @@
     {#if isMenu && (!icon || children)}<span class="menu-chevron"><Icon type="chevron-down" /></span
       >{/if}
   </span>
-  {#if loading}<span class="woopify-button-spinner" aria-hidden="true"></span><span class="sr-only"
-      >{@render children?.()}</span
+  {#if loading}<span class="woopify-button-spinner" aria-hidden="true"><Spinner /></span><span
+      class="sr-only">{@render children?.()}</span
     >{/if}
 {/snippet}
 {#if safeHref(href) && !commandFor}
@@ -352,13 +353,6 @@
     background-image: none;
     box-shadow: none;
   }
-  @media (forced-colors: active) {
-    .woopify-button-spinner {
-      border-color: GrayText;
-      border-top-color: CanvasText;
-      border-left-color: CanvasText;
-    }
-  }
   .woopify-button[data-fill='true'] {
     inline-size: 100%;
     min-inline-size: 0;
@@ -368,19 +362,8 @@
   }
   .woopify-button-spinner {
     position: absolute;
-    inline-size: 14px;
-    block-size: 14px;
-    box-sizing: border-box;
-    border: 1.5px solid #00000021;
-    border-top-color: #101010;
-    border-left-color: #101010;
-    border-radius: 50%;
-    animation: spin 0.7s linear infinite;
-  }
-  @keyframes spin {
-    to {
-      transform: rotate(360deg);
-    }
+    display: inline-flex;
+    --woopify-spinner-color: currentColor;
   }
   @media (prefers-reduced-motion: reduce) {
     .woopify-button {
@@ -388,9 +371,6 @@
     }
     .woopify-button:active:not(:disabled):not([aria-disabled='true']) {
       transform: none;
-    }
-    .woopify-button-spinner {
-      animation-duration: 2s;
     }
   }
 </style>
