@@ -46,6 +46,7 @@
     type RowSelectionState,
     type Updater,
   } from '@tanstack/table-core';
+  import { createTableScrollSync } from './table-scroll';
   import { delegateTableRow, installTableShortcuts } from './table-interactions';
   import type { DataTableProps } from './data-table-types';
   import type { FilterColumn } from './filter-bar-types';
@@ -109,6 +110,18 @@
   let canScrollLeft = $state(false),
     canScrollRight = $state(false);
   const hasHorizontalOverflow = $derived(canScrollLeft || canScrollRight);
+  const syncScroll = createTableScrollSync();
+  function updateScrollEdges() {
+    if (!scrollRegion) return;
+    const distance = Math.abs(scrollRegion.scrollLeft);
+    canScrollLeft = distance > 1;
+    canScrollRight = distance + scrollRegion.clientWidth < scrollRegion.scrollWidth - 1;
+  }
+  function horizontalScroll(event: Event) {
+    const source = event.currentTarget as HTMLElement;
+    syncScroll(source, source === scrollRegion ? floatingRegion : scrollRegion);
+    updateScrollEdges();
+  }
   function scrollHorizontally(direction: -1 | 1) {
     const pinnedWidth = table.getStartTotalSize() + table.getEndTotalSize();
     const distance = Math.max(120, scrollRegion.clientWidth - pinnedWidth - 32);
@@ -132,9 +145,7 @@
         canScrollRight = false;
         return;
       }
-      canScrollLeft = scrollRegion.scrollLeft > 1;
-      canScrollRight =
-        scrollRegion.scrollLeft + scrollRegion.clientWidth < scrollRegion.scrollWidth - 1;
+      updateScrollEdges();
       const region = scrollRegion.getBoundingClientRect();
       const head = originalHead.getBoundingClientRect();
       const appHeader = scrollRegion
@@ -151,13 +162,17 @@
       floatingWidth = region.width;
       floating = head.top < offset && region.bottom > offset + head.height;
       void tick().then(() => {
-        if (floatingRegion) floatingRegion.scrollLeft = scrollRegion.scrollLeft;
+        if (floatingRegion && Math.abs(floatingRegion.scrollLeft - scrollRegion.scrollLeft) >= 1)
+          syncScroll(scrollRegion, floatingRegion);
       });
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
-    window.addEventListener('scroll', schedule, true);
+    const pageScroll = (event: Event) => {
+      if (event.target !== scrollRegion && event.target !== floatingRegion) schedule();
+    };
+    window.addEventListener('scroll', pageScroll, { capture: true, passive: true });
     window.addEventListener('resize', schedule);
     const observer =
       typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(schedule);
@@ -166,7 +181,7 @@
     return () => {
       cancelAnimationFrame(frame);
       observer?.disconnect();
-      window.removeEventListener('scroll', schedule, true);
+      window.removeEventListener('scroll', pageScroll, true);
       window.removeEventListener('resize', schedule);
     };
   });
@@ -176,9 +191,7 @@
     void viewportWidth;
     void tick().then(() => {
       if (!scrollRegion) return;
-      canScrollLeft = scrollRegion.scrollLeft > 1;
-      canScrollRight =
-        scrollRegion.scrollLeft + scrollRegion.clientWidth < scrollRegion.scrollWidth - 1;
+      updateScrollEdges();
     });
   });
   $effect(() => {
@@ -444,6 +457,7 @@
     <!-- svelte-ignore a11y_no_noninteractive_tabindex (Keyboard users must be able to scroll wide tables.) -->
     <div
       class="table-scroll"
+      onscroll={horizontalScroll}
       bind:this={scrollRegion}
       bind:clientWidth={viewportWidth}
       role="region"
@@ -568,9 +582,7 @@
       style:top={`${floatingTop}px`}
       style:left={`${floatingLeft}px`}
       style:width={`${floatingWidth}px`}
-      onscroll={() => {
-        if (scrollRegion && floatingRegion) scrollRegion.scrollLeft = floatingRegion.scrollLeft;
-      }}
+      onscroll={horizontalScroll}
     >
       <table
         aria-label={`${accessibilityLabel} column controls`}
