@@ -112,7 +112,7 @@ it('shows a persistent loading spinner on the left and replaces it on completion
   const id = toast.show('Saving…', { loading: true });
   await tick();
   const spinner = document.querySelector('.toast .loading-indicator');
-  expect(spinner?.querySelector('canvas')).not.toBeNull();
+  expect(spinner?.querySelector('[role="status"]')).not.toBeNull();
   expect(spinner).toHaveAttribute('aria-hidden', 'true');
   expect(spinner?.nextElementSibling).toHaveClass('message');
   await vi.advanceTimersByTimeAsync(6000);

@@ -28,14 +28,21 @@ it.each([
   ['base', 20],
   ['large', 32],
   ['large-100', 44],
-] as const)('renders the M3 canvas at %s size with a single accessible status', (size, pixels) => {
-  const { getByRole, container } = render(Spinner, { size, accessibilityLabel: 'Loading orders' });
-  expect(getByRole('status', { name: 'Loading orders' })).toHaveAttribute('data-size', size);
-  const canvas = container.querySelector('canvas')!;
-  expect(canvas).toHaveAttribute('aria-hidden', 'true');
-  expect(canvas.style.width).toBe(`${pixels}px`);
-  expect(canvas.style.height).toBe(`${pixels}px`);
-});
+] as const)(
+  'renders the M3 canvas at %s size with a single accessible status',
+  async (size, pixels) => {
+    const { getByRole, container } = render(Spinner, {
+      size,
+      accessibilityLabel: 'Loading orders',
+    });
+    expect(getByRole('status', { name: 'Loading orders' })).toHaveAttribute('data-size', size);
+    await waitFor(() => expect(container.querySelector('canvas')).not.toBeNull());
+    const canvas = container.querySelector('canvas')!;
+    expect(canvas).toHaveAttribute('aria-hidden', 'true');
+    expect(canvas.style.width).toBe(`${pixels}px`);
+    expect(canvas.style.height).toBe(`${pixels}px`);
+  },
+);
 it('observes reduced-motion preference changes and removes the listener on teardown', async () => {
   const { unmount } = render(Spinner);
   expect(preference.addEventListener).toHaveBeenCalledWith('change', expect.any(Function));
@@ -52,4 +59,13 @@ it('observes reduced-motion preference changes and removes the listener on teard
     'change',
     preference.addEventListener.mock.calls[0][1],
   );
+});
+
+it('reserves its size and exposes a fallback before the animation loads', () => {
+  const { getByRole, container, unmount } = render(Spinner, { size: 'large' });
+  const status = getByRole('status', { name: 'Loading' });
+  expect(status.style.width).toBe('32px');
+  expect(status.style.height).toBe('32px');
+  expect(container.querySelector('.fallback')).toHaveAttribute('aria-hidden', 'true');
+  unmount();
 });

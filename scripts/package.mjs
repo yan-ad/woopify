@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { compileStyle } from './styles.mjs';
+import { minifyComponentStyles } from './package-styles.mjs';
 const staging = '.package-src';
 await fs.rm(staging, { recursive: true, force: true });
 await fs.cp('src/lib', staging, { recursive: true });
@@ -28,6 +29,7 @@ try {
     stdio: 'inherit',
   });
   if (result.status !== 0) throw Error('Package build failed');
+  await minifyComponentStyles('dist');
   await verifyEsm('dist');
   await verifyProviderAgnostic('dist');
   await fs.copyFile('THIRD_PARTY_NOTICES.md', 'dist/THIRD_PARTY_NOTICES.md');

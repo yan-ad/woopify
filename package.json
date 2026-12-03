@@ -40,7 +40,8 @@
     "test:playgrounds": "node scripts/test-playgrounds.mjs",
     "audit:polaris": "node scripts/audit-polaris.mjs",
     "examples:sync": "node scripts/sync-examples.mjs",
-    "build:docs": "vite build --outDir build"
+    "build:docs": "vite build --outDir build",
+    "measure:package": "npm run build && node scripts/measure-package.mjs"
   },
   "dependencies": {
     "@alerix/m3-loading-indicator": "1.0.5",
@@ -60,6 +61,7 @@
     "@testing-library/svelte": "latest",
     "@types/node": "^26.6.11",
     "jsdom": "latest",
+    "lightningcss": "^1.33.0",
     "oxfmt": "0.80.0",
     "oxlint": "1.95.0",
     "shiki": "4.6.0",
