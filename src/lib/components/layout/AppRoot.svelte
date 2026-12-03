@@ -335,37 +335,35 @@
       0 8px 24px rgba(0, 0, 0, 0.025);
   }
   /* Action snippets can contain wrappers and nested ButtonGroups. Never style menu items. */
-  .header-actions :global(.woopify-button:not(.items .woopify-button)) {
+  .header-actions :global(.woopify-button:not([popover] *)) {
     min-block-size: 32px;
     padding-block: 6px;
   }
-  .header-actions
-    :global(.woopify-button:not([data-variant='primary']):not(.items .woopify-button)) {
+  .header-actions :global(.woopify-button:not([data-variant='primary']):not([popover] *)) {
     padding: 5px 12px;
     background: #fff;
     border: 1px solid var(--app-action-border, #e3e3e3);
     box-shadow: var(--app-action-shadow);
   }
-  .header-actions :global(.woopify-button[data-icon-only='true']:not(.items .woopify-button)) {
+  .header-actions :global(.woopify-button[data-icon-only='true']:not([popover] *)) {
     inline-size: 32px;
     min-inline-size: 32px;
     padding: 5px;
   }
   /* Joined actions own one outer edge; ButtonGroup supplies the inset dividers. */
-  .header-actions :global([role='group'][data-gap='none']:not(.items [role='group'])) {
+  .header-actions :global([role='group'][data-gap='none']:not([popover] *)) {
     box-shadow:
       0 0 0 1px var(--app-action-border),
       var(--app-action-shadow);
   }
-  .header-actions
-    :global([role='group'][data-gap='none'] .woopify-button:not(.items .woopify-button)) {
+  .header-actions :global([role='group'][data-gap='none'] .woopify-button:not([popover] *)) {
     border: 0;
     padding-block: 6px;
     box-shadow: none;
   }
   .header-actions
     :global(
-      .woopify-button:not([data-variant='primary']):not(.items .woopify-button):is(
+      .woopify-button:not([data-variant='primary']):not([popover] *):is(
           :disabled,
           [aria-disabled='true']
         )
@@ -376,24 +374,24 @@
   }
   .header-actions
     :global(
-      .woopify-button:not([data-variant='primary']):not(.items .woopify-button):hover:not(
-          :disabled
-        ):not([aria-disabled='true']):not([aria-busy='true'])
+      .woopify-button:not([data-variant='primary']):not([popover] *):hover:not(:disabled):not(
+          [aria-disabled='true']
+        ):not([aria-busy='true'])
     ),
-  .back :global(.woopify-button:hover:not(:disabled):not([aria-disabled='true'])) {
+  .back > :global(.woopify-button:hover:not(:disabled):not([aria-disabled='true'])) {
     background: #f7f7f7;
   }
   .header-actions
     :global(
-      .woopify-button:not([data-variant='primary']):not(.items .woopify-button):active:not(
-          :disabled
-        ):not([aria-disabled='true']):not([aria-busy='true'])
+      .woopify-button:not([data-variant='primary']):not([popover] *):active:not(:disabled):not(
+          [aria-disabled='true']
+        ):not([aria-busy='true'])
     ),
-  .back :global(.woopify-button:active:not(:disabled):not([aria-disabled='true'])) {
+  .back > :global(.woopify-button:active:not(:disabled):not([aria-disabled='true'])) {
     background: #ebebeb;
   }
-  .back :global(.woopify-button),
-  .more :global(.woopify-button) {
+  .back > :global(.woopify-button),
+  .more > :global(.woopify-button) {
     width: 32px;
     height: 32px;
     min-inline-size: 32px;
