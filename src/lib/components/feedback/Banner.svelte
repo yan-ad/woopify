@@ -318,7 +318,7 @@
 
   .content {
     display: block;
-    flex: 1 1 max-content;
+    flex: 1 1 280px;
     align-self: center;
     max-inline-size: 100%;
     min-inline-size: 0;
@@ -384,19 +384,19 @@
     text-decoration: underline;
   }
 
-  /* Mobile: actions take the full row, buttons share it 50/50 */
+  /* Wrap based on available container space, not viewport or pointer type. */
   .actions {
     display: flex;
     flex-wrap: wrap;
     align-items: start;
     gap: 10px;
-    flex: 1 1 100%;
+    flex: 0 1 auto;
     min-inline-size: 0;
     max-inline-size: 100%;
   }
   /* Any button / link in the snippet, however deep (works with wrapper components). */
   .actions > :global(*) {
-    flex: 1 1 calc(50% - 5px);
+    flex: 0 1 auto;
     min-inline-size: 0;
   }
   .actions > :global(:not(button, a)) {
@@ -520,12 +520,6 @@
 
   /* Desktop (same breakpoint Polaris uses) */
   @media (min-width: 48rem), (pointer: fine) {
-    .actions {
-      flex: 0 0 auto;
-    }
-    .actions > :global(*) {
-      flex: initial;
-    }
     .dismiss {
       inset-inline-end: -5px;
       opacity: 0;
