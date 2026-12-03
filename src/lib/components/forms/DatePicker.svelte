@@ -364,16 +364,16 @@
   .navigation :global(.woopify-button) {
     pointer-events: auto;
   }
-  .day-cell button:hover:not(:disabled) {
+  .calendar .day-cell > button[type='button']:hover:not(:disabled) {
     background-color: #f7f7f7;
   }
-  .day-cell button:focus-visible {
-    outline: 2px solid #5083f0;
+  .calendar .day-cell > button[type='button']:focus-visible {
+    outline: 2px solid var(--woopify-primary, #101010);
     outline-offset: -2px;
     position: relative;
     z-index: 3;
   }
-  .day-cell button:disabled {
+  .calendar .day-cell > button[type='button']:disabled {
     color: #a6a6a6;
     cursor: default;
   }
@@ -414,33 +414,33 @@
     border-start-end-radius: 10px;
     border-end-end-radius: 10px;
   }
-  button.range-between {
+  .calendar .day-cell > button[type='button'].range-between {
     border-radius: 0;
     background: #f2f2f2;
   }
-  button.selected {
+  .calendar .day-cell > button[type='button'].selected {
     background: var(--woopify-primary, #101010);
     color: var(--woopify-primary-foreground, #fff);
     font-weight: 600;
   }
-  button.selected:hover:not(:disabled) {
+  .calendar .day-cell > button[type='button'].selected:hover:not(:disabled) {
     background: var(--woopify-primary-hover, #303030);
   }
-  button.range-start,
-  button.range-end {
+  .calendar .day-cell > button[type='button'].range-start,
+  .calendar .day-cell > button[type='button'].range-end {
     position: relative;
     z-index: 1;
   }
-  button.range-start {
+  .calendar .day-cell > button[type='button'].range-start {
     border-start-end-radius: 8px;
     border-end-end-radius: 8px;
   }
-  button.range-end {
+  .calendar .day-cell > button[type='button'].range-end {
     border-start-start-radius: 8px;
     border-end-start-radius: 8px;
   }
-  button.range-start::after,
-  button.range-end::before {
+  .calendar .day-cell > button[type='button'].range-start::after,
+  .calendar .day-cell > button[type='button'].range-end::before {
     content: '';
     position: absolute;
     top: 0;
@@ -451,19 +451,19 @@
       center / 100% 100% no-repeat;
     pointer-events: none;
   }
-  button.range-start::after {
+  .calendar .day-cell > button[type='button'].range-start::after {
     right: -3px;
   }
-  button.range-end::before {
+  .calendar .day-cell > button[type='button'].range-end::before {
     left: -3px;
     transform: scaleX(-1);
   }
-  button.today:not(.selected) {
+  .calendar .day-cell > button[type='button'].today:not(.selected) {
     text-decoration: underline;
     text-underline-offset: 4px;
   }
   @media (forced-colors: active) {
-    button.selected {
+    .calendar .day-cell > button[type='button'].selected {
       background: Highlight;
       color: HighlightText;
       forced-color-adjust: none;
