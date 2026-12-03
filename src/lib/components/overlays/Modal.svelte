@@ -35,6 +35,27 @@
   let dialog: HTMLDialogElement;
   let previous: HTMLElement | null = null;
   let mounted = $state(false);
+  let closing = $state(false);
+  let closeTimer: ReturnType<typeof setTimeout> | undefined;
+  function cancelExit() {
+    clearTimeout(closeTimer);
+    closeTimer = undefined;
+    closing = false;
+  }
+  function startExit() {
+    if (closeTimer !== undefined) return;
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || typeof dialog.animate !== 'function') {
+      dialog.close();
+      return;
+    }
+    closing = true;
+    closeTimer = setTimeout(() => {
+      closeTimer = undefined;
+      if (!open && dialog.open) dialog.close();
+      closing = false;
+    }, 180);
+  }
   const headingId = $props.id();
   setContext(surfaceContext, true);
   export function showOverlay() {
@@ -47,6 +68,7 @@
     open = !open;
   }
   function closed() {
+    cancelExit();
     open = false;
     onclose?.();
     onhide?.();
@@ -65,19 +87,21 @@
     };
     dialog.addEventListener('woopify-command', command);
     return () => {
+      cancelExit();
       dialog.removeEventListener('woopify-command', command);
       if (dialog.open) dialog.close();
     };
   });
   $effect(() => {
     if (!mounted) return;
+    if (open) cancelExit();
     if (open && !dialog.open) {
       if (!previous || !document.contains(previous))
         previous = document.activeElement as HTMLElement;
       dialog.showModal();
       onshow?.();
       void tick().then(() => onaftershow?.());
-    } else if (!open && dialog.open) dialog.close();
+    } else if (!open && dialog.open) startExit();
   });
 </script>
 
@@ -87,6 +111,11 @@
   aria-label={accessibilityLabel ?? (!heading ? 'Dialog' : undefined)}
   aria-labelledby={heading ? headingId : undefined}
   data-size={size}
+  data-closing={closing}
+  oncancel={(event) => {
+    event.preventDefault();
+    hideOverlay();
+  }}
   onclose={closed}
 >
   <header>
@@ -204,6 +233,7 @@
     opacity: 0;
     translate: 0 12px;
     transition:
+      width 240ms cubic-bezier(0.22, 1, 0.36, 1),
       opacity 200ms ease-out,
       translate 200ms ease-out,
       display 200ms,
@@ -213,6 +243,17 @@
   dialog[open] {
     opacity: 1;
     translate: 0;
+  }
+  dialog[open][data-closing='true'] {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+    transition:
+      opacity 180ms ease-in,
+      transform 180ms ease-in;
+  }
+  dialog[data-closing='true']::backdrop {
+    opacity: 0;
+    transition: opacity 180ms ease-in;
   }
   @starting-style {
     dialog[open] {
@@ -225,6 +266,7 @@
     dialog[open] {
       translate: none;
       transition-duration: 80ms;
+      transition-property: opacity, display, overlay;
     }
     @starting-style {
       dialog[open] {
