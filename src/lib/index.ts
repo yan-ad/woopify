@@ -118,3 +118,6 @@ export type { BannerProps, BannerTone } from './components/feedback/Banner.svelt
 
 export { default as Stepper } from './components/feedback/Stepper.svelte';
 export type { StepperProps, StepperStep } from './components/feedback/Stepper.svelte';
+
+export { default as Collapsible } from './components/layout/Collapsible.svelte';
+export type { CollapsibleProps } from './components/layout/Collapsible.svelte';

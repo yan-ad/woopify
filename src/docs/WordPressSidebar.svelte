@@ -21,6 +21,18 @@
     children: catalog.filter((c) => c.category === name),
   }));
   groups
+    .find((group) => group.name === 'Layout')
+    ?.children.push({
+      name: 'Collapsible',
+      slug: 'collapsible',
+      category: 'Layout',
+      family: 'layout',
+      description: 'Expandable order details',
+      source: '#collapsible',
+      props: [],
+      actual: [],
+    } as (typeof catalog)[number]);
+  groups
     .find((group) => group.name === 'Feedback')
     ?.children.push({
       name: 'Stepper',
