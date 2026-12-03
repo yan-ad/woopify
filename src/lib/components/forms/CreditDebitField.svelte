@@ -74,7 +74,7 @@
       : mode === 'card-number'
         ? validCardNumber(value)
           ? ''
-          : 'Enter a valid Visa, Mastercard, American Express, Discover or JCB number.'
+          : 'Enter a valid card number'
         : mode === 'expiration'
           ? validExpiration(value)
             ? ''
@@ -260,7 +260,7 @@
     flex: none;
     align-items: center;
     white-space: nowrap;
-    padding-inline: 4px;
+    padding-inline: 0;
     font-size: 11px;
     font-weight: 700;
     color: #4a4a4a;

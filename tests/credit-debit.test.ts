@@ -38,13 +38,9 @@ it('formats typed cards, shows local brand detection and delays visible errors u
   expect(onbrandchange).toHaveBeenCalledWith('visa');
   expect(input.checkValidity()).toBe(true);
   await fireEvent.input(input, { target: { value: '4111111111111112' } });
-  expect(
-    queryByText('Enter a valid Visa, Mastercard, American Express, Discover or JCB number.'),
-  ).toBeNull();
+  expect(queryByText('Enter a valid card number')).toBeNull();
   await fireEvent.blur(input);
-  expect(
-    getByText('Enter a valid Visa, Mastercard, American Express, Discover or JCB number.'),
-  ).toBeInTheDocument();
+  expect(getByText('Enter a valid card number')).toBeInTheDocument();
   expect(input.checkValidity()).toBe(false);
 });
 it('supports expiration and masked Visa/Mastercard security codes', async () => {
