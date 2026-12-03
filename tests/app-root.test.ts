@@ -210,7 +210,7 @@ it('resets only the nearest wrapper and restores its inline margins after the la
   expect(original).toContain('12px 20px');
   outer.remove();
 });
-it('extends the WordPress background through the footer without adding content padding', () => {
+it('extends the WordPress background through the footer with one rem of bottom spacing', () => {
   const shell = document.createElement('div');
   shell.id = 'wpwrap';
   const content = document.createElement('div');
@@ -228,7 +228,7 @@ it('extends the WordPress background through the footer without adding content p
   const release = integrateWordPress(root);
   expect(shell).toHaveAttribute('data-woopify-app-shell');
   expect(getComputedStyle(shell).backgroundColor).toBe('rgb(255, 255, 255)');
-  expect(getComputedStyle(body).paddingBottom).toBe('0px');
+  expect(getComputedStyle(body).paddingBottom).toBe('16px');
   expect(footer).toHaveTextContent('Thank you for creating with WordPress.');
   release();
   expect(shell).not.toHaveAttribute('data-woopify-app-shell');
