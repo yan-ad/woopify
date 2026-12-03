@@ -8,6 +8,8 @@ export function wordpressPageHref(href: string): string {
 
 export interface AppRootNavigationOptions {
   pages: readonly string[];
+  /** Header links are explicitly owned by this application. */
+  root?: HTMLElement;
   navigate: (page: string, url: URL) => void | Promise<void>;
 }
 
@@ -39,16 +41,22 @@ export function installAppRootNavigation(options: () => AppRootNavigationOptions
     const raw = anchor.getAttribute('href');
     if (!raw) return;
     const url = new URL(wordpressPageHref(raw), location.href);
-    // Only the current site's admin.php endpoint is eligible, never an arbitrary external URL.
     const adminPath = new URL('admin.php', location.href).pathname;
     const page = url.searchParams.get('page');
+    const headerLink = !!config.root?.querySelector('.app-header')?.contains(anchor);
+    const allowedAdminPage = url.pathname === adminPath && !!page && config.pages.includes(page);
+    // Header destinations are supplied by the app; document-wide links remain allowlisted.
     if (
       url.origin !== location.origin ||
-      url.pathname !== adminPath ||
-      !page ||
-      !config.pages.includes(page)
+      !['http:', 'https:'].includes(url.protocol) ||
+      (!headerLink && !allowedAdminPage)
     )
       return;
+    if (raw.startsWith('#')) return;
+    if (url.pathname === location.pathname && url.search === location.search) {
+      event.preventDefault();
+      return;
+    }
     event.preventDefault();
     // The router owns route state and the URL, e.g. goto(url.pathname + url.search).
     // Do not mutate history here: doing so alone cannot render another Svelte route.
@@ -56,7 +64,7 @@ export function installAppRootNavigation(options: () => AppRootNavigationOptions
     pending.add(finish);
     void (async () => {
       try {
-        await config.navigate(page, url);
+        await config.navigate(page ?? url.pathname, url);
         await tick();
       } catch (error) {
         console.error('Woopify navigation failed:', error);

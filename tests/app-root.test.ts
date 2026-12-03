@@ -250,7 +250,7 @@ it('links the logo to home and adds a slash without an automatic back control', 
   expect(container.querySelector('.brand-separator')).toHaveAttribute('aria-hidden', 'true');
   expect(queryByRole('link', { name: 'Back' })).toBeNull();
   await rerender({ homeHref: undefined, homeLabel: 'Home' });
-  expect(getByRole('link', { name: 'Home' })).toHaveAttribute('href', 'index.php');
+  expect(getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
   await rerender({ wordpress: false });
   expect(getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
 });
@@ -267,4 +267,54 @@ it('keeps the current page non-clickable and updates swapping breadcrumb labels 
   await rerender({ title: 'Order #129' });
   expect(container.querySelector('[aria-current="page"]')).toHaveTextContent('Order #129');
   expect(container.querySelector('[aria-current="page"] .swap')).not.toBeNull();
+});
+
+it('routes home and breadcrumb clicks through the app router without native navigation', async () => {
+  const { vi } = await import('vitest');
+  const navigate = vi.fn();
+  const { getByRole } = render(AppRoot, {
+    navigationPages: ['plugin-transactions'],
+    onnavigate: navigate,
+    title: '#627',
+    breadcrumbs: [{ label: 'Transactions', href: '/transactions' }],
+  });
+  const home = getByRole('link', { name: 'Home' });
+  expect(home).toHaveAttribute('href', 'admin.php?page=plugin-transactions');
+  for (const link of [home, getByRole('link', { name: 'Transactions' })]) {
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true });
+    link.dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(true);
+  }
+  expect(navigate.mock.calls[0][0]).toBe('plugin-transactions');
+  expect(navigate.mock.calls[1][0]).toBe('/transactions');
+});
+it('hides external WordPress notices only while enabled and restores them on teardown', async () => {
+  const content = document.createElement('div');
+  content.id = 'wpcontent';
+  const notice = document.createElement('div');
+  notice.className = 'notice update-nag';
+  notice.textContent = 'WordPress update available';
+  content.append(notice);
+  document.body.append(content);
+  const { container, rerender, unmount } = render(AppRoot, {
+    target: content,
+    props: { title: 'Settings' },
+  });
+  expect(getComputedStyle(notice).display).toBe('none');
+  const appNotice = document.createElement('div');
+  appNotice.className = 'notice';
+  container.querySelector('.app-content')!.append(appNotice);
+  expect(getComputedStyle(appNotice).display).not.toBe('none');
+  const late = document.createElement('div');
+  late.className = 'error';
+  content.prepend(late);
+  expect(getComputedStyle(late).display).toBe('none');
+  await rerender({ hideAdminNotices: false });
+  expect(getComputedStyle(notice).display).not.toBe('none');
+  await rerender({ hideAdminNotices: true });
+  expect(getComputedStyle(notice).display).toBe('none');
+  await unmount();
+  expect(document.querySelector('[data-woopify-notice-styles]')).toBeNull();
+  expect(notice.isConnected).toBe(true);
+  content.remove();
 });

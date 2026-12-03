@@ -48,7 +48,7 @@ Provide the WordPress page IDs owned by your Svelte app and delegate rendering t
 
 `navigate` above is your router function, not a Svelte built-in. With SvelteKit, import `goto` from `$app/navigation` and use that instead if your application is deployed as a SvelteKit router. For a state-based WordPress plugin router, update your route state and History API together in this callback; a history update alone does not render a new Svelte page.
 
-Bare `backHref`, breadcrumb href, and `titleHref` page slugs are normalized to `admin.php?page=...`. Matching same-origin `admin.php` links are intercepted throughout the document, including WordPress sidebar links outside the AppRoot mount point. Only IDs in `navigationPages` are handled; external sites, unrelated admin screens, downloads, modified clicks, and other browsing targets retain normal browser behavior. Add `data-native-navigation` to an anchor to opt out. Existing prevented clicks (including Save Bar guards) are respected. No native links are intercepted unless `onnavigate` is supplied. The handler is removed on unmount.
+Bare `backHref`, breadcrumb href, and `titleHref` page slugs are normalized to `admin.php?page=...`. Matching same-origin `admin.php` links are intercepted throughout the document, including WordPress sidebar links outside the AppRoot mount point. Document-wide links only handle IDs in `navigationPages`; same-origin links explicitly provided inside the App Header also use `onnavigate` (the first argument is the WordPress page ID or pathname for clean URLs). external sites, unrelated admin screens, downloads, modified clicks, and other browsing targets retain normal browser behavior. Add `data-native-navigation` to an anchor to opt out. Existing prevented clicks (including Save Bar guards) are respected. No native links are intercepted unless `onnavigate` is supplied. The handler is removed on unmount.
 
 ## Logo and overflow menu
 
@@ -98,7 +98,7 @@ Use camelCase snippet names in Svelte (`breadcrumbActions`, `primaryAction`, `se
 
 ## Clickable home logo
 
-The brand/logo is a real home link followed by a decorative `/` separator. `homeHref` sets its destination (bare WordPress page slugs are normalized to `admin.php?page=…`); `homeLabel` defaults to `Home`. The default destination is `index.php` in WordPress mode and `/` with `wordpress={false}`.
+The brand/logo is a real home link followed by a decorative `/` separator. `homeHref` sets its destination (bare WordPress page slugs are normalized to `admin.php?page=…`); `homeLabel` defaults to `Home`. The default destination is the first `navigationPages` entry, then the initial WordPress `page` URL when available, otherwise `/`. Set `homeHref` explicitly when your router has a different default page.
 
 ```svelte
 <AppRoot
@@ -116,3 +116,9 @@ No back chevron is added automatically. Existing explicit `backHref`/`onback` pr
 Breadcrumb links have no hover underline. The active page is non-clickable text with `aria-current="page"` (the legacy `titleHref` prop no longer turns the active label into a link). Ancestor breadcrumb links remain navigable. Page-title changes swap the whole label: the old label exits upward and the new label enters from below. New nested `/` separators enter from the left; existing separators remain still. Initial rendering and reduced-motion preferences disable movement.
 
 Page respects `inlineSize` both inside and outside AppRoot: `small` is centered with a 720px maximum, `base` is centered with a 1200px maximum, and `large` fills the available width. Page shrinks to fit narrower containers. The App Header remains full-width regardless of Page sizing. AppRoot owns the outer content gutters (1rem inline, 0.5rem block); Page does not add another horizontal gutter.
+
+Header home/breadcrumb links use the supplied `onnavigate` callback for same-origin navigation. Return your router's navigation Promise and update route state without remounting the AppRoot. AppRoot does not install a Svelte router or infer how your app renders routes; without `onnavigate`, links remain native. SaveBar guards, new-tab/modifier clicks, external origins and `data-native-navigation` are respected.
+
+## WordPress admin notices
+
+With WordPress integration enabled, `hideAdminNotices` defaults to `true`. Standard WordPress notices (`.notice`, `.update-nag`, `.updated`, `.error`) outside AppRoot in the admin content area are hidden, including notices inserted later. AppRoot's own content and Banner components are unaffected. Set `hideAdminNotices={false}` to retain native notices. Notices are not deleted or dismissed; the style is removed when AppRoot unmounts. This includes update/security notices: review updates on the WordPress Dashboard and keep WordPress/plugins maintained.

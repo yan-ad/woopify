@@ -26,7 +26,7 @@
   import Icon from '../content/Icon.svelte';
   import { installAppRootNavigation, wordpressPageHref } from './app-root-navigation';
   import { installAppRootTheme } from './app-root-theme';
-  import { integrateWordPress } from './app-root-wordpress';
+  import { integrateWordPress, hideWordPressNotices } from './app-root-wordpress';
   let {
     children,
     id,
@@ -45,6 +45,7 @@
     menuItems = [],
     moreActionsLabel = 'More actions',
     wordpress = true,
+    hideAdminNotices = true,
     primaryColor = 'auto',
     navigationPages = [],
     onnavigate,
@@ -54,7 +55,7 @@
     /** Optional image; brand snippet takes precedence. */
     logo?: string;
     brand?: Snippet;
-    /** Logo destination; defaults to WordPress Dashboard or / outside WordPress. */
+    /** Logo destination; defaults to first navigationPages entry, then current plugin page or /. */
     homeHref?: string;
     homeLabel?: string;
     breadcrumbs?: AppRootBreadcrumb[];
@@ -66,6 +67,8 @@
     menuItems?: AppRootMenuItem[];
     moreActionsLabel?: string;
     wordpress?: boolean;
+    /** Hide external WordPress admin notices while mounted; does not dismiss them. */
+    hideAdminNotices?: boolean;
     /** auto reads the active WordPress admin menu; a hex color overrides it. */
     primaryColor?: string;
     /** Same-origin admin.php page IDs owned by this Svelte application. */
@@ -78,27 +81,38 @@
   setContext(nestedPageContext, false);
   const headerTitle = $derived($pageHeader?.heading ?? title);
   const uid = $props.id();
-  let root: HTMLDivElement;
+  let root = $state<HTMLDivElement>();
   let scrolled = $state(false);
   let breadcrumbMotion = $state(false);
+  let initialPluginHome = $state<string>();
+  const resolvedHomeHref = $derived(homeHref ?? navigationPages[0] ?? initialPluginHome ?? '/');
   let appTheme: ReturnType<typeof installAppRootTheme> | undefined;
   $effect(() => {
     void primaryColor;
     appTheme?.update();
   });
+  $effect(() => {
+    if (root && wordpress && hideAdminNotices) return hideWordPressNotices(root);
+  });
   onMount(() => {
+    if (!root) return;
     breadcrumbMotion = true;
+    if (wordpress) {
+      const page = new URL(location.href).searchParams.get('page');
+      if (page) initialPluginHome = `admin.php?page=${encodeURIComponent(page)}`;
+    }
     appTheme = installAppRootTheme(root, () =>
       primaryColor === 'auto' && !wordpress ? undefined : primaryColor,
     );
     const cleanupNavigation = installAppRootNavigation(() =>
-      onnavigate ? { pages: navigationPages, navigate: onnavigate } : undefined,
+      onnavigate ? { pages: navigationPages, navigate: onnavigate, root } : undefined,
     );
     const cleanup = wordpress ? integrateWordPress(root) : undefined;
     let toolbar: HTMLElement | null = null;
     const observer =
       typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(() => position());
     const position = () => {
+      if (!root) return;
       const current = document.getElementById('wpadminbar');
       if (current !== toolbar) {
         if (toolbar) observer?.unobserve(toolbar);
@@ -142,10 +156,7 @@
             accessibilityLabel={backLabel}
           />
         </div>{/if}
-      <a
-        class="brand"
-        href={safeHref(wordpressPageHref(homeHref ?? (wordpress ? 'index.php' : '/')))}
-        aria-label={homeLabel}
+      <a class="brand" href={safeHref(wordpressPageHref(resolvedHomeHref))} aria-label={homeLabel}
         >{#if brand}{@render brand()}{:else if logo}<img src={logo} alt="" />{:else}<Icon
             type="apps"
           />{/if}</a

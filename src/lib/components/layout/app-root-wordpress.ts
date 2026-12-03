@@ -88,3 +88,14 @@ function release(content: HTMLElement) {
     owners.delete(content);
   }
 }
+
+/** Hide WordPress notices outside the app without deleting or dismissing them. */
+export function hideWordPressNotices(root: HTMLElement) {
+  const content = root.closest<HTMLElement>('#wpcontent');
+  if (!content) return () => {};
+  const style = document.createElement('style');
+  style.dataset.woopifyNoticeStyles = '';
+  style.textContent = `#wpcontent:has(.woopify-app-root) :is(.notice, .update-nag, .updated, .error):not(.woopify-app-root *) { display: none !important; }`;
+  document.head.append(style);
+  return () => style.remove();
+}
