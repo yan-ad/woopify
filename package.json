@@ -1,6 +1,6 @@
 {
   "name": "@yan-ad/woopify",
-  "version": "0.1.12",
+  "version": "0.1.13",
   "description": "Shopify-like Svelte UI for WordPress, primarily targeting KiriminAja WordPress plugins",
   "homepage": "https://github.com/yan-ad/woopify#readme",
   "license": "MIT",
