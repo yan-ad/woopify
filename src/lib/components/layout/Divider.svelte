@@ -4,14 +4,17 @@
     id?: string;
     color?: 'base' | 'strong';
     direction?: 'inline' | 'block';
+    /** Inline margins: base (default, 16px on each side) or none. */
+    marginInline?: 'none' | 'base';
   }
-  let { id, color = 'base', direction = 'inline' }: Props = $props();
+  let { id, color = 'base', direction = 'inline', marginInline = 'base' }: Props = $props();
 </script>
 
 <div
   {id}
   role="separator"
   aria-orientation={direction === 'inline' ? 'horizontal' : 'vertical'}
+  data-margin-inline={marginInline}
   class:vertical={direction === 'block'}
   class:strong={color === 'strong'}
 ></div>
@@ -26,6 +29,10 @@
   }
   .strong {
     @apply bg-[#8a8a8a];
+  }
+  [data-margin-inline='base'] {
+    margin-inline: 16px;
+    inline-size: max(0px, calc(100% - 32px));
   }
   .vertical {
     inline-size: 1px;
