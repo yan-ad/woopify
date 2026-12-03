@@ -121,3 +121,7 @@ export type { StepperProps, StepperStep } from './components/feedback/Stepper.sv
 
 export { default as Collapsible } from './components/layout/Collapsible.svelte';
 export type { CollapsibleProps } from './components/layout/Collapsible.svelte';
+
+export { default as CreditDebitField } from './components/forms/CreditDebitField.svelte';
+export type { CreditDebitFieldProps } from './components/forms/CreditDebitField.svelte';
+export type { CardBrand, CreditDebitMode } from './components/forms/credit-debit';

@@ -21,6 +21,18 @@
     children: catalog.filter((c) => c.category === name),
   }));
   groups
+    .find((group) => group.name === 'Forms')
+    ?.children.push({
+      name: 'Credit / Debit Field',
+      slug: 'credit-debit-field',
+      category: 'Forms',
+      family: 'forms',
+      description: 'Locally formatted payment fields',
+      source: '#credit-debit-field',
+      props: [],
+      actual: [],
+    } as (typeof catalog)[number]);
+  groups
     .find((group) => group.name === 'Layout')
     ?.children.push({
       name: 'Collapsible',

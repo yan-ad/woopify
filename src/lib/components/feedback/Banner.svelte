@@ -318,7 +318,7 @@
 
   .content {
     display: block;
-    flex: 1 1 0%;
+    flex: 1 1 max-content;
     align-self: center;
     max-inline-size: 100%;
     min-inline-size: 0;
@@ -391,6 +391,8 @@
     align-items: start;
     gap: 10px;
     flex: 1 1 100%;
+    min-inline-size: 0;
+    max-inline-size: 100%;
   }
   /* Any button / link in the snippet, however deep (works with wrapper components). */
   .actions > :global(*) {

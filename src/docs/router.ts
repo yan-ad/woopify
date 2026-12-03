@@ -11,6 +11,7 @@ const routes = new Set([
   'pin-input',
   'stepper',
   'collapsible',
+  'credit-debit-field',
   'toast',
 ]);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
