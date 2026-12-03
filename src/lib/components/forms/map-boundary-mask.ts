@@ -9,7 +9,7 @@ export function createBoundaryMask(target: HTMLElement) {
   svg.setAttribute('aria-hidden', 'true');
   svg.setAttribute('class', 'woopify-map-boundary-mask');
   svg.style.cssText =
-    'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:350;overflow:hidden;';
+    'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:450;overflow:hidden;';
   path.setAttribute('fill', '#101828');
   path.setAttribute('fill-opacity', '0.38');
   path.setAttribute('fill-rule', 'evenodd');

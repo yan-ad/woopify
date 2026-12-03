@@ -12,6 +12,9 @@ it('shades outside the projected circle with a transparent hole and does not int
   const svg = target.querySelector('svg')!;
   expect(svg.getAttribute('viewBox')).toBe('0 0 640 320');
   expect(svg.style.pointerEvents).toBe('none');
+  // Leaflet's entire map pane is z-index 400; the mask must sit above it.
+  expect(Number(svg.style.zIndex)).toBeGreaterThan(400);
+  expect(Number(svg.style.zIndex)).toBeLessThan(800);
   expect(svg.getAttribute('aria-hidden')).toBe('true');
   const path = svg.querySelector('path')!;
   expect(path.getAttribute('fill-rule')).toBe('evenodd');
