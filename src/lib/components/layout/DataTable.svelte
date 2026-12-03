@@ -395,6 +395,13 @@
       });
   });
   const rows = $derived(table.getRowModel().rows);
+  $effect(() => {
+    if (rows.length || !scrollRegion) return;
+    scrollRegion.scrollLeft = 0;
+    canScrollLeft = false;
+    canScrollRight = false;
+    floating = false;
+  });
   const total = $derived(manual ? (rowCount ?? data.length) : filteredData.length);
   const showPagination = $derived(
     total > 0 && (table.getCanPreviousPage() || table.getCanNextPage()),
@@ -528,23 +535,26 @@
     <!-- svelte-ignore a11y_no_noninteractive_tabindex (Keyboard users must be able to scroll wide tables.) -->
     <div
       class="table-scroll"
+      class:empty={!rows.length}
       onscroll={horizontalScroll}
       bind:this={scrollRegion}
       bind:clientWidth={viewportWidth}
       role="region"
       aria-label={accessibilityLabel}
-      tabindex="0"
+      tabindex={rows.length ? 0 : undefined}
     >
       <table
         aria-label={accessibilityLabel}
         aria-busy={loading}
-        style:width={`${table.getTotalSize()}px`}
+        style:width={rows.length ? `${table.getTotalSize()}px` : '100%'}
       >
-        <colgroup
-          >{#each table.getVisibleLeafColumns() as column}<col
-              style:width={`${column.getSize()}px`}
-            />{/each}</colgroup
-        >
+        {#if rows.length}
+          <colgroup
+            >{#each table.getVisibleLeafColumns() as column}<col
+                style:width={`${column.getSize()}px`}
+              />{/each}</colgroup
+          >
+        {/if}
         {#if rows.length}<thead
             bind:this={originalHead}
             aria-hidden={floating ? true : undefined}
@@ -630,8 +640,8 @@
                 </td>
               {/each}
             </tr>{:else}<tr
-              ><td colspan={table.getVisibleLeafColumns().length} class="empty-cell"
-                ><div class="empty-visible" style:width={`${Math.max(0, viewportWidth - 48)}px`}>
+              ><td colspan={1} class="empty-cell"
+                ><div class="empty-visible">
                   <EmptyState heading={emptyHeading} graphicType="icon">
                     {#snippet graphic()}<Icon type={emptyIcon} color="subdued" />{/snippet}
                     {#snippet primaryAction()}
@@ -949,9 +959,11 @@
     text-decoration: underline;
   }
   .empty-visible {
-    position: sticky;
-    left: 24px;
-    max-width: 100%;
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+  .table-scroll.empty {
+    overflow: clip;
   }
   .loading {
     opacity: 0.2;

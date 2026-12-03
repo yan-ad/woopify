@@ -406,3 +406,22 @@ it('hides pagination on a single page and restores it when results span multiple
   expect(getByRole('button', { name: 'Previous page' })).toBeEnabled();
   expect(getByRole('button', { name: 'Next page' })).toBeDisabled();
 });
+it('drops column widths and horizontal scrolling while empty and restores them with results', async () => {
+  const { container, rerender } = render(DataTable, {
+    data: [],
+    columns,
+    getRowId: (row) => String(row.id),
+  });
+  const region = container.querySelector('.table-scroll') as HTMLElement;
+  expect(region).toHaveClass('empty');
+  expect(region).not.toHaveAttribute('tabindex');
+  expect(region.querySelector('colgroup')).toBeNull();
+  expect(region.querySelector('table')!.style.width).toBe('100%');
+  await rerender({ data });
+  expect(region).not.toHaveClass('empty');
+  expect(region.querySelector('colgroup')).not.toBeNull();
+  expect(region).toHaveAttribute('tabindex', '0');
+  region.scrollLeft = 120;
+  await rerender({ data: [] });
+  expect(region.scrollLeft).toBe(0);
+});
