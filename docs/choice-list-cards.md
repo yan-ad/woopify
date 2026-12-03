@@ -39,3 +39,5 @@ Pass components directly with `icon: Wallet`. Customize the card selection indic
 ```
 
 The snippet is decorative and receives `{ value, selected, disabled }`; the native input remains the accessible selection control. Omit it to keep the existing border/tint-only indicator. Import Wallet/CircleCheck from your application's icon provider.
+
+Disable the entire group with `<ChoiceList disabled ... />`, or individual cards through `options: [{ value, label, disabled: true }]` (and `<Choice disabled>` for slotted choices). Disabled cards retain their layout/selected value but use neutral colors, muted graphics, and cannot be changed. The payment example includes toggles for both disabled modes. Card insets use 12px at inline-start and 16px at inline-end to balance the graphic and trailing selection indicator.

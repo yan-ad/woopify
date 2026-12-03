@@ -59,3 +59,19 @@ it('accepts icon components and exposes reactive selection state to checkIcon', 
     'true',
   );
 });
+it('disables every card through the list while preserving selected structure', () => {
+  const { getByRole } = render(ChoiceList, {
+    variant: 'card',
+    disabled: true,
+    value: 'credit',
+    options: [
+      { value: 'credit', label: 'Credit' },
+      { value: 'qris', label: 'QRIS' },
+    ],
+  });
+  const credit = getByRole('radio', { name: 'Credit' });
+  expect(credit).toBeDisabled();
+  expect(credit).toBeChecked();
+  expect(credit.closest('label')).toHaveClass('disabled', 'selected');
+  expect(getByRole('radio', { name: 'QRIS' })).toBeDisabled();
+});

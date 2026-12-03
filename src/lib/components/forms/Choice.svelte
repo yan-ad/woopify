@@ -164,11 +164,12 @@
   .woopify-choice-card .choice {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 12px;
     inline-size: 100%;
     max-inline-size: none;
-    min-block-size: 56px;
-    padding: 12px 8px;
+    min-block-size: 64px;
+    padding-block: 12px;
+    padding-inline: 12px 16px;
     border: 1px solid #dedede;
     border-radius: 12px;
     background: #fff;
@@ -206,6 +207,8 @@
     font-weight: 600;
   }
   .check-icon {
+    inline-size: 20px;
+    min-block-size: 20px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -243,6 +246,16 @@
   }
   .woopify-choice-card .choice.disabled {
     background: #f7f7f7;
+    border-color: #dedede;
+    box-shadow: none;
+    color: #8a8a8a;
+    cursor: not-allowed;
+  }
+  .woopify-choice-card .choice.disabled .graphic {
+    opacity: 0.5;
+  }
+  .woopify-choice-card .choice.disabled .check-icon {
+    color: #8a8a8a;
   }
   .choice.disabled {
     cursor: default;
