@@ -34,3 +34,24 @@ Both options accept `nonce` for script/style CSP. Allow required SDK/tile origin
 The UI disables provider-owned optional controls but does not replace the map renderer, attribution, Google logos, or third-party content inside it. Editable means pin click/drag plus viewport controls, not a polygon/polyline drawing toolkit.
 
 Leaflet uses the official beta.5 global distribution privately and restores any previous window.L after loading. Version 2 is prerelease; verify compatibility and tile behavior before production rollout. Only the component loads the SDK at runtime; no Leaflet runtime is bundled in the library tarball.
+
+## Encoded routes and endpoint pins
+
+In readonly mode, routes display pins at their first and last coordinates, not at the separate selected `value`. A closed route has one shared endpoint pin. Without a route, the standalone `value` pin is still displayed. Editable mode ignores the route and keeps the fixed center picker.
+
+`polyline` accepts a `MapPoint[]` or a Google encoded-polyline string. `polylinePrecision` defaults to `5`; set `6` for polyline6 responses. This decodes supplied geometry; it does not request road directions or generate a route.
+
+```js
+const config = {
+  options: { provider: 'leaflet' },
+  mode: 'readonly',
+  polyline: '_p~iF~ps|U_ulLnnqC_mqNvxq`@',
+  polylinePrecision: 5,
+};
+
+// Optional explicit decoding (also exported by /map-picker-iframe):
+import { decodePolyline } from '@yan-ad/woopify';
+const points = decodePolyline(config.polyline, 5);
+```
+
+`decodePolyline()` returns `{ lat, lng }[]`, rejects malformed/truncated/out-of-range input with an Error, and limits routes to 10,000 points. Invalid encoded strings should be caught/validated before assigning API responses to the component.

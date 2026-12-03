@@ -20,7 +20,12 @@
       "svelte": "./dist/index.js",
       "import": "./dist/index.js"
     },
-    "./woopify.css": "./dist/woopify.css"
+    "./woopify.css": "./dist/woopify.css",
+    "./map-picker-iframe": {
+      "types": "./dist/embeds/map-picker-iframe.d.ts",
+      "import": "./dist/map-picker-iframe/bridge.js"
+    },
+    "./map-picker-iframe/*": "./dist/map-picker-iframe/*"
   },
   "scripts": {
     "dev": "vite --host 0.0.0.0",

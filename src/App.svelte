@@ -16,6 +16,7 @@
   import AppRootDocs from './docs/AppRootDocs.svelte';
   import DataTableDemo from './docs/DataTableDemo.svelte';
   import MapPickerDemo from './docs/MapPickerDemo.svelte';
+  import MapPickerIframeDemo from './docs/MapPickerIframeDemo.svelte';
   import CreditDebitFieldDemo from './docs/CreditDebitFieldDemo.svelte';
   import CollapsibleDemo from './docs/CollapsibleDemo.svelte';
   import StepperDemo from './docs/StepperDemo.svelte';
@@ -67,7 +68,7 @@
       code = usage(current.name);
     }
     if (typeof document !== 'undefined')
-      document.title = `${current?.name ?? (route === 'app-root' ? 'AppRoot' : route === 'data-table' ? 'DataTable' : route === 'overview' ? 'Overview' : route === 'getting-started' ? 'Getting started' : route === 'map-picker' ? 'MapPicker' : route === 'credit-debit-field' ? 'Credit / Debit Field' : route === 'collapsible' ? 'Collapsible' : route === 'stepper' ? 'Stepper' : route === 'pin-input' ? 'PinInput' : route === 'loading' ? 'Loading' : route === 'save-bar' ? 'Save bar' : route === 'toast' ? 'Toast' : 'Compatibility')} · Woopify`;
+      document.title = `${current?.name ?? (route === 'app-root' ? 'AppRoot' : route === 'data-table' ? 'DataTable' : route === 'overview' ? 'Overview' : route === 'getting-started' ? 'Getting started' : route === 'map-picker-iframe' ? 'MapPickerIframe' : route === 'map-picker' ? 'MapPicker' : route === 'credit-debit-field' ? 'Credit / Debit Field' : route === 'collapsible' ? 'Collapsible' : route === 'stepper' ? 'Stepper' : route === 'pin-input' ? 'PinInput' : route === 'loading' ? 'Loading' : route === 'save-bar' ? 'Save bar' : route === 'toast' ? 'Toast' : 'Compatibility')} · Woopify`;
   });
 </script>
 
@@ -105,23 +106,25 @@
                   ? 'Dashboard'
                   : route === 'save-bar'
                     ? 'Save bar'
-                    : route === 'map-picker'
-                      ? 'MapPicker'
-                      : route === 'credit-debit-field'
-                        ? 'Credit / Debit Field'
-                        : route === 'collapsible'
-                          ? 'Collapsible'
-                          : route === 'stepper'
-                            ? 'Stepper'
-                            : route === 'pin-input'
-                              ? 'PinInput'
-                              : route === 'loading'
-                                ? 'Loading'
-                                : route === 'toast'
-                                  ? 'Toast'
-                                  : route === 'getting-started'
-                                    ? 'Getting started'
-                                    : 'Compatibility')}
+                    : route === 'map-picker-iframe'
+                      ? 'MapPickerIframe'
+                      : route === 'map-picker'
+                        ? 'MapPicker'
+                        : route === 'credit-debit-field'
+                          ? 'Credit / Debit Field'
+                          : route === 'collapsible'
+                            ? 'Collapsible'
+                            : route === 'stepper'
+                              ? 'Stepper'
+                              : route === 'pin-input'
+                                ? 'PinInput'
+                                : route === 'loading'
+                                  ? 'Loading'
+                                  : route === 'toast'
+                                    ? 'Toast'
+                                    : route === 'getting-started'
+                                      ? 'Getting started'
+                                      : 'Compatibility')}
             breadcrumbs={current
               ? [{ label: current.category, href: docsHref('getting-started') }]
               : []}
@@ -151,23 +154,25 @@
                       ? 'Dashboard'
                       : route === 'save-bar'
                         ? 'Save bar'
-                        : route === 'map-picker'
-                          ? 'MapPicker'
-                          : route === 'credit-debit-field'
-                            ? 'Credit / Debit Field'
-                            : route === 'collapsible'
-                              ? 'Collapsible'
-                              : route === 'stepper'
-                                ? 'Stepper'
-                                : route === 'pin-input'
-                                  ? 'PinInput'
-                                  : route === 'loading'
-                                    ? 'Loading'
-                                    : route === 'toast'
-                                      ? 'Toast'
-                                      : route === 'getting-started'
-                                        ? 'Getting started'
-                                        : 'Compatibility')}
+                        : route === 'map-picker-iframe'
+                          ? 'MapPickerIframe'
+                          : route === 'map-picker'
+                            ? 'MapPicker'
+                            : route === 'credit-debit-field'
+                              ? 'Credit / Debit Field'
+                              : route === 'collapsible'
+                                ? 'Collapsible'
+                                : route === 'stepper'
+                                  ? 'Stepper'
+                                  : route === 'pin-input'
+                                    ? 'PinInput'
+                                    : route === 'loading'
+                                      ? 'Loading'
+                                      : route === 'toast'
+                                        ? 'Toast'
+                                        : route === 'getting-started'
+                                          ? 'Getting started'
+                                          : 'Compatibility')}
             >
               {#snippet secondaryActions()}
                 {#if route === 'data-table'}<Button
@@ -204,6 +209,8 @@
                 <AppRootDocs />
               {:else if route === 'data-table'}
                 <DataTableDemo showDocs={showDataTableDocs} />
+              {:else if route === 'map-picker-iframe'}
+                <MapPickerIframeDemo />
               {:else if route === 'map-picker'}
                 <MapPickerDemo />
               {:else if route === 'credit-debit-field'}

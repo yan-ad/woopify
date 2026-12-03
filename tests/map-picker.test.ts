@@ -101,3 +101,17 @@ it('rejects invalid coordinates', () => {
   expect(validMapPoint({ lat: NaN, lng: 1 })).toBe(false);
   expect(validMapPoint({ lat: 91, lng: 181 })).toBe(false);
 });
+it('does not track synchronous SDK pick callbacks as effect dependencies', async () => {
+  const map = adapter();
+  let picks = 0;
+  const loadAdapter = async (config: MapAdapterConfig) => {
+    map.setView = vi.fn(() => {
+      if (picks++ < 5) config.onpick({ lat: 1, lng: 2 });
+    });
+    return map;
+  };
+  render(MapPicker, { options: { provider: 'leaflet' }, loadAdapter });
+  await waitFor(() => expect(map.setView).toHaveBeenCalled());
+  await new Promise((resolve) => setTimeout(resolve, 10));
+  expect(map.setView).toHaveBeenCalledOnce();
+});

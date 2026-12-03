@@ -128,6 +128,22 @@
       props: [],
       actual: [],
     } as (typeof catalog)[number]);
+  groups.push({
+    name: 'Embeds',
+    icon: 'embed-generic',
+    children: [
+      {
+        name: 'MapPickerIframe',
+        slug: 'map-picker-iframe',
+        category: 'Embeds',
+        family: 'embeds',
+        description: 'Self-hosted map iframe for native host forms',
+        source: '#map-picker-iframe',
+        props: [],
+        actual: [],
+      } as (typeof catalog)[number],
+    ],
+  });
   for (const group of groups) group.children.sort((a, b) => a.name.localeCompare(b.name));
   let opened = $state('');
   let previousRoute = '';

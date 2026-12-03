@@ -1,9 +1,10 @@
 import { defineConfig } from 'vite';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 import tailwindcss from '@tailwindcss/vite';
+import { mapPickerIframeDocsPlugin } from './src/docs/map-picker-iframe-plugin.js';
 import { docsMetadataPlugin } from './scripts/docs-build.mjs';
 export default defineConfig({
-  plugins: [docsMetadataPlugin(), tailwindcss(), svelte()],
+  plugins: [docsMetadataPlugin(), mapPickerIframeDocsPlugin(), tailwindcss(), svelte()],
   server: { host: '0.0.0.0' },
   build: {
     rolldownOptions: {

@@ -1,3 +1,4 @@
+import { mapMarkerPoints } from './map-polyline';
 import type { MapAdapterConfig, MapPickerAdapter } from './map-picker-types';
 import {
   loadMapScript,
@@ -24,7 +25,7 @@ async function leaflet(c: MapAdapterConfig): Promise<MapPickerAdapter> {
   ]);
   const options = c.options as Extract<MapAdapterConfig['options'], { provider: 'leaflet' }>;
   const map = new L.LeafletMap(c.target, { zoomControl: false, center: c.center, zoom: c.zoom });
-  let marker: any;
+  let markers: any[] = [];
   let editable = c.editable;
   let line: any;
   let centerPin = c.centerPin ?? c.editable;
@@ -51,12 +52,12 @@ async function leaflet(c: MapAdapterConfig): Promise<MapPickerAdapter> {
           if (Math.abs(current.lat - value.lat) > 1e-8 || Math.abs(current.lng - value.lng) > 1e-8)
             map.panTo(value, { animate: false });
         }
-        if (!value || centerPin) {
-          if (marker) marker.remove();
-          marker = undefined;
-        } else {
+        const positions = mapMarkerPoints(value, points, centerPin);
+        while (markers.length > positions.length) markers.pop().remove();
+        positions.forEach((position, index) => {
+          let marker = markers[index];
           if (!marker) {
-            marker = new L.Marker(value, {
+            marker = new L.Marker(position, {
               draggable: false,
               icon: new L.DivIcon({
                 html: markerNode(color),
@@ -64,14 +65,20 @@ async function leaflet(c: MapAdapterConfig): Promise<MapPickerAdapter> {
                 iconSize: [24, 24],
                 iconAnchor: [12, 12],
               }),
-              title: 'Selected location',
+              title:
+                points.length > 1
+                  ? index === 0
+                    ? 'Route start'
+                    : 'Route end'
+                  : 'Selected location',
             }).addTo(map);
+            markers.push(marker);
           }
-          marker.setLatLng(value);
+          marker.setLatLng(position);
           marker.dragging?.disable();
           const element = marker.getElement()?.firstElementChild as HTMLElement | undefined;
           if (element) element.style.backgroundColor = color;
-        }
+        });
         if (line) line.remove();
         line =
           points.length > 1
@@ -86,7 +93,7 @@ async function leaflet(c: MapAdapterConfig): Promise<MapPickerAdapter> {
       },
       fit() {
         const points = [...c.polyline];
-        if (marker) points.push(marker.getLatLng());
+        if (points.length < 2) points.push(...markers.map((marker) => marker.getLatLng()));
         if (points.length)
           map.fitBounds(new L.LatLngBounds(points), { padding: [24, 24], maxZoom: 16 });
       },
@@ -139,7 +146,8 @@ async function google(c: MapAdapterConfig): Promise<MapPickerAdapter> {
     disableDefaultUI: true,
     keyboardShortcuts: true,
   });
-  let marker: any, line: any;
+  let markers: any[] = [];
+  let line: any;
   let editable = c.editable;
   let currentValue = c.value,
     currentLine = c.polyline;
@@ -170,24 +178,25 @@ async function google(c: MapAdapterConfig): Promise<MapPickerAdapter> {
       }
       currentValue = value;
       currentLine = points;
-      if ((!value || centerPin) && marker) {
-        marker.map = null;
-        marker = undefined;
-      }
-      if (value && !centerPin) {
+      const positions = mapMarkerPoints(value, points, centerPin);
+      while (markers.length > positions.length) markers.pop().map = null;
+      positions.forEach((position, index) => {
+        let marker = markers[index];
         if (!marker) {
           marker = new AdvancedMarkerElement({
             map,
-            position: value,
+            position,
             gmpDraggable: false,
-            title: 'Selected location',
+            title:
+              points.length > 1 ? (index === 0 ? 'Route start' : 'Route end') : 'Selected location',
           });
           marker.append(markerNode(color));
+          markers.push(marker);
         }
-        marker.position = value;
+        marker.position = position;
         marker.gmpDraggable = false;
         if (marker.firstElementChild) marker.firstElementChild.style.backgroundColor = color;
-      }
+      });
       line?.setMap(null);
       line =
         points.length > 1
@@ -209,7 +218,7 @@ async function google(c: MapAdapterConfig): Promise<MapPickerAdapter> {
     },
     fit() {
       const bounds = new maps.LatLngBounds();
-      for (const point of [...currentLine, ...(currentValue ? [currentValue] : [])])
+      for (const point of currentLine.length > 1 ? currentLine : currentValue ? [currentValue] : [])
         bounds.extend(point);
       if (!bounds.isEmpty()) map.fitBounds(bounds, 24);
     },
@@ -218,9 +227,7 @@ async function google(c: MapAdapterConfig): Promise<MapPickerAdapter> {
     },
     destroy() {
       idle.remove();
-      if (marker) {
-        marker.map = null;
-      }
+      for (const marker of markers) marker.map = null;
       line?.setMap(null);
       maps.event.clearInstanceListeners(map);
       c.target.replaceChildren();

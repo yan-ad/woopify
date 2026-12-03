@@ -1,3 +1,4 @@
+import type { MapPolyline } from './map-polyline';
 import type { BaseProps } from './props';
 export interface MapPoint {
   lat: number;
@@ -50,7 +51,8 @@ export interface MapPickerProps extends BaseProps {
   value?: MapPoint;
   center?: MapPoint;
   zoom?: number;
-  polyline?: MapPoint[];
+  polyline?: MapPolyline;
+  polylinePrecision?: 5 | 6;
   height?: number;
   onchange?: (point: MapPoint) => void;
   onready?: () => void;

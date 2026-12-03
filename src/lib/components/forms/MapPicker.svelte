@@ -16,6 +16,7 @@
   import ButtonGroup from '../actions/ButtonGroup.svelte';
   import Tooltip from '../overlays/Tooltip.svelte';
   import Spinner from '../feedback/Spinner.svelte';
+  import { resolveMapPolyline } from './map-polyline';
   import { loadMapAdapter } from './map-picker-adapters';
   import {
     validMapPoint,
@@ -41,6 +42,7 @@
     center = { lat: -6.2, lng: 106.816666 },
     zoom = 13,
     polyline = [],
+    polylinePrecision = 5,
     height = 320,
     onchange,
     onready,
@@ -65,7 +67,7 @@
   const editable = $derived(mode === 'editable' && !readOnly && !disabled);
   const validValue = $derived(value && validMapPoint(value) ? value : undefined);
   const centerPin = $derived(mode === 'editable' && !readOnly);
-  const path = $derived(centerPin ? [] : polyline.filter(validMapPoint));
+  const path = $derived(centerPin ? [] : resolveMapPolyline(polyline, polylinePrecision));
   let color = $state('#101010');
   let validation: HTMLInputElement;
   $effect(() => {
@@ -155,10 +157,19 @@
   });
 
   $effect(() => {
-    adapter?.update(validValue, path, editable, color, centerPin);
+    const map = adapter;
+    const selection = validValue,
+      points = path,
+      enabled = editable,
+      primary = color,
+      fixed = centerPin;
+    untrack(() => map?.update(selection, points, enabled, primary, fixed));
   });
   $effect(() => {
-    if (adapter && validMapPoint(center)) adapter.setView(center, Math.min(22, Math.max(0, zoom)));
+    const map = adapter,
+      point = center,
+      level = Math.min(22, Math.max(0, zoom));
+    if (map && validMapPoint(point)) untrack(() => map.setView(point, level));
   });
   $effect(() => {
     if (!adapter) return;

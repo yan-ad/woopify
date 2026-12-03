@@ -1,4 +1,11 @@
 export { default as Button } from './components/actions/Button.svelte';
+export { default as MapPickerIframe } from './components/embeds/MapPickerIframe.svelte';
+export { mountMapPickerIframe } from './embeds/map-picker-iframe';
+export type {
+  MapPickerIframeOptions,
+  MapPickerIframeController,
+  MapPickerIframeConfig,
+} from './embeds/map-picker-iframe';
 export { default as ButtonGroup } from './components/actions/ButtonGroup.svelte';
 export { default as Clickable } from './components/actions/Clickable.svelte';
 export { default as ClickableChip } from './components/actions/ClickableChip.svelte';
@@ -134,3 +141,6 @@ export type {
   MapPickerAdapter,
   MapAdapterConfig,
 } from './components/forms/map-picker-types';
+
+export { decodePolyline } from './components/forms/map-polyline';
+export type { MapPolyline } from './components/forms/map-polyline';
