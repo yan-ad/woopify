@@ -70,3 +70,19 @@ The Vercel SPA rewrite sends documentation routes to index.html; Vercel serves m
 To verify locally: `npm run build:docs`, then `npx vite preview --outDir build`. `npm run package` produces the npm library in dist and is not the documentation deployment command. Deploying the docs does not publish the npm package. Deploy at the domain root with the default Vite base; subpath hosting requires a matching Vite base and rewrite configuration.
 
 `npm run build:docs` explicitly builds the documentation application into `build/`. The default `npm run build` and `npm run package` copy only `src/lib` into the library distribution. Docs sources, examples, public WordPress fixtures, and docs fonts/icons are excluded from the npm tarball. Svelte components are distributed as preprocessed Svelte sources with compiled scoped CSS and declarations, for the consuming Svelte app to compile.
+
+## Scoped CSS class prefix
+
+This repository configures Svelte's `compilerOptions.cssHash` to generate `wfy-*` scoped classes instead of `svelte-*`, keeping markup and stylesheet hashes synchronized. This does not rename Svelte runtime markers or third-party CSS classes.
+
+The npm library ships Svelte sources, so the consuming WordPress application's compiler determines the final scoped class names. To use the same prefix there, add this to its `svelte.config.js` (merge with existing options):
+
+```js
+export default {
+  compilerOptions: {
+    cssHash: ({ hash, css, filename }) => `wfy-${hash(filename ?? css)}`,
+  },
+};
+```
+
+Use the same configuration for server/client compilation. Do not rewrite generated class names in CSS alone. These hash classes are compiler internals, not a public styling API.
