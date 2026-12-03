@@ -84,7 +84,10 @@
   }
   .page.in-app {
     padding-block-end: 0;
-    max-inline-size: none;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    margin-inline: 0;
   }
   .in-app .columns {
     padding-inline: 0;
@@ -100,10 +103,10 @@
     clip-path: inset(50%);
     white-space: nowrap;
   }
-  .page[data-size='small'] {
+  .page:not(.in-app)[data-size='small'] {
     max-inline-size: 720px;
   }
-  .page[data-size='large'] {
+  .page:not(.in-app)[data-size='large'] {
     max-inline-size: none;
   }
   header,

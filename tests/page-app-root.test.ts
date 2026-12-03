@@ -28,3 +28,10 @@ it('keeps standalone Page heading and actions when no AppRoot is present', async
   expect(container.querySelector('.page > header')).not.toBeNull();
   expect(container.querySelector('.page')).not.toHaveClass('in-app');
 });
+
+it('retains AppRoot layout ownership even when the Page requests standalone small sizing', () => {
+  const { container } = render(Harness, { inlineSize: 'small' });
+  expect(container.querySelector('.app-content > .page')).toHaveClass('in-app');
+  expect(container.querySelector('.app-content > .page')).toHaveAttribute('data-size', 'small');
+  expect(container.querySelector('.page > header')).toBeNull();
+});
