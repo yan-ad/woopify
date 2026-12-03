@@ -144,3 +144,5 @@ export type {
 
 export { decodePolyline } from './components/forms/map-polyline';
 export type { MapPolyline } from './components/forms/map-polyline';
+
+export type { MapBoundary } from './components/forms/map-boundary';

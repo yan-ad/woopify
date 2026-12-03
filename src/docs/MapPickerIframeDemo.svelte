@@ -11,6 +11,7 @@
   let checking = $state(false);
   let editable = $state(true);
   let disabled = $state(false);
+  let bounded = $state(false);
   let value = $state<MapPoint | undefined>({ ...initial });
   let error = $state('');
   let status = $state('Preview not loaded');
@@ -117,6 +118,7 @@ const picker = mountMapPickerIframe(document.querySelector('#map'), {
           mode={editable ? 'editable' : 'readonly'}
           polyline={editable ? [] : path}
           {disabled}
+          boundary={bounded ? { center: initial, radius: 5000 } : undefined}
           bind:value
           name="location"
           title="Shipment location map"
@@ -154,6 +156,7 @@ const picker = mountMapPickerIframe(document.querySelector('#map'), {
     {#snippet properties()}
       <Switch label="Editable pin" bind:checked={editable} />
       <Switch label="disabled" bind:checked={disabled} />
+      <Switch label="Limit selection to 5 km" bind:checked={bounded} />
       <p>Readonly keeps pan and zoom, fixes the selected pin, and displays the example route.</p>
     {/snippet}
   </PlaygroundFrame>
@@ -164,7 +167,7 @@ const picker = mountMapPickerIframe(document.querySelector('#map'), {
     <li><code>src</code>: required HTTP(S) URL of your trusted, self-hosted iframe app.</li>
     <li>
       <code>options</code>: Leaflet by default; Google requires a referrer/API-restricted browser
-      key and map ID. Never send server secrets.
+      key. Never send server secrets.
     </li>
     <li>
       <code>value</code>: bindable lat/lng coordinates; <code>onchange</code> reports user selection.

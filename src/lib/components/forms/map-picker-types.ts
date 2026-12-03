@@ -1,3 +1,4 @@
+import type { MapBoundary } from './map-boundary';
 import type { MapPolyline } from './map-polyline';
 import type { BaseProps } from './props';
 export interface MapPoint {
@@ -14,7 +15,6 @@ export type MapPickerOptions =
   | {
       provider: 'google';
       apiKey: string;
-      mapId: string;
       language?: string;
       region?: string;
       nonce?: string;
@@ -27,7 +27,9 @@ export interface MapAdapterConfig {
   value?: MapPoint;
   polyline: MapPoint[];
   editable: boolean;
+  disabled?: boolean;
   centerPin?: boolean;
+  boundary?: MapBoundary;
   color: string;
   onpick: (point: MapPoint) => void;
 }
@@ -39,6 +41,8 @@ export interface MapPickerAdapter {
     color: string,
     centerPin?: boolean,
   ) => void;
+  setDisabled?: (disabled: boolean) => void;
+  setBoundary?: (boundary: MapBoundary | undefined, color: string) => void;
   setView: (point: MapPoint, zoom: number) => void;
   zoomBy: (delta: number) => void;
   fit: () => void;
@@ -47,6 +51,7 @@ export interface MapPickerAdapter {
 }
 export interface MapPickerProps extends BaseProps {
   options: MapPickerOptions;
+  boundary?: MapBoundary;
   mode?: 'readonly' | 'editable';
   value?: MapPoint;
   center?: MapPoint;

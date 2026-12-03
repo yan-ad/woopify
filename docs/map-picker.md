@@ -10,7 +10,7 @@ Forms → MapPicker (`/map-picker`). A shared UI over Leaflet or Google Maps. SD
 
 <MapPicker label="Pickup location" options={{ provider: 'leaflet' }} bind:value={location} />
 <MapPicker
-  options={{ provider: 'google', apiKey: browserKey, mapId }}
+  options={{ provider: 'google', apiKey: browserKey }}
   mode="readonly"
   value={location}
   polyline={route}
@@ -27,7 +27,7 @@ Forms → MapPicker (`/map-picker`). A shared UI over Leaflet or Google Maps. SD
 
 Leaflet 2.0.0-beta.5 (pinned prerelease) JS/CSS is loaded from unpkg. Default tiles are OpenStreetMap with visible attribution. Production applications should configure `tileUrl` and trusted provider `attribution` HTML according to their tile service terms; public OSM tiles have no SLA and prohibit bulk/offline prefetch. No default marker-image assets are needed. CDN/network requests disclose IP and viewed map areas: obtain any required consent before mounting.
 
-Google options require `apiKey` and `mapId` for AdvancedMarkerElement. Enable billing and Maps JavaScript API, restrict browser keys by HTTP referrer and API, and monitor usage. A browser key is public configuration, not a server secret. The SDK uses the weekly channel; keys/language/region are shared per page and conflicting configurations are rejected. `DEMO_MAP_ID` is for development only. SDK script loads persist after unmount, while maps/listeners/markers/lines are cleaned up.
+Google options require only `apiKey`. Pins use custom OverlayView rendering, so no Map ID is needed. Enable billing and Maps JavaScript API, restrict browser keys by HTTP referrer and API, and monitor usage. A browser key is public configuration, not a server secret. The SDK uses the weekly channel; keys/language/region are shared per page and conflicting configurations are rejected. SDK script loads persist after unmount, while maps/listeners/markers/lines are cleaned up.
 
 Both options accept `nonce` for script/style CSP. Allow required SDK/tile origins in CSP. To avoid CDN loading or reuse your own bundled SDK configuration, supply `loadAdapter(config): Promise<MapPickerAdapter>`; public adapter types are exported. Never put credentials or user strings in attribution HTML. No API-key persistence or browser geolocation permission request is performed.
 
@@ -37,7 +37,7 @@ Leaflet uses the official beta.5 global distribution privately and restores any 
 
 ## Encoded routes and endpoint pins
 
-In readonly mode, routes display pins at their first and last coordinates, not at the separate selected `value`. A closed route has one shared endpoint pin. Without a route, the standalone `value` pin is still displayed. Editable mode ignores the route and keeps the fixed center picker.
+In readonly mode, routes display a green start pin and a red end pin at their first and last coordinates, not at the separate selected `value`. A closed route has one shared endpoint pin. Without a route, the standalone `value` pin is still displayed. Editable mode ignores the route and keeps the fixed center picker.
 
 `polyline` accepts a `MapPoint[]` or a Google encoded-polyline string. `polylinePrecision` defaults to `5`; set `6` for polyline6 responses. This decodes supplied geometry; it does not request road directions or generate a route.
 
@@ -55,3 +55,15 @@ const points = decodePolyline(config.polyline, 5);
 ```
 
 `decodePolyline()` returns `{ lat, lng }[]`, rejects malformed/truncated/out-of-range input with an Error, and limits routes to 10,000 points. Invalid encoded strings should be caught/validated before assigning API responses to the component.
+
+## Circular location boundary
+
+Use `boundary={{ center: { lat: -6.2, lng: 106.816666 }, radius: 5000 }}` to allow selections within **5,000 meters** of the center. Supported by both Leaflet and Google, including the iframe helper's configuration. Radius must be finite, positive and no greater than 20,015,000 meters.
+
+The map shows a red dashed circle outline with no fill. Editable picks outside it are rejected and the view returns to the last allowed value (or boundary center if none). Users can still pan/zoom; this is a selection boundary, not a rectangular camera lock. Boundary changes update without remounting the SDK. Custom adapters may implement optional `setBoundary(boundary, color)` to render it; selection validation remains in the component.
+
+An externally assigned outside value is excluded from hidden-input submission and fails native form validity even when the field is optional. Changing a boundary does not silently overwrite your bound value. Readonly routes are not clipped by this boundary. Repeat geographic validation on the server; browser checks are not an authorization/security boundary.
+
+## Disabled map interaction
+
+`disabled` keeps the map's original colors and opacity. It prevents dragging/panning and location selection, while the Zoom in/Zoom out buttons remain enabled once the map is ready. SDK pointer gestures and keyboard panning are locked; zoom buttons still call the provider's zoom API. Re-enabling restores interactions without remounting. The disabled form value remains excluded from submission. Custom adapters should implement optional `setDisabled(disabled)` for the same gesture lock.

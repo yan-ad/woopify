@@ -1,5 +1,6 @@
+import { mapBoundaryOutline } from './map-boundary';
 import { mapMarkerPoints } from './map-polyline';
-import type { MapAdapterConfig, MapPickerAdapter } from './map-picker-types';
+import type { MapAdapterConfig, MapPickerAdapter, MapPoint } from './map-picker-types';
 import {
   loadMapScript,
   loadLeafletCss,
@@ -28,6 +29,7 @@ async function leaflet(c: MapAdapterConfig): Promise<MapPickerAdapter> {
   let markers: any[] = [];
   let editable = c.editable;
   let line: any;
+  let boundaryCircle: any;
   let centerPin = c.centerPin ?? c.editable;
   const pick = () => {
     if (editable && centerPin) {
@@ -44,6 +46,33 @@ async function leaflet(c: MapAdapterConfig): Promise<MapPickerAdapter> {
     }).addTo(map);
     map.on('moveend', pick);
     const adapter: MapPickerAdapter = {
+      setDisabled(disabled) {
+        for (const handler of [
+          map.dragging,
+          map.keyboard,
+          map.boxZoom,
+          map.touchZoom,
+          map.scrollWheelZoom,
+          map.doubleClickZoom,
+        ]) {
+          if (disabled) handler?.disable();
+          else handler?.enable();
+        }
+      },
+      setBoundary(boundary) {
+        boundaryCircle?.remove();
+        boundaryCircle = boundary
+          ? new L.Circle(boundary.center, {
+              radius: boundary.radius,
+              color: '#b42318',
+              weight: 2,
+              dashArray: '6 6',
+              fill: false,
+              fillOpacity: 0,
+              interactive: false,
+            }).addTo(map)
+          : undefined;
+      },
       update(value, points, enabled, color, fixed = enabled) {
         editable = enabled;
         centerPin = fixed;
@@ -55,12 +84,13 @@ async function leaflet(c: MapAdapterConfig): Promise<MapPickerAdapter> {
         const positions = mapMarkerPoints(value, points, centerPin);
         while (markers.length > positions.length) markers.pop().remove();
         positions.forEach((position, index) => {
+          const pinColor = points.length > 1 ? (index === 0 ? '#15803d' : '#b42318') : color;
           let marker = markers[index];
           if (!marker) {
             marker = new L.Marker(position, {
               draggable: false,
               icon: new L.DivIcon({
-                html: markerNode(color),
+                html: markerNode(pinColor),
                 className: 'woopify-map-marker',
                 iconSize: [24, 24],
                 iconAnchor: [12, 12],
@@ -77,7 +107,7 @@ async function leaflet(c: MapAdapterConfig): Promise<MapPickerAdapter> {
           marker.setLatLng(position);
           marker.dragging?.disable();
           const element = marker.getElement()?.firstElementChild as HTMLElement | undefined;
-          if (element) element.style.backgroundColor = color;
+          if (element) element.style.backgroundColor = pinColor;
         });
         if (line) line.remove();
         line =
@@ -101,6 +131,7 @@ async function leaflet(c: MapAdapterConfig): Promise<MapPickerAdapter> {
         map.invalidateSize();
       },
       destroy() {
+        boundaryCircle?.remove();
         map.off('moveend', pick);
         map.remove();
       },
@@ -110,6 +141,8 @@ async function leaflet(c: MapAdapterConfig): Promise<MapPickerAdapter> {
       c.polyline = points;
       update(value, points, enabled, color, fixed);
     };
+    adapter.setDisabled?.(c.disabled ?? false);
+    adapter.setBoundary?.(c.boundary, c.color);
     adapter.update(c.value, c.polyline, c.editable, c.color, c.centerPin);
     return adapter;
   } catch (error) {
@@ -119,8 +152,7 @@ async function leaflet(c: MapAdapterConfig): Promise<MapPickerAdapter> {
 }
 async function google(c: MapAdapterConfig): Promise<MapPickerAdapter> {
   const options = c.options as Extract<MapAdapterConfig['options'], { provider: 'google' }>;
-  if (!options.apiKey?.trim() || !options.mapId?.trim())
-    throw new Error('Google Maps requires apiKey and mapId.');
+  if (!options.apiKey?.trim()) throw new Error('Google Maps requires apiKey.');
   const configuration = JSON.stringify([options.apiKey, options.language, options.region]);
   claimGoogleConfiguration(configuration);
   if (!sdk().google?.maps?.importLibrary) {
@@ -128,26 +160,63 @@ async function google(c: MapAdapterConfig): Promise<MapPickerAdapter> {
       key: options.apiKey,
       v: 'weekly',
       loading: 'async',
-      libraries: 'marker',
     });
     if (options.language) query.set('language', options.language);
     if (options.region) query.set('region', options.region);
     await loadMapScript(`https://maps.googleapis.com/maps/api/js?${query}`, options.nonce);
   }
   const maps = sdk().google.maps;
-  const [{ Map }, { AdvancedMarkerElement }] = await Promise.all([
-    maps.importLibrary('maps'),
-    maps.importLibrary('marker'),
-  ]);
+  const { Map } = await maps.importLibrary('maps');
+  // OverlayView works with ordinary API-key maps; Advanced Markers require a map ID.
+  class MapPin extends maps.OverlayView {
+    firstElementChild: HTMLElement;
+    private point: MapPoint;
+    constructor(options: { map: any; position: MapPoint; title: string }) {
+      super();
+      this.point = options.position;
+      this.firstElementChild = markerNode('#101010');
+      this.firstElementChild.title = options.title;
+      this.firstElementChild.setAttribute('role', 'img');
+      this.firstElementChild.setAttribute('aria-label', options.title);
+      this.firstElementChild.style.position = 'absolute';
+      this.firstElementChild.style.transform = 'translate(-50%, -50%)';
+      this.setMap(options.map);
+    }
+    onAdd() {
+      this.getPanes()?.overlayLayer.append(this.firstElementChild);
+    }
+    draw() {
+      const pixel = this.getProjection()?.fromLatLngToDivPixel(
+        new maps.LatLng(this.point.lat, this.point.lng),
+      );
+      if (pixel) {
+        this.firstElementChild.style.left = `${pixel.x}px`;
+        this.firstElementChild.style.top = `${pixel.y}px`;
+      }
+    }
+    onRemove() {
+      this.firstElementChild.remove();
+    }
+    set position(point: MapPoint) {
+      this.point = point;
+      this.draw();
+    }
+    set map(map: any) {
+      this.setMap(map);
+    }
+    append(node: HTMLElement) {
+      this.firstElementChild.style.backgroundColor = node.style.backgroundColor;
+    }
+  }
   const map = new Map(c.target, {
     center: c.center,
     zoom: c.zoom,
-    mapId: options.mapId,
     disableDefaultUI: true,
     keyboardShortcuts: true,
   });
   let markers: any[] = [];
   let line: any;
+  let boundaryCircle: any;
   let editable = c.editable;
   let currentValue = c.value,
     currentLine = c.polyline;
@@ -164,6 +233,40 @@ async function google(c: MapAdapterConfig): Promise<MapPickerAdapter> {
       c.onpick(point);
   });
   const adapter: MapPickerAdapter = {
+    setDisabled(disabled) {
+      map.setOptions({
+        gestureHandling: disabled ? 'none' : 'auto',
+        keyboardShortcuts: !disabled,
+        disableDoubleClickZoom: disabled,
+      });
+    },
+    setBoundary(boundary) {
+      boundaryCircle?.setMap(null);
+      boundaryCircle = boundary
+        ? new maps.Polyline({
+            map,
+            path: mapBoundaryOutline(boundary),
+            geodesic: true,
+            strokeOpacity: 0,
+            strokeColor: '#b42318',
+            strokeWeight: 2,
+            icons: [
+              {
+                icon: {
+                  path: 'M 0,-1 0,1',
+                  strokeOpacity: 1,
+                  strokeColor: '#b42318',
+                  strokeWeight: 2,
+                  scale: 3,
+                },
+                offset: '0',
+                repeat: '12px',
+              },
+            ],
+            clickable: false,
+          })
+        : undefined;
+    },
     update(value, points, enabled, color, fixed = enabled) {
       editable = enabled;
       centerPin = fixed;
@@ -181,21 +284,20 @@ async function google(c: MapAdapterConfig): Promise<MapPickerAdapter> {
       const positions = mapMarkerPoints(value, points, centerPin);
       while (markers.length > positions.length) markers.pop().map = null;
       positions.forEach((position, index) => {
+        const pinColor = points.length > 1 ? (index === 0 ? '#15803d' : '#b42318') : color;
         let marker = markers[index];
         if (!marker) {
-          marker = new AdvancedMarkerElement({
+          marker = new MapPin({
             map,
             position,
-            gmpDraggable: false,
             title:
               points.length > 1 ? (index === 0 ? 'Route start' : 'Route end') : 'Selected location',
           });
-          marker.append(markerNode(color));
+          marker.append(markerNode(pinColor));
           markers.push(marker);
         }
         marker.position = position;
-        marker.gmpDraggable = false;
-        if (marker.firstElementChild) marker.firstElementChild.style.backgroundColor = color;
+        if (marker.firstElementChild) marker.firstElementChild.style.backgroundColor = pinColor;
       });
       line?.setMap(null);
       line =
@@ -226,6 +328,7 @@ async function google(c: MapAdapterConfig): Promise<MapPickerAdapter> {
       maps.event.trigger(map, 'resize');
     },
     destroy() {
+      boundaryCircle?.setMap(null);
       idle.remove();
       for (const marker of markers) marker.map = null;
       line?.setMap(null);
@@ -234,6 +337,8 @@ async function google(c: MapAdapterConfig): Promise<MapPickerAdapter> {
     },
   };
   try {
+    adapter.setDisabled?.(c.disabled ?? false);
+    adapter.setBoundary?.(c.boundary, c.color);
     adapter.update(c.value, c.polyline, c.editable, c.color, c.centerPin);
     return adapter;
   } catch (error) {

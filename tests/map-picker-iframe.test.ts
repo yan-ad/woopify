@@ -111,3 +111,13 @@ it('does not echo unchanged coordinates or resend identical configuration', () =
   expect(post).not.toHaveBeenCalled();
   expect(onchange).not.toHaveBeenCalled();
 });
+it('enforces the same circle in the host form and rejects forged outside picks', () => {
+  const boundary = { center: { lat: 0, lng: 0 }, radius: 1000 };
+  const { target, picker, message, onchange } = setup({ boundary, value: { lat: 0, lng: 0 } });
+  message('change', { lat: 1, lng: 1 });
+  expect(onchange).not.toHaveBeenCalled();
+  expect(picker.getValue()).toEqual({ lat: 0, lng: 0 });
+  picker.setValue({ lat: 1, lng: 1 });
+  expect(target.closest('form')!.checkValidity()).toBe(false);
+  expect(new FormData(target.closest('form')!).get('location')).toBe('');
+});

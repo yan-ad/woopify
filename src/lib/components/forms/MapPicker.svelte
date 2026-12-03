@@ -16,6 +16,7 @@
   import ButtonGroup from '../actions/ButtonGroup.svelte';
   import Tooltip from '../overlays/Tooltip.svelte';
   import Spinner from '../feedback/Spinner.svelte';
+  import { validateMapBoundary, withinMapBoundary } from './map-boundary';
   import { resolveMapPolyline } from './map-polyline';
   import { loadMapAdapter } from './map-picker-adapters';
   import {
@@ -37,6 +38,7 @@
     required = false,
     name,
     options,
+    boundary,
     mode = 'editable',
     value = $bindable(),
     center = { lat: -6.2, lng: 106.816666 },
@@ -65,13 +67,21 @@
   let failed = $state(false);
   let retry = $state(0);
   const editable = $derived(mode === 'editable' && !readOnly && !disabled);
-  const validValue = $derived(value && validMapPoint(value) ? value : undefined);
+  const area = $derived(boundary ? validateMapBoundary(boundary) : undefined);
+  const outside = $derived(!!value && validMapPoint(value) && !withinMapBoundary(value, area));
+  const validValue = $derived(value && withinMapBoundary(value, area) ? value : undefined);
   const centerPin = $derived(mode === 'editable' && !readOnly);
   const path = $derived(centerPin ? [] : resolveMapPolyline(polyline, polylinePrecision));
   let color = $state('#101010');
   let validation: HTMLInputElement;
   $effect(() => {
-    validation?.setCustomValidity(required && !validValue ? 'Choose a map location.' : '');
+    validation?.setCustomValidity(
+      outside
+        ? 'Choose a location inside the allowed area.'
+        : required && !validValue
+          ? 'Choose a map location.'
+          : '',
+    );
   });
   onMount(() => {
     mounted = true;
@@ -107,12 +117,14 @@
       loading = true;
       failed = false;
       const snapshot = untrack(() => ({
-        center: validValue ?? (validMapPoint(center) ? center : { lat: 0, lng: 0 }),
+        center: validValue ?? area?.center ?? (validMapPoint(center) ? center : { lat: 0, lng: 0 }),
         zoom: Math.min(22, Math.max(0, zoom)),
         value: validValue,
         polyline: path,
         editable,
+        disabled,
         centerPin,
+        boundary: area,
         color,
       }));
       const session = document.createElement('div');
@@ -126,6 +138,11 @@
             ...snapshot,
             onpick(point: MapPoint) {
               if (disposed || !editable || !validMapPoint(point)) return;
+              if (!withinMapBoundary(point, area)) {
+                const fallback = validValue ?? area?.center;
+                if (fallback) (instance ?? adapter)?.setView(fallback, zoom);
+                return;
+              }
               value = { lat: point.lat, lng: point.lng };
               onchange?.(value);
             },
@@ -167,7 +184,18 @@
   });
   $effect(() => {
     const map = adapter,
-      point = center,
+      locked = disabled;
+    untrack(() => map?.setDisabled?.(locked));
+  });
+  $effect(() => {
+    const map = adapter,
+      boundary = area,
+      primary = color;
+    untrack(() => map?.setBoundary?.(boundary, primary));
+  });
+  $effect(() => {
+    const map = adapter,
+      point = area && !withinMapBoundary(center, area) ? (validValue ?? area.center) : center,
       level = Math.min(22, Math.max(0, zoom));
     if (map && validMapPoint(point)) untrack(() => map.setView(point, level));
   });
@@ -181,20 +209,10 @@
   });
 </script>
 
-<FieldShell
-  {id}
-  {label}
-  {labelAccessibilityVisibility}
-  {details}
-  {error}
-  {required}
-  {disabled}
-  group
->
+<FieldShell {id} {label} {labelAccessibilityVisibility} {details} {error} {required} group>
   <div
     bind:this={root}
     class="woopify-map-picker"
-    class:disabled
     style:block-size={`${Math.max(160, height)}px`}
     use:resetControl={() => {
       value = initial ? { ...initial } : undefined;
@@ -207,7 +225,6 @@
       aria-label={accessibilityLabel}
       aria-busy={loading}
       aria-describedby={error ? `${id}-error` : details ? `${id}-details` : undefined}
-      inert={disabled}
     ></div>
     {#if loading}<div class="status" role="status">
         <Spinner />{loadingLabel}
@@ -221,14 +238,14 @@
           icon="plus"
           interestFor={`${id}-zoom-in`}
           accessibilityLabel={zoomInLabel}
-          disabled={disabled || loading || failed}
+          disabled={loading || failed}
           onclick={() => adapter?.zoomBy(1)}
         />
         <Button
           icon="minus"
           interestFor={`${id}-zoom-out`}
           accessibilityLabel={zoomOutLabel}
-          disabled={disabled || loading || failed}
+          disabled={loading || failed}
           onclick={() => adapter?.zoomBy(-1)}
         />
         <Button
@@ -242,7 +259,7 @@
             icon="expand"
             accessibilityLabel={fitLabel}
             interestFor={`${id}-fit`}
-            disabled={disabled || loading || failed}
+            disabled={loading || failed}
             onclick={() => adapter?.fit()}
           />{/if}
       </ButtonGroup>
@@ -331,8 +348,5 @@
     opacity: 0;
     pointer-events: none;
     inset-block-end: 0;
-  }
-  .disabled .map-canvas {
-    opacity: 0.6;
   }
 </style>

@@ -64,7 +64,9 @@ it('supports provider-neutral editing, readonly routes and internal controls', a
   expect(map.fit).toHaveBeenCalledOnce();
   expect(getByRole('button', { name: 'Zoom out' })).toBeEnabled();
   await rerender({ disabled: true });
-  expect(getByRole('button', { name: 'Zoom out' })).toBeDisabled();
+  expect(getByRole('button', { name: 'Zoom out' })).toBeEnabled();
+  await fireEvent.click(getByRole('button', { name: 'Zoom out' }));
+  expect(map.zoomBy).toHaveBeenLastCalledWith(-1);
   await unmount();
   expect(map.destroy).toHaveBeenCalledOnce();
 });
@@ -84,7 +86,7 @@ it('shows a sanitized error and retries without displaying provider credentials'
     throw new Error('secret-key');
   });
   const { getByRole, container } = render(MapPicker, {
-    options: { provider: 'google', apiKey: 'secret-key', mapId: 'map' },
+    options: { provider: 'google', apiKey: 'secret-key' },
     loadAdapter: loader,
     onerror,
   });
@@ -114,4 +116,36 @@ it('does not track synchronous SDK pick callbacks as effect dependencies', async
   await waitFor(() => expect(map.setView).toHaveBeenCalled());
   await new Promise((resolve) => setTimeout(resolve, 10));
   expect(map.setView).toHaveBeenCalledOnce();
+});
+it('rejects picks outside the circle and restores the last allowed location', async () => {
+  const map = adapter();
+  map.setBoundary = vi.fn();
+  let config!: MapAdapterConfig;
+  const boundary = { center: { lat: 0, lng: 0 }, radius: 1000 };
+  const onchange = vi.fn();
+  const loadAdapter = vi.fn(async (next: MapAdapterConfig) => {
+    config = next;
+    return map;
+  });
+  const { container, rerender } = render(MapPicker, {
+    options: { provider: 'leaflet' },
+    boundary,
+    value: { lat: 0, lng: 0 },
+    onchange,
+    loadAdapter,
+    name: 'location',
+  });
+  await waitFor(() => expect(map.setBoundary).toHaveBeenCalledWith(boundary, expect.any(String)));
+  config.onpick({ lat: 1, lng: 1 });
+  expect(onchange).not.toHaveBeenCalled();
+  expect(map.setView).toHaveBeenLastCalledWith({ lat: 0, lng: 0 }, 13);
+  config.onpick({ lat: 0.001, lng: 0 });
+  expect(onchange).toHaveBeenCalledOnce();
+  await rerender({ value: { lat: 1, lng: 1 } });
+  expect(container.querySelector('input[type="hidden"]')).toHaveValue('');
+  expect(container.querySelector<HTMLInputElement>('input.validation')!.checkValidity()).toBe(
+    false,
+  );
+  await rerender({ boundary: undefined });
+  expect(loadAdapter).toHaveBeenCalledOnce();
 });

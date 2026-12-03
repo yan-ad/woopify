@@ -7,7 +7,6 @@
   let disabled = $state(false);
   let google = $state(false);
   let apiKey = $state('');
-  let mapId = $state('');
   let value = $state<MapPoint>({ lat: -6.2, lng: 106.816666 });
   let editableExample = $state(false);
   let readonlyExample = $state(false);
@@ -18,7 +17,7 @@
     { lat: -6.185, lng: 106.83 },
   ];
   const code = $derived(
-    `<MapPicker options={${google ? "{ provider: 'google', apiKey: YOUR_BROWSER_KEY, mapId: YOUR_MAP_ID }" : "{ provider: 'leaflet' }"}} mode="${editable ? 'editable' : 'readonly'}" bind:value${editable ? '' : ' polyline={route}'} />`,
+    `<MapPicker options={${google ? "{ provider: 'google', apiKey: YOUR_BROWSER_KEY }" : "{ provider: 'leaflet' }"}} mode="${editable ? 'editable' : 'readonly'}" bind:value${editable ? '' : ' polyline={route}'} />`,
   );
 </script>
 
@@ -37,11 +36,10 @@
       disabled = false;
       google = false;
       apiKey = '';
-      mapId = '';
     }}
   >
     {#if enabled}<MapPicker
-        options={google ? { provider: 'google', apiKey, mapId } : { provider: 'leaflet' }}
+        options={google ? { provider: 'google', apiKey } : { provider: 'leaflet' }}
         mode={editable ? 'editable' : 'readonly'}
         bind:value
         polyline={editable ? [] : path}
@@ -56,10 +54,7 @@
         label="Google Maps provider"
         bind:checked={google}
       />
-      {#if google}<TextField label="Google browser API key" bind:value={apiKey} /><TextField
-          label="Google map ID"
-          bind:value={mapId}
-        />{/if}
+      {#if google}<TextField label="Google browser API key" bind:value={apiKey} />{/if}
     {/snippet}
   </PlaygroundFrame>
 </section>
@@ -68,11 +63,11 @@
   <ul>
     <li>
       <code>options</code>: provider: leaflet (tileUrl/attribution optional), or google with apiKey
-      and mapId required. Optional nonce for CSP.
+      required. Optional nonce for CSP.
     </li>
     <li>
-      <code>mode</code>: editable (default) or readonly. readOnly also locks the pin; disabled
-      disables map interaction and controls.
+      <code>mode</code>: editable (default) or readonly. readOnly also locks the pin; disabled locks
+      dragging and selection while zoom buttons remain enabled.
     </li>
     <li>
       <code>value</code>: bindable lat/lng point. onchange(point) fires only on user pin updates.

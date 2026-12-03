@@ -1,3 +1,4 @@
+import { withinMapBoundary } from '../components/forms/map-boundary';
 import {
   mapIframeChannel,
   parseMapIframeConfig,
@@ -59,12 +60,17 @@ export function mountMapPickerIframe(
   let destroyed = false;
   const getValue = () => (config.value ? { ...config.value } : undefined);
   function sync() {
-    input.value = config.value ? JSON.stringify(config.value) : '';
+    const allowed = config.value && withinMapBoundary(config.value, config.boundary);
+    input.value = allowed ? JSON.stringify(config.value) : '';
     input.disabled = config.disabled ?? false;
     validation.disabled = config.disabled ?? false;
     validation.value = config.value ? 'selected' : '';
     validation.setCustomValidity(
-      settings.required && !config.value ? 'Choose a map location.' : '',
+      config.value && !allowed
+        ? 'Choose a location inside the allowed area.'
+        : settings.required && !config.value
+          ? 'Choose a map location.'
+          : '',
     );
   }
   function send() {
@@ -100,7 +106,8 @@ export function mountMapPickerIframe(
       !config.disabled &&
       !config.readOnly &&
       config.mode !== 'readonly' &&
-      isMapPoint(data.value)
+      isMapPoint(data.value) &&
+      withinMapBoundary(data.value, config.boundary)
     ) {
       if (config.value?.lat === data.value.lat && config.value?.lng === data.value.lng) return;
       config = { ...config, value: { lat: data.value.lat, lng: data.value.lng } };

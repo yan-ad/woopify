@@ -1,3 +1,4 @@
+import { validateMapBoundary, type MapBoundary } from '../components/forms/map-boundary';
 import { decodePolyline, type MapPolyline } from '../components/forms/map-polyline';
 import {
   validMapPoint,
@@ -8,6 +9,7 @@ import {
 export const mapIframeChannel = 'woopify-map-picker-v1';
 export interface MapPickerIframeConfig {
   options: MapPickerOptions;
+  boundary?: MapBoundary;
   value?: MapPoint;
   center?: MapPoint;
   zoom?: number;
@@ -40,9 +42,9 @@ export function parseMapIframeConfig(input: unknown): MapPickerIframeConfig {
   const options: MapPickerOptions =
     raw.provider === 'leaflet'
       ? { provider: 'leaflet' }
-      : { provider: 'google', apiKey: String(raw.apiKey ?? ''), mapId: String(raw.mapId ?? '') };
-  if (options.provider === 'google' && (!options.apiKey || !options.mapId))
-    throw new Error('Google Maps requires apiKey and mapId');
+      : { provider: 'google', apiKey: String(raw.apiKey ?? '') };
+  if (options.provider === 'google' && !options.apiKey)
+    throw new Error('Google Maps requires apiKey');
   const keys =
     options.provider === 'leaflet'
       ? ['tileUrl', 'attribution', 'nonce']
@@ -54,6 +56,7 @@ export function parseMapIframeConfig(input: unknown): MapPickerIframeConfig {
     }
   }
   const config: MapPickerIframeConfig = { options };
+  if (data.boundary !== undefined) config.boundary = validateMapBoundary(data.boundary);
   for (const key of ['value', 'center'] as const) {
     if (data[key] !== undefined) {
       if (!isMapPoint(data[key])) throw new Error('Invalid coordinates');
