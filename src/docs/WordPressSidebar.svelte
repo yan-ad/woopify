@@ -23,6 +23,18 @@
   groups
     .find((group) => group.name === 'Forms')
     ?.children.push({
+      name: 'MapPicker',
+      slug: 'map-picker',
+      category: 'Forms',
+      family: 'forms',
+      description: 'Leaflet and Google Maps location picker',
+      source: '#map-picker',
+      props: [],
+      actual: [],
+    } as (typeof catalog)[number]);
+  groups
+    .find((group) => group.name === 'Forms')
+    ?.children.push({
       name: 'Credit / Debit Field',
       slug: 'credit-debit-field',
       category: 'Forms',

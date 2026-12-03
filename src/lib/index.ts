@@ -125,3 +125,12 @@ export type { CollapsibleProps } from './components/layout/Collapsible.svelte';
 export { default as CreditDebitField } from './components/forms/CreditDebitField.svelte';
 export type { CreditDebitFieldProps } from './components/forms/CreditDebitField.svelte';
 export type { CardBrand, CreditDebitMode } from './components/forms/credit-debit';
+
+export { default as MapPicker } from './components/forms/MapPicker.svelte';
+export type {
+  MapPickerProps,
+  MapPoint,
+  MapPickerOptions,
+  MapPickerAdapter,
+  MapAdapterConfig,
+} from './components/forms/map-picker-types';

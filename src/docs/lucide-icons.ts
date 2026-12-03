@@ -1,3 +1,5 @@
+import Minus from '@lucide/svelte/icons/minus';
+import LocateFixed from '@lucide/svelte/icons/locate-fixed';
 import SlidersHorizontal from '@lucide/svelte/icons/sliders-horizontal';
 import CircleAlert from '@lucide/svelte/icons/circle-alert';
 import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
@@ -139,6 +141,8 @@ export const icons: Readonly<Record<string, Exclude<IconSource, string>>> = {
   person: User,
   x: X,
   plus: CirclePlus,
+  minus: Minus,
+  locate: LocateFixed,
   'cursor-banner': LayoutTemplate,
   overlay: LayoutTemplate,
   external: ExternalLink,
