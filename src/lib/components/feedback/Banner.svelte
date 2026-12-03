@@ -119,6 +119,10 @@
 
     position: relative;
     box-sizing: border-box;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
     border-radius: 20px;
     background: var(--bg);
     color: var(--text);
@@ -314,7 +318,7 @@
 
   .content {
     display: block;
-    flex: 1 1 min-content;
+    flex: 1 1 0%;
     align-self: center;
     max-inline-size: 100%;
     min-inline-size: 0;
@@ -359,7 +363,9 @@
   .message {
     display: inline-block;
     vertical-align: baseline;
-    inline-size: max-content;
+    inline-size: auto;
+    white-space: normal;
+    overflow-wrap: anywhere;
     max-inline-size: calc(100% - 26px);
     color: var(--text-2);
   }
