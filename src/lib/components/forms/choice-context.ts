@@ -1,6 +1,8 @@
 export const CHOICES = Symbol('woopify-choices');
 export interface ChoiceContext {
   readonly multiple: boolean;
+  readonly variant?: 'auto' | 'card';
+  readonly required?: boolean;
   readonly name: string;
   readonly disabled: boolean;
   readonly error: boolean;

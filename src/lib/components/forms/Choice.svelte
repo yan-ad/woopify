@@ -1,4 +1,6 @@
 <script lang="ts">
+  import Icon from '../content/Icon.svelte';
+  import type { Component } from 'svelte';
   import { getContext, onMount, type Snippet } from 'svelte';
   import { CHOICES, type ChoiceContext } from './choice-context';
   import { resetControl, type BaseProps } from './props';
@@ -14,12 +16,18 @@
     defaultSelected = false,
     selected = $bindable(defaultSelected),
     secondaryContent,
+    image,
+    icon,
+    checkIcon,
   }: BaseProps & {
     value: string;
     children?: Snippet;
     selected?: boolean;
     defaultSelected?: boolean;
     secondaryContent?: Snippet;
+    image?: string;
+    icon?: Component<any>;
+    checkIcon?: Snippet<[{ value: string; selected: boolean; disabled: boolean }]>;
   } = $props();
   const group = getContext<ChoiceContext | undefined>(CHOICES);
   // svelte-ignore state_referenced_locally
@@ -28,6 +36,7 @@
     if (initialSelected) group?.register(value);
   });
   const checked = $derived(group ? group.values.includes(value) : selected);
+  const card = $derived(group?.variant === 'card');
   const multiple = $derived(!!group?.multiple);
   /* Polaris: a disabled list overrides each choice */
   const isDisabled = $derived(!!group?.disabled || disabled);
@@ -37,8 +46,8 @@
   );
 </script>
 
-<div class="choice-item">
-  <label for={id} class="choice" class:disabled={isDisabled}>
+<div class="choice-item" class:woopify-choice-card={card}>
+  <label for={id} class="choice" class:disabled={isDisabled} class:selected={checked}>
     <span class="control">
       {#if multiple}
         <input
@@ -55,6 +64,7 @@
             if (!group) selected = initialSelected;
           }}
           aria-label={accessibilityLabel}
+          aria-labelledby={card && !accessibilityLabel ? `${id}-text` : undefined}
           aria-describedby={describedBy}
           aria-invalid={error || undefined}
           onchange={(e) => {
@@ -74,6 +84,7 @@
         <input
           {id}
           type="radio"
+          required={group?.required}
           class="radio"
           name={group?.name}
           {value}
@@ -83,6 +94,7 @@
             if (!group) selected = initialSelected;
           }}
           aria-label={accessibilityLabel}
+          aria-labelledby={card && !accessibilityLabel ? `${id}-text` : undefined}
           aria-describedby={describedBy}
           data-error={error || undefined}
           onchange={(e) => {
@@ -92,12 +104,23 @@
         />
       {/if}
     </span>
-    <span class="text"
-      >{#if children}{@render children()}{:else if typeof label === 'string'}{label}{:else if label}{@render label()}{/if}</span
-    >
+    {#if card && (image || icon)}<span class="graphic" aria-hidden="true"
+        >{#if image}<img src={image} alt="" />{:else}<Icon type={icon} />{/if}</span
+      >{/if}
+    <span class="copy"
+      ><span id={`${id}-text`} class="text"
+        >{#if children}{@render children()}{:else if typeof label === 'string'}{label}{:else if label}{@render label()}{/if}</span
+      >
+      {#if card && details}<span id={`${id}-details`} class="card-details"
+          >{#if typeof details === 'string'}{details}{:else}{@render details()}{/if}</span
+        >{/if}
+    </span>
+    {#if card && checkIcon}<span class="check-icon" aria-hidden="true"
+        >{@render checkIcon({ value, selected: checked, disabled: isDisabled })}</span
+      >{/if}
   </label>
 
-  {#if details}
+  {#if details && !card}
     <div id={`${id}-details`} class="details" class:disabled={isDisabled}>
       {#if typeof details === 'string'}{details}{:else}{@render details()}{/if}
     </div>
@@ -123,7 +146,7 @@
     position: relative;
     display: inline-flex;
     align-items: flex-start;
-    gap: 8px;
+    gap: 12px;
     max-inline-size: fit-content;
     padding-block: 4px;
     font-size: 13px;
@@ -133,6 +156,93 @@
     color: #101010;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
+  }
+  .choice-item.woopify-choice-card {
+    display: block;
+    min-inline-size: 0;
+  }
+  .woopify-choice-card .choice {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    inline-size: 100%;
+    max-inline-size: none;
+    min-block-size: 56px;
+    padding: 12px 8px;
+    border: 1px solid #dedede;
+    border-radius: 12px;
+    background: #fff;
+  }
+  .woopify-choice-card .choice.selected {
+    background: color-mix(in srgb, var(--woopify-primary, #101010) 10%, white);
+    border-color: var(--woopify-primary, #101010);
+    box-shadow: inset 0 0 0 1px var(--woopify-primary, #101010);
+  }
+  .woopify-choice-card .choice:not(.disabled):hover {
+    border-color: var(--woopify-primary, #101010);
+  }
+  .woopify-choice-card .choice:has(input:focus-visible) {
+    outline: 2px solid var(--woopify-primary, #101010);
+    outline-offset: 2px;
+  }
+  .woopify-choice-card .control {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    min-block-size: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .copy {
+    display: contents;
+  }
+  .woopify-choice-card .copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-inline-size: 0;
+  }
+  .woopify-choice-card .text {
+    font-weight: 600;
+  }
+  .check-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    margin-inline-start: auto;
+    color: var(--woopify-primary, #101010);
+  }
+  .card-details {
+    line-height: 20px;
+  }
+  .graphic {
+    display: grid;
+    place-items: center;
+    flex: 0 0 40px;
+    inline-size: 40px;
+    block-size: 40px;
+    border: 1px solid #dedede;
+    border-radius: 4px;
+    background: #fff;
+  }
+  .graphic img {
+    inline-size: 24px;
+    block-size: 24px;
+    object-fit: contain;
+  }
+  .woopify-choice-card .graphic :global(> span) {
+    inline-size: 24px;
+    block-size: 24px;
+  }
+  .woopify-choice-card .graphic :global(span.external > svg) {
+    width: 24px !important;
+    height: 24px !important;
+    inline-size: 24px !important;
+    block-size: 24px !important;
+  }
+  .woopify-choice-card .choice.disabled {
+    background: #f7f7f7;
   }
   .choice.disabled {
     cursor: default;

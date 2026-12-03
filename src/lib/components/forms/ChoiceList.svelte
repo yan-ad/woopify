@@ -3,6 +3,7 @@
   import { CHOICES, type ChoiceContext } from './choice-context';
   import { resetControl, type BaseProps } from './props';
   import Choice from './Choice.svelte';
+  import type { Component } from 'svelte';
   const generatedId = $props.id();
   let {
     id = generatedId,
@@ -13,18 +14,30 @@
     disabled = false,
     name = id,
     multiple = false,
+    variant = 'auto',
+    required = false,
     values = $bindable([]),
     value = $bindable(''),
     options = [],
     children,
+    checkIcon,
     onchange,
     oninput,
   }: BaseProps & {
     multiple?: boolean;
+    variant?: 'auto' | 'card';
     values?: string[];
     value?: string;
-    options?: { value: string; label: string; disabled?: boolean; details?: string }[];
+    options?: {
+      value: string;
+      label: string;
+      disabled?: boolean;
+      details?: string;
+      image?: string;
+      icon?: Component<any>;
+    }[];
     children?: Snippet;
+    checkIcon?: Snippet<[{ value: string; selected: boolean; disabled: boolean }]>;
     onchange?: (e: Event) => void;
     oninput?: (e: Event) => void;
   } = $props();
@@ -35,6 +48,12 @@
   const defaultValues: string[] = [];
   const hasInitialSelection = initial.length > 0 || !!initialValue;
   setContext<ChoiceContext>(CHOICES, {
+    get variant() {
+      return variant;
+    },
+    get required() {
+      return required;
+    },
     get multiple() {
       return multiple;
     },
@@ -82,6 +101,7 @@
   {id}
   {disabled}
   class="choice-list"
+  data-variant={variant}
   class:disabled
   use:resetControl={() => {
     values = hasInitialSelection
@@ -101,6 +121,7 @@
       class:exclusive={labelAccessibilityVisibility === 'exclusive'}
     >
       {#if typeof label === 'string'}{label}{:else}{@render label()}{/if}
+      {#if required}<span aria-hidden="true">*</span>{/if}
     </div>
   {/if}
 
@@ -110,6 +131,9 @@
       label={option.label}
       disabled={option.disabled}
       details={option.details}
+      image={option.image}
+      icon={option.icon}
+      {checkIcon}
     />
   {/each}
   {@render children?.()}
@@ -159,6 +183,12 @@
     color: #101010;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+  }
+  .choice-list[data-variant='card'] {
+    gap: 12px;
+  }
+  .choice-list[data-variant='card'] .choice-list-label {
+    margin-block-end: -8px;
   }
   .choice-list.disabled {
     color: #a6a6a6;

@@ -3,6 +3,7 @@
   import reference from './reference-examples.json';
   import ComboboxFetchExample from './ComboboxFetchExample.svelte';
   import ExampleCard from './ExampleCard.svelte';
+  import ChoiceCardExample from './ChoiceCardExample.svelte';
   import type { PreviewNode } from './playground-model';
   const badgePalette = [
     'primary',
@@ -91,6 +92,7 @@
   {#each entry?.examples ?? [] as example, index}
     <ExampleCard {example} {index} />
   {/each}
+  {#if name === 'ChoiceList'}<ChoiceCardExample index={entry?.examples.length ?? 0} />{/if}
   {#if name === 'ButtonGroup'}<ExampleCard
       example={joinedIconExample}
       index={entry?.examples.length ?? 0}
