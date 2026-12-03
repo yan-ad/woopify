@@ -457,7 +457,7 @@
           }}
           ><span class="scope-check"
             >{#if scope === option.value}<Icon type="check" />{/if}</span
-          >{option.label}</Button
+          ><span class="scope-label">{option.label}</span></Button
         >
         {#if onscopeaction && scope === option.value}<Button
             variant="tertiary"
@@ -743,10 +743,21 @@
     padding: 4px 8px;
   }
   .scope-row :global(.woopify-button:first-child .label) {
-    display: flex;
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr);
     align-items: center;
     gap: 8px;
     line-height: 20px;
+    inline-size: 100%;
+    text-align: start;
+  }
+  .scope-row :global(.woopify-button:first-child .content) {
+    inline-size: 100%;
+    min-inline-size: 0;
+    justify-content: flex-start;
+  }
+  .scope-label {
+    text-align: start;
   }
   .scope-row.selected :global(.woopify-button:first-child .label) {
     font-weight: 600;
