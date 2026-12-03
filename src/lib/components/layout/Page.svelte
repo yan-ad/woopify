@@ -3,7 +3,11 @@
   import type { Snippet } from 'svelte';
   import type { ChildrenProps, Size } from '../../types';
   import { get } from 'svelte/store';
-  import { pageHeaderContext, type PageHeaderContext } from './page-header-context';
+  import {
+    pageHeaderContext,
+    nestedPageContext,
+    type PageHeaderContext,
+  } from './page-header-context';
   import { headingContext } from './heading-context';
   interface Props extends ChildrenProps {
     heading?: string;
@@ -29,11 +33,12 @@
   }: Props = $props();
   setContext(headingContext, 2);
   const parentHeader = getContext<PageHeaderContext | undefined>(pageHeaderContext);
-  // Nested Page demos keep their own headers rather than replacing the active page.
-  setContext(pageHeaderContext, undefined);
+  const nested = getContext<boolean>(nestedPageContext) ?? false;
+  // Retain AppRoot context through wrappers and nested Pages, but only register the outer Page.
+  setContext(nestedPageContext, true);
   const owner = Symbol('page');
   $effect(() => {
-    if (!parentHeader) return;
+    if (!parentHeader || nested) return;
     const header = { owner, heading, breadcrumbActions, primaryAction, secondaryActions };
     parentHeader.set(header);
     return () => {

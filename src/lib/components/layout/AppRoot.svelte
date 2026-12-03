@@ -17,7 +17,7 @@
 <script lang="ts">
   import { onMount, setContext, type Snippet } from 'svelte';
   import { writable } from 'svelte/store';
-  import { pageHeaderContext, type PageHeader } from './page-header-context';
+  import { pageHeaderContext, nestedPageContext, type PageHeader } from './page-header-context';
   import type { ChildrenProps } from '../../types';
   import { safeHref } from '../../types';
   import Button from '../actions/Button.svelte';
@@ -75,6 +75,7 @@
   } = $props();
   const pageHeader = writable<PageHeader | undefined>();
   setContext(pageHeaderContext, pageHeader);
+  setContext(nestedPageContext, false);
   const headerTitle = $derived($pageHeader?.heading ?? title);
   const uid = $props.id();
   let root: HTMLDivElement;

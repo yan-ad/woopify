@@ -76,7 +76,7 @@ Pass `primaryColor="#6750a4"` to override the automatic color. With `wordpress={
 
 ## Page-owned header content
 
-Place `Page` inside AppRoot. Its `heading`, `breadcrumbActions`, `secondaryActions`, and `primaryAction` snippets are registered with the nearest AppRoot and rendered in its sticky title bar. They update reactively and unregister on Page teardown. Standalone Page retains its own header. Nested Pages do not replace the parent page's AppRoot header.
+Place `Page` inside AppRoot. Its `heading`, `breadcrumbActions`, `secondaryActions`, and `primaryAction` snippets are registered with the nearest AppRoot and rendered in its sticky title bar. They update reactively and unregister on Page teardown. Standalone Page retains its own header. Nested Pages do not replace the parent page's AppRoot header and also suppress their own visible headers while inside AppRoot. Ordinary wrapper components do not break this context. Keep the page heading/actions in Page props/snippets rather than duplicating them as manual headings or toolbars in children; arbitrary child markup is not parsed or moved.
 
 ```svelte
 <script lang="ts">
