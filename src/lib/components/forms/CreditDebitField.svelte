@@ -4,6 +4,7 @@
   import type { CardBrand, CreditDebitMode } from './credit-debit';
   export interface CreditDebitFieldProps extends BaseProps {
     mode?: CreditDebitMode;
+    securityCodeLength?: 3 | 4;
     value?: string;
     defaultValue?: string;
     placeholder?: string;
@@ -29,6 +30,7 @@
   let {
     id = uid,
     mode = 'card-number',
+    securityCodeLength = 3,
     value = $bindable(''),
     defaultValue = '',
     label,
@@ -51,7 +53,9 @@
   const initial = cardDigits(value || defaultValue);
   // svelte-ignore state_referenced_locally
   if (!value && defaultValue) value = initial;
-  const limit = $derived(mode === 'card-number' ? 19 : mode === 'security-code' ? 3 : 4);
+  const limit = $derived(
+    mode === 'card-number' ? 19 : mode === 'security-code' ? securityCodeLength : 4,
+  );
   const formatted = $derived(formatCardValue(cardDigits(value).slice(0, limit), mode));
   const brand = $derived(mode === 'card-number' ? detectCardBrand(value) : 'unknown');
   const title = $derived(
@@ -70,14 +74,14 @@
       : mode === 'card-number'
         ? validCardNumber(value)
           ? ''
-          : 'Enter a valid Visa or Mastercard number.'
+          : 'Enter a valid Visa, Mastercard, American Express, Discover or JCB number.'
         : mode === 'expiration'
           ? validExpiration(value)
             ? ''
             : 'Enter a valid, unexpired date (MM / YY).'
-          : /^\d{3}$/.test(value)
+          : new RegExp(`^\\d{${securityCodeLength}}$`).test(value)
             ? ''
-            : 'Enter the 3-digit security code.',
+            : `Enter the ${securityCodeLength}-digit security code.`,
   );
   $effect(() => {
     input?.setCustomValidity(readOnly ? '' : message ? (invalidMessage ?? message) : '');
@@ -178,10 +182,24 @@
     <input type="hidden" {name} value={cardDigits(value)} {disabled} />
     {#if mode === 'card-number' && brand !== 'unknown'}<span
         class="brand"
-        aria-label={brand === 'visa' ? 'Visa' : 'Mastercard'}
+        aria-label={brand === 'visa'
+          ? 'Visa'
+          : brand === 'amex'
+            ? 'American Express'
+            : brand === 'discover'
+              ? 'Discover'
+              : brand === 'jcb'
+                ? 'JCB'
+                : 'Mastercard'}
         >{#if brandIcon}{@render brandIcon({ brand })}{:else}{brand === 'visa'
             ? 'VISA'
-            : 'Mastercard'}{/if}</span
+            : brand === 'amex'
+              ? 'AMEX'
+              : brand === 'discover'
+                ? 'Discover'
+                : brand === 'jcb'
+                  ? 'JCB'
+                  : 'Mastercard'}{/if}</span
       >{/if}
   </div>
 </FieldShell>

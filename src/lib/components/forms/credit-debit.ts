@@ -1,8 +1,22 @@
-export type CardBrand = 'visa' | 'mastercard' | 'unknown';
+export type CardBrand = 'visa' | 'mastercard' | 'amex' | 'discover' | 'jcb' | 'unknown';
 export type CreditDebitMode = 'card-number' | 'expiration' | 'security-code';
 export const cardDigits = (value: string) => value.replace(/\D/g, '');
 export function detectCardBrand(value: string): CardBrand {
   const digits = cardDigits(value);
+  const jcbPrefix = Number(digits.slice(0, 4));
+  if (
+    digits.startsWith('2131') ||
+    digits.startsWith('1800') ||
+    (digits.length >= 4 && jcbPrefix >= 3528 && jcbPrefix <= 3589)
+  )
+    return 'jcb';
+  const discoverRange = Number(digits.slice(0, 6));
+  if (
+    /^(6011|65|64[4-9])/.test(digits) ||
+    (digits.length >= 6 && discoverRange >= 622126 && discoverRange <= 622925)
+  )
+    return 'discover';
+  if (/^3[47]/.test(digits)) return 'amex';
   if (digits.startsWith('4')) return 'visa';
   const prefix = Number(digits.slice(0, 2));
   const range = Number(digits.slice(0, 4));
@@ -15,6 +29,10 @@ export function detectCardBrand(value: string): CardBrand {
 }
 export function formatCardValue(value: string, mode: CreditDebitMode): string {
   const digits = cardDigits(value).slice(0, mode === 'card-number' ? 19 : 4);
+  if (mode === 'card-number' && detectCardBrand(digits) === 'amex')
+    return [digits.slice(0, 4), digits.slice(4, 10), digits.slice(10, 15)]
+      .filter(Boolean)
+      .join(' ');
   return mode === 'card-number'
     ? digits.replace(/(.{4})(?=.)/g, '$1 ')
     : mode === 'expiration' && digits.length > 2
@@ -26,7 +44,13 @@ export function validCardNumber(value: string): boolean {
     brand = detectCardBrand(digits);
   if (
     brand === 'unknown' ||
-    !(brand === 'visa' ? [13, 16, 18, 19].includes(digits.length) : digits.length === 16)
+    !(brand === 'visa'
+      ? [13, 16, 18, 19].includes(digits.length)
+      : brand === 'discover' || brand === 'jcb'
+        ? digits.length >= 16 && digits.length <= 19
+        : brand === 'amex'
+          ? digits.length === 15
+          : digits.length === 16)
   )
     return false;
   let sum = 0;

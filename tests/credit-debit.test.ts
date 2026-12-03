@@ -12,8 +12,7 @@ it('detects supported card prefixes including both Mastercard ranges', () => {
   expect(detectCardBrand('4111')).toBe('visa');
   for (const prefix of ['51', '55', '2221', '2720'])
     expect(detectCardBrand(prefix)).toBe('mastercard');
-  for (const prefix of ['2220', '2721', '56', '37'])
-    expect(detectCardBrand(prefix)).toBe('unknown');
+  for (const prefix of ['2220', '2721', '56']) expect(detectCardBrand(prefix)).toBe('unknown');
 });
 it('checks supported lengths and Luhn without server access', () => {
   expect(validCardNumber('4111111111111111')).toBe(true);
@@ -39,9 +38,13 @@ it('formats typed cards, shows local brand detection and delays visible errors u
   expect(onbrandchange).toHaveBeenCalledWith('visa');
   expect(input.checkValidity()).toBe(true);
   await fireEvent.input(input, { target: { value: '4111111111111112' } });
-  expect(queryByText('Enter a valid Visa or Mastercard number.')).toBeNull();
+  expect(
+    queryByText('Enter a valid Visa, Mastercard, American Express, Discover or JCB number.'),
+  ).toBeNull();
   await fireEvent.blur(input);
-  expect(getByText('Enter a valid Visa or Mastercard number.')).toBeInTheDocument();
+  expect(
+    getByText('Enter a valid Visa, Mastercard, American Express, Discover or JCB number.'),
+  ).toBeInTheDocument();
   expect(input.checkValidity()).toBe(false);
 });
 it('supports expiration and masked Visa/Mastercard security codes', async () => {
@@ -80,4 +83,45 @@ it('deletes a digit rather than getting stuck on formatting separators', async (
   input.setSelectionRange(5, 5);
   await fireEvent.keyDown(input, { key: 'Backspace' });
   expect(input).toHaveValue('13 / 9');
+});
+
+it('detects, formats and validates Amex and supports its four-digit security code', async () => {
+  expect(detectCardBrand('3782')).toBe('amex');
+  expect(validCardNumber('378282246310005')).toBe(true);
+  expect(formatCardValue('378282246310005', 'card-number')).toBe('3782 822463 10005');
+  const { getByLabelText } = render(CreditDebitField, {
+    mode: 'security-code',
+    securityCodeLength: 4,
+  });
+  const input = getByLabelText('Security code') as HTMLInputElement;
+  await fireEvent.input(input, { target: { value: '0123' } });
+  expect(input.checkValidity()).toBe(true);
+});
+
+it('detects Discover ranges, validates its numbers and renders the brand', async () => {
+  for (const prefix of ['6011', '65', '644', '649', '622126', '622925'])
+    expect(detectCardBrand(prefix)).toBe('discover');
+  for (const prefix of ['6010', '643']) expect(detectCardBrand(prefix)).toBe('unknown');
+  for (const prefix of ['622125', '622926']) expect(detectCardBrand(prefix)).toBe('unknown');
+  expect(validCardNumber('6011111111111117')).toBe(true);
+  expect(validCardNumber('6011111111111118')).toBe(false);
+  expect(formatCardValue('6011111111111117', 'card-number')).toBe('6011 1111 1111 1117');
+  const onbrandchange = vi.fn();
+  const { getByLabelText, getByText } = render(CreditDebitField, { onbrandchange });
+  await fireEvent.input(getByLabelText('Card number'), { target: { value: '6011111111111117' } });
+  expect(getByText('Discover')).toBeInTheDocument();
+  expect(onbrandchange).toHaveBeenCalledWith('discover');
+});
+
+it('detects JCB ranges, checks Luhn and displays its fallback brand', async () => {
+  for (const prefix of ['3528', '3589', '2131', '1800'])
+    expect(detectCardBrand(prefix)).toBe('jcb');
+  for (const prefix of ['3527', '3590']) expect(detectCardBrand(prefix)).toBe('unknown');
+  expect(validCardNumber('3530111333300000')).toBe(true);
+  expect(validCardNumber('3530111333300001')).toBe(false);
+  const { getByLabelText, getByText } = render(CreditDebitField, {
+    defaultValue: '3530111333300000',
+  });
+  expect(getByLabelText('Card number')).toHaveValue('3530 1113 3330 0000');
+  expect(getByText('JCB')).toBeInTheDocument();
 });
