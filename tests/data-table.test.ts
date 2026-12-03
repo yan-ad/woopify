@@ -389,3 +389,20 @@ it('grows columns to fit measured badge content instead of wrapping it', async (
     bounds.mockRestore();
   }
 });
+
+it('hides pagination on a single page and restores it when results span multiple pages', async () => {
+  const { queryByRole, getByRole, rerender } = render(DataTable, {
+    data,
+    columns,
+    getRowId: (row) => row.id,
+    pagination: { pageIndex: 0, pageSize: 50 },
+  });
+  expect(queryByRole('navigation', { name: 'Table pagination' })).toBeNull();
+  await rerender({ manual: true, rowCount: 3 });
+  expect(queryByRole('navigation', { name: 'Table pagination' })).toBeNull();
+  await rerender({ rowCount: 100 });
+  expect(getByRole('navigation', { name: 'Table pagination' })).toBeInTheDocument();
+  await rerender({ pagination: { pageIndex: 1, pageSize: 50 } });
+  expect(getByRole('button', { name: 'Previous page' })).toBeEnabled();
+  expect(getByRole('button', { name: 'Next page' })).toBeDisabled();
+});

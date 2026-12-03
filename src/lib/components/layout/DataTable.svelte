@@ -396,6 +396,9 @@
   });
   const rows = $derived(table.getRowModel().rows);
   const total = $derived(manual ? (rowCount ?? data.length) : filteredData.length);
+  const showPagination = $derived(
+    total > 0 && (table.getCanPreviousPage() || table.getCanNextPage()),
+  );
   const start = $derived(total ? pagination.pageIndex * pagination.pageSize + 1 : 0);
   const end = $derived(Math.min(start + rows.length - 1, total));
   const columnOf = (id: string) => columns.find((c) => c.id === id);
@@ -425,7 +428,7 @@
   let paginationRoot: HTMLDivElement;
   onMount(() =>
     installTableShortcuts(paginationRoot, () => ({
-      enabled: total > 0,
+      enabled: showPagination,
       loading,
       next: table.getCanNextPage(),
       previous: table.getCanPreviousPage(),
@@ -504,7 +507,7 @@
   {id}
   bind:this={paginationRoot}
   class="woopify-data-table"
-  data-woopify-pagination={total > 0 || undefined}
+  data-woopify-pagination={showPagination || undefined}
 >
   {#if showFilterBar}<FilterBar
       bind:this={filterBar}
@@ -675,9 +678,9 @@
     >
       {@render scrollControls()}
     </div>{/if}
-  {#if total > 0}
+  {#if showPagination}
     <div class="pagination-dock">
-      {#if total > 0}<nav class="pagination" aria-label="Table pagination">
+      {#if showPagination}<nav class="pagination" aria-label="Table pagination">
           <Button
             variant="tertiary"
             icon="chevron-left"
