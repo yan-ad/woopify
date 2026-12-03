@@ -77,7 +77,7 @@
     line-height: 20px;
     letter-spacing: -0.01em;
     box-sizing: border-box;
-    max-inline-size: 1200px;
+    max-inline-size: 966px;
     margin-inline: auto;
     padding-block-end: 16px;
     inline-size: 100%;
@@ -102,7 +102,7 @@
     white-space: nowrap;
   }
   .page[data-size='small'] {
-    max-inline-size: 720px;
+    max-inline-size: 784px;
   }
   .page[data-size='large'] {
     max-inline-size: none;
