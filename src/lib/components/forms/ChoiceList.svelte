@@ -121,7 +121,7 @@
       class:exclusive={labelAccessibilityVisibility === 'exclusive'}
     >
       {#if typeof label === 'string'}{label}{:else}{@render label()}{/if}
-      {#if required}<span aria-hidden="true">*</span>{/if}
+      {#if required}<span class="required" aria-hidden="true">*</span>{/if}
     </div>
   {/if}
 
@@ -165,6 +165,9 @@
 </fieldset>
 
 <style>
+  .required {
+    color: #b42318;
+  }
   @reference 'tailwindcss';
 
   /* Values measured from Polaris `s-choice-list` (polaris-2.0.js, App Home admin). */

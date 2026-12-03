@@ -64,7 +64,7 @@
 
 <style>
   .required {
-    color: #360200;
+    color: #b42318;
   }
   @reference 'tailwindcss';
 
