@@ -66,10 +66,9 @@ export function integrateWordPress(root: HTMLElement) {
   style.dataset.woopifyAppRootStyles = '';
   style.textContent = `#wpcontent[data-woopify-app-content] { padding-top: 0 !important; padding-bottom: 0 !important; padding-left: 0 !important; padding-right: 0 !important; background: #fff !important; }
 #wpcontent[data-woopify-app-content] #wpbody, #wpcontent[data-woopify-app-content] #wpbody-content { background: #fff; }
-#wpcontent[data-woopify-app-content] #wpbody-content { padding-top: 0; padding-bottom: 0; }
+#wpcontent[data-woopify-app-content] #wpbody-content { padding: 0 !important; }
 #wpwrap[data-woopify-app-shell] { background: #fff !important; }
-#wpwrap[data-woopify-app-shell] #wpfooter { background: #fff; }
-#wpwrap[data-woopify-app-shell]:has(#wpfooter) #wpcontent[data-woopify-app-content] #wpbody-content { padding-bottom: 65px; }`;
+#wpwrap[data-woopify-app-shell] #wpfooter { background: #fff; }`;
   document.head.append(style);
   owners.set(content, {
     count: 1,
