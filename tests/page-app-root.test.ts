@@ -29,9 +29,17 @@ it('keeps standalone Page heading and actions when no AppRoot is present', async
   expect(container.querySelector('.page')).not.toHaveClass('in-app');
 });
 
-it('retains AppRoot layout ownership even when the Page requests standalone small sizing', () => {
-  const { container } = render(Harness, { inlineSize: 'small' });
+it('retains AppRoot header ownership while honoring Page size variants', async () => {
+  const { container, rerender } = render(Harness, { inlineSize: 'small' });
   expect(container.querySelector('.app-content > .page')).toHaveClass('in-app');
   expect(container.querySelector('.app-content > .page')).toHaveAttribute('data-size', 'small');
   expect(container.querySelector('.page > header')).toBeNull();
+  for (const inlineSize of ['base', 'large'] as const) {
+    await rerender({ inlineSize });
+    expect(container.querySelector('.app-content > .page')).toHaveAttribute(
+      'data-size',
+      inlineSize,
+    );
+    expect(container.querySelector('.page > header')).toBeNull();
+  }
 });
