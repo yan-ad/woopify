@@ -22,3 +22,9 @@ A single native input with segmented visual slots, inspired by shadcn-svelte's I
 - Native keyboard editing, selection, OTP autofill, paste, form submission, validation and reset. Pasted spaces/hyphens are removed.
 
 The UI does not verify, send, persist or log codes. Verify on the server with expiration and retry/rate limits. PIN masking is not encryption. SMS OTP is not phishing-resistant; prefer passkeys for primary authentication. WebOTP permission requests and auto-submit are intentionally not included.
+
+Empty slots show a decorative outlined circle. As each slot fills, its circle slides upward and fades without moving the entered character; deleting the character restores it. Reduced-motion preferences disable the transition. Placeholder graphics remain hidden from assistive technology along with the visual slots.
+
+In masked PIN/password mode, the same 10px outlined circle becomes solid when filled, without moving. Actual characters remain available only in the native password input, not the decorative slots. Visible OTP digits retain the upward placeholder exit animation.
+
+For masked `mode="pin"`, the last directly typed character is revealed for 1 second, then becomes a filled circle. Typing another character conceals the previous one immediately; blur, deletion, reset, and paste also conceal it. Initial values, programmatic updates, and bulk/autofill input are not revealed. Visible OTP mode is unchanged.

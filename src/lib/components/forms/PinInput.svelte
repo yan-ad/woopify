@@ -22,7 +22,7 @@
 </script>
 
 <script lang="ts">
-  import { tick } from 'svelte';
+  import { tick, onDestroy } from 'svelte';
   import FieldShell, { describedById } from './FieldShell.svelte';
   import { resetControl } from './props';
   const uid = $props.id();
@@ -64,6 +64,19 @@
   let selection = $state(0);
   let selectedEnd = $state(0);
   let composing = false;
+  let revealedIndex = $state(-1);
+  let revealedValue = $state('');
+  let revealTimer: ReturnType<typeof setTimeout> | undefined;
+  function conceal() {
+    clearTimeout(revealTimer);
+    revealTimer = undefined;
+    revealedIndex = -1;
+    revealedValue = '';
+  }
+  const revealActive = $derived(
+    mode === 'pin' && masked && focused && !disabled && !readOnly && display === revealedValue,
+  );
+  onDestroy(conceal);
   function syncSelection() {
     if (!input) return;
     selection = input.selectionStart ?? 0;
@@ -74,7 +87,23 @@
     const position = input.selectionStart ?? input.value.length;
     const nextPosition = normalize(input.value.slice(0, position)).length;
     const previous = display;
+    conceal();
     value = normalize(input.value);
+    const edit = event as InputEvent;
+    if (
+      mode === 'pin' &&
+      masked &&
+      focused &&
+      edit.inputType === 'insertText' &&
+      edit.data?.length === 1 &&
+      normalize(edit.data) === edit.data &&
+      value !== previous &&
+      nextPosition > 0
+    ) {
+      revealedIndex = nextPosition - 1;
+      revealedValue = value;
+      revealTimer = setTimeout(conceal, 1000);
+    }
     input.value = value;
     input.setSelectionRange(nextPosition, nextPosition);
     syncSelection();
@@ -86,6 +115,7 @@
     const text = event.clipboardData?.getData('text');
     if (text === undefined) return;
     event.preventDefault();
+    conceal();
     const pasted = normalize(text);
     const start = input.selectionStart ?? display.length;
     const end = input.selectionEnd ?? start;
@@ -132,8 +162,17 @@
           class:last={index === count - 1 || (!!grouping && (index + 1) % grouping === 0)}
           class:active={focused && index === Math.min(selection, count - 1)}
           class:selected={focused && index >= selection && index < selectedEnd}
-          >{masked && display[index]
-            ? '•'
+          ><span
+            class="slot-placeholder"
+            class:filled={!!display[index]}
+            class:masked-filled={masked &&
+              !!display[index] &&
+              !(revealActive && index === revealedIndex)}
+            class:editing={focused && !readOnly && index === selection}
+          ></span>{masked
+            ? revealActive && index === revealedIndex
+              ? display[index]
+              : ''
             : (display[index] ??
               '')}{#if focused && !readOnly && index === selection && !display[index]}<span
               class="caret"
@@ -160,6 +199,7 @@
       spellcheck={false}
       bind:this={input}
       use:resetControl={() => {
+        conceal();
         value = normalize(initial);
         input.value = value;
         selection = 0;
@@ -182,6 +222,7 @@
       }}
       onblur={(event) => {
         focused = false;
+        conceal();
         onblur?.(event);
       }}
     />
@@ -262,6 +303,34 @@
     font-size: 16px;
     cursor: text;
   }
+  .slot-placeholder {
+    position: absolute;
+    inline-size: 10px;
+    block-size: 10px;
+    box-sizing: border-box;
+    border: 1.5px solid #a6a6a6;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      transform 180ms ease,
+      opacity 180ms ease;
+  }
+  .slot-placeholder.filled {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+  .slot-placeholder.masked-filled {
+    transform: translateY(0);
+    opacity: 1;
+    border-color: currentColor;
+    background-color: currentColor;
+  }
+  .slot-placeholder.editing:not(.filled) {
+    opacity: 0;
+    transition: none;
+  }
   .caret {
     position: absolute;
     inline-size: 1px;
@@ -287,6 +356,9 @@
     }
   }
   @media (prefers-reduced-motion: reduce) {
+    .slot-placeholder {
+      transition: none;
+    }
     .caret {
       animation: none;
     }
