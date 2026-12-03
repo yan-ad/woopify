@@ -193,6 +193,10 @@ function googleSdk() {
     getProjection() {
       if (!this.attachedMap) return undefined;
       return {
+        fromLatLngToContainerPixel: (point: LatLng) => ({
+          x: point.toJSON().lng,
+          y: point.toJSON().lat,
+        }),
         fromLatLngToDivPixel: (point: LatLng) => {
           const position = point.toJSON();
           if (!this.record) {

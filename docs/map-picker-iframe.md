@@ -96,10 +96,16 @@ const points = decodePolyline(config.polyline, 5);
 
 Use `boundary={{ center: { lat: -6.2, lng: 106.816666 }, radius: 5000 }}` to allow selections within **5,000 meters** of the center. Supported by both Leaflet and Google, including the iframe helper's configuration. Radius must be finite, positive and no greater than 20,015,000 meters.
 
-The map shows a red dashed circle outline with no fill. Editable picks outside it are rejected and the view returns to the last allowed value (or boundary center if none). Users can still pan/zoom; this is a selection boundary, not a rectangular camera lock. Boundary changes update without remounting the SDK. Custom adapters may implement optional `setBoundary(boundary, color)` to render it; selection validation remains in the component.
+The map shows a red dashed circle outline with no interior fill. The area outside the circle is darkened with a transparent, non-interactive overlay; the allowed delivery area stays clear. Shading follows pan/zoom and is removed when the boundary is removed. Editable picks outside it are rejected and the view returns to the last allowed value (or boundary center if none). Users can still pan/zoom; this is a selection boundary, not a rectangular camera lock. Boundary changes update without remounting the SDK. Custom adapters may implement optional `setBoundary(boundary, color)` to render it; selection validation remains in the component.
 
 An externally assigned outside value is excluded from hidden-input submission and fails native form validity even when the field is optional. Changing a boundary does not silently overwrite your bound value. Readonly routes are not clipped by this boundary. Repeat geographic validation on the server; browser checks are not an authorization/security boundary.
 
 ## Disabled map interaction
 
 `disabled` keeps the map's original colors and opacity. It prevents dragging/panning and location selection, while the Zoom in/Zoom out buttons remain enabled once the map is ready. SDK pointer gestures and keyboard panning are locked; zoom buttons still call the provider's zoom API. Re-enabling restores interactions without remounting. The disabled form value remains excluded from submission. Custom adapters should implement optional `setDisabled(disabled)` for the same gesture lock.
+
+## Shared providers and map props
+
+MapPicker and MapPickerIframe use the same map engine and provider options. Set `options: { provider: 'google', apiKey: browserKey }` for Google, or `{ provider: 'leaflet' }` for Leaflet. No Map ID is required. The iframe playground includes a Google provider toggle and browser-key field. Restrict the key to the iframe asset origin and enable billing/Maps JavaScript API.
+
+Both support `value`, `center`, `zoom`, `mode`, `readOnly`, `disabled`, `boundary`, `polyline`, `polylinePrecision`, plus `accessibilityLabel`, `loadingLabel`, `errorLabel`, `zoomInLabel`, `zoomOutLabel`, `recenterLabel`, and `fitLabel`. The iframe configuration type derives these fields directly from MapPickerProps. `height`, `name`, `required`, and callbacks belong to the parent bridge. `src`/`title` are iframe-specific; snippets and `loadAdapter` functions are intentionally not serializable across frames.

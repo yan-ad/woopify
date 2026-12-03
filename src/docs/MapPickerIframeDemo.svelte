@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Button, Switch, type MapPoint } from '../lib';
+  import { Button, Switch, TextField, type MapPoint } from '../lib';
   import MapPickerIframe from '../lib/components/embeds/MapPickerIframe.svelte';
   import PlaygroundFrame from './PlaygroundFrame.svelte';
   import CodePanel from './CodePanel.svelte';
@@ -12,6 +12,8 @@
   let editable = $state(true);
   let disabled = $state(false);
   let bounded = $state(false);
+  let google = $state(false);
+  let apiKey = $state('');
   let value = $state<MapPoint | undefined>({ ...initial });
   let error = $state('');
   let status = $state('Preview not loaded');
@@ -26,7 +28,7 @@ ${'</' + 'script>'}
 <form>
   <MapPickerIframe
     src="/map-picker-iframe/index.html"
-    options={{ provider: 'leaflet' }}
+    options={{ ${google ? "provider: 'google', apiKey: YOUR_BROWSER_KEY" : "provider: 'leaflet'"} }}
     mode="${editable ? 'editable' : 'readonly'}"
     bind:value={location}
     name="location"${disabled ? '\n    disabled' : ''}${editable ? '' : '\n    polyline={route}'}
@@ -53,6 +55,10 @@ const picker = mountMapPickerIframe(document.querySelector('#map'), {
     if ([value, disabled, enabled].length) queueMicrotask(readNativeValue);
   });
   async function loadPreview() {
+    if (google && !apiKey.trim()) {
+      error = 'Enter a Google browser API key.';
+      return;
+    }
     checking = true;
     error = '';
     try {
@@ -91,6 +97,9 @@ const picker = mountMapPickerIframe(document.querySelector('#map'), {
       enabled = false;
       editable = true;
       disabled = false;
+      google = false;
+      apiKey = '';
+      bounded = false;
       value = { ...initial };
       error = '';
       status = 'Preview not loaded';
@@ -108,13 +117,14 @@ const picker = mountMapPickerIframe(document.querySelector('#map'), {
       }}
     >
       <p class="privacy-note">
-        Loading the preview contacts Leaflet SDK and OpenStreetMap tile servers. No map or
-        third-party requests are made until you choose to load it.
+        Loading the preview contacts the selected provider: Google Maps, or Leaflet SDK and
+        OpenStreetMap tile servers. No map or third-party requests are made until you choose to load
+        it.
       </p>
       {#if enabled}
         <MapPickerIframe
           {src}
-          options={{ provider: 'leaflet' }}
+          options={google ? { provider: 'google', apiKey } : { provider: 'leaflet' }}
           mode={editable ? 'editable' : 'readonly'}
           polyline={editable ? [] : path}
           {disabled}
@@ -156,6 +166,21 @@ const picker = mountMapPickerIframe(document.querySelector('#map'), {
     {#snippet properties()}
       <Switch label="Editable pin" bind:checked={editable} />
       <Switch label="disabled" bind:checked={disabled} />
+      <Switch
+        label="Google Maps provider"
+        bind:checked={google}
+        onchange={() => {
+          enabled = false;
+          error = '';
+        }}
+      />
+      {#if google}<TextField
+          label="Google browser API key"
+          bind:value={apiKey}
+          oninput={() => {
+            enabled = false;
+          }}
+        />{/if}
       <Switch label="Limit selection to 5 km" bind:checked={bounded} />
       <p>Readonly keeps pan and zoom, fixes the selected pin, and displays the example route.</p>
     {/snippet}

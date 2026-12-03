@@ -1,25 +1,35 @@
-import { validateMapBoundary, type MapBoundary } from '../components/forms/map-boundary';
-import { decodePolyline, type MapPolyline } from '../components/forms/map-polyline';
+import { validateMapBoundary } from '../components/forms/map-boundary';
+import { decodePolyline } from '../components/forms/map-polyline';
 import {
   validMapPoint,
   type MapPoint,
   type MapPickerOptions,
+  type MapPickerProps,
 } from '../components/forms/map-picker-types';
 
 export const mapIframeChannel = 'woopify-map-picker-v1';
-export interface MapPickerIframeConfig {
-  options: MapPickerOptions;
-  boundary?: MapBoundary;
-  value?: MapPoint;
-  center?: MapPoint;
-  zoom?: number;
-  mode?: 'editable' | 'readonly';
-  readOnly?: boolean;
-  disabled?: boolean;
-  polyline?: MapPolyline;
-  polylinePrecision?: 5 | 6;
-  primaryColor?: string;
-}
+/** Shared map behavior stays tied to the source component's props, not a second API. */
+export type MapPickerIframeConfig = Pick<
+  MapPickerProps,
+  | 'options'
+  | 'boundary'
+  | 'value'
+  | 'center'
+  | 'zoom'
+  | 'mode'
+  | 'readOnly'
+  | 'disabled'
+  | 'polyline'
+  | 'polylinePrecision'
+  | 'accessibilityLabel'
+  | 'loadingLabel'
+  | 'errorLabel'
+  | 'zoomInLabel'
+  | 'zoomOutLabel'
+  | 'recenterLabel'
+  | 'fitLabel'
+> & { primaryColor?: string };
+
 export function isMapPoint(value: unknown): value is MapPoint {
   return !!value && typeof value === 'object' && validMapPoint(value as MapPoint);
 }
@@ -42,7 +52,7 @@ export function parseMapIframeConfig(input: unknown): MapPickerIframeConfig {
   const options: MapPickerOptions =
     raw.provider === 'leaflet'
       ? { provider: 'leaflet' }
-      : { provider: 'google', apiKey: String(raw.apiKey ?? '') };
+      : { provider: 'google', apiKey: typeof raw.apiKey === 'string' ? raw.apiKey.trim() : '' };
   if (options.provider === 'google' && !options.apiKey)
     throw new Error('Google Maps requires apiKey');
   const keys =
@@ -104,6 +114,20 @@ export function parseMapIframeConfig(input: unknown): MapPickerIframeConfig {
     if (typeof data.primaryColor !== 'string' || !/^#[\da-f]{6}$/i.test(data.primaryColor))
       throw new Error('Use a six-digit hex primaryColor');
     config.primaryColor = data.primaryColor;
+  }
+  for (const key of [
+    'accessibilityLabel',
+    'loadingLabel',
+    'errorLabel',
+    'zoomInLabel',
+    'zoomOutLabel',
+    'recenterLabel',
+    'fitLabel',
+  ] as const) {
+    if (data[key] !== undefined) {
+      if (typeof data[key] !== 'string') throw new Error('Invalid map label');
+      config[key] = data[key];
+    }
   }
   return config;
 }

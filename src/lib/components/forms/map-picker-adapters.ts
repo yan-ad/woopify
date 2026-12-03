@@ -1,3 +1,4 @@
+import { createBoundaryMask } from './map-boundary-mask';
 import { mapBoundaryOutline } from './map-boundary';
 import { mapMarkerPoints } from './map-polyline';
 import type { MapAdapterConfig, MapPickerAdapter, MapPoint } from './map-picker-types';
@@ -26,6 +27,9 @@ async function leaflet(c: MapAdapterConfig): Promise<MapPickerAdapter> {
   ]);
   const options = c.options as Extract<MapAdapterConfig['options'], { provider: 'leaflet' }>;
   const map = new L.LeafletMap(c.target, { zoomControl: false, center: c.center, zoom: c.zoom });
+  const mask = createBoundaryMask(c.target);
+  const drawMask = () => mask.draw((point) => map.latLngToContainerPoint?.(point));
+  map.on('move zoom resize viewreset', drawMask);
   let markers: any[] = [];
   let editable = c.editable;
   let line: any;
@@ -60,6 +64,8 @@ async function leaflet(c: MapAdapterConfig): Promise<MapPickerAdapter> {
         }
       },
       setBoundary(boundary) {
+        mask.setBoundary(boundary);
+        drawMask();
         boundaryCircle?.remove();
         boundaryCircle = boundary
           ? new L.Circle(boundary.center, {
@@ -132,6 +138,8 @@ async function leaflet(c: MapAdapterConfig): Promise<MapPickerAdapter> {
       },
       destroy() {
         boundaryCircle?.remove();
+        mask.destroy();
+        map.off('move zoom resize viewreset', drawMask);
         map.off('moveend', pick);
         map.remove();
       },
@@ -146,6 +154,7 @@ async function leaflet(c: MapAdapterConfig): Promise<MapPickerAdapter> {
     adapter.update(c.value, c.polyline, c.editable, c.color, c.centerPin);
     return adapter;
   } catch (error) {
+    mask.destroy();
     map.remove();
     throw error;
   }
@@ -214,6 +223,22 @@ async function google(c: MapAdapterConfig): Promise<MapPickerAdapter> {
     disableDefaultUI: true,
     keyboardShortcuts: true,
   });
+  const mask = createBoundaryMask(c.target);
+  class BoundaryProjection extends maps.OverlayView {
+    onAdd() {}
+    onRemove() {
+      mask.destroy();
+    }
+    draw() {
+      const projection = this.getProjection();
+      if (projection)
+        mask.draw((point) =>
+          projection.fromLatLngToContainerPixel(new maps.LatLng(point.lat, point.lng)),
+        );
+    }
+  }
+  const boundaryProjection = new BoundaryProjection();
+  boundaryProjection.setMap(map);
   let markers: any[] = [];
   let line: any;
   let boundaryCircle: any;
@@ -241,6 +266,8 @@ async function google(c: MapAdapterConfig): Promise<MapPickerAdapter> {
       });
     },
     setBoundary(boundary) {
+      mask.setBoundary(boundary);
+      boundaryProjection.draw();
       boundaryCircle?.setMap(null);
       boundaryCircle = boundary
         ? new maps.Polyline({
@@ -328,6 +355,8 @@ async function google(c: MapAdapterConfig): Promise<MapPickerAdapter> {
       maps.event.trigger(map, 'resize');
     },
     destroy() {
+      boundaryProjection.setMap(null);
+      mask.destroy();
       boundaryCircle?.setMap(null);
       idle.remove();
       for (const marker of markers) marker.map = null;

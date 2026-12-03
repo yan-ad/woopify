@@ -121,3 +121,46 @@ it('enforces the same circle in the host form and rejects forged outside picks',
   expect(target.closest('form')!.checkValidity()).toBe(false);
   expect(new FormData(target.closest('form')!).get('location')).toBe('');
 });
+it('sends API-key-only Google options and shared map props through the iframe bridge', () => {
+  const boundary = { center: { lat: 1, lng: 2 }, radius: 5000 };
+  const { picker, message } = setup({
+    options: { provider: 'google', apiKey: 'browser-key', language: 'id', region: 'ID' },
+    boundary,
+    mode: 'readonly',
+    zoomInLabel: 'Perbesar',
+    accessibilityLabel: 'Lokasi pengiriman',
+  });
+  const post = vi.spyOn(picker.iframe.contentWindow!, 'postMessage');
+  message('connect');
+  expect(post).toHaveBeenCalledWith(
+    expect.objectContaining({
+      config: expect.objectContaining({
+        options: { provider: 'google', apiKey: 'browser-key', language: 'id', region: 'ID' },
+        boundary,
+        mode: 'readonly',
+        zoomInLabel: 'Perbesar',
+        accessibilityLabel: 'Lokasi pengiriman',
+      }),
+    }),
+    'https://maps.example.test',
+  );
+  const iframe = picker.iframe;
+  picker.update({ options: { provider: 'leaflet' }, zoomOutLabel: 'Perkecil' });
+  expect(picker.iframe).toBe(iframe);
+  expect(post).toHaveBeenLastCalledWith(
+    expect.objectContaining({
+      config: expect.objectContaining({
+        options: { provider: 'leaflet' },
+        zoomOutLabel: 'Perkecil',
+      }),
+    }),
+    'https://maps.example.test',
+  );
+});
+it('rejects invalid Google keys and non-string labels at the message boundary', () => {
+  for (const apiKey of ['', '   ', 123, {}])
+    expect(() => parseMapIframeConfig({ options: { provider: 'google', apiKey } })).toThrow();
+  expect(() =>
+    parseMapIframeConfig({ options: { provider: 'leaflet' }, zoomInLabel: {} }),
+  ).toThrow();
+});
