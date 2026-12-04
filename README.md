@@ -118,3 +118,7 @@ configureIcons({
 ```
 
 Install your chosen provider separately; add the names used by your components. For SSR-scoped registries use `IconProvider`. Configure fonts with `--woopify-font-family`; system fonts are used otherwise. See [provider setup](docs/icons.md).
+
+## Headless components
+
+Use `import { Combobox } from "@yan-ad/woopify/headless"` for unstyled, application-owned buyer/checkout interfaces without bits-ui. See [Combobox](docs/headless-combobox.md) for snippets, remote-search integration, keyboard behavior, and a BuyerCombobox migration example.

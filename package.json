@@ -14,6 +14,11 @@
   "types": "./dist/index.d.ts",
   "svelte": "./dist/index.js",
   "exports": {
+    "./headless": {
+      "types": "./dist/headless/index.d.ts",
+      "svelte": "./dist/headless/index.js",
+      "import": "./dist/headless/index.js"
+    },
     ".": {
       "types": "./dist/index.d.ts",
       "require": null,
